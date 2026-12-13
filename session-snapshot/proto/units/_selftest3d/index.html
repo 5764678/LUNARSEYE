@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D harness self-test</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<style>body { margin: 0; background: #020305; } #stage { position: relative; width: 1400px; height: 800px; } #hud { position: absolute; left: 16px; top: 12px; font: 12px var(--font-mono); color: #8d97a6; }</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage"><div id="hud"></div></div>
+<script type="module">
+import { THREE, makeRenderer, renderStill, terrainGeometry, sitePosition, addSun, labelSprite, pin } from "/shared/three-kit.js";
+import { loadScene, RAMPS } from "/shared/terrain.js";
+import { loadSites, loadSun } from "/shared/data.js";
+
+await document.fonts.load('600 28px "IBM Plex Sans"');
+const W = 1400, H = 800;
+const grid = await loadScene(), sites = await loadSites(), sun = await loadSun("year");
+const t = Date.UTC(2027, 0, 1);
+const s = sun.at(t);
+const scene = new THREE.Scene();
+const renderer = makeRenderer({ width: W, height: H, dsf: 1, shadows: true });
+document.getElementById("stage").appendChild(renderer.domElement);
+const hs = grid.hillshade({ azDeg: 315, altDeg: 40, exag: 2 });
+const geo = terrainGeometry(grid, { exag: 1, colorFn: (i) => RAMPS.umber(Math.min(1, Math.max(0, (grid.h[i] - grid.hMin) / (grid.hMax - grid.hMin)))) });
+const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 }));
+mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
+scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+addSun(scene, s.dir, { reachKm: 190, intensity: 3.0 });
+for (const st of sites) {
+  const p = sitePosition(grid, st, 1);
+  if (!p) continue;
+  const g = pin({ pole: st.demo ? 9 : 5, head: st.demo ? 1.6 : 0.9, color: st.demo ? "#f4f7fa" : "#c3cbd6" });
+  g.position.set(...p); scene.add(g);
+  if (st.demo) { const l = labelSprite(st.name, { worldHeight: 5 }); l.position.set(p[0], p[1] + 17, p[2]); scene.add(l); }
+}
+const cam = new THREE.PerspectiveCamera(35, W / H, 1, 2000);
+const target = new THREE.Vector3(...sitePosition(grid, sites.find((x) => x.name === "Peak near Shackleton"), 1));
+cam.position.set(target.x + 55, target.y + 60, target.z + 85);
+cam.lookAt(target);
+document.getElementById("hud").textContent = `3D self-test · vertices ${grid.n * grid.n} · sun dir ${s.dir.map((v) => v.toFixed(2))}`;
+renderStill(renderer, scene, cam);
+</script>
+</body>
+</html>

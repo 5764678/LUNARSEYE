@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare — decision board (planned design, 2D)</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<style>
+  html, body { height: auto; min-height: 0; margin: 0; background: var(--bg); }
+  #stage.board { width: 1408px; padding: 14px 16px 14px; background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+  .board .card { margin: 0; padding: 10px 14px 12px; }
+  .board h2 { font-size: 16px; letter-spacing: 0; margin: 0; }
+  .card-h { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; min-height: 24px; }
+  .card-h .sub { color: var(--muted); font-size: 13px; }
+  .card-h .push { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .cols { display: grid; grid-template-columns: 880px 484px; gap: 12px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+  /* header */
+  .head { display: grid; grid-template-columns: 1fr 380px; gap: 18px; align-items: end; padding: 2px 2px 0; }
+  .head .kicker { margin-bottom: 6px; font-size: 12px; }
+  .headline-xl { font: 600 22px/1.28 var(--font-sans); letter-spacing: -0.005em; margin: 0; max-width: 940px; }
+  .headline-xl b { font-weight: 600; color: var(--fg-hot); }
+  .headline-xl .sun { color: var(--sun); } .headline-xl .terr { color: var(--horizon); }
+  .mission-row { display: flex; flex-wrap: wrap; gap: 6px 7px; align-items: center; margin-top: 9px; font-size: 13px; color: var(--muted); }
+  .nw { white-space: nowrap; }
+  .mchip { display: inline-flex; gap: 6px; align-items: center; padding: 2px 9px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--fg-press); background: var(--panel); white-space: nowrap; }
+  .mchip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .mchip .mono { font-size: 12.5px; color: var(--muted); }
+  .score-card { border: 1px solid var(--control-line); border-radius: 8px; background: var(--panel-raised); padding: 9px 16px 10px; margin-top: 24px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+  .score-card .eyebrow { font-size: 12px; font-family: var(--font-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .score-card .nm { font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--fg-hot); }
+  .score-card .sc { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .score-card .sc .big-num { font-size: 40px; }
+  .score-card .lead { font-size: 13px; color: var(--fg-press); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .conf-chip.clear { border-color: var(--ok); color: var(--ok); }
+  .board .ev, .board .conf-chip, .board .illus-chip, .planned-chip { font-size: 12px; }
+
+  .ev { margin-block: 0; block-size: 22px; }
+  svg { display: block; overflow: visible; }
+  svg text { font-family: var(--font-sans); fill: var(--fg); }
+  svg text.m { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  svg text.dim { fill: var(--muted); } svg text.fp { fill: var(--fg-press); } svg text.b6 { font-weight: 600; }
+  svg text.halo { paint-order: stroke; stroke: #05070a; stroke-width: 3.5px; stroke-linejoin: round; }
+  .howto { margin: 0; }
+  .chip-note { font-size: 12.5px; color: var(--muted); }
+  .sub-line { font-size: 13.5px; color: var(--fg-press); margin: 0 0 6px; }
+  .sub-line b { color: var(--fg-hot); font-weight: 600; }
+  .tochip { display: flex; gap: 8px; align-items: flex-start; border: 1px dashed var(--control-line); border-radius: 6px; padding: 6px 9px; font-size: 13px; line-height: 1.36; color: var(--fg-press); background: var(--panel); }
+  .tochip .gl { flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; border: 1px solid var(--control-line); display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: var(--fg-press); }
+  .tochip b { color: var(--fg-hot); font-weight: 600; } .tochip .mono { font-size: 12.5px; }
+  .pip { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; font-size: 12.5px; color: var(--fg-press); background: var(--panel); }
+  .pip.held { border-color: color-mix(in srgb, var(--ok) 70%, var(--line-strong)); }
+  .pip.flip { border-color: var(--caution); border-style: dashed; color: var(--caution); }
+  .pip .ck { font: 700 13px/1 var(--font-mono); } .pip.held .ck { color: var(--ok); } .pip.flip .ck { color: var(--caution); }
+  .foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; border-top: 1px solid var(--line-strong); padding: 8px 4px 0; font-size: 12.5px; line-height: 1.42; color: var(--muted); }
+  .foot .ev { margin-right: 4px; }
+</style>
+<script src="/vendor/d3/dist/d3.min.js"></script>
+</head>
+<body>
+<div id="stage" class="mock-stage board">
+  <span class="planned-chip">Planned design</span>
+  <header class="head" id="head"></header>
+  <div class="cols">
+    <div class="col">
+      <section class="card" id="ladder"></section>
+      <section class="card" id="why"></section>
+      <section class="card" id="matrix"></section>
+    </div>
+    <div class="col">
+      <section class="card" id="map"></section>
+      <section class="card" id="list27"></section>
+      <section class="card" id="robust"></section>
+    </div>
+  </div>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script type="module">
+import { loadCompare, loadYear, SITE_KEY, dmy, f1, MINUS, formatCell, MEASURE_COPY, NEED_COPY, PRIORITY_LABEL, clamp01, esc, CONF, days, pctS, colOf, cellText as cellTextD, leaderOf as leaderOfD, fmtD, story, givesUp, holds } from "./lib.js";
+import { loadWide, RAMPS } from "/shared/terrain.js";
+
+await Promise.all(['400 12px "IBM Plex Sans"', '400 13px "IBM Plex Sans"', '600 15px "IBM Plex Sans"', '500 12px "IBM Plex Sans"', '400 12px "IBM Plex Mono"', '600 12px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
+const D = await loadCompare();
+const years = {};
+await Promise.all(D.trioRank.map(async (t) => { years[t.id] = await loadYear(SITE_KEY[t.id]); }));
+D.checks.forEach((c) => console.log("CHECK " + c));
+
+const rec = D.rec, S0 = story(D), win = S0.win, runner = S0.runner, trio = D.trioRank, NEEDS = D.needs;
+const HUE = { sun: "var(--sun)", earth: "var(--earth)", ground: "var(--muted)", horizon: "var(--horizon)" };
+const needHue = (need) => NEED_COPY[need].hue;
+const cv = document.createElement("canvas").getContext("2d");
+const textW = (s, font) => { cv.font = font; return cv.measureText(s).width; };
+const EVK = { observation: ["ev-observation", "OBS"], derived_product: ["ev-derived_product", "DERIVED"], model: ["ev-model", "MODEL"], calculation: ["ev-calculation", "CALC"], assumption: ["ev-assumption", "ASSUMED"], placeholder: ["ev-placeholder", "PLACEHOLDER"] };
+const evChip = (kind) => `<span class="ev ${EVK[kind][0]}">${EVK[kind][1]}</span>`;
+const scoreEvKind = rec.evidence.kind, calcKind = D.trio.rows[0].cells.sun_illuminated_fraction.evidence.kind;
+const col = (key) => colOf(D, key), val = (p, key) => p.values[key], cellText = (p, key) => cellTextD(D, p, key), leaderOf = (key) => leaderOfD(D, key);
+const needLabel = (need) => NEEDS.find((n) => n.need === need).label;
+const yr0 = new Date(D.window.start).getUTCFullYear();
+const SANS = (px, w = 400) => `${w} ${px}px "IBM Plex Sans"`, MONO = (px, w = 400) => `${w} ${px}px "IBM Plex Mono"`;
+
+// Rank badge: dark disc with a white ring (white discs are reserved for the numbered improvement pins). Digits are always >= 12 px.
+const badge = (x, y, r, n, ring = false) => { x = +x; y = +y; const fs = Math.max(12, r * 1.35); return `${ring ? `<circle cx="${x}" cy="${y}" r="${r + 3.4}" style="fill:none;stroke:var(--fg-hot);stroke-width:1.3"/>` : ""}<circle cx="${x}" cy="${y}" r="${r}" style="fill:#05070a;stroke:#f4f7fa;stroke-width:1.6"/><text x="${x}" y="${(y + fs * 0.36).toFixed(2)}" text-anchor="middle" class="m" style="font-size:${fs.toFixed(1)}px;font-weight:700;fill:#f4f7fa">${n}</text>`; };
+
+// ───────────────────────────── header ─────────────────────────────
+{
+  const { smooth, darkest, winLeadsDark, margin } = S0;
+  const winLeadsLit = D.leaders.get("sun_illuminated_fraction").site_ids.includes(win.id);
+  const headline = `<b>${esc(win.name)}</b> wins: it is in sunlight <span class="sun nw">${pctS(val(win, "sun_illuminated_fraction"))}</span> of ${yr0}${winLeadsDark ? ` with the shortest dark spell (<span class="sun nw">${days(val(win, "sun_longest_hidden_s"))}</span>)` : ""}. `
+    + `${esc(smooth.name)} has the smoothest ground (<span class="terr nw">${val(smooth, "roughness_rms_m").toFixed(2)} m</span>) but goes dark for up to <span class="sun nw">${days(val(darkest, "sun_longest_hidden_s"))}</span>.`;
+  const chips = NEEDS.map((n) => `<span class="mchip"><i style="background:${HUE[needHue(n.need)]}"></i>${esc(n.label)} <span class="mono">${PRIORITY_LABEL[n.priority]} · ${(n.weight * 100).toFixed(0)} %</span></span>`).join("");
+  const lim = Object.values(rec.mission.limits).every((v) => v === null) ? "no hard limits" : "hard limits set";
+  document.getElementById("head").innerHTML = `
+    <div>
+      <div class="kicker">Compare sites · result for the mission you described</div>
+      <h1 class="headline-xl">${headline}</h1>
+      <div class="mission-row">${chips}<span class="mchip">${lim}</span><span class="mchip">window ${yr0}, hourly</span></div>
+    </div>
+    <div class="score-card">
+      <div class="eyebrow">Recommended site for this mission</div>
+      <div class="nm">${esc(rec.name)}</div>
+      <div class="sc"><span class="big-num mono">${f1(win.score * 100)}</span><span class="dim" style="font-size:15px">/ 100</span><span class="conf-chip clear">${CONF[rec.confidence]}</span></div>
+      <div class="lead"><span><b class="mono" style="color:var(--fg-hot)">+${f1(margin)}</b> points over ${esc(runner.name)}</span>${evChip(scoreEvKind)}</div>
+    </div>`;
+}
+
+// ───────────────────────────── ladder: score per site, split into the 8 weighted measures, with the year strips ─────────────────────────────
+const SHORT = {
+  sun_mean_visible_disk_fraction: ["Sun disc", "visible"], sun_illuminated_fraction: ["Sunlit", ""], sun_longest_hidden_s: ["Longest", "dark spell"],
+  earth_visible_fraction: ["Earth in view", ""], earth_longest_outage_s: ["Longest", "Earth gap"],
+  slope_at_site_deg: ["Slope", "at site"], slope_p95_deg: ["Steep", "patches"], roughness_rms_m: ["Roughness", ""],
+};
+function ladder() {
+  const W = 852, S = 5.8, X0 = 236, GROUP_GAP = 6, SLOT_GAP = 2, HH = 72, RH = 84, BAR_Y = 4, BAR_H = 24;
+  const slots = []; let x = X0, lastNeed = null;
+  D.scales.forEach((s) => { if (lastNeed !== null) x += s.need !== lastNeed ? GROUP_GAP : SLOT_GAP; const w = s.weight * 100 * S; slots.push({ ...s, x, w }); x += w; lastNeed = s.need; });
+  const X1 = x;
+  const groups = NEEDS.map((n) => { const ss = slots.filter((s) => s.need === n.need); return { n, x: ss[0].x, w: ss.at(-1).x + ss.at(-1).w - ss[0].x }; });
+  const RX0 = X0 + 40, RX1 = X1, kd = (RX1 - RX0) / 365;
+  const H = HH + RH * trio.length + 76;
+  let g = "";
+  groups.forEach((gr) => {
+    const hue = HUE[needHue(gr.n.need)];
+    g += `<text x="${gr.x}" y="13" class="b6" style="font-size:13px;fill:${hue}">${esc(gr.n.label)}</text>`;
+    g += `<text x="${gr.x + gr.w}" y="13" text-anchor="end" class="m dim" style="font-size:12.5px">${(gr.n.weight * 100).toFixed(0)} %</text>`;
+    g += `<rect x="${gr.x}" y="19" width="${gr.w}" height="3" rx="1.5" style="fill:${hue}"/>`;
+  });
+  slots.forEach((s) => {
+    const [a, b] = SHORT[s.key];
+    g += `<text x="${s.x + s.w / 2}" y="37" text-anchor="middle" class="fp" style="font-size:12px">${esc(a)}</text>`;
+    if (b) g += `<text x="${s.x + s.w / 2}" y="50" text-anchor="middle" class="fp" style="font-size:12px">${esc(b)}</text>`;
+    g += `<text x="${s.x + s.w / 2}" y="65" text-anchor="middle" class="m dim" style="font-size:12px">${(s.weight * 100).toFixed(1)}</text>`;
+  });
+  trio.forEach((p, i) => {
+    const top = HH + i * RH, y = (dy) => top + dy, isWin = p.id === win.id;
+    g += `<g data-row="${i}">`;
+    if (isWin) g += `<rect x="-6" y="${top - 2}" width="${W + 12}" height="${RH - 2}" rx="7" style="fill:var(--panel-raised);stroke:var(--control-line)"/>`;
+    else g += `<line x1="0" x2="${W}" y1="${top - 3}" y2="${top - 3}" style="stroke:var(--line)"/>`;
+    g += badge(13, y(13), 11.5, p.rankInSet);
+    g += `<text x="32" y="${y(17.5)}" class="b6" style="font-size:16px">${esc(p.name)}</text>`;
+    g += `<text x="32" y="${y(45)}" class="m b6" style="font-size:28px">${f1(p.pts)}</text>`;
+    const delta = isWin ? `+${f1(win.pts - runner.pts)} on #2` : `${MINUS}${f1(win.pts - p.pts)} to #1`;
+    g += `<text x="${32 + textW(f1(p.pts), MONO(28, 600)) + 10}" y="${y(44)}" class="m fp" style="font-size:12.5px">${delta}</text>`;
+    NEEDS.forEach((n, k) => { const hue = HUE[needHue(n.need)]; const bx = 32 + k * 64; g += `<rect x="${bx}" y="${y(52)}" width="9" height="9" rx="1.5" style="fill:${hue}"/><text x="${bx + 13}" y="${y(61)}" class="m" style="font-size:13px">${f1(p.needScores[n.need] * 100)}</text>`; });
+    const nl = D.leads.get(p.id).size, nt = D.trails.get(p.id).size;
+    g += `<text x="32" y="${y(77)}" class="dim" style="font-size:12px">#${p.rank27}${p.tied27 ? "=" : ""} of 27 · best on ${nl}/${D.directedN} · worst on ${nt}</text>`;
+    p.parts.forEach((pt, k) => {
+      const s = slots[k], hue = HUE[needHue(s.need)];
+      g += `<rect x="${s.x}" y="${y(BAR_Y)}" width="${s.w}" height="${BAR_H}" rx="2.5" style="fill:var(--plate);stroke:var(--line-strong)"/>`;
+      if (pt.norm > 0.002) g += `<rect x="${s.x + 1}" y="${y(BAR_Y) + 1}" width="${Math.max(1.5, (s.w - 2) * pt.norm)}" height="${BAR_H - 2}" rx="2" style="fill:${hue};fill-opacity:.94"/>`;
+    });
+    const Y = years[p.id], ry1 = y(BAR_Y + BAR_H + 6), ry2 = ry1 + 10;
+    g += `<text x="${X0}" y="${ry1 + 8}" class="m" style="font-size:12px;fill:var(--sun)">SUN</text><text x="${X0}" y="${ry2 + 8}" class="m" style="font-size:12px;fill:var(--earth)">EARTH</text>`;
+    g += `<rect x="${RX0}" y="${ry1}" width="${RX1 - RX0}" height="8" style="fill:var(--plate)"/><rect x="${RX0}" y="${ry2}" width="${RX1 - RX0}" height="8" style="fill:var(--plate)"/>`;
+    for (let d = 0; d < 365; d++) {
+      const a = Y.sun[d], b = Y.earth[d];
+      if (a > 0) { const c = RAMPS.gold(0.15 + 0.85 * a); g += `<rect x="${(RX0 + d * kd).toFixed(2)}" y="${ry1}" width="${(kd + 0.35).toFixed(2)}" height="8" style="fill:rgb(${c.map(Math.round)})"/>`; }
+      if (b > 0) { const c = RAMPS.blue(0.15 + 0.85 * b); g += `<rect x="${(RX0 + d * kd).toFixed(2)}" y="${ry2}" width="${(kd + 0.35).toFixed(2)}" height="8" style="fill:rgb(${c.map(Math.round)})"/>`; }
+    }
+    const box = (r, yy) => `<rect x="${(RX0 + r.d0 * kd - 1.5).toFixed(2)}" y="${yy - 1.8}" width="${((r.d1 - r.d0) * kd + 3).toFixed(2)}" height="11.6" rx="2" style="fill:none;stroke:var(--fg-hot);stroke-width:1.2"/>`;
+    g += box(Y.dark, ry1) + box(Y.outage, ry2);
+    const t1 = "longest dark spell ", v1 = `${Y.dark.days.toFixed(1)} d`, r1 = ` (${dmy(Y.dark.startMs)} → ${dmy(Y.dark.endMs)})`;
+    let t2 = "longest gap without Earth "; const v2 = `${Y.outage.days.toFixed(1)} d`, r2 = ` (${dmy(Y.outage.startMs)} → ${dmy(Y.outage.endMs)})`;
+    const wOf = (t, v, r) => textW(t, SANS(12)) + textW(v, MONO(12, 600)) + textW(r, SANS(12));
+    if (wOf(t1, v1, r1) + wOf(t2, v2, r2) + 11 + 11 + 22 > RX1 - RX0) t2 = "longest Earth gap ";
+    const ay = ry2 + 22, w1 = wOf(t1, v1, r1);
+    g += `<rect x="${RX0}" y="${ay - 8}" width="7" height="7" rx="1.5" style="fill:var(--sun)"/><text x="${RX0 + 11}" y="${ay}" class="fp" style="font-size:12px">${t1}<tspan class="m b6" style="fill:var(--fg-hot)">${v1}</tspan>${r1}</text>`;
+    const x2 = RX0 + 11 + w1 + 22;
+    g += `<rect x="${x2}" y="${ay - 8}" width="7" height="7" rx="1.5" style="fill:var(--earth)"/><text x="${x2 + 11}" y="${ay}" class="fp" style="font-size:12px">${t2}<tspan class="m b6" style="fill:var(--fg-hot)">${v2}</tspan>${r2}</text>`;
+    g += `</g>`;
+  });
+  const ay = HH + trio.length * RH + 4;
+  const mo = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].forEach((m, i) => { g += `<line x1="${RX0 + mo[i] * kd}" x2="${RX0 + mo[i] * kd}" y1="${ay - 4}" y2="${ay}" style="stroke:var(--control-line)"/><text x="${RX0 + mo[i] * kd + 2}" y="${ay + 13}" class="m dim" style="font-size:12px">${m}</text>`; });
+  g += `<text x="${RX0 - 6}" y="${ay + 13}" text-anchor="end" class="m dim" style="font-size:12px">${yr0}</text>`;
+  g += `<text x="0" y="${ay + 36}" class="dim" style="font-size:12.5px">Year strips: 1 cell = 1 UTC day, brighter = more of that day in view. White box = the longest run.</text>`;
+  g += `<text x="0" y="${ay + 54}" class="dim" style="font-size:12.5px"><tspan style="fill:var(--sun)">SUN</tspan> = sunlight above the terrain horizon · <tspan style="fill:var(--earth)">EARTH</tspan> = Earth in direct line of sight (geometric only, not a radio link).</text>`;
+  const howto = `<foreignObject x="0" y="0" width="${X0 - 14}" height="${HH - 8}"><div xmlns="http://www.w3.org/1999/xhtml" class="howto" style="height:100%;box-sizing:border-box;font-size:12px;line-height:1.32;padding:5px 8px"><span><b>How to read:</b> a bar is 100 points. Colour = points earned, empty = points missed.</span></div></foreignObject>`;
+  return `<div class="card-h"><h2>Mission fit (0–100), ranked</h2><span class="sub">what every point is made of: 8 weighted measures</span><span class="push">${evChip(scoreEvKind)}<span class="chip-note">weights and scales are assumptions</span></span></div>
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${howto}${g}</svg>`;
+}
+document.getElementById("ladder").innerHTML = ladder();
+
+// ───────────────────────────── why #1 beats #2 ─────────────────────────────
+function why() {
+  const A = win, B = runner, W = 852;
+  const steps = D.scales.map((s, i) => ({ s, a: A.parts[i], b: B.parts[i], d: A.parts[i].pts - B.parts[i].pts }));
+  const needSum = {}; steps.forEach((t) => { needSum[t.s.need] = (needSum[t.s.need] ?? 0) + t.d; });
+  const RH = 20, LAB = 196, VAL = 204, DEL = 46, CX0 = LAB + VAL + DEL + 12, CX1 = W - 8;
+  let cum = B.pts, lo = cum, hi = cum; const levels = [];
+  steps.forEach((t) => { const a = cum; cum += t.d; levels.push([a, cum]); lo = Math.min(lo, a, cum); hi = Math.max(hi, a, cum); });
+  const a0 = Math.floor(Math.min(lo, A.pts) - 1.2), a1 = Math.ceil(Math.max(hi, A.pts) + 1.2);
+  const X = (v) => CX0 + ((v - a0) / (a1 - a0)) * (CX1 - CX0);
+  const top0 = 46, nR = steps.length, H = top0 + RH * nR + 34;
+  let g = "";
+  g += `<text x="${LAB + VAL - 8}" y="12" text-anchor="end" class="dim" style="font-size:12.5px">${esc(A.name)} vs ${esc(B.name)}</text><text x="${LAB + VAL + DEL - 2}" y="12" text-anchor="end" class="dim m" style="font-size:12px">points</text>`;
+  for (let v = Math.ceil(a0 / 2) * 2; v <= a1; v += 2) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${top0 - 4}" y2="${top0 + RH * nR}" style="stroke:var(--line)"/><text x="${X(v)}" y="${top0 + RH * nR + 14}" text-anchor="middle" class="m dim" style="font-size:12px">${v}</text>`;
+  g += `<text x="${CX1}" y="${top0 + RH * nR + 30}" text-anchor="end" class="dim" style="font-size:12px">mission-fit points · axis starts at ${a0} (zoomed), not at 0</text>`;
+  g += `<line x1="${X(B.pts)}" x2="${X(B.pts)}" y1="${top0 - 14}" y2="${top0 + RH * nR}" style="stroke:var(--fg-press);stroke-dasharray:3 3"/>`;
+  g += `<line x1="${X(A.pts)}" x2="${X(A.pts)}" y1="${top0 - 14}" y2="${top0 + RH * nR}" style="stroke:var(--fg-hot);stroke-width:1.5"/>`;
+  g += `<text x="${X(B.pts) - 6}" y="${top0 - 19}" text-anchor="end" class="fp" style="font-size:12.5px">${esc(B.name)} <tspan class="m b6">${f1(B.pts)}</tspan></text>`;
+  g += `<text x="${X(A.pts) - 6}" y="${top0 - 19}" text-anchor="end" class="b6" style="font-size:12.5px;fill:var(--fg-hot)">${esc(A.name)} <tspan class="m">${f1(A.pts)}</tspan></text>`;
+  steps.forEach((t, i) => {
+    const y = top0 + i * RH, hue = HUE[needHue(t.s.need)], copy = MEASURE_COPY[t.s.key], unit = col(t.s.key).unit;
+    const ta = formatCell(t.s.key, A.cells[t.s.key], unit).text, tb = formatCell(t.s.key, B.cells[t.s.key], unit).text;
+    let extra = "";
+    if (t.s.key === "sun_illuminated_fraction" || t.s.key === "earth_visible_fraction") { const dd = (t.a.value - t.b.value) * 365; extra = `${dd >= 0 ? "+" : MINUS}${Math.abs(dd).toFixed(0)} days`; }
+    if (i === 0 || steps[i - 1].s.need !== t.s.need) g += `<line x1="0" x2="${W}" y1="${y - 0.5}" y2="${y - 0.5}" style="stroke:var(--line-strong)"/>`;
+    g += `<rect x="0" y="${y + 2}" width="3" height="${RH - 4}" rx="1.5" style="fill:${hue}"/>`;
+    g += `<text x="10" y="${y + 14.5}" style="font-size:13px">${esc(copy.plain)}</text>`;
+    g += `<text x="${LAB + VAL - 8}" y="${y + 14.5}" text-anchor="end" class="m" style="font-size:12.5px"><tspan style="fill:var(--fg-hot)">${esc(ta)}</tspan><tspan class="dim"> vs </tspan>${esc(tb)}${extra ? `<tspan class="dim"> (${extra})</tspan>` : ""}</text>`;
+    g += `<text x="${LAB + VAL + DEL - 2}" y="${y + 14.5}" text-anchor="end" class="m b6" style="font-size:13.5px;fill:${t.d >= 0 ? "var(--fg-hot)" : "var(--fg-press)"}">${fmtD(t.d)}</text>`;
+    const [p0, p1] = levels[i], xa = X(Math.min(p0, p1)), xb = X(Math.max(p0, p1));
+    if (t.d >= 0) g += `<rect x="${xa}" y="${y + 3.5}" width="${Math.max(2, xb - xa)}" height="${RH - 7}" rx="2" style="fill:${hue}"/>`;
+    else g += `<rect x="${xa}" y="${y + 3.5}" width="${Math.max(2, xb - xa)}" height="${RH - 7}" rx="2" style="fill:none;stroke:${hue};stroke-width:1.4;stroke-dasharray:3 2"/>`;
+    if (i < steps.length - 1) { const nx = X(p1); g += `<line x1="${nx}" x2="${nx}" y1="${y + RH - 3.5}" y2="${y + RH + 3.5}" style="stroke:var(--control-line)"/>`; }
+  });
+  const ordered = NEEDS.map((n) => ({ n, v: needSum[n.need] })).sort((a, b) => b.v - a.v);
+  const sentence = `The gap is <b class="mono">${f1(A.pts - B.pts)}</b> points: ${ordered.map((o) => `${esc(o.n.label)} <b class="mono">${fmtD(o.v)}</b>`).join(", ")}. Each row below is one measure.`;
+  return `<div class="card-h"><h2>Why ${esc(A.name)} beats ${esc(B.name)}</h2><span class="push">${evChip(calcKind)}${evChip(scoreEvKind)}</span></div>
+    <p class="sub-line">${sentence}</p>
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+document.getElementById("why").innerHTML = why();
+
+// ───────────────────────────── measures matrix (re-flowed: every label >= 12 px) ─────────────────────────────
+function matrix() {
+  const W = 852, LAB = 214, BET = 24, CW = 100, CG = 4, STR0 = LAB + BET + 3 * (CW + CG) + 12, STR1 = W;
+  const RH = 30, GG = 8, HH = 58, BR = 7.4;
+  const groupOrder = ["sun", "earth", "ground", "horizon"];
+  const flat = D.measures.filter((m) => m.max === m.min), shown = D.measures.filter((m) => m.max !== m.min);
+  let g = "";
+  trio.forEach((p, i) => {
+    const x = LAB + BET + i * (CW + CG);
+    g += badge(x + 10, 15, 9, p.rankInSet);
+    const words = p.name.split(" "), half = Math.ceil(words.length / 2);
+    const l1 = words.slice(0, half).join(" "), l2 = words.slice(half).join(" ");
+    g += `<text x="${x + 25}" y="${l2 ? 13 : 19}" class="b6" style="font-size:13px">${esc(l1)}</text>${l2 ? `<text x="${x + 25}" y="28" class="b6" style="font-size:13px">${esc(l2)}</text>` : ""}`;
+  });
+  g += `<text x="0" y="48" class="dim" style="font-size:12.5px">Measure</text><text x="${LAB + BET / 2}" y="34" text-anchor="middle" class="dim" style="font-size:12px">Better</text>`;
+  g += `<text x="${STR0}" y="14" class="b6" style="font-size:13px">Where they sit among all 27 sites</text>`;
+  g += `<text x="${STR0}" y="48" class="dim" style="font-size:12px">worse</text><text x="${STR1}" y="48" text-anchor="end" class="dim" style="font-size:12px">better</text>`;
+  g += `<path d="M${STR0 + 42},44 H${STR1 - 48} M${STR1 - 54},41 L${STR1 - 48},44 L${STR1 - 54},47" style="fill:none;stroke:var(--control-line)"/>`;
+  let y = HH;
+  groupOrder.forEach((gk, gi) => {
+    const rows = shown.filter((m) => m.group === gk);
+    if (gi > 0) y += GG;
+    rows.forEach((m, ri) => {
+      const hue = HUE[gk], ry = y + ri * RH;
+      g += `<rect x="0" y="${ry + 2}" width="3" height="${RH - 4}" rx="1.5" style="fill:${hue}"/>`;
+      g += `<text x="10" y="${ry + RH / 2 + 4.7}" style="font-size:13px">${esc(m.copy.plain)}</text>`;
+      g += `<text x="${LAB + BET / 2}" y="${ry + RH / 2 + 4.7}" text-anchor="middle" class="m dim" style="font-size:13.5px">${m.better === "higher" ? "↑" : m.better === "lower" ? "↓" : "–"}</text>`;
+      trio.forEach((p, i) => {
+        const x = LAB + BET + i * (CW + CG), f = cellText(p, m.key), part = m.scale ? p.parts.find((q) => q.key === m.key) : null;
+        const lead = D.leaders.get(m.key)?.site_ids.includes(p.id), worst = D.trails.get(p.id).has(m.key);
+        const tint = lead ? "color-mix(in srgb, var(--ok) 13%, var(--panel-raised))" : worst ? "color-mix(in srgb, var(--critical) 12%, var(--panel-raised))" : "var(--panel-raised)";
+        g += `<rect x="${x}" y="${ry + 1}" width="${CW}" height="${RH - 2}" rx="3" style="fill:${tint}"/>`;
+        if (part) g += `<rect x="${x}" y="${ry + 1}" width="${Math.max(2, CW * part.norm)}" height="${RH - 2}" rx="3" style="fill:${hue};fill-opacity:.30"/><rect x="${x}" y="${ry + RH - 4.8}" width="${Math.max(2, CW * part.norm)}" height="2.8" rx="1.4" style="fill:${hue}"/>`;
+        if (m.key === "surface_height_m") { const nrm = clamp01((p.values[m.key] - m.min) / (m.max - m.min)); g += `<rect x="${x}" y="${ry + RH - 4.8}" width="${Math.max(2, CW * nrm)}" height="2.8" rx="1.4" style="fill:var(--horizon)"/>`; }
+        const txt = f.censored ? f.text.replace("≥ ", "") : f.text;
+        g += `<text x="${x + 7}" y="${ry + RH / 2 + 4.7}" class="m" style="font-size:13px;font-weight:${lead ? 600 : 400}">${f.censored ? `<tspan style="fill:var(--caution)">≥ </tspan>` : ""}${esc(txt)}</text>`;
+        if (lead) g += `<path d="M${x + CW - 17},${ry + RH / 2} l3.3,3.6 l6.4,-7.6" style="fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>`;
+        if (worst) g += `<path d="M${x + CW - 17},${ry + RH / 2 - 3.5} l7,7 M${x + CW - 10},${ry + RH / 2 - 3.5} l-7,7" style="fill:none;stroke:var(--critical);stroke-width:2;stroke-linecap:round"/>`;
+      });
+      const T0 = STR0 + 60, T1 = STR1 - 68, cy = ry + RH / 2, flip = m.better === "lower";
+      const posOf = (v) => { const f = (v - m.min) / (m.max - m.min); return T0 + (flip ? 1 - f : f) * (T1 - T0); };
+      const lowEnd = flip ? m.max : m.min, hiEnd = flip ? m.min : m.max;
+      const fmtEnd = (v) => formatCell(m.key, { value: v, limitations: [] }, m.col.unit).text;
+      g += `<line x1="${T0}" x2="${T1}" y1="${cy}" y2="${cy}" style="stroke:var(--line-strong);stroke-width:2;stroke-linecap:round"/>`;
+      D.pooled.forEach((p) => { if (!p.rankInSet) g += `<circle cx="${posOf(p.values[m.key]).toFixed(1)}" cy="${cy}" r="2.8" style="fill:var(--control-line);fill-opacity:.9"/>`; });
+      g += `<text x="${T0 - 14}" y="${cy + 4.2}" text-anchor="end" class="m dim" style="font-size:12px">${esc(fmtEnd(lowEnd))}</text><text x="${T1 + 14}" y="${cy + 4.2}" class="m dim" style="font-size:12px">${esc(fmtEnd(hiEnd))}</text>`;
+      // the three compared sites: rank badges; badges that would touch are fanned out vertically (lanes) so every digit stays readable
+      const pts = trio.map((p) => ({ p, x: posOf(p.values[m.key]) })).sort((a, b) => a.x - b.x), lanes = [0, -10.5, 10.5], used = lanes.map(() => []);
+      pts.forEach((o) => { const li = lanes.findIndex((_, k) => used[k].every((ux) => Math.abs(ux - o.x) > 2 * BR + 1)); o.lane = li < 0 ? 0 : li; used[o.lane].push(o.x); });
+      pts.sort((a, b) => Math.abs(lanes[b.lane]) - Math.abs(lanes[a.lane])).forEach((o) => { g += badge(o.x.toFixed(1), (cy + lanes[o.lane]).toFixed(1), BR, o.p.rankInSet); });
+    });
+    y += rows.length * RH;
+  });
+  const H = y + 2;
+  const flatNote = flat.map((m) => `${m.copy.plain.toLowerCase()}: ${formatCell(m.key, { value: m.min, limitations: [] }, m.col.unit).text} for all 27 sites`).join("; ");
+  return { svg: `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`, flatNote };
+}
+{
+  const m = matrix();
+  document.getElementById("matrix").innerHTML = `<div class="card-h"><h2>Measures</h2><span class="sub">every number behind the score; best <span style="color:var(--ok)">✓</span> and worst <span style="color:var(--critical)">✕</span> of the three marked</span><span class="push">${evChip(calcKind)}</span></div>${m.svg}
+    <div class="chip-note" style="margin-top:6px;line-height:1.42">Bar in a cell = how close the value is to the best possible on the mission scale (longer is better). <span style="color:var(--caution)">≥</span> = lower bound: the run touches the edge of the window. Terrain rows are context, not scored. ${esc(m.flatNote.charAt(0).toUpperCase() + m.flatNote.slice(1))}.</div>`;
+}
+
+// ───────────────────────────── robustness + trade-offs ─────────────────────────────
+function robust() {
+  const h = holds(D);
+  const pip = (t) => `<div class="pip ${t.flips ? "flip" : "held"}"><span class="ck">${t.flips ? "!" : "✓"}</span>${t.word}</div>`;
+  const cols = NEEDS.map((n) => `<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:12.5px;display:flex;gap:5px;align-items:center;color:var(--fg-press);white-space:nowrap"><i style="width:9px;height:9px;border-radius:2px;background:${HUE[needHue(n.need)]};display:inline-block;flex:none"></i>${esc(n.label)}</div>${h.tests.filter((t) => t.need === n.need).map(pip).join("")}</div>`).join("");
+  const shakyHtml = h.shaky ? `<div style="margin-top:7px;font-size:12.5px;line-height:1.38;color:var(--muted)"><span class="mono" style="color:var(--caution)">For contrast</span> · in another batch of 9 sites the pick (${esc(h.shaky.site.name)}) holds in only <span class="mono" style="color:var(--caution)">${h.shaky.held} of ${h.shaky.tested}</span> tests; the <span class="mono" style="color:var(--caution)">!</span> marks the changes that flip it.</div>` : "";
+  return `<div class="card-h"><h2>Does the pick hold?</h2><span class="sub">each priority moved one step</span><span class="push">${evChip(scoreEvKind)}</span></div>
+    <div style="display:flex;gap:12px;align-items:center;margin:2px 0 9px"><span class="mono" style="font-size:32px;font-weight:600;color:var(--ok);line-height:1;white-space:nowrap">${h.held}/${h.tested}</span><span style="font-size:13.5px;line-height:1.38;color:var(--fg-press)">${esc(h.statement)}</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${cols}</div>
+    <div class="card-h" style="margin-top:12px"><h2>What it gives up</h2><span class="sub">${esc(win.name)}</span></div>
+    <div style="display:flex;flex-direction:column;gap:5px">${givesUp(D).map((c) => `<div class="tochip"><span class="gl">−</span><span>${c.html}</span></div>`).join("")}</div>`;
+}
+document.getElementById("robust").innerHTML = robust();
+
+// ───────────────────────────── all-27 list ─────────────────────────────
+function list27() {
+  const W = 456, RH = 14.8, NAME_X = 52, BAR_X = 336, S = 0.9;
+  const H = D.pooled.length * RH + 4;
+  let g = "";
+  D.pooled.forEach((p, i) => {
+    const y = i * RH, inSet = p.rankInSet;
+    if (inSet) g += `<rect x="-5" y="${y - 0.4}" width="${W + 10}" height="${RH + 0.8}" rx="3" style="fill:var(--panel-raised);stroke:${p.id === win.id ? "var(--fg-press)" : "var(--line-strong)"}"/>`;
+    if (inSet) g += badge(7, y + RH / 2, 7, inSet);
+    g += `<text x="${NAME_X - 7}" y="${y + 11.2}" text-anchor="end" class="m dim" style="font-size:12px">${p.rank27}${p.tied27 ? "=" : ""}</text>`;
+    g += `<text x="${NAME_X}" y="${y + 11.2}" style="font-size:12.5px;${inSet ? "font-weight:600" : ""}">${esc(p.name)}</text>`;
+    let bx = BAR_X;
+    NEEDS.forEach((n) => { const w = p.needPts[n.need] * S; if (w > 0.2) g += `<rect x="${bx}" y="${y + 3.2}" width="${w}" height="${RH - 6.4}" style="fill:${HUE[needHue(n.need)]};fill-opacity:${inSet ? 0.95 : 0.55}"/>`; bx += w; });
+    g += `<text x="${W}" y="${y + 11.2}" text-anchor="end" class="m" style="font-size:12.5px;${inSet ? "font-weight:600" : ""}">${f1(p.pts)}</text>`;
+  });
+  return `<div class="card-h"><h2>All 27 sites on the same scale</h2><span class="sub">rank · site · score split by need</span></div>
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>
+    <div class="chip-note" style="margin-top:4px;line-height:1.38">Fixed reference scales let the three batches of 9 sites be ranked together. Dark discs 1–3 = the compared sites.</div>`;
+}
+document.getElementById("list27").innerHTML = list27();
+
+// ───────────────────────────── polar mini-map (collision-free labels) ─────────────────────────────
+const grid = await loadWide({ cropKm: 205 });
+const hs = grid.hillshade({ azDeg: 315, altDeg: 28, exag: 2.2 });
+function shadeCanvas(rKm, px) {
+  const dsf = 2, size = Math.round(px * 2 * dsf);
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  const ctx = c.getContext("2d"), img = ctx.createImageData(size, size), n = grid.n;
+  for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
+    const mx = ((i + 0.5) / size * 2 - 1) * rKm * 1000, my = (1 - (j + 0.5) / size * 2) * rKm * 1000, o = (j * size + i) * 4;
+    if (Math.hypot(mx, my) > rKm * 1000) { img.data[o + 3] = 0; continue; }
+    const [row, col] = grid.rc(mx, my);
+    const r0 = Math.max(0, Math.min(n - 2, Math.floor(row))), c0 = Math.max(0, Math.min(n - 2, Math.floor(col))), fr = row - r0, fc = col - c0;
+    const v = hs[r0 * n + c0] * (1 - fc) * (1 - fr) + hs[r0 * n + c0 + 1] * fc * (1 - fr) + hs[(r0 + 1) * n + c0] * (1 - fc) * fr + hs[(r0 + 1) * n + c0 + 1] * fc * fr;
+    const k = RAMPS.grey(0.1 + 0.46 * v);
+    img.data[o] = k[0] * 1.03; img.data[o + 1] = k[1] * 0.99; img.data[o + 2] = k[2] * 0.95; img.data[o + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  return c.toDataURL("image/png");
+}
+const MAPLOG = [];
+function polarMap() {
+  const W = 456, H = 352, RK = 200, cx = 228, cy = 164, rpx = 138, k = rpx / RK;
+  const px = (p) => [cx + (p.x / 1000) * k, cy - (p.y / 1000) * k];
+  const ringKm = (latDeg) => 2 * 1737.4 * Math.tan(((90 + latDeg) * Math.PI / 180) / 2);
+  const arcKm = (p) => (90 + p.lat) * Math.PI / 180 * 1737.4;
+  const placed = [], hitR = (a) => placed.some((b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b);
+  const rectText = (txt, font, size, x, y, anchor, lines = 1) => { const w = txt.reduce ? Math.max(...txt.map((t) => textW(t.s, t.f))) : textW(txt, font); const l = anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x; return { l: l - 2, r: l + w + 2, t: y - size * 0.86, b: y + size * 0.3 + (lines - 1) * (size + 2) }; };
+  let g = `<image href="${shadeCanvas(RK, rpx)}" x="${cx - rpx}" y="${cy - rpx}" width="${2 * rpx}" height="${2 * rpx}" style="opacity:.8"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${rpx}" style="fill:none;stroke:var(--line-strong)"/>`;
+  [-88, -86, -84].forEach((la) => {
+    const r = ringKm(la) * k, tx = cx + r * 0.7071 + 3, ty = cy - r * 0.7071 - 1;
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--fg-press);stroke-opacity:.3;stroke-dasharray:2 3"/><text x="${tx}" y="${ty}" class="m halo" style="font-size:12px;fill:var(--fg-press)">${-la}°S</text>`;
+    placed.push(rectText(`${-la}°S`, MONO(12), 12, tx, ty, "start"));
+  });
+  [["0°E", 0, -1], ["90°E", 1, 0], ["180°E", 0, 1], ["270°E", -1, 0]].forEach(([lab, dx, dy]) => {
+    g += `<line x1="${cx}" y1="${cy}" x2="${cx + dx * rpx}" y2="${cy + dy * rpx}" style="stroke:var(--fg-press);stroke-opacity:.22"/>`;
+    const tx = cx + dx * (rpx + 6), ty = cy + dy * (rpx + 6) + (dy === -1 ? -2 : dy === 1 ? 12 : 4), anchor = dx === 1 ? "start" : dx === -1 ? "end" : "middle";
+    g += `<text x="${tx}" y="${ty}" text-anchor="${anchor}" class="m" style="font-size:12px;fill:var(--fg-press)">${lab}</text>`;
+    placed.push(rectText(lab, MONO(12), 12, tx, ty, anchor));
+  });
+  g += `<path d="M${cx - 4},${cy}h8M${cx},${cy - 4}v8" style="stroke:var(--fg-hot);stroke-width:1.2"/>`;
+  const sb = 50 * k; g += `<g transform="translate(6,${H - 8})"><line x1="0" x2="${sb}" y1="0" y2="0" style="stroke:var(--fg-hot);stroke-width:2"/><line x1="0" x2="0" y1="-3" y2="3" style="stroke:var(--fg-hot)"/><line x1="${sb}" x2="${sb}" y1="-3" y2="3" style="stroke:var(--fg-hot)"/><text x="${sb + 6}" y="4" class="m fp" style="font-size:12px">50 km</text></g>`;
+  placed.push({ l: 4, r: sb + 52, t: H - 22, b: H });
+  // dots for all other sites, then the three compared sites
+  const seen = new Set(), dots = [];
+  D.pooled.forEach((p) => { if (p.rankInSet) return; const key = `${p.x.toFixed(0)},${p.y.toFixed(0)}`; if (seen.has(key)) return; seen.add(key); const [x, y] = px(p); dots.push({ p, x, y }); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.3" style="fill:var(--bg);stroke:var(--fg-press);stroke-width:1.2"/>`; placed.push({ l: x - 5, r: x + 5, t: y - 5, b: y + 5 }); });
+  [...trio].reverse().forEach((p) => { const [x, y] = px(p); g += badge(x.toFixed(1), y.toFixed(1), 8, p.rankInSet, p.id === win.id); placed.push({ l: x - 12, r: x + 12, t: y - 12, b: y + 12 }); });
+  // labels for the compared sites: name + distance from the pole, in the nearest free spot, with a leader line
+  const DIR = [[1, -1, "start"], [-1, -1, "end"], [1, 1, "start"], [-1, 1, "end"], [1, 0, "start"], [-1, 0, "end"], [0, -1, "middle"], [0, 1, "middle"]];
+  const order = [win, ...trio.filter((p) => p.id !== win.id)];
+  order.forEach((p) => {
+    const [x, y] = px(p), nm = p.name, sub = `${arcKm(p).toFixed(0)} km from the pole`;
+    let chosen = null;
+    outer: for (const d of [16, 26, 38, 54, 74]) for (const [ux, uy, anchor] of DIR) {
+      const tx = x + ux * d * (uy === 0 ? 1 : 0.8), ty = y + uy * d * (ux === 0 ? 1 : 0.8) + (uy < 0 ? -2 : uy > 0 ? 12 : 4);
+      const r1 = rectText([{ s: nm, f: SANS(12.5, 600) }, { s: sub, f: SANS(12) }], null, 12.5, tx, ty, anchor, 2);
+      if (r1.l < 0 || r1.r > W || r1.t < 0 || r1.b > H || hitR(r1)) continue;
+      chosen = { tx, ty, anchor, r: r1 }; break outer;
+    }
+    if (!chosen) { MAPLOG.push("no free spot for " + nm); const tx = x + 16, ty = y - 8; chosen = { tx, ty, anchor: "start", r: rectText([{ s: nm, f: SANS(12.5, 600) }], null, 12.5, tx, ty, "start", 2) }; }
+    placed.push(chosen.r);
+    const ex = Math.max(chosen.r.l, Math.min(chosen.r.r, x)), ey = Math.max(chosen.r.t, Math.min(chosen.r.b, y));
+    g += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" style="stroke:var(--fg-hot);stroke-opacity:.75"/>`;
+    g += `<text x="${chosen.tx.toFixed(1)}" y="${chosen.ty.toFixed(1)}" text-anchor="${chosen.anchor}" class="b6 halo" style="font-size:12.5px">${esc(nm)}</text><text x="${chosen.tx.toFixed(1)}" y="${(chosen.ty + 14).toFixed(1)}" text-anchor="${chosen.anchor}" class="halo" style="font-size:12px;fill:var(--fg-press)">${sub}</text>`;
+  });
+  // rank tags for the best of the other sites (placed after the labels so they dodge them)
+  dots.filter((d) => d.p.rank27 <= 4).forEach((d) => {
+    const tag = `#${d.p.rank27}`;
+    for (const [ux, uy, anchor] of DIR) { const tx = d.x + ux * 8, ty = d.y + uy * 8 + (uy < 0 ? -1 : uy > 0 ? 11 : 4); const r1 = rectText(tag, MONO(12, 600), 12, tx, ty, anchor); if (r1.l < 0 || r1.r > W || r1.t < 0 || r1.b > H || hitR(r1)) continue; placed.push(r1); g += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" class="m b6 halo" style="font-size:12px;fill:var(--fg-hot)">${tag}</text>`; break; }
+  });
+  const key = `<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:5px;font-size:12.5px;color:var(--fg-press)">
+    <span style="display:inline-flex;gap:6px;align-items:center"><svg width="20" height="20" viewBox="0 0 20 20">${badge(10, 10, 8, "n")}</svg>compared site (rank in the set)</span>
+    <span style="display:inline-flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.3" style="fill:var(--bg);stroke:var(--fg-press);stroke-width:1.2"/></svg>other site</span>
+    <span style="display:inline-flex;gap:6px;align-items:center"><span class="mono" style="font-weight:600;color:var(--fg-hot)">#n</span>rank of all 27</span></div>`;
+  return `<div class="card-h"><h2>Where they are</h2><span class="sub">south pole seen from above, 0°E at the top</span></div>
+    <div style="position:relative"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>
+      <span class="illus-chip" style="top:auto;bottom:0;right:0;font-size:12px;padding:3px 7px">Illustration: synthetic hill-shading</span></div>${key}
+    <div class="chip-note" style="margin-top:5px">Site coordinates are DEM tile centres, not landing points.</div>`;
+}
+document.getElementById("map").innerHTML = polarMap();
+MAPLOG.forEach((m) => console.log("MAP " + m));
+
+// ───────────────────────────── footer: caveats that stay on the page ─────────────────────────────
+{
+  const lim = rec.evidence.limitations, ass = D.trio.assumptions;
+  document.getElementById("foot").innerHTML = `
+    <div>${evChip(scoreEvKind)} ${esc(rec.evidence.statement)} ${esc(lim[0])}</div>
+    <div>${evChip(calcKind)} ${esc(ass[0])} ${esc(ass[1])} ${esc(lim[1])} ${esc(lim[2])}</div>
+    <div><b style="color:var(--fg-press);font-weight:600">Not modelled.</b> ${esc(ass[2])} ${esc(lim[3])} Map shading is a synthetic-light illustration, not a measurement.</div>`;
+}
+
+// ───────────────────────────── audits: minimum font size + overlaps among the HTML/SVG text ─────────────────────────────
+const stage = document.getElementById("stage"), q = (sel) => stage.querySelector(sel), sr = stage.getBoundingClientRect();
+{
+  let minPx = 99; const small = [];
+  stage.querySelectorAll("svg text, svg tspan, .card *, .head *, .foot *").forEach((el) => { if (!el.childNodes.length || ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) return; const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < minPx) minPx = fs; if (fs < 12) small.push(`${fs}px "${el.textContent.trim().slice(0, 24)}"`); });
+  console.log("MIN_FONT_PX " + minPx + (small.length ? " SMALL: " + small.slice(0, 8).join(" | ") : ""));
+  // overlaps between the real glyph boxes of svg texts (ink extents, not em boxes)
+  let bad = 0;
+  const ink = (t) => { const n = t.getNumberOfChars(); if (!n) return null; const svg = t.ownerSVGElement, M = t.getScreenCTM(), P = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(M); return [q.x, q.y]; }; const a0 = t.getStartPositionOfChar(0), a1 = t.getEndPositionOfChar(n - 1), cs = getComputedStyle(t); cv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m = cv.measureText(t.textContent); const [x0, y0] = P(a0.x, a0.y), [x1] = P(a1.x, a0.y); return { l: Math.min(x0, x1), r: Math.max(x0, x1), t: y0 - m.actualBoundingBoxAscent, b: y0 + m.actualBoundingBoxDescent }; };
+  stage.querySelectorAll("svg").forEach((svg, si) => {
+    const ts = [...svg.querySelectorAll("text")].filter((t) => t.textContent.trim() && !t.closest("foreignObject")).map((t) => ({ t, r: ink(t) })).filter((o) => o.r);
+    for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].r, b = ts[j].r; if (a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5) { bad++; if (bad < 30) console.log(`TEXT-OVERLAP svg${si}: "${ts[i].t.textContent.slice(0, 22)}" x "${ts[j].t.textContent.slice(0, 22)}"`); } }
+    svg.querySelectorAll("text").forEach((t) => { const r = ink(t), sv = svg.getBoundingClientRect(); if (r && (r.r > sv.right + 1 || r.l < sv.left - 1)) console.log(`TEXT-CLIPPED svg${si}: "${t.textContent.slice(0, 30)}"`); });
+  });
+  console.log("TEXT_OVERLAPS " + bad);
+}
+
+// ───────────────────────────── pins (improvement markers; ?pins=1) ─────────────────────────────
+function anchor(el, fx = 0, fy = 0, dx = 0, dy = 0) { const r = el.getBoundingClientRect(); return { x: (r.left - sr.left + r.width * fx + dx) / sr.width, y: (r.top - sr.top + r.height * fy + dy) / sr.height }; }
+const ladderSvg = q("#ladder svg"), whySvg = q("#why svg"), matSvg = q("#matrix svg"), mapSvg = q("#map svg"), listSvg = q("#list27 svg");
+const PINS = [
+  { n: 1, ...anchor(q("#head .headline-xl"), 0, 0, -4, 10) },
+  { n: 2, ...anchor(ladderSvg, 0.62, 0.2, 0, 0) },
+  { n: 3, ...anchor(ladderSvg, 0.80, 0.50, 0, 0) },
+  { n: 4, ...anchor(q("#why"), 0.55, 0.45, 0, 0) },
+  { n: 5, ...anchor(q("#robust"), 0.04, 0.12, 0, 0) },
+  { n: 6, ...anchor(q("#robust"), 0.03, 0.70, 0, 0) },
+  { n: 7, ...anchor(matSvg, 0.30, 0.35, 0, 0) },
+  { n: 8, ...anchor(matSvg, 0.82, 0.35, 0, 0) },
+  { n: 9, ...anchor(mapSvg, 0.5, 0.5, 0, 0) },
+  { n: 10, ...anchor(listSvg, 0.02, 0.04, -4, 0) },
+  { n: 11, ...anchor(q("#foot"), 0.01, 0.0, 0, 8) },
+];
+console.log("PINS " + JSON.stringify(PINS.map((p) => ({ n: p.n, x: +p.x.toFixed(4), y: +p.y.toFixed(4) }))));
+console.log("STAGE " + Math.round(sr.width) + "x" + Math.round(sr.height));
+if (new URLSearchParams(location.search).get("pins") === "1") PINS.forEach((p) => { const e = document.createElement("div"); e.className = "pin"; e.textContent = p.n; e.style.left = `${p.x * sr.width}px`; e.style.top = `${p.y * sr.height}px`; stage.appendChild(e); });
+window.__READY__ = true;
+</script>
+</body>
+</html>

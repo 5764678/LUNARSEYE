@@ -1,0 +1,273 @@
+[
+  {
+    "t": 0,
+    "kind": "do",
+    "text": "Open /terrain directly (cold cache)."
+  },
+  {
+    "t": 10.81,
+    "kind": "measure",
+    "text": "Terrain: seconds until canvas exists / until the 'Reading a window of the PGDA...' placeholder text is gone",
+    "canvas_s": 9.94,
+    "analysis_s": 10.81
+  },
+  {
+    "t": 18.06,
+    "kind": "step",
+    "text": "Terrain after load (first look)",
+    "acted_at": 16.82,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-01-T0-terrain-fold.png"
+  },
+  {
+    "t": 20.35,
+    "kind": "measure",
+    "text": "Pins detected outside HUD/toggle",
+    "n_all": 28,
+    "n_pins": 12,
+    "sample": [
+      {
+        "x": 935.9,
+        "y": 83.3,
+        "area": 24,
+        "selected": false,
+        "halo_dark": 0.94
+      },
+      {
+        "x": 1270.6,
+        "y": 198.4,
+        "area": 52,
+        "selected": false,
+        "halo_dark": 0.86
+      },
+      {
+        "x": 863.5,
+        "y": 255.7,
+        "area": 252,
+        "selected": true,
+        "halo_dark": 1
+      },
+      {
+        "x": 1112.3,
+        "y": 256.1,
+        "area": 83,
+        "selected": false,
+        "halo_dark": 0.61
+      }
+    ]
+  },
+  {
+    "t": 28.35,
+    "kind": "measure",
+    "text": "Terrain: hover then click a pin (not a chip this time)",
+    "cursor_on_pin": {
+      "tag": "CANVAS",
+      "cls": "",
+      "cursor": "auto"
+    },
+    "ms_until_hud_changed": 638,
+    "hud_before": "South-pole terrain ±125 km, LOLA 240 m DERIVED Light SPICE Sun direction MODEL Connecting ridge computed: Sun elevation 1.42°, visible Sun d",
+    "hud_after": "South-pole terrain ±125 km, LOLA 240 m DERIVED Light SPICE Sun direction MODEL Computing the Sun at de Gerlache-Kocher massif… Illustration,",
+    "dialog_opened": false,
+    "mean_abs_diff": 21.865,
+    "pct_changed": 45.631
+  },
+  {
+    "t": 28.78,
+    "kind": "measure",
+    "text": "Number of text inputs on Terrain",
+    "n": 3
+  },
+  {
+    "t": 31.31,
+    "kind": "step",
+    "text": "Before typing a slope limit",
+    "acted_at": 30.33,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-05-T3-threshold-before.png"
+  },
+  {
+    "t": 33.12,
+    "kind": "measure",
+    "text": "Type 5 into 'Max slope': ms until a verdict is on screen",
+    "ms": 1803
+  },
+  {
+    "t": 34.26,
+    "kind": "step",
+    "text": "After typing a slope limit of 5 degrees",
+    "acted_at": 33.12,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-06-T3-threshold-after.png"
+  },
+  {
+    "t": 34.39,
+    "kind": "measure",
+    "text": "Inventory (Terrain, scrolled)",
+    "inv": {
+      "in_fold": {
+        "buttons": 37,
+        "links": 5,
+        "inputs": 3,
+        "canvases": 1
+      },
+      "whole_page": {
+        "buttons": 55,
+        "links": 5,
+        "inputs": 3,
+        "tables": 2,
+        "words": 216
+      },
+      "nonzero_transition": 0
+    }
+  },
+  {
+    "t": 36.8,
+    "kind": "measure",
+    "text": "Click 'Compare': ms until recommendation card exists (client nav)",
+    "ms": 2406
+  },
+  {
+    "t": 37.66,
+    "kind": "step",
+    "text": "Compare first look",
+    "acted_at": 37.6,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-07-D0-compare.png"
+  },
+  {
+    "t": 37.66,
+    "kind": "measure",
+    "text": "The answer to 'where would you land?' on Compare",
+    "name": "Peak near Shackleton",
+    "score": "71.3 / 100",
+    "conf": "Clear lead",
+    "card_top_px": 657,
+    "name_top_px": 696,
+    "viewport_h": 900
+  },
+  {
+    "t": 37.66,
+    "kind": "measure",
+    "text": "Inventory (Compare)",
+    "inv": {
+      "in_fold": {
+        "buttons": 16,
+        "links": 5,
+        "inputs": 31,
+        "canvases": 0
+      },
+      "whole_page": {
+        "buttons": 55,
+        "links": 5,
+        "inputs": 31,
+        "tables": 2,
+        "words": 1076
+      },
+      "nonzero_transition": 0
+    }
+  },
+  {
+    "t": 37.67,
+    "kind": "measure",
+    "text": "Mission questions as written on the page",
+    "n": 3,
+    "texts": [
+      "How much does the mission depend on sunlight?",
+      "How much does it depend on a direct line of sight to Earth?",
+      "How much does it need gentle, smooth ground?"
+    ]
+  },
+  {
+    "t": 37.96,
+    "kind": "measure",
+    "text": "Set question #3 to Critical: ms until the recommendation block changed",
+    "ms": 291,
+    "before": "Peak near Shackleton|71.3 / 100|Peak near Shackleton is the best fit for this mission: 71.3/",
+    "after": "Peak near Shackleton|70.8 / 100|Peak near Shackleton is the best fit for this mission: 70.8/"
+  },
+  {
+    "t": 38.63,
+    "kind": "step",
+    "text": "Recommendation after 'ground = critical'",
+    "acted_at": 38.56,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-08-D1-after-ground-critical.png"
+  },
+  {
+    "t": 39.18,
+    "kind": "measure",
+    "text": "Also set question #1 to Not needed: ms and new pick",
+    "ms": 556,
+    "after": "Peak near Shackleton|66.6 / 100|Peak near Shackleton is the best fit for this mission: 66.6/"
+  },
+  {
+    "t": 39.84,
+    "kind": "step",
+    "text": "Recommendation after 'sunlight not needed'",
+    "acted_at": 39.78,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-09-D2-after-sun-not-needed.png"
+  },
+  {
+    "t": 41.28,
+    "kind": "measure",
+    "text": "Untick one of three compared sites: ms until the table has 2 columns",
+    "ms": 197
+  },
+  {
+    "t": 43.82,
+    "kind": "measure",
+    "text": "Inventory (Compare, after play)",
+    "inv": {
+      "in_fold": {
+        "buttons": 16,
+        "links": 5,
+        "inputs": 31,
+        "canvases": 0
+      },
+      "whole_page": {
+        "buttons": 55,
+        "links": 5,
+        "inputs": 31,
+        "tables": 2,
+        "words": 1076
+      },
+      "nonzero_transition": 0
+    }
+  },
+  {
+    "t": 45.77,
+    "kind": "step",
+    "text": "Data page",
+    "acted_at": 45.69,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-10-E0-data.png"
+  },
+  {
+    "t": 45.77,
+    "kind": "measure",
+    "text": "Inventory (Data)",
+    "inv": {
+      "in_fold": {
+        "buttons": 0,
+        "links": 9,
+        "inputs": 0,
+        "canvases": 0
+      },
+      "whole_page": {
+        "buttons": 0,
+        "links": 9,
+        "inputs": 0,
+        "tables": 4,
+        "words": 374
+      },
+      "nonzero_transition": 0
+    }
+  },
+  {
+    "t": 45.77,
+    "kind": "done",
+    "text": "playtest2 finished"
+  }
+]

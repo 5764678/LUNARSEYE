@@ -1,0 +1,71 @@
+/* LUNARSEYE motion tokens  (spec, not yet in the product).  Import after tokens.css.
+ * Rule: nothing else in the codebase writes a duration or an easing. Components use var(--dur-*) / var(--ease-*).
+ * Numbers are grounded in what apple.com ships (measured from airpods-pro / iphone / macbook-pro overview.built.css,
+ * 2026-12-13): hover/press 80-100 ms linear, state changes 160-250 ms, panel/content 300-420 ms, hero reveals 700-900 ms,
+ * stagger 20/40/80 ms, curves (0,0,.5,1) decelerate, (.42,0,.58,1) standard, (.42,0,1,1) accelerate. */
+:root {
+  /* durations */
+  --dur-instant: 80ms;  /* press, hover bg/colour/border (paint only). Apple: 80-100 ms linear */
+  --dur-fast: 160ms;    /* selection, chip on/off, chevron, tooltip, row highlight. Apple: 160-200 ms */
+  --dur-base: 280ms;    /* drawer, popover, card enter, lane cross-fade. Apple: 250-320 ms */
+  --dur-slow: 480ms;    /* bar morphs (scaleX), number tween, Terrain<->Flat. Apple: 400-420 ms */
+  --dur-hero: 900ms;    /* intro stages, staggered hero reveals. Apple: 0.9 s opacity / 0.7 s translateY */
+  --stagger: 40ms;      /* between siblings (Apple: 20 / 40 / 80 ms). Cap any stagger chain at 400 ms total */
+
+  /* easings: cubic-bezier only; springs live in motion.ts */
+  --ease-standard:   cubic-bezier(0.42, 0, 0.58, 1);   /* symmetric on-screen moves (Apple "easeBoth"): toggles, morphs */
+  --ease-decelerate: cubic-bezier(0, 0, 0.5, 1);       /* ENTER / reveal / settle (Apple's most-used transform curve): 90 % of travel at 71 % of time */
+  --ease-accelerate: cubic-bezier(0.42, 0, 1, 1);      /* EXIT only (Apple "easeIn") */
+  --ease-expo-out:   cubic-bezier(0.16, 1, 0.3, 1);    /* hero, bar growth, camera hop: 90 % of travel at 33 % of time */
+  --ease-emphasised: cubic-bezier(0.34, 1.4, 0.64, 1); /* DOM pop-ins only, +5 % overshoot (Apple's pops overshoot 25-31 %, too much for a science tool) */
+  --ease-linear: linear;                               /* colour/opacity micro-states <= 100 ms; data-driven playback */
+}
+
+/* ---- 1. controls: paint-only properties, 80 ms linear. Never animate layout properties here. ---------------------- */
+.btn, .segmented button, .topbar nav a, .site, .chip, .inspect, .ev, .field input, .hud-note summary {
+  transition: background-color var(--dur-instant) linear, color var(--dur-instant) linear,
+              border-color var(--dur-instant) linear, box-shadow var(--dur-instant) linear,
+              transform var(--dur-instant) var(--ease-decelerate);
+}
+.btn:active, .ev:active { transform: translateY(1px); }           /* already in globals.css; now it eases back in 80 ms */
+.chev { transition: transform var(--dur-fast) var(--ease-standard); } /* the existing rotate(180deg) rules now animate */
+
+/* ---- 2. evidence drawer: native <dialog>, slide + fade with @starting-style (Chromium 117+, Safari 17.4+, Firefox 129+).
+        Unsupported browsers keep today's instant open. Enter and exit timing come from the AFTER-change state. -------- */
+dialog.drawer {                                  /* closed state = EXIT timing */
+  transform: translateX(100%); opacity: 0;
+  transition: transform var(--dur-fast) var(--ease-accelerate), opacity var(--dur-fast) linear,
+              overlay var(--dur-fast) allow-discrete, display var(--dur-fast) allow-discrete;
+}
+dialog.drawer[open] {                            /* open state = ENTER timing */
+  transform: none; opacity: 1;
+  transition: transform var(--dur-base) var(--ease-decelerate), opacity var(--dur-base) linear,
+              overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete;
+}
+@starting-style { dialog.drawer[open] { transform: translateX(100%); opacity: 0; } }
+dialog.drawer::backdrop { opacity: 0; transition: opacity var(--dur-fast) linear, overlay var(--dur-fast) allow-discrete, display var(--dur-fast) allow-discrete; }
+dialog.drawer[open]::backdrop { opacity: 1; transition-duration: var(--dur-base); }
+@starting-style { dialog.drawer[open]::backdrop { opacity: 0; } }
+
+/* ---- 3. timeline cursor: transform, not left. JS writes style.transform = `translate3d(${x}px,0,0)` on a ref (no React state per frame). */
+.cursor { left: 0; will-change: transform; }       /* the ONE permanent will-change in the app */
+
+/* ---- 4. data arriving: keep the old content, dim it, never collapse the column ---------------------------------- */
+.is-stale { opacity: 0.55; transition: opacity var(--dur-fast) linear; }
+.skeleton-keep { min-block-size: var(--reserve-h, 549px); }   /* reserve the real height of the summary column */
+
+/* ---- 5. bars grow by transform, never by width/height --------------------------------------------------------- */
+.bar-fill { transform-origin: left center; transform: scaleX(var(--v, 0)); transition: transform var(--dur-slow) var(--ease-expo-out); }
+
+/* ---- 6. long pages: skip rendering of off-screen cards (Compare, Data). Keep an intrinsic-size hint to avoid jumps. ---- */
+.page .card { content-visibility: auto; contain-intrinsic-size: auto 360px; }
+
+/* ---- 7. reduced motion: no translation, scale, parallax or camera flight. Opacity and colour stay (<= 160 ms). ------- */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 100ms; --dur-base: 160ms; --dur-slow: 160ms; --dur-hero: 160ms; --stagger: 0ms; }
+  .btn:active, .ev:active { transform: none; }
+  .chev { transition: none; }
+  dialog.drawer, dialog.drawer[open] { transform: none; }
+  .bar-fill { transition-property: opacity; }
+  .cursor { will-change: auto; }
+}

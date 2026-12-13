@@ -1,0 +1,98 @@
+{
+ "A_current_ACES_amb0.09 (8 azimuths)": {
+  "pct_Lstar_lt10_range": [
+   72.7,
+   87.2
+  ],
+  "mean_pct_Lstar_lt10": 79.7,
+  "median_Lstar_mean": 1.8,
+  "floor_srgb_p5": 7,
+  "shadow_share_cast_mean_pct": 69.6
+ },
+ "analytic_floor_deployed": {
+  "radiance_Y": 0.00868,
+  "ACES_srgb": [
+   7,
+   6,
+   5
+  ],
+  "Lstar": 1.75
+ },
+ "A  current: ACES, exposure 1, ambient 0.09": {
+  "pct_Lstar_lt10": 79.7,
+  "pct_Y_lt_3pct": 89.2,
+  "median_Lstar": 1.8,
+  "p5_Lstar": 1.8,
+  "p95_Lstar": 28.0,
+  "iqr_Lstar": 4.2,
+  "dLstar_median_vs_plate": 0.9,
+  "floor_srgb_p5": 7.0,
+  "pct_cells_within_2Lstar_of_plate": 72.1
+ },
+ "B  Khronos Neutral tone map, ambient 0.09 (NOT recommended: its toe is darker than ACES)": {
+  "pct_Lstar_lt10": 85.0,
+  "pct_Y_lt_3pct": 94.2,
+  "median_Lstar": 1.3,
+  "p5_Lstar": 1.3,
+  "p95_Lstar": 21.0,
+  "iqr_Lstar": 2.4,
+  "dLstar_median_vs_plate": 0.5,
+  "floor_srgb_p5": 7.0,
+  "pct_cells_within_2Lstar_of_plate": 73.8
+ },
+ "C  NoToneMapping, exposure 1, ambient 0.09": {
+  "pct_Lstar_lt10": 72.0,
+  "pct_Y_lt_3pct": 81.6,
+  "median_Lstar": 7.8,
+  "p5_Lstar": 7.8,
+  "p95_Lstar": 31.8,
+  "iqr_Lstar": 5.7,
+  "dLstar_median_vs_plate": 7.0,
+  "floor_srgb_p5": 24.0,
+  "pct_cells_within_2Lstar_of_plate": 0.0
+ },
+ "D  ACES kept, exposure 3.0, ambient 0.09 (one-line change)": {
+  "pct_Lstar_lt10": 71.4,
+  "pct_Y_lt_3pct": 74.0,
+  "median_Lstar": 9.8,
+  "p5_Lstar": 9.8,
+  "p95_Lstar": 57.7,
+  "iqr_Lstar": 11.1,
+  "dLstar_median_vs_plate": 9.0,
+  "floor_srgb_p5": 29.0,
+  "pct_cells_within_2Lstar_of_plate": 0.0
+ },
+ "E  Linear (no filmic), exposure 2.0, ambient 0.11": {
+  "pct_Lstar_lt10": 0.0,
+  "pct_Y_lt_3pct": 72.5,
+  "median_Lstar": 16.1,
+  "p5_Lstar": 16.1,
+  "p95_Lstar": 44.8,
+  "iqr_Lstar": 6.6,
+  "dLstar_median_vs_plate": 15.3,
+  "floor_srgb_p5": 41.0,
+  "pct_cells_within_2Lstar_of_plate": 0.0
+ },
+ "F  = E + fill lamp I 0.9 @ 30deg opposite the Sun (no shadow)": {
+  "pct_Lstar_lt10": 0.0,
+  "pct_Y_lt_3pct": 0.1,
+  "median_Lstar": 41.0,
+  "p5_Lstar": 35.4,
+  "p95_Lstar": 52.1,
+  "iqr_Lstar": 4.8,
+  "dLstar_median_vs_plate": 40.2,
+  "floor_srgb_p5": 85.8,
+  "pct_cells_within_2Lstar_of_plate": 0.0
+ },
+ "G  'Relief light' hillshade: lamp az 315 el 40 I 3.0, ambient 0.12, linear exp 2.0, no cast shadow": {
+  "pct_Lstar_lt10": 0.0,
+  "pct_Y_lt_3pct": 0.0,
+  "median_Lstar": 68.8,
+  "p5_Lstar": 59.8,
+  "p95_Lstar": 74.3,
+  "iqr_Lstar": 4.4,
+  "dLstar_median_vs_plate": 68.0,
+  "floor_srgb_p5": 148.0,
+  "pct_cells_within_2Lstar_of_plate": 0.0
+ }
+}

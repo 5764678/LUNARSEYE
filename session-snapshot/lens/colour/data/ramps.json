@@ -1,0 +1,308 @@
+{
+ "RAMP_SUN": {
+  "name": "fraction of time in sunlight (0..100 %)",
+  "hex": [
+   "#2d2b19",
+   "#423d24",
+   "#58502f",
+   "#706539",
+   "#897a43",
+   "#a48f4c",
+   "#c1a555",
+   "#debb5d",
+   "#ffd166"
+  ],
+  "Lstar": [
+   17.3,
+   25.6,
+   34.0,
+   42.8,
+   51.4,
+   59.9,
+   68.7,
+   77.2,
+   85.9
+  ],
+  "dLstar_steps": [
+   8.3,
+   8.4,
+   8.8,
+   8.6,
+   8.5,
+   8.8,
+   8.5,
+   8.7
+  ],
+  "wcag_vs_plate": [
+   1.45,
+   1.89,
+   2.56,
+   3.55,
+   4.84,
+   6.5,
+   8.63,
+   11.17,
+   14.31
+  ],
+  "wcag_vs_panel": [
+   1.35,
+   1.76,
+   2.38,
+   3.3,
+   4.51,
+   6.05,
+   8.04,
+   10.41,
+   13.33
+  ],
+  "adjacent_dE00": {
+   "normal": [
+    6.5,
+    6.9,
+    8.1,
+    8.8,
+    8.4,
+    7.7,
+    6.8,
+    6.5
+   ],
+   "protanopia": [
+    6.3,
+    6.7,
+    7.9,
+    8.4,
+    8.2,
+    7.5,
+    6.6,
+    6.0
+   ],
+   "deuteranopia": [
+    6.5,
+    7.0,
+    8.2,
+    8.9,
+    8.4,
+    7.7,
+    6.8,
+    6.4
+   ],
+   "tritanopia": [
+    6.4,
+    6.8,
+    7.8,
+    8.6,
+    8.4,
+    7.7,
+    6.7,
+    4.7
+   ],
+   "achromatopsia": [
+    5.9,
+    6.5,
+    7.6,
+    8.4,
+    8.0,
+    7.3,
+    6.4,
+    5.9
+   ]
+  },
+  "min_adjacent_dE00": {
+   "normal": 6.5,
+   "protanopia": 6.0,
+   "deuteranopia": 6.4,
+   "tritanopia": 4.7,
+   "achromatopsia": 5.9
+  },
+  "monotone_Lstar_under": {
+   "normal": true,
+   "protanopia": true,
+   "deuteranopia": true,
+   "tritanopia": true,
+   "achromatopsia": true
+  },
+  "nearest_semantic_dE00": {
+   "sun": {
+    "min_over_steps_normal": 0.0,
+    "min_over_steps_any_cvd": 0.0
+   },
+   "earth": {
+    "min_over_steps_normal": 49.0,
+    "min_over_steps_any_cvd": 1.1
+   },
+   "horizon": {
+    "min_over_steps_normal": 12.3,
+    "min_over_steps_any_cvd": 0.0
+   },
+   "ok": {
+    "min_over_steps_normal": 31.4,
+    "min_over_steps_any_cvd": 1.1
+   },
+   "critical": {
+    "min_over_steps_normal": 33.4,
+    "min_over_steps_any_cvd": 1.1
+   },
+   "caution": {
+    "min_over_steps_normal": 19.6,
+    "min_over_steps_any_cvd": 1.0
+   },
+   "model": {
+    "min_over_steps_normal": 51.8,
+    "min_over_steps_any_cvd": 2.6
+   }
+  }
+ },
+ "RAMP_HEIGHT": {
+  "name": "elevation / height (low..high)",
+  "hex": [
+   "#193451",
+   "#32485f",
+   "#4d5d6e",
+   "#69717b",
+   "#878684",
+   "#a09e90",
+   "#bab59d",
+   "#d5ceaa",
+   "#f0e6b7"
+  ],
+  "Lstar": [
+   21.0,
+   29.8,
+   38.8,
+   47.3,
+   56.0,
+   64.9,
+   73.5,
+   82.5,
+   91.0
+  ],
+  "dLstar_steps": [
+   8.8,
+   9.0,
+   8.5,
+   8.7,
+   8.9,
+   8.6,
+   9.0,
+   8.5
+  ],
+  "wcag_vs_plate": [
+   1.62,
+   2.19,
+   3.05,
+   4.17,
+   5.67,
+   7.65,
+   10.01,
+   13.01,
+   16.42
+  ],
+  "wcag_vs_panel": [
+   1.51,
+   2.04,
+   2.84,
+   3.89,
+   5.28,
+   7.13,
+   9.32,
+   12.12,
+   15.29
+  ],
+  "adjacent_dE00": {
+   "normal": [
+    7.0,
+    7.9,
+    8.7,
+    11.1,
+    9.7,
+    7.6,
+    7.3,
+    6.2
+   ],
+   "protanopia": [
+    6.7,
+    7.7,
+    8.3,
+    10.5,
+    9.5,
+    7.5,
+    7.2,
+    6.1
+   ],
+   "deuteranopia": [
+    7.0,
+    8.0,
+    8.9,
+    11.6,
+    9.6,
+    7.7,
+    7.3,
+    6.2
+   ],
+   "tritanopia": [
+    6.1,
+    8.1,
+    9.3,
+    11.7,
+    8.1,
+    7.2,
+    6.7,
+    5.9
+   ],
+   "achromatopsia": [
+    6.4,
+    7.4,
+    7.8,
+    8.6,
+    7.8,
+    6.7,
+    6.4,
+    5.5
+   ]
+  },
+  "min_adjacent_dE00": {
+   "normal": 6.2,
+   "protanopia": 6.1,
+   "deuteranopia": 6.2,
+   "tritanopia": 5.9,
+   "achromatopsia": 5.5
+  },
+  "monotone_Lstar_under": {
+   "normal": true,
+   "protanopia": true,
+   "deuteranopia": true,
+   "tritanopia": true,
+   "achromatopsia": true
+  },
+  "nearest_semantic_dE00": {
+   "sun": {
+    "min_over_steps_normal": 13.8,
+    "min_over_steps_any_cvd": 2.3
+   },
+   "earth": {
+    "min_over_steps_normal": 27.6,
+    "min_over_steps_any_cvd": 1.6
+   },
+   "horizon": {
+    "min_over_steps_normal": 15.8,
+    "min_over_steps_any_cvd": 3.7
+   },
+   "ok": {
+    "min_over_steps_normal": 23.3,
+    "min_over_steps_any_cvd": 1.6
+   },
+   "critical": {
+    "min_over_steps_normal": 26.5,
+    "min_over_steps_any_cvd": 3.2
+   },
+   "caution": {
+    "min_over_steps_normal": 23.8,
+    "min_over_steps_any_cvd": 0.5
+   },
+   "model": {
+    "min_over_steps_normal": 26.1,
+    "min_over_steps_any_cvd": 1.1
+   }
+  }
+ }
+}

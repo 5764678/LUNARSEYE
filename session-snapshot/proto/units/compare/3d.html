@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare — decision landscape (planned design, 3D)</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<style>
+  html, body { height: auto; min-height: 0; margin: 0; background: #020305; }
+  #stage { position: relative; width: 1400px; height: 860px; background: #020305; overflow: hidden; }
+  #stage canvas { position: absolute; left: 0; top: 0; }
+  #ovg { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 5; overflow: visible; }
+  #ovg text { paint-order: stroke; stroke: #020305; stroke-width: 3.5px; stroke-linejoin: round; }
+  #lab { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+  #ui { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+  .ev { margin-block: 0; block-size: 22px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  /* floating labels projected from 3D positions */
+  .L { position: absolute; white-space: nowrap; }
+  .pill { background: rgb(2 3 5 / .88); border: 1px solid var(--line-strong); border-radius: 6px; padding: 3px 8px; font: 500 13px/1.25 var(--font-sans); color: var(--fg); }
+  .pill.dimp { border-color: var(--line); color: var(--fg-press); background: rgb(2 3 5 / .8); font-size: 12.5px; padding: 2px 7px; }
+  .seg { display: inline-flex; align-items: center; gap: 6px; background: rgb(2 3 5 / .9); border: 1px solid var(--line-strong); border-radius: 5px; padding: 1px 7px 1px 5px; font: 600 13px/1.3 var(--font-mono); color: var(--fg-hot); }
+  .seg .gl { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--control-line); display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: var(--fg-press); margin-right: 1px; }
+  .seg i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex: none; }
+  .seg .nm { font: 500 12.5px/1.3 var(--font-sans); color: var(--fg-press); }
+  .ncard { display: flex; align-items: center; gap: 9px; background: rgb(5 7 10 / .94); border: 1px solid var(--control-line); border-radius: 8px; padding: 5px 11px 5px 8px; font: 600 15px/1.2 var(--font-sans); color: var(--fg-hot); }
+  .ncard.win { border-color: var(--fg-press); box-shadow: 0 0 0 1px rgb(244 247 250 / .25); }
+  .ncard .r1 { display: flex; align-items: center; gap: 8px; font: 600 15px/1.2 var(--font-sans); color: var(--fg-hot); }
+  .ncard .r2 { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
+  .ncard .sc { font: 600 24px/1 var(--font-mono); color: var(--fg-hot); font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .ncard .of { font: 400 13px/1 var(--font-sans); color: var(--muted); }
+  .ncard .sub { font: 400 12.5px/1.2 var(--font-mono); color: var(--muted); margin-left: 4px; }
+  .rk { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #05070a; border: 1.6px solid #f4f7fa; font: 700 13px/1 var(--font-mono); color: #f4f7fa; flex: none; box-sizing: border-box; }
+  .rk.top { box-shadow: 0 0 0 3px #05070a, 0 0 0 4.3px #f4f7fa; margin: 3px; }
+  .gap { font: 600 15px/1.2 var(--font-mono); color: var(--fg-hot); }
+  .vt { font: 500 11px/1 var(--font-mono); color: var(--fg-press); background: rgb(2 3 5 / .75); border-radius: 3px; padding: 1px 3px; }
+  .pill.lvl { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; font-size: 12.5px; }
+  .lvk { width: 22px; height: 0; border-top: 2px solid #f4f7fa; display: inline-block; } .lvk.d { border-top-style: dashed; }
+  .tick { font: 500 12px/1 var(--font-mono); color: var(--fg-press); text-shadow: 0 0 3px #020305, 0 0 3px #020305, 0 0 6px #020305; }
+  .tick.b { font-size: 13px; color: var(--fg-hot); }
+
+  /* panels */
+  .panel { background: rgb(11 15 20 / .95); border: 1px solid var(--line-strong); border-radius: 8px; padding: 9px 13px 10px; font: 400 13px/1.4 var(--font-sans); color: var(--fg-press); box-sizing: border-box; }
+  .panel h3 { margin: 0 0 6px; font: 600 15px/1.2 var(--font-sans); color: var(--fg-hot); display: flex; align-items: center; gap: 8px; }
+  .panel h3 .push { margin-left: auto; display: flex; gap: 6px; }
+  .panel .sub { color: var(--muted); font-size: 12.5px; font-weight: 400; }
+  .kicker { font: 600 11.5px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  #head { position: absolute; left: 24px; top: 16px; width: 1000px; }
+  #head h1 { margin: 7px 0 5px; font: 600 22px/1.26 var(--font-sans); letter-spacing: -0.005em; color: var(--fg); }
+  #head h1 b { font-weight: 600; color: var(--fg-hot); }
+  #head p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--fg-press); max-width: 860px; }
+  #head p b { color: var(--fg-hot); font-weight: 600; } #head p .sun { color: var(--sun); }
+  #band { position: absolute; left: 22px; right: 22px; top: 662px; height: 164px; display: flex; gap: 12px; align-items: stretch; }
+  #band .panel { flex: none; }
+  .big6 { display: flex; gap: 12px; align-items: center; margin: 0 0 7px; }
+  .big6 .n { font: 600 32px/1 var(--font-mono); color: var(--ok); white-space: nowrap; }
+  .big6 .t { font-size: 13px; line-height: 1.36; color: var(--fg-press); }
+  .hcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .hcol .hn { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--fg-press); margin-bottom: 3px; white-space: nowrap; }
+  .hcol .hn i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex: none; }
+  .hcol .pips { display: flex; flex-direction: column; gap: 4px; }
+  .pip { display: flex; align-items: center; gap: 6px; border: 1px solid color-mix(in srgb, var(--ok) 70%, var(--line-strong)); border-radius: 6px; padding: 1px 9px; font-size: 12.5px; color: var(--fg-press); background: var(--panel); }
+  .pip.flip { border-color: var(--caution); border-style: dashed; color: var(--caution); }
+  .pip .ck { font: 700 13px/1 var(--font-mono); color: var(--ok); } .pip.flip .ck { color: var(--caution); }
+  .tochip { display: flex; gap: 8px; align-items: flex-start; border: 1px dashed var(--control-line); border-radius: 6px; padding: 4px 9px; font-size: 13px; line-height: 1.34; color: var(--fg-press); background: var(--panel); margin-bottom: 5px; }
+  .tochip .gl { flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; border: 1px solid var(--control-line); display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: var(--fg-press); }
+  .tochip b { color: var(--fg-hot); font-weight: 600; } .tochip .mono { font-size: 12.5px; }
+  .lg { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-press); white-space: nowrap; }
+  .lg i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; flex: none; }
+  .lg .mono { color: var(--muted); font-size: 12.5px; margin-left: auto; }
+  .txt { margin: 0; font-size: 13px; line-height: 1.38; color: var(--fg-press); }
+  .txt b { color: var(--fg-hot); font-weight: 600; }
+  .foot3 { position: absolute; left: 24px; right: 24px; top: 832px; font-size: 12.5px; line-height: 1.4; color: var(--muted); white-space: nowrap; display: flex; gap: 10px; align-items: center; }
+  .illus-chip { top: 630px; bottom: auto; right: 14px; font-size: 11px; }
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage" class="mock-stage" style="background:#020305">
+  <svg id="ovg" width="1400" height="860" viewBox="0 0 1400 860"></svg>
+  <div id="lab"></div>
+  <div id="ui">
+    <div id="head"></div>
+    <div id="band">
+      <div class="panel" id="key" style="width:440px"></div>
+      <div class="panel" id="holds" style="width:424px"></div>
+      <div class="panel" id="gives" style="flex:1"></div>
+    </div>
+    <div class="foot3" id="foot3"></div>
+    <span class="planned-chip" style="top:10px;right:12px">Planned design</span>
+    <span class="illus-chip" id="illus" style="display:none"></span>
+  </div>
+</div>
+<script type="module">
+import { THREE, makeRenderer, renderStill, terrainGeometry, sitePosition } from "/shared/three-kit.js";
+import { loadWide, RAMPS } from "/shared/terrain.js";
+import { mapToLocalKm } from "/shared/geo.js";
+import { Line2 } from "three/addons/lines/Line2.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+import { loadCompare, esc, f1, MINUS, days, story, givesUp, holds } from "./lib.js";
+
+await Promise.all(['400 13px "IBM Plex Sans"', '500 13px "IBM Plex Sans"', '600 15px "IBM Plex Sans"', '400 12px "IBM Plex Mono"', '500 12px "IBM Plex Mono"', '600 28px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
+const W = 1400, H = 860, DSF = 2;
+const D = await loadCompare();
+D.checks.forEach((c) => console.log("CHECK " + c));
+const S0 = story(D), win = S0.win, runner = S0.runner, trio = D.trioRank, NEEDS = D.needs;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const HUE = { power: css("--sun"), comms: css("--earth"), landing: css("--muted") };
+const evKind = { assumption: ["ev-assumption", "ASSUMED"], calculation: ["ev-calculation", "CALC"] };
+const evChip = (k) => `<span class="ev ${evKind[k][0]}">${evKind[k][1]}</span>`;
+const scoreEv = D.rec.evidence.kind, calcEv = D.trio.rows[0].cells.sun_illuminated_fraction.evidence.kind;
+
+// ───────────────────────── scene constants ─────────────────────────
+const CROP_KM = 205, RING_KM = 200, EXAG = 2, S = 1.1 /* km of pillar per mission-fit point */, GAP = 0.34, STEP = 2;
+const PSI = 28 * Math.PI / 180, EL = 32 * Math.PI / 180, PPK = 2.55 /* css px per km, horizontal on screen */, CX = 650, CY = 512 /* screen px of the pole */;
+const grid = await loadWide({ cropKm: CROP_KM });
+const hs = grid.hillshade({ azDeg: 315 + 28, altDeg: 30, exag: 2.4 });   // synthetic light from the upper-left of the picture (ILLUSTRATION)
+const lin = (v) => 255 * Math.pow(Math.max(0, Math.min(255, v)) / 255, 2.2);   // vertex colours are linear in three.js; the ramps are sRGB
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+const scene = new THREE.Scene();
+const renderer = makeRenderer({ width: W, height: H, dsf: DSF, shadows: false });
+document.getElementById("stage").prepend(renderer.domElement);
+const geo = terrainGeometry(grid, {
+  exag: EXAG, step: STEP,
+  colorFn: (i, r, c) => {
+    const [x, y] = grid.xy(r, c), rr = Math.hypot(x, y) / 1000 / RING_KM;
+    const h01 = (grid.h[i] - grid.hMin) / (grid.hMax - grid.hMin);
+    const g = RAMPS.grey(0.07 + 0.5 * Math.pow(hs[i], 0.95)), u = RAMPS.umber(0.12 + 0.5 * h01);
+    const f = 0.30 + 0.70 * (1 - smooth(0.80, 1.0, rr));
+    return [0, 1, 2].map((k) => lin((0.74 * g[k] + 0.26 * u[k] * 0.78) * f * 0.84));
+  },
+});
+{ // keep only the cells inside the disc, so the plate is a clean circle
+  const n = grid.n, m = Math.floor((n - 1) / STEP) + 1, idx = [];
+  for (let rr = 0; rr < m - 1; rr++) for (let cc = 0; cc < m - 1; cc++) {
+    const [x, y] = grid.xy((rr + 0.5) * STEP, (cc + 0.5) * STEP);
+    if (Math.hypot(x, y) > RING_KM * 1000) continue;
+    const a = rr * m + cc, b = a + 1, d = a + m, e = d + 1; idx.push(a, d, b, b, d, e);
+  }
+  geo.setIndex(idx);
+}
+scene.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true })));
+
+// lights for the pillars only (terrain colours are baked)
+scene.add(new THREE.HemisphereLight(0xe6edf7, 0x39342f, 1.25));
+const fwd = new THREE.Vector3(Math.cos(PSI), 0, Math.sin(PSI)), rightV = new THREE.Vector3(-Math.sin(PSI), 0, Math.cos(PSI));
+const dl = new THREE.DirectionalLight(0xffffff, 2.3);
+dl.position.copy(fwd).multiplyScalar(-0.55).addScaledVector(rightV, -0.9).add(new THREE.Vector3(0, 1.1, 0)).multiplyScalar(400);
+scene.add(dl);
+
+// ───────────────────────── camera: orthographic, so equal scores are equal heights at every depth ─────────────────────────
+const camera = new THREE.OrthographicCamera(-W / 2 / PPK, W / 2 / PPK, H / 2 / PPK, -H / 2 / PPK, 10, 3000);
+camera.position.copy(fwd).multiplyScalar(-Math.cos(EL) * 1000).add(new THREE.Vector3(0, Math.sin(EL) * 1000, 0));
+camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
+{
+  const rc = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), uc = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+  camera.position.add(rc.multiplyScalar((W / 2 - CX) / PPK)).add(uc.multiplyScalar((CY - H / 2) / PPK));
+  camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+}
+const toScreen = (p) => { const v = new THREE.Vector3(p[0], p[1], p[2]).project(camera); return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H]; };
+const kmPx = (pts) => pts * S * PPK * Math.cos(EL);   // vertical pixels of a pillar that is `pts` points tall
+
+// ───────────────────────── furniture: graticule rings and the 0°E/90°E/180°E/270°E spokes ─────────────────────────
+function line3(points, { color = "#ffffff", opacity = 0.3, width = 1.3, dashed = false } = {}) {
+  const g = new LineGeometry(); g.setPositions(points.flat());
+  const m = new LineMaterial({ color: new THREE.Color(color), linewidth: width, transparent: true, opacity, dashed, dashSize: 2.2, gapSize: 2.2, depthTest: true });
+  m.resolution.set(W, H);
+  const l = new Line2(g, m); if (dashed) l.computeLineDistances(); scene.add(l); return l;
+}
+const ground = (mx, my, lift = 0.6) => { const h = grid.heightAtMap(mx, my) ?? 0; const p = mapToLocalKm(mx, my, h * EXAG); return [p[0], p[1] + lift, p[2]]; };
+const ringKm = (latDeg) => 2 * 1737.4 * Math.tan(((90 + latDeg) * Math.PI / 180) / 2);
+const ringPts = (rKm, n = 240) => Array.from({ length: n + 1 }, (_, i) => { const a = 2 * Math.PI * i / n; return ground(rKm * 1000 * Math.sin(a), rKm * 1000 * Math.cos(a)); });
+const RINGS = [-88, -86, -84].map((la) => ({ la, km: ringKm(la) }));
+RINGS.forEach((r) => line3(ringPts(r.km), { opacity: 0.2, width: 1.1, dashed: true }));
+line3(ringPts(RING_KM), { opacity: 0.55, width: 1.6 });
+[0, 90, 180, 270].forEach((deg) => { const a = deg * Math.PI / 180; line3([ground(0, 0), ground(RING_KM * 1000 * Math.sin(a), RING_KM * 1000 * Math.cos(a))], { opacity: deg === 0 ? 0.5 : 0.16, width: deg === 0 ? 1.5 : 1.0 }); });
+
+// ───────────────────────── pillars ─────────────────────────
+const dimMix = (hex, t) => new THREE.Color(hex).lerp(new THREE.Color("#05070a"), t);
+const seen = new Map(), uniq = [];
+D.pooled.forEach((p) => { const k = `${p.x.toFixed(0)},${p.y.toFixed(0)}`; if (seen.has(k)) { seen.get(k).alsoAt.push(p.name); return; } p.alsoAt = []; seen.set(k, p); uniq.push(p); });
+const pillars = new Map();
+// COMMON DATUM: the curved, x2-exaggerated terrain differs by ~24 km in height between sites, which would make equal scores look unequal.
+// So every pillar starts on ONE flat level (its foot ring) and a thin stem ties it to the ground point; tops are then directly comparable.
+const DY = Math.max(...uniq.map((p) => sitePosition(grid, p, EXAG)[1]));
+const LEVEL_R = Math.max(...D.pooled.map((p) => p.rhoKm)) + 14;
+function addPillar(p, bright) {
+  const gpos = sitePosition(grid, p, EXAG), base = [gpos[0], DY, gpos[2]];
+  const rad = bright ? 4.4 : 2.5, g = new THREE.Group(); g.position.set(...base);
+  let cum = 0;
+  NEEDS.forEach((n) => {
+    const pts = p.needPts[n.need], y0 = cum * S, y1 = (cum + pts) * S; cum += pts;
+    const h = Math.max(0.05, y1 - y0 - GAP);
+    const col = bright ? new THREE.Color(HUE[n.need]) : dimMix(HUE[n.need], 0.6);
+    const mat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.5, metalness: 0, emissive: col, emissiveIntensity: bright ? 0.32 : 0.15 });
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, 44, 1), mat);
+    m.position.y = y0 + GAP / 2 + h / 2; g.add(m);
+  });
+  const halo = new THREE.Mesh(new THREE.CircleGeometry(rad + (bright ? 3.6 : 1.8), 48), new THREE.MeshBasicMaterial({ color: 0x020305, transparent: true, opacity: 0.6, depthWrite: false }));
+  halo.rotation.x = -Math.PI / 2; halo.position.y = 0.7; g.add(halo);
+  if (bright) {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(rad + 1.7, rad + 2.7, 64), new THREE.MeshBasicMaterial({ color: p.id === win.id ? 0xffffff : 0xc3cbd6, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.95; g.add(ring);
+  }
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, DY - gpos[1], 8), new THREE.MeshBasicMaterial({ color: 0x8d97a6, transparent: true, opacity: 0.8 }));
+  stem.position.y = -(DY - gpos[1]) / 2; g.add(stem);
+  const dot = new THREE.Mesh(new THREE.CircleGeometry(bright ? 2.6 : 1.6, 24), new THREE.MeshBasicMaterial({ color: 0xe6eaef, transparent: true, opacity: 0.9, depthWrite: false }));
+  dot.rotation.x = -Math.PI / 2; dot.position.y = -(DY - gpos[1]) + 0.5; g.add(dot);
+  scene.add(g);
+  pillars.set(p.id, { p, base, rad, bright });
+}
+uniq.filter((p) => !p.rankInSet).forEach((p) => addPillar(p, false));
+trio.forEach((p) => addPillar(D.byId.get(p.id), true));
+// GHOST COLUMNS: every compared pillar that is shorter than the winner gets a translucent ghost up to the winner's level (same flat base, so the shortfall is a visible gap)
+const levelY = (pts) => DY + pts * S;
+const GHOST = [];
+trio.filter((t) => t.id !== win.id).forEach((t) => {
+  const P = pillars.get(t.id), h0 = t.pts * S, h1 = win.pts * S;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(P.rad, P.rad, h1 - h0, 44, 1, true), new THREE.MeshBasicMaterial({ color: 0xe6eaef, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }));
+  m.position.set(P.base[0], DY + (h0 + h1) / 2, P.base[2]); m.renderOrder = 4; scene.add(m);
+  for (const yy of [h1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(P.rad, 0.28, 8, 64), new THREE.MeshBasicMaterial({ color: 0xf4f7fa, transparent: true, opacity: 0.95 })); r.rotation.x = Math.PI / 2; r.position.set(P.base[0], DY + yy, P.base[2]); scene.add(r); }
+  GHOST.push({ t, P, short: win.pts - t.pts });
+});
+{ // the "reach" ring: where the runner-up's score reaches on the winner's pillar
+  const w = pillars.get(win.id), y = runner.pts * S;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(w.rad + 0.6, 0.24, 8, 72), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  ring.rotation.x = Math.PI / 2; ring.position.set(w.base[0], w.base[1] + y, w.base[2]); scene.add(ring);
+}
+{ const [px, py, pz] = ground(0, 0, 0.8); const g = new THREE.Group(); g.position.set(px, py, pz);   // pole marker
+  for (const [a, b] of [[[-2.4, 0, 0], [2.4, 0, 0]], [[0, 0, -2.4], [0, 0, 2.4]]]) g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), new THREE.LineBasicMaterial({ color: 0xffffff })));
+  scene.add(g); }
+
+// ───────────────────────── panels first (so the labels can avoid them) ─────────────────────────
+{
+  const { smooth: sm, darkest } = S0, gapPts = win.pts - runner.pts;
+  document.getElementById("head").innerHTML = `
+    <div class="kicker">Compare sites · decision landscape (3D)</div>
+    <h1><b>${esc(win.name)}</b> is the tallest pillar: ${f1(win.pts)} of 100 points, ${f1(gapPts)} ahead of ${esc(runner.name)}.</h1>
+    <p>Its gold block (sunlight and power) does the lifting: <b>${f1(win.needScores.power * 100)}</b>/100 here against <b>${f1(sm.needScores.power * 100)}</b>/100 at ${esc(sm.name)}, which has the smoothest ground (${sm.values.roughness_rms_m.toFixed(2)} m) but goes dark for up to <span class="sun">${days(darkest.values.sun_longest_hidden_s)}</span>.</p>`;
+}
+{
+  const sw = (n) => `<span class="lg"><i style="background:${HUE[n.need]}"></i>${esc(n.label)}</span>`;
+  document.getElementById("key").innerHTML = `<h3>How to read this picture</h3>
+    <p class="txt" style="margin:0 0 6px">Each pillar stands on a real site. <b>Height = mission-fit score (0–100)</b>, stacked from one block per need, each worth ${(NEEDS[0].weight * 100).toFixed(0)} % of the score:</p>
+    <div style="display:flex;gap:14px;flex-wrap:nowrap;margin:0 0 6px">${NEEDS.map(sw).join("")}</div>
+    <p class="txt" style="margin:0">Bright = the 3 compared sites. Dim = the other 24 catalogue sites on the same scale.</p>`;
+  const h = holds(D);
+  const cols = NEEDS.map((n) => `<div class="hcol"><div class="hn"><i style="background:${HUE[n.need]}"></i>${esc(n.label)}</div><div class="pips">${h.tests.filter((t) => t.need === n.need).map((t) => `<span class="pip${t.flips ? " flip" : ""}"><span class="ck">${t.flips ? "!" : "✓"}</span>${t.word}</span>`).join("")}</div></div>`).join("");
+  document.getElementById("holds").innerHTML = `<h3>Does the pick hold?<span class="push">${evChip(scoreEv)}</span></h3>
+    <div class="big6"><span class="n">${h.held}/${h.tested}</span><span class="t">${esc(h.statement)}</span></div><div class="hcols">${cols}</div>`;
+  const g = givesUp(D);
+  document.getElementById("gives").innerHTML = `<h3>What ${esc(win.name)} gives up<span class="push">${evChip(calcEv)}</span></h3>${g.map((c) => `<div class="tochip"><span class="gl">−</span><span>${c.html}</span></div>`).join("")}`;
+  document.getElementById("foot3").innerHTML = `${evChip(scoreEv)}<span>Weights and scales are assumptions.</span><span>Site coordinates are DEM tile centres, not landing points.</span><span>Earth visibility is geometric line of sight, not a radio link.</span><span>Terrain: NASA LRO LOLA heights.</span>`;
+  const il = document.getElementById("illus"); il.style.display = ""; il.textContent = `Illustration: terrain relief ×${EXAG}, synthetic light`;
+}
+
+// ───────────────────────── HTML labels projected from 3D, placed in the nearest free spot ─────────────────────────
+const lab = document.getElementById("lab"), ovg = document.getElementById("ovg");
+const rectOf = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+const hit = (a, b, m = 3) => a.l < b.r + m && b.l < a.r + m && a.t < b.b + m && b.t < a.b + m;
+const blockers = [], texts = [];
+document.querySelectorAll("#head, #band .panel, .foot3, .planned-chip, .illus-chip").forEach((e) => blockers.push(rectOf(e)));
+function mk(html, cls, id = "") { const d = document.createElement("div"); d.className = `L ${cls}`; d.innerHTML = html; if (id) d.id = id; lab.appendChild(d); texts.push(d); return d; }
+function put(el, c) { el.style.left = `${c.x}px`; el.style.top = `${c.y}px`; el.style.transform = `translate(${-(c.ax ?? 0) * 100}%, ${-(c.ay ?? 0) * 100}%)`; return rectOf(el); }
+const DIRS = { up: [0, -1], upleft: [-0.72, -0.72], upright: [0.72, -0.72], left: [-1, 0], right: [1, 0], downleft: [-0.72, 0.72], downright: [0.72, 0.72], down: [0, 1] };
+const cands = (tx, ty, order, dists = [14, 30, 54, 84, 120, 170]) => dists.flatMap((d) => order.map((k) => { const [ux, uy] = DIRS[k]; return { x: tx + ux * d, y: ty + uy * d, ax: ux < -0.3 ? 1 : ux > 0.3 ? 0 : 0.5, ay: uy < -0.3 ? 1 : uy > 0.3 ? 0 : 0.5 }; }));
+function place(el, list) {
+  for (const c of list) { const r = put(el, c); if (r.l < 6 || r.r > W - 6 || r.t < 6 || r.b > H - 6) continue; if (blockers.some((b) => hit(r, b))) continue; blockers.push(r); return { c, r }; }
+  const r = put(el, list[0]); blockers.push(r); console.log("FALLBACK " + el.textContent.slice(0, 30)); return { c: list[0], r };
+}
+const svgLine = (x1, y1, x2, y2, { color = "var(--fg-press)", w = 1.3, op = 0.8, dash = "" } = {}) => ovg.insertAdjacentHTML("beforeend", `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${color};stroke-width:${w};stroke-opacity:${op};${dash ? `stroke-dasharray:${dash};` : ""}stroke-linecap:round"/>`);
+const rkHtml = (n, top = false) => `<span class="rk${top ? " top" : ""}">${n}</span>`;
+const edgePoint = (r, x, y) => [Math.max(r.l, Math.min(r.r, x)), Math.max(r.t, Math.min(r.b, y))];
+const leader = (res, tx, ty, o = {}) => { const [ex, ey] = edgePoint(res.r, tx, ty); if (ex !== tx || ey !== ty) svgLine(tx, ty, ex, ey, o); };
+
+// the bright pillars' own footprints on screen are blockers
+trio.forEach((t) => { const P = pillars.get(t.id), top = toScreen([P.base[0], P.base[1] + P.p.pts * S, P.base[2]]), cap = toScreen([P.base[0], P.base[1] + win.pts * S, P.base[2]]), bot = toScreen(P.base), w = P.rad * PPK + 3; P.top = top; P.bot = bot; P.cap = cap; blockers.push({ l: top[0] - w, r: top[0] + w, t: cap[1] - 3, b: bot[1] + 5 }); });
+
+// compass + graticule ticks (tiny, fixed; skipped where the panels would hide them)
+[["0°E", 0], ["90°E", 90], ["270°E", 270]].forEach(([t, deg]) => { const a = deg * Math.PI / 180; const [x, y] = toScreen(ground((RING_KM + 15) * 1000 * Math.sin(a), (RING_KM + 15) * 1000 * Math.cos(a))); const e = mk(t, "tick b"); const r = put(e, { x, y, ax: 0.5, ay: 0.5 }); if (r.b > 656) { e.remove(); texts.pop(); } else blockers.push(r); });
+RINGS.forEach((r) => { const a = 118 * Math.PI / 180; const [x, y] = toScreen(ground(r.km * 1000 * Math.sin(a), r.km * 1000 * Math.cos(a))); const e = mk(`${-r.la}°S`, "tick"); blockers.push(put(e, { x, y, ax: 0.5, ay: 0.5 })); });
+
+// block numbers: the need scores of the 2D ladder, next to each bright pillar (need names only on the winner's: direct labels)
+const needName = Object.fromEntries(NEEDS.map((n) => [n.need, n.label])), gv = givesUp(D);
+trio.forEach((t) => {
+  const P = pillars.get(t.id), p = P.p, radPx = P.rad * PPK; let cum = 0;
+  NEEDS.forEach((n) => {
+    const pts = p.needPts[n.need], mid = toScreen([P.base[0], P.base[1] + (cum + pts / 2) * S, P.base[2]]); cum += pts;
+    const nm = t.id === win.id ? `<span class="nm">${esc(needName[n.need])}</span>` : "";
+    const giv = t.id === win.id && gv.some((c) => c.need === n.need) ? `<span class="gl" title="gives up">−</span>` : "";
+    const left = t.rankInSet === 3;   // Malapert's numbers go on its left so the "+13.2" label has room
+    const e = mk(`${giv}<i style="background:${HUE[n.need]}"></i>${nm}${f1(p.needScores[n.need] * 100)}`, "seg"); blockers.push(put(e, left ? { x: mid[0] - radPx - 10, y: mid[1], ax: 1, ay: 0.5 } : { x: mid[0] + radPx + 10, y: mid[1], ax: 0, ay: 0.5 }));
+  });
+});
+// "short by" labels on the ghost caps
+GHOST.forEach(({ t, P, short }) => {
+  const e = mk(`<span class="mono" style="color:var(--fg-hot)">${MINUS}${f1(short)}</span> short of the winner's height`, "pill lvl");
+  const res = place(e, cands(P.cap[0], P.cap[1], ["up", "upright", "upleft", "right", "left"], [10, 24, 44, 70]));
+  leader(res, P.cap[0], P.cap[1], { w: 1, op: 0.8 });
+});
+// the name cards (rank badge, name, score) - preferred directions differ per card so they fan out
+const ORDER = { 1: ["upright", "up", "right", "upleft"], 2: ["downleft", "left", "upleft", "down"], 3: ["upleft", "left", "up", "upright"] };
+const ALL = ["up", "upright", "upleft", "right", "left", "downright", "downleft", "down"];
+trio.forEach((t) => {
+  const P = pillars.get(t.id), p = P.p, [tx, ty] = P.top;
+  const e = mk(`${rkHtml(t.rankInSet, t.id === win.id)}<span>${esc(p.name)}</span><span class="sc">${f1(p.pts)}</span>`, `ncard${t.id === win.id ? " win" : ""}`);
+  const res = place(e, cands(tx, ty, [...ORDER[t.rankInSet], ...ALL], [18, 34, 60, 90, 130, 180]));
+  leader(res, tx, ty - 2, { w: 1.5, op: 0.9 });
+});
+// the gap between #1 and #2, drawn on the winner's pillar
+{
+  const P = pillars.get(win.id), y58 = toScreen([P.base[0], P.base[1] + runner.pts * S, P.base[2]]), y71 = toScreen([P.base[0], P.base[1] + win.pts * S, P.base[2]]);
+  const x = y71[0] - P.rad * PPK - 12, ym = (y58[1] + y71[1]) / 2;
+  svgLine(x, y58[1], x, y71[1], { color: "#f4f7fa", w: 1.8, op: 1 }); svgLine(x - 5, y58[1], x + 5, y58[1], { color: "#f4f7fa", w: 1.8, op: 1 }); svgLine(x - 5, y71[1], x + 5, y71[1], { color: "#f4f7fa", w: 1.8, op: 1 });
+  const e = mk(`<span class="gap">+${f1(win.pts - runner.pts)}</span> <span style="font-size:12.5px;color:var(--fg-press)">ahead of ${rkHtml(runner.rankInSet)}</span>`, "pill", "gaplabel");
+  const res = place(e, cands(x - 3, ym, ["left", "upleft", "downleft", "up", "down"], [8, 22, 44, 70]));
+  svgLine(x, ym, res.r.r, (res.r.t + res.r.b) / 2, { op: 0.8, w: 1 });
+}
+// dim sites that out-score the runner-up (they are not in this comparison)
+uniq.filter((p) => !p.rankInSet && p.pts > runner.pts).sort((a, b) => b.pts - a.pts).forEach((p) => {
+  const P = pillars.get(p.id), [tx, ty] = toScreen([P.base[0], P.base[1] + p.pts * S, P.base[2]]);
+  const e = mk(`<span class="mono" style="color:var(--fg-hot)">#${p.rank27}</span> ${esc(p.name)} <span class="mono">${f1(p.pts)}</span>`, "pill dimp");
+  const res = place(e, cands(tx, ty - 2, ["up", "upright", "upleft", "right", "left"], [8, 22, 46, 80, 120]));
+  leader(res, tx, ty - 1, { w: 1, op: 0.7 });
+  ovg.insertAdjacentHTML("beforeend", `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="3.2" style="fill:#05070a;stroke:#f4f7fa;stroke-width:1.2"/>`);
+});
+
+// ───────────────────────── scale bar + level-line labels (the 0-100 ruler is gone: the level planes replace it) ─────────────────────────
+{
+  const sb = 50 * PPK, sy = 640, ruler = [];
+  ruler.push(`<g transform="translate(24,${sy})"><line x1="0" x2="${sb}" y1="0" y2="0" style="stroke:var(--fg-hot);stroke-width:2"/><line x1="0" x2="0" y1="-4" y2="4" style="stroke:var(--fg-hot)"/><line x1="${sb}" x2="${sb}" y1="-4" y2="4" style="stroke:var(--fg-hot)"/><text x="${sb + 8}" y="4" class="mono" style="font-size:12px;fill:var(--fg-press)">50 km across the picture</text></g>`);
+  ovg.insertAdjacentHTML("beforeend", ruler.join(""));
+}
+// value tag on the top of every other pillar (so nothing has to be read off an axis)
+let vtDropped = 0;
+uniq.filter((p) => !p.rankInSet && !(p.pts > runner.pts)).forEach((p) => {
+  const P = pillars.get(p.id), [tx, ty] = toScreen([P.base[0], P.base[1] + p.pts * S, P.base[2]]);
+  const e = mk(f1(p.pts), "vt");
+  const list = cands(tx, ty - 1, ["up", "right", "left", "upright", "upleft", "downright", "downleft"], [7, 13, 22, 34, 50]);
+  let ok = false;
+  for (const c of list) { const r = put(e, c); if (r.l < 6 || r.r > W - 6 || r.t < 6 || r.b > H - 6 || blockers.some((b) => hit(r, b, 1))) continue; blockers.push(r); ok = true; break; }
+  if (!ok) { vtDropped++; console.log("VT-DROPPED " + p.name + " " + f1(p.pts)); e.remove(); texts.pop(); }
+});
+console.log("VT-DROPPED-COUNT " + vtDropped);
+
+// overlap audit (text boxes must never touch each other or a panel)
+const sr = document.getElementById("stage").getBoundingClientRect(), R = texts.map((e) => ({ e, r: rectOf(e) }));
+let bad = 0;
+for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) if (hit(R[i].r, R[j].r, -1)) { bad++; console.log("OVERLAP " + R[i].e.textContent.slice(0, 28) + " <> " + R[j].e.textContent.slice(0, 28)); }
+document.querySelectorAll("#head, #band .panel, .foot3").forEach((pn) => { const a = rectOf(pn); R.forEach((o) => { if (hit(a, o.r, -1)) { bad++; console.log("PANEL OVERLAP " + (pn.id || pn.className) + " <> " + o.e.textContent.slice(0, 28)); } }); console.log("PANEL " + (pn.id || pn.className) + " " + Math.round(a.l) + "," + Math.round(a.t) + " " + Math.round(a.r - a.l) + "x" + Math.round(a.b - a.t)); });
+R.forEach((o) => { const b = o.r; if (b.l < 0 || b.r > W || b.t < 0 || b.b > H) console.log("CLIPPED " + o.e.textContent.slice(0, 28)); });
+console.log("OVERLAPS " + bad);
+const fr = (el, fx = 0.5, fy = 0.5) => { const r = rectOf(el); return { x: +((r.l + (r.r - r.l) * fx) / W).toFixed(4), y: +((r.t + (r.b - r.t) * fy) / H).toFixed(4) }; };
+const wp = pillars.get(win.id), mp = pillars.get(trio.at(-1).id);
+const PINS = [
+  { n: 1, ...fr(document.querySelector("#head h1"), 0.0, 0.5) },
+  { n: 2, x: +((wp.top[0] + 0) / W).toFixed(4), y: +(((wp.top[1] + toScreen(wp.base)[1]) / 2) / H).toFixed(4) },
+  { n: 4, ...fr(document.getElementById("gaplabel"), 0.5, 0.5) },
+  { n: 5, ...fr(document.getElementById("holds"), 0.04, 0.2) },
+  { n: 6, ...fr(document.getElementById("gives"), 0.03, 0.2) },
+  { n: 9, x: +((CX + 150) / W).toFixed(4), y: +((CY + 120) / H).toFixed(4) },
+  { n: 10, x: +(toScreen(pillars.get(uniq.find((p) => p.rank27 === 2).id).base)[0] / W).toFixed(4), y: +(toScreen(pillars.get(uniq.find((p) => p.rank27 === 2).id).base)[1] / H - 0.06).toFixed(4) },
+  { n: 11, ...fr(document.getElementById("foot3"), 0.02, 0.5) },
+  { n: 12, ...fr(document.querySelector(".pill.lvl"), 0.5, 0.5) },
+];
+console.log("PINS " + JSON.stringify(PINS));
+if (new URLSearchParams(location.search).get("pins") === "1") PINS.forEach((p) => { const e = document.createElement("div"); e.className = "pin"; e.textContent = p.n; e.style.left = `${p.x * W}px`; e.style.top = `${p.y * H}px`; document.getElementById("stage").appendChild(e); });
+renderStill(renderer, scene, camera);
+</script>
+</body>
+</html>

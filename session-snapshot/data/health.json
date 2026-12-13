@@ -1,0 +1,1 @@
+{"status":"ok","service":"lunaris-api","version":"0.2.0","api_version":"v1","time_utc":"2026-12-13T01:46:00.119492Z","checks":[{"name":"database","status":"ok","detail":null},{"name":"spice_kernels","status":"ok","detail":null},{"name":"horizon_dem","status":"ok","detail":null}]}

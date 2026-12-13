@@ -1,0 +1,705 @@
+{
+ "semantic_pairs": {
+  "normal": {
+   "sun|earth": 53.4,
+   "sun|horizon": 24.4,
+   "sun|ok": 35.7,
+   "sun|critical": 38.9,
+   "sun|caution": 20.3,
+   "sun|model": 56.1,
+   "earth|horizon": 39.6,
+   "earth|ok": 35.4,
+   "earth|critical": 50.6,
+   "earth|caution": 47.6,
+   "earth|model": 23.4,
+   "horizon|ok": 38.3,
+   "horizon|critical": 20.0,
+   "horizon|caution": 16.4,
+   "horizon|model": 39.4,
+   "ok|critical": 65.1,
+   "ok|caution": 50.3,
+   "ok|model": 43.4,
+   "critical|caution": 19.7,
+   "critical|model": 36.8,
+   "caution|model": 45.3,
+   "L*(sun)": 85.9,
+   "L*(earth)": 75.7,
+   "L*(horizon)": 60.0,
+   "L*(ok)": 75.7,
+   "L*(critical)": 61.2,
+   "L*(caution)": 72.9,
+   "L*(model)": 72.0
+  },
+  "protanopia": {
+   "sun|earth": 49.2,
+   "sun|horizon": 23.6,
+   "sun|ok": 14.2,
+   "sun|critical": 26.4,
+   "sun|caution": 11.8,
+   "sun|model": 53.6,
+   "earth|horizon": 40.0,
+   "earth|ok": 35.9,
+   "earth|critical": 41.8,
+   "earth|caution": 47.2,
+   "earth|model": 5.8,
+   "horizon|ok": 16.3,
+   "horizon|critical": 3.6,
+   "horizon|caution": 13.3,
+   "horizon|model": 41.6,
+   "ok|critical": 19.8,
+   "ok|caution": 13.6,
+   "ok|model": 39.6,
+   "critical|caution": 15.5,
+   "critical|model": 43.0,
+   "caution|model": 50.4,
+   "L*(sun)": 83.3,
+   "L*(earth)": 78.8,
+   "L*(horizon)": 58.0,
+   "L*(ok)": 78.6,
+   "L*(critical)": 54.2,
+   "L*(caution)": 67.7,
+   "L*(model)": 72.4
+  },
+  "deuteranopia": {
+   "sun|earth": 53.2,
+   "sun|horizon": 22.6,
+   "sun|ok": 21.1,
+   "sun|critical": 17.3,
+   "sun|caution": 7.9,
+   "sun|model": 54.2,
+   "earth|horizon": 42.1,
+   "earth|ok": 32.0,
+   "earth|critical": 47.0,
+   "earth|caution": 51.6,
+   "earth|model": 1.5,
+   "horizon|ok": 12.8,
+   "horizon|critical": 6.4,
+   "horizon|caution": 15.9,
+   "horizon|model": 42.5,
+   "ok|critical": 14.8,
+   "ok|caution": 18.2,
+   "ok|model": 32.6,
+   "critical|caution": 10.0,
+   "critical|model": 47.5,
+   "caution|model": 52.5,
+   "L*(sun)": 87.5,
+   "L*(earth)": 73.6,
+   "L*(horizon)": 61.2,
+   "L*(ok)": 73.6,
+   "L*(critical)": 65.1,
+   "L*(caution)": 75.9,
+   "L*(model)": 71.8
+  },
+  "tritanopia": {
+   "sun|earth": 44.5,
+   "sun|horizon": 18.1,
+   "sun|ok": 46.7,
+   "sun|critical": 23.8,
+   "sun|caution": 14.5,
+   "sun|model": 24.8,
+   "earth|horizon": 47.6,
+   "earth|ok": 6.7,
+   "earth|critical": 64.4,
+   "earth|caution": 57.0,
+   "earth|model": 23.7,
+   "horizon|ok": 50.0,
+   "horizon|critical": 15.0,
+   "horizon|caution": 12.5,
+   "horizon|model": 25.7,
+   "ok|critical": 69.2,
+   "ok|caution": 61.1,
+   "ok|model": 25.5,
+   "critical|caution": 9.8,
+   "critical|model": 34.7,
+   "caution|model": 29.6,
+   "L*(sun)": 83.4,
+   "L*(earth)": 76.7,
+   "L*(horizon)": 59.8,
+   "L*(ok)": 75.9,
+   "L*(critical)": 59.8,
+   "L*(caution)": 69.4,
+   "L*(model)": 72.8
+  },
+  "achromatopsia": {
+   "sun|earth": 7.0,
+   "sun|horizon": 19.4,
+   "sun|ok": 7.0,
+   "sun|critical": 18.4,
+   "sun|caution": 9.1,
+   "sun|model": 9.7,
+   "earth|horizon": 12.5,
+   "earth|ok": 0.0,
+   "earth|critical": 11.5,
+   "earth|caution": 2.1,
+   "earth|model": 2.7,
+   "horizon|ok": 12.5,
+   "horizon|critical": 1.0,
+   "horizon|caution": 10.4,
+   "horizon|model": 9.8,
+   "ok|critical": 11.5,
+   "ok|caution": 2.1,
+   "ok|model": 2.7,
+   "critical|caution": 9.4,
+   "critical|model": 8.8,
+   "caution|model": 0.6,
+   "L*(sun)": 85.9,
+   "L*(earth)": 75.7,
+   "L*(horizon)": 60.0,
+   "L*(ok)": 75.7,
+   "L*(critical)": 61.2,
+   "L*(caution)": 72.9,
+   "L*(model)": 72.0
+  }
+ },
+ "vs_backgrounds": {
+  "plate": {
+   "normal": {
+    "sun": 82.9,
+    "earth": 67.6,
+    "horizon": 49.3,
+    "ok": 69.1,
+    "critical": 54.2,
+    "caution": 66.3,
+    "model": 63.5,
+    "fg": 89.1,
+    "muted": 48.7,
+    "fg-press": 72.1,
+    "terrain-fill": 10.1,
+    "scene-terrain": 48.3
+   },
+   "protanopia": {
+    "sun": 79.2,
+    "earth": 70.8,
+    "horizon": 46.6,
+    "ok": 69.8,
+    "critical": 43.1,
+    "caution": 59.7,
+    "model": 63.8,
+    "fg": 89.4,
+    "muted": 49.3,
+    "fg-press": 72.7,
+    "terrain-fill": 9.7,
+    "scene-terrain": 48.0
+   },
+   "deuteranopia": {
+    "sun": 85.2,
+    "earth": 65.0,
+    "horizon": 50.3,
+    "ok": 62.4,
+    "critical": 55.9,
+    "caution": 69.6,
+    "model": 63.1,
+    "fg": 88.9,
+    "muted": 48.4,
+    "fg-press": 71.8,
+    "terrain-fill": 10.2,
+    "scene-terrain": 48.5
+   },
+   "tritanopia": {
+    "sun": 77.6,
+    "earth": 69.6,
+    "horizon": 49.7,
+    "ok": 68.9,
+    "critical": 51.5,
+    "caution": 60.4,
+    "model": 61.1,
+    "fg": 89.2,
+    "muted": 49.0,
+    "fg-press": 72.3,
+    "terrain-fill": 10.8,
+    "scene-terrain": 48.3
+   },
+   "achromatopsia": {
+    "sun": 78.6,
+    "earth": 64.3,
+    "horizon": 46.0,
+    "ok": 64.3,
+    "critical": 47.2,
+    "caution": 60.7,
+    "model": 59.7,
+    "fg": 89.1,
+    "muted": 48.3,
+    "fg-press": 72.0,
+    "terrain-fill": 9.1,
+    "scene-terrain": 48.0
+   }
+  },
+  "bg": {
+   "normal": {
+    "sun": 82.8,
+    "earth": 67.0,
+    "horizon": 49.0,
+    "ok": 68.7,
+    "critical": 54.0,
+    "caution": 66.1,
+    "model": 62.7,
+    "fg": 88.7,
+    "muted": 48.2,
+    "fg-press": 71.7,
+    "terrain-fill": 9.8,
+    "scene-terrain": 47.9
+   },
+   "protanopia": {
+    "sun": 79.1,
+    "earth": 70.3,
+    "horizon": 46.3,
+    "ok": 69.4,
+    "critical": 42.8,
+    "caution": 59.4,
+    "model": 63.2,
+    "fg": 89.0,
+    "muted": 48.7,
+    "fg-press": 72.3,
+    "terrain-fill": 9.3,
+    "scene-terrain": 47.5
+   },
+   "deuteranopia": {
+    "sun": 85.1,
+    "earth": 64.4,
+    "horizon": 50.0,
+    "ok": 62.0,
+    "critical": 55.7,
+    "caution": 69.4,
+    "model": 62.5,
+    "fg": 88.5,
+    "muted": 47.9,
+    "fg-press": 71.4,
+    "terrain-fill": 9.9,
+    "scene-terrain": 48.1
+   },
+   "tritanopia": {
+    "sun": 77.5,
+    "earth": 69.1,
+    "horizon": 49.4,
+    "ok": 68.3,
+    "critical": 50.5,
+    "caution": 59.6,
+    "model": 60.7,
+    "fg": 88.8,
+    "muted": 48.3,
+    "fg-press": 71.9,
+    "terrain-fill": 10.7,
+    "scene-terrain": 47.8
+   },
+   "achromatopsia": {
+    "sun": 78.3,
+    "earth": 63.9,
+    "horizon": 45.5,
+    "ok": 63.9,
+    "critical": 46.7,
+    "caution": 60.3,
+    "model": 59.2,
+    "fg": 88.7,
+    "muted": 47.7,
+    "fg-press": 71.6,
+    "terrain-fill": 8.5,
+    "scene-terrain": 47.5
+   }
+  },
+  "panel": {
+   "normal": {
+    "sun": 82.5,
+    "earth": 65.7,
+    "horizon": 48.6,
+    "ok": 68.0,
+    "critical": 53.7,
+    "caution": 65.8,
+    "model": 60.9,
+    "fg": 87.6,
+    "muted": 46.8,
+    "fg-press": 70.7,
+    "terrain-fill": 9.7,
+    "scene-terrain": 46.9
+   },
+   "protanopia": {
+    "sun": 79.0,
+    "earth": 69.0,
+    "horizon": 45.8,
+    "ok": 69.0,
+    "critical": 42.4,
+    "caution": 59.3,
+    "model": 61.7,
+    "fg": 87.8,
+    "muted": 47.3,
+    "fg-press": 71.3,
+    "terrain-fill": 9.1,
+    "scene-terrain": 46.5
+   },
+   "deuteranopia": {
+    "sun": 85.1,
+    "earth": 63.0,
+    "horizon": 49.8,
+    "ok": 61.4,
+    "critical": 55.6,
+    "caution": 69.4,
+    "model": 61.1,
+    "fg": 87.5,
+    "muted": 46.5,
+    "fg-press": 70.4,
+    "terrain-fill": 10.0,
+    "scene-terrain": 47.2
+   },
+   "tritanopia": {
+    "sun": 77.3,
+    "earth": 67.7,
+    "horizon": 49.3,
+    "ok": 67.0,
+    "critical": 49.7,
+    "caution": 58.9,
+    "model": 59.6,
+    "fg": 87.6,
+    "muted": 46.9,
+    "fg-press": 70.9,
+    "terrain-fill": 11.2,
+    "scene-terrain": 46.9
+   },
+   "achromatopsia": {
+    "sun": 77.5,
+    "earth": 62.9,
+    "horizon": 44.3,
+    "ok": 62.9,
+    "critical": 45.5,
+    "caution": 59.2,
+    "model": 58.2,
+    "fg": 87.6,
+    "muted": 46.6,
+    "fg-press": 70.7,
+    "terrain-fill": 7.1,
+    "scene-terrain": 46.3
+   }
+  }
+ },
+ "wcag_vs_backgrounds": {
+  "plate": {
+   "sun": 14.31,
+   "earth": 10.7,
+   "horizon": 6.51,
+   "ok": 10.69,
+   "critical": 6.76,
+   "caution": 9.82,
+   "model": 9.58,
+   "fg": 17.08,
+   "muted": 6.99,
+   "fg-press": 12.61,
+   "terrain-fill": 1.38,
+   "scene-terrain": 6.93
+  },
+  "bg": {
+   "sun": 13.99,
+   "earth": 10.46,
+   "horizon": 6.36,
+   "ok": 10.45,
+   "critical": 6.61,
+   "caution": 9.6,
+   "model": 9.36,
+   "fg": 16.69,
+   "muted": 6.83,
+   "fg-press": 12.33,
+   "terrain-fill": 1.35,
+   "scene-terrain": 6.78
+  },
+  "panel": {
+   "sun": 13.33,
+   "earth": 9.96,
+   "horizon": 6.06,
+   "ok": 9.96,
+   "critical": 6.3,
+   "caution": 9.15,
+   "model": 8.92,
+   "fg": 15.91,
+   "muted": 6.51,
+   "fg-press": 11.75,
+   "terrain-fill": 1.28,
+   "scene-terrain": 6.46
+  }
+ },
+ "lstar_normal_vision": {
+  "sun": 85.9,
+  "earth": 75.7,
+  "horizon": 60.0,
+  "ok": 75.7,
+  "critical": 61.1,
+  "caution": 72.9,
+  "model": 72.0,
+  "fg": 92.5,
+  "muted": 62.1,
+  "fg-press": 81.4,
+  "terrain-fill": 15.6,
+  "scene-terrain": 61.9
+ },
+ "pairs_sorted": [
+  {
+   "pair": "earth vs ok",
+   "min_dE00": 0.0,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 35.4,
+    "protanopia": 35.9,
+    "deuteranopia": 32.0,
+    "tritanopia": 6.7,
+    "achromatopsia": 0.0
+   },
+   "must_be_told_by_colour": "'clear' green vs Earth blue in the At-cursor 'Line of sight' row beside Earth-blue headings - text-labelled"
+  },
+  {
+   "pair": "caution vs model",
+   "min_dE00": 0.6,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 45.3,
+    "protanopia": 50.4,
+    "deuteranopia": 52.5,
+    "tritanopia": 29.6,
+    "achromatopsia": 0.6
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "horizon vs critical",
+   "min_dE00": 1.0,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 20.0,
+    "protanopia": 3.6,
+    "deuteranopia": 6.4,
+    "tritanopia": 15.0,
+    "achromatopsia": 1.0
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "earth vs model",
+   "min_dE00": 1.5,
+   "under": "deuteranopia",
+   "all": {
+    "normal": 23.4,
+    "protanopia": 5.8,
+    "deuteranopia": 1.5,
+    "tritanopia": 23.7,
+    "achromatopsia": 2.7
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "earth vs caution",
+   "min_dE00": 2.1,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 47.6,
+    "protanopia": 47.2,
+    "deuteranopia": 51.6,
+    "tritanopia": 57.0,
+    "achromatopsia": 2.1
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "ok vs caution",
+   "min_dE00": 2.1,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 50.3,
+    "protanopia": 13.6,
+    "deuteranopia": 18.2,
+    "tritanopia": 61.1,
+    "achromatopsia": 2.1
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "ok vs model",
+   "min_dE00": 2.7,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 43.4,
+    "protanopia": 39.6,
+    "deuteranopia": 32.6,
+    "tritanopia": 25.5,
+    "achromatopsia": 2.7
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "sun vs earth",
+   "min_dE00": 7.0,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 53.4,
+    "protanopia": 49.2,
+    "deuteranopia": 53.2,
+    "tritanopia": 44.5,
+    "achromatopsia": 7.0
+   },
+   "must_be_told_by_colour": "sky chart tracks + dots (same circle shape, legend is colour swatches); disc tiles are labelled"
+  },
+  {
+   "pair": "sun vs ok",
+   "min_dE00": 7.0,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 35.7,
+    "protanopia": 14.2,
+    "deuteranopia": 21.1,
+    "tritanopia": 46.7,
+    "achromatopsia": 7.0
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "sun vs caution",
+   "min_dE00": 7.9,
+   "under": "deuteranopia",
+   "all": {
+    "normal": 20.3,
+    "protanopia": 11.8,
+    "deuteranopia": 7.9,
+    "tritanopia": 14.5,
+    "achromatopsia": 9.1
+   },
+   "must_be_told_by_colour": "Sun gold vs assumption orange: separate contexts (lane vs chip) - low risk"
+  },
+  {
+   "pair": "critical vs model",
+   "min_dE00": 8.8,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 36.8,
+    "protanopia": 43.0,
+    "deuteranopia": 47.5,
+    "tritanopia": 34.7,
+    "achromatopsia": 8.8
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "critical vs caution",
+   "min_dE00": 9.4,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 19.7,
+    "protanopia": 15.5,
+    "deuteranopia": 10.0,
+    "tritanopia": 9.8,
+    "achromatopsia": 9.4
+   },
+   "must_be_told_by_colour": "text-labelled (ASSUMED chip vs error text) - low risk"
+  },
+  {
+   "pair": "sun vs model",
+   "min_dE00": 9.7,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 56.1,
+    "protanopia": 53.6,
+    "deuteranopia": 54.2,
+    "tritanopia": 24.8,
+    "achromatopsia": 9.7
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "horizon vs model",
+   "min_dE00": 9.8,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 39.4,
+    "protanopia": 41.6,
+    "deuteranopia": 42.5,
+    "tritanopia": 25.7,
+    "achromatopsia": 9.8
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "horizon vs caution",
+   "min_dE00": 10.4,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 16.4,
+    "protanopia": 13.3,
+    "deuteranopia": 15.9,
+    "tritanopia": 12.5,
+    "achromatopsia": 10.4
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "earth vs critical",
+   "min_dE00": 11.5,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 50.6,
+    "protanopia": 41.8,
+    "deuteranopia": 47.0,
+    "tritanopia": 64.4,
+    "achromatopsia": 11.5
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "ok vs critical",
+   "min_dE00": 11.5,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 65.1,
+    "protanopia": 19.8,
+    "deuteranopia": 14.8,
+    "tritanopia": 69.2,
+    "achromatopsia": 11.5
+   },
+   "must_be_told_by_colour": "compare table cell tint (10 %/9 %) + check/cross icons; confidence chips are text-labelled"
+  },
+  {
+   "pair": "earth vs horizon",
+   "min_dE00": 12.5,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 39.6,
+    "protanopia": 40.0,
+    "deuteranopia": 42.1,
+    "tritanopia": 47.6,
+    "achromatopsia": 12.5
+   },
+   "must_be_told_by_colour": "lane 'Earth elevation': blue line vs brown line in one lane"
+  },
+  {
+   "pair": "horizon vs ok",
+   "min_dE00": 12.5,
+   "under": "achromatopsia",
+   "all": {
+    "normal": 38.3,
+    "protanopia": 16.3,
+    "deuteranopia": 12.8,
+    "tritanopia": 50.0,
+    "achromatopsia": 12.5
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "sun vs critical",
+   "min_dE00": 17.3,
+   "under": "deuteranopia",
+   "all": {
+    "normal": 38.9,
+    "protanopia": 26.4,
+    "deuteranopia": 17.3,
+    "tritanopia": 23.8,
+    "achromatopsia": 18.4
+   },
+   "must_be_told_by_colour": ""
+  },
+  {
+   "pair": "sun vs horizon",
+   "min_dE00": 18.1,
+   "under": "tritanopia",
+   "all": {
+    "normal": 24.4,
+    "protanopia": 23.6,
+    "deuteranopia": 22.6,
+    "tritanopia": 18.1,
+    "achromatopsia": 19.4
+   },
+   "must_be_told_by_colour": "lane 'Sun elevation' and 'Sun disc': gold line vs brown line in ONE lane (direct labels absent)"
+  }
+ ]
+}

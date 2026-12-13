@@ -1,0 +1,156 @@
+- alert
+- banner:
+  - text: LUNARSEYE
+  - navigation "Pages":
+    - link "Overview":
+      - /url: /
+    - link "Illumination & Earth":
+      - /url: /illumination
+    - link "Terrain":
+      - /url: /terrain
+    - link "Compare":
+      - /url: /compare
+    - link "Data":
+      - /url: /data
+  - status "API ready · SPICE kernels and DEM verified"
+- complementary:
+  - heading "Candidate sites" [level=2]
+  - text: 27 cited
+  - paragraph:
+    - text: Coordinates are DEM tile centres from PGDA product 78, not selected landing points.
+    - 'button "Evidence for Catalogue site coordinates: Derived data product"': DERIVED
+  - list:
+    - listitem:
+      - 'button "Connecting ridge demo 89.463°S · 222.510°E Artemis III region (2022): Connecting Ridge" [pressed]'
+    - listitem:
+      - 'button "Malapert massif demo 85.995°S · 359.764°E Artemis III region (2022): Malapert Massif"'
+    - listitem:
+      - 'button "Peak near Shackleton demo 88.811°S · 123.690°E Artemis III region (2022): Peak Near Shackleton"'
+    - listitem:
+      - button "Amundsen 1 83.905°S · 89.535°E"
+    - listitem:
+      - 'button "Amundsen rim 84.229°S · 69.444°E Artemis III region (2022): Amundsen Rim"'
+    - listitem:
+      - button "Cabeus exterior wall 1 86.924°S · 288.435°E"
+    - listitem:
+      - 'button "Connecting ridge extension 89.032°S · 258.001°E Artemis III region (2022): Connecting Ridge Extension"'
+    - listitem:
+      - 'button "Faustini Rim A 87.890°S · 90.000°E Artemis III region (2022): Faustini Rim A"'
+    - listitem:
+      - 'button "Haworth 86.764°S · 337.223°E Artemis III region (2022): Haworth"'
+    - listitem:
+      - button "Idel'son L crater 1 84.540°S · 126.904°E"
+    - listitem:
+      - 'button "Leibnitz beta plateau 85.427°S · 31.743°E Artemis III region (2022): Leibnitz Beta Plateau"'
+    - listitem:
+      - 'button "Leibnitz beta plateau, extended boundaries 85.427°S · 31.743°E Artemis III region (2022): Leibnitz Beta Plateau"'
+    - listitem:
+      - button "Malapert crater 1 84.803°S · 8.387°E"
+    - listitem:
+      - 'button "Nobile rim 1 85.438°S · 37.367°E Artemis III region (2022): Nobile Rim 1"'
+    - listitem:
+      - 'button "Nobile rim 2 83.954°S · 58.822°E Artemis III region (2022): Nobile Rim 2"'
+    - listitem:
+      - button "Shackleton Rim B 89.524°S · 56.310°E"
+    - listitem:
+      - button "Shackleton rim 89.767°S · 188.130°E"
+    - listitem:
+      - button "Shoemaker 87.183°S · 62.835°E"
+    - listitem:
+      - button "Shoemaker Rim A 88.079°S · 11.889°E"
+    - listitem:
+      - button "Shoemaker Rim B 88.383°S · 16.587°E"
+    - listitem:
+      - button "Shoemaker Rim C 88.965°S · 37.235°E"
+    - listitem:
+      - button "Shoemaker Rim D 88.632°S · 74.624°E"
+    - listitem:
+      - button "Shoemaker Rim E 87.946°S · 71.274°E"
+    - listitem:
+      - button "Shoemaker Rim F 87.342°S · 60.255°E"
+    - listitem:
+      - 'button "de Gerlache rim (SL2) 88.230°S · 295.372°E Artemis III region (2022): de Gerlache Rim (1 or 2)"'
+    - listitem:
+      - 'button "de Gerlache rim (Site11) 88.683°S · 292.068°E Artemis III region (2022): de Gerlache Rim (1 or 2)"'
+    - listitem:
+      - 'button "de Gerlache-Kocher massif 85.830°S · 243.678°E Artemis III region (2022): de Gerlache-Kocher Massif"'
+- main:
+  - heading "Terrain · Connecting ridge" [level=1]
+  - text: South-pole terrain ±125 km, LOLA 240 m
+  - 'button "Evidence for South-pole terrain mesh: Derived data product"': DERIVED
+  - text: Light SPICE Sun direction
+  - 'button "Evidence for Sun direction lighting the terrain: Model output"': MODEL
+  - text: "Connecting ridge computed: Sun elevation"
+  - 'button "Sun azimuth and elevation: 1.42°. Show source, method and limits."': 1.42°
+  - text: ", visible Sun disc"
+  - 'button "Visible Sun disc (terrain horizon): 100.0 %. Show source, method and limits."': 100.0 %
+  - group: Illustration, not a measurement
+  - group "Vertical exaggeration":
+    - button "relief 1×" [pressed]
+    - button "relief 2×"
+    - button "relief 4×"
+  - button "Play"
+  - group "Playback rate":
+    - button "1 h/s"
+    - button "6 h/s"
+    - button "1 d/s" [pressed]
+    - button "5 d/s"
+  - text: 2027-01-01 00:00 UTC
+  - group "Analysis window":
+    - button "Year 2027" [pressed]
+    - button "90 days"
+    - button "30 days"
+  - 'heading "Terrain at Connecting ridge Evidence for Terrain analysis: LUNARSEYE calculation" [level=2]':
+    - text: Terrain at Connecting ridge
+    - 'button "Evidence for Terrain analysis: LUNARSEYE calculation"': CALC
+  - text: 89.463°S · 222.510°E
+  - table "Terrain at the site":
+    - caption: Terrain at the site
+    - rowgroup:
+      - 'row "Height at site Height at site: 1944.8 m. Show source, method and limits. above the 1737.4 km sphere, bilinear"':
+        - rowheader "Height at site"
+        - 'cell "Height at site: 1944.8 m. Show source, method and limits."':
+          - 'button "Height at site: 1944.8 m. Show source, method and limits."': 1944.8 m
+        - cell "above the 1737.4 km sphere, bilinear"
+      - 'row "Slope at site Slope at site: 5.45 °. Show source, method and limits. baseline 40 m"':
+        - rowheader "Slope at site"
+        - 'cell "Slope at site: 5.45 °. Show source, method and limits."':
+          - 'button "Slope at site: 5.45 °. Show source, method and limits."': 5.45 °
+        - cell "baseline 40 m"
+      - 'row "Footprint slope, mean Footprint slope, mean: 5.42 °. Show source, method and limits. baseline 40 m"':
+        - rowheader "Footprint slope, mean"
+        - 'cell "Footprint slope, mean: 5.42 °. Show source, method and limits."':
+          - 'button "Footprint slope, mean: 5.42 °. Show source, method and limits."': 5.42 °
+        - cell "baseline 40 m"
+      - 'row "Footprint slope, 95th percentile Footprint slope, 95th percentile: 7.31 °. Show source, method and limits. baseline 40 m"':
+        - rowheader "Footprint slope, 95th percentile"
+        - 'cell "Footprint slope, 95th percentile: 7.31 °. Show source, method and limits."':
+          - 'button "Footprint slope, 95th percentile: 7.31 °. Show source, method and limits."': 7.31 °
+        - cell "baseline 40 m"
+      - 'row "Footprint slope, max Footprint slope, max: 7.83 °. Show source, method and limits. baseline 40 m"':
+        - rowheader "Footprint slope, max"
+        - 'cell "Footprint slope, max: 7.83 °. Show source, method and limits."':
+          - 'button "Footprint slope, max: 7.83 °. Show source, method and limits."': 7.83 °
+        - cell "baseline 40 m"
+      - 'row "Roughness (RMS about best-fit plane) Roughness (RMS about best-fit plane): 0.45 m. Show source, method and limits. baseline 100 m"':
+        - rowheader "Roughness (RMS about best-fit plane)"
+        - 'cell "Roughness (RMS about best-fit plane): 0.45 m. Show source, method and limits."':
+          - 'button "Roughness (RMS about best-fit plane): 0.45 m. Show source, method and limits."': 0.45 m
+        - cell "baseline 100 m"
+      - 'row "Footprint height range Footprint height range: 1940.2 … 1947.4 m. Show source, method and limits. 16 cells, 0 missing"':
+        - rowheader "Footprint height range"
+        - 'cell "Footprint height range: 1940.2 … 1947.4 m. Show source, method and limits."':
+          - 'button "Footprint height range: 1940.2 … 1947.4 m. Show source, method and limits."': 1940.2 … 1947.4 m
+        - cell "16 cells, 0 missing"
+  - paragraph: "DEM window: PGDA LOLA south-pole DEM, 80°S–90°S, 20 m/pixel (LDEM_80S_20MPP_ADJ), 20 m, 14×14 px, served from the local window cache. ETag W/\"a0b2f283-189327867b8\"."
+  - heading "Your assumptions" [level=2]
+  - paragraph: LUNARSEYE ships no default “safe” slope or roughness. Flags appear only against thresholds you enter, and are labelled as assumptions.
+  - text: Footprint radius (m)
+  - textbox "Footprint radius (m)": "50"
+  - text: 20 … 2000; sets the roughness baseline (2 × radius) Max slope (°)
+  - textbox "Max slope (°)":
+    - /placeholder: none
+  - text: Max roughness (m)
+  - textbox "Max roughness (m)":
+    - /placeholder: none
+  - paragraph: "No thresholds entered: no hazard flag is computed."

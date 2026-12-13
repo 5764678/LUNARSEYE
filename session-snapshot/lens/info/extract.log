@@ -1,0 +1,11 @@
+ok overview:desktop nodes 324 tables 3 words 760 ms 9144
+ok illumination:desktop nodes 360 tables 4 words 810 ms 4351
+ok terrain:desktop nodes 237 tables 1 words 500 ms 3713
+ok compare:desktop nodes 273 tables 2 words 1092 ms 4271
+ok data:desktop nodes 160 tables 4 words 390 ms 4447
+ok overview:phone nodes 186 tables 3 words 500 ms 12900
+ok illumination:phone nodes 214 tables 4 words 538 ms 4117
+ok terrain:phone nodes 101 tables 1 words 238 ms 6904
+ok compare:phone nodes 271 tables 2 words 1084 ms 4487
+ok data:phone nodes 158 tables 4 words 382 ms 3603
+done

@@ -1,0 +1,4 @@
+# Critique: compare (fresh eyes)
+Verdict: fix (2 majors). Numbers all re-derived from data and match (scores, need scores, dark-spell days and dates, Earth gaps, pole distances, 27-site ranking, 6/6).
+Majors: (1) 3D perspective makes back pillars (Nobile rim 2, Malapert) look taller on screen than the winner, contradicting the headline "tallest pillar"; (2) red cross / green tick used for worst/best of three, but red = exceeds a limit and the page shows "no hard limits".
+Minors: strip rank badges overlap each other and drift into neighbouring rows; unlabeled weight numbers under ladder column headers; 3D block heights are points (score x 1/3) but labels are need scores /100; body-ish text at 12-12.5 px; 2D height 1640 > 1200 guideline; map sites #2-#4 unnamed; the minus icon in 3D labels unexplained; awkward waterfall column header.

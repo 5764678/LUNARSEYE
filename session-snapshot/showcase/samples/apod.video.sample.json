@@ -1,0 +1,10 @@
+{
+  "_note": "Hand-written. media_type 'video' - there is NO image to show; with thumbs=true the API may add thumbnail_url (a still frame). Must not produce a broken <img>.",
+  "date": "2026-12-11",
+  "explanation": "Example explanation of a video entry.",
+  "media_type": "video",
+  "service_version": "v1",
+  "title": "Example Video Entry",
+  "url": "https://www.youtube.com/embed/EXAMPLE?rel=0",
+  "thumbnail_url": "https://img.youtube.com/vi/EXAMPLE/0.jpg"
+}

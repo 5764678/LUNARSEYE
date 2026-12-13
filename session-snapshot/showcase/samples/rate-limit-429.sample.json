@@ -1,0 +1,2 @@
+{ "_note": "Shape api.nasa.gov documents for an exhausted DEMO_KEY (HTTP 429). Headers: X-RateLimit-Limit, X-RateLimit-Remaining, Retry-After may or may not be present.",
+  "error": { "code": "OVER_RATE_LIMIT", "message": "You have exceeded your rate limit. Try again later or contact us at https://api.nasa.gov:443/contact/ for assistance" } }

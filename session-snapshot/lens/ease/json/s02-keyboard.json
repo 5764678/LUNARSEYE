@@ -1,0 +1,2084 @@
+{
+  "tabStops": [
+    {
+      "i": 1,
+      "tag": "a",
+      "role": "",
+      "cls": "",
+      "name": "Overview",
+      "region": "header",
+      "x": 131,
+      "y": 6,
+      "w": 79.8,
+      "h": 32,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "rgb(230, 234, 239) 0px 0px 0px 1px inset",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 2,
+      "tag": "a",
+      "role": "",
+      "cls": "",
+      "name": "Illumination & Earth",
+      "region": "header",
+      "x": 215,
+      "y": 6,
+      "w": 144.4,
+      "h": 32,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 3,
+      "tag": "a",
+      "role": "",
+      "cls": "",
+      "name": "Terrain",
+      "region": "header",
+      "x": 363,
+      "y": 6,
+      "w": 65.9,
+      "h": 32,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 4,
+      "tag": "a",
+      "role": "",
+      "cls": "",
+      "name": "Compare",
+      "region": "header",
+      "x": 433,
+      "y": 6,
+      "w": 78,
+      "h": 32,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 5,
+      "tag": "a",
+      "role": "",
+      "cls": "",
+      "name": "Data",
+      "region": "header",
+      "x": 515,
+      "y": 6,
+      "w": 51.9,
+      "h": 32,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 6,
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-derived_product",
+      "name": "Evidence for Catalogue site coordinates: Derived data product",
+      "region": "aside",
+      "x": 12,
+      "y": 117,
+      "w": 65.3,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 7,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Connecting ridge demo 89.463°S · 222.510°E Artemis III region (2022): ",
+      "region": "aside",
+      "x": 12,
+      "y": 145,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.17,
+      "ringEl": "self"
+    },
+    {
+      "i": 8,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Malapert massif demo 85.995°S · 359.764°E Artemis III region (2022): M",
+      "region": "aside",
+      "x": 12,
+      "y": 224,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 9,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Peak near Shackleton demo 88.811°S · 123.690°E Artemis III region (202",
+      "region": "aside",
+      "x": 12,
+      "y": 304,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 10,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Amundsen 1 83.905°S · 89.535°E",
+      "region": "aside",
+      "x": 12,
+      "y": 401,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 11,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Amundsen rim 84.229°S · 69.444°E Artemis III region (2022): Amundsen R",
+      "region": "aside",
+      "x": 12,
+      "y": 461,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 12,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Cabeus exterior wall 1 86.924°S · 288.435°E",
+      "region": "aside",
+      "x": 12,
+      "y": 541,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 13,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Connecting ridge extension 89.032°S · 258.001°E Artemis III region (20",
+      "region": "aside",
+      "x": 12,
+      "y": 601,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 14,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Faustini Rim A 87.890°S · 90.000°E Artemis III region (2022): Faustini",
+      "region": "aside",
+      "x": 12,
+      "y": 698,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 15,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Haworth 86.764°S · 337.223°E Artemis III region (2022): Haworth",
+      "region": "aside",
+      "x": 12,
+      "y": 778,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 16,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Idel'son L crater 1 84.540°S · 126.904°E",
+      "region": "aside",
+      "x": 12,
+      "y": 844,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 17,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Leibnitz beta plateau 85.427°S · 31.743°E Artemis III region (2022): L",
+      "region": "aside",
+      "x": 12,
+      "y": 425,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 18,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Leibnitz beta plateau, extended boundaries 85.427°S · 31.743°E Artemis",
+      "region": "aside",
+      "x": 12,
+      "y": 522,
+      "w": 263,
+      "h": 111.9,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 19,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Malapert crater 1 84.803°S · 8.387°E",
+      "region": "aside",
+      "x": 12,
+      "y": 638,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 20,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Nobile rim 1 85.438°S · 37.367°E Artemis III region (2022): Nobile Rim",
+      "region": "aside",
+      "x": 12,
+      "y": 699,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 21,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Nobile rim 2 83.954°S · 58.822°E Artemis III region (2022): Nobile Rim",
+      "region": "aside",
+      "x": 12,
+      "y": 778,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 22,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shackleton Rim B 89.524°S · 56.310°E",
+      "region": "aside",
+      "x": 12,
+      "y": 844,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 23,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shackleton rim 89.767°S · 188.130°E",
+      "region": "aside",
+      "x": 12,
+      "y": 444,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 24,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker 87.183°S · 62.835°E",
+      "region": "aside",
+      "x": 12,
+      "y": 504,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 25,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim A 88.079°S · 11.889°E",
+      "region": "aside",
+      "x": 12,
+      "y": 564,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 26,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim B 88.383°S · 16.587°E",
+      "region": "aside",
+      "x": 12,
+      "y": 625,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 27,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim C 88.965°S · 37.235°E",
+      "region": "aside",
+      "x": 12,
+      "y": 685,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 28,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim D 88.632°S · 74.624°E",
+      "region": "aside",
+      "x": 12,
+      "y": 745,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 29,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim E 87.946°S · 71.274°E",
+      "region": "aside",
+      "x": 12,
+      "y": 805,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 30,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim F 87.342°S · 60.255°E",
+      "region": "aside",
+      "x": 12,
+      "y": 844,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 31,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "de Gerlache rim (SL2) 88.230°S · 295.372°E Artemis III region (2022): ",
+      "region": "aside",
+      "x": 12,
+      "y": 601,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 32,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "de Gerlache rim (Site11) 88.683°S · 292.068°E Artemis III region (2022",
+      "region": "aside",
+      "x": 12,
+      "y": 698,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 33,
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "de Gerlache-Kocher massif 85.830°S · 243.678°E Artemis III region (202",
+      "region": "aside",
+      "x": 12,
+      "y": 795,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 34,
+      "tag": "a",
+      "role": "",
+      "cls": "btn primary",
+      "name": "Compare the demo trio",
+      "region": "main",
+      "x": 304,
+      "y": 125,
+      "w": 164.3,
+      "h": 32,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 1,
+      "ringEl": "self"
+    },
+    {
+      "i": 35,
+      "tag": "a",
+      "role": "",
+      "cls": "btn",
+      "name": "Sky and horizon at this site",
+      "region": "main",
+      "x": 476,
+      "y": 125,
+      "w": 185.4,
+      "h": 32,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.17,
+      "ringEl": "self"
+    },
+    {
+      "i": 36,
+      "tag": "a",
+      "role": "",
+      "cls": "btn",
+      "name": "Terrain at this site",
+      "region": "main",
+      "x": 670,
+      "y": 125,
+      "w": 132.9,
+      "h": 32,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.17,
+      "ringEl": "self"
+    },
+    {
+      "i": 37,
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-model",
+      "name": "Evidence for Sun direction lighting the globe: Model output",
+      "region": "main",
+      "x": 524,
+      "y": 210,
+      "w": 51.2,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 16.41,
+      "ringEl": "self"
+    },
+    {
+      "i": 38,
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-derived_product",
+      "name": "Evidence for Globe colour map: Derived data product",
+      "region": "main",
+      "x": 583,
+      "y": 232,
+      "w": 65.3,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 16.41,
+      "ringEl": "self"
+    },
+    {
+      "i": 39,
+      "tag": "summary",
+      "role": "",
+      "cls": "",
+      "name": "Lit sphere, no terrain shadows",
+      "region": "main",
+      "x": 313,
+      "y": 256,
+      "w": 205.7,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 16.41,
+      "ringEl": "self"
+    },
+    {
+      "i": 40,
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-derived_product",
+      "name": "Evidence for Connecting ridge: coordinates: Derived data product",
+      "region": "main",
+      "x": 1359,
+      "y": 180,
+      "w": 65.3,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 41,
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-calculation",
+      "name": "Evidence for Sunlight: LUNARSEYE calculation",
+      "region": "main",
+      "x": 1115,
+      "y": 241,
+      "w": 44.2,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 42,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Mean visible Sun disc (terrain horizon): 68.5 %. Show source",
+      "region": "main",
+      "x": 1294,
+      "y": 274,
+      "w": 46.8,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 43,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Mean visible Sun disc (flat horizon): 51.9 %. Show source, m",
+      "region": "main",
+      "x": 1380,
+      "y": 274,
+      "w": 46.1,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 44,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Time with direct sunlight (terrain horizon): 73.5 %. Show so",
+      "region": "main",
+      "x": 1294,
+      "y": 303,
+      "w": 46.8,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 45,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Time with direct sunlight (flat horizon): 57.3 %. Show sourc",
+      "region": "main",
+      "x": 1380,
+      "y": 303,
+      "w": 46.1,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 46,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Longest darkness (terrain horizon): 19.7 d. Show source, met",
+      "region": "main",
+      "x": 1298,
+      "y": 332,
+      "w": 42.2,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 47,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Longest darkness (flat horizon): 137.5 d. Show source, metho",
+      "region": "main",
+      "x": 1377,
+      "y": 332,
+      "w": 49.4,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 48,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. Show source",
+      "region": "main",
+      "x": 1280,
+      "y": 361,
+      "w": 60.8,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 49,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Longest sunlit run (flat horizon): ≥ 139.8 d. Show source, m",
+      "region": "main",
+      "x": 1366,
+      "y": 361,
+      "w": 60.2,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 50,
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-calculation",
+      "name": "Evidence for Earth line of sight: LUNARSEYE calculation",
+      "region": "main",
+      "x": 1171,
+      "y": 401,
+      "w": 44.2,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 51,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Mean visible Earth disc (terrain horizon): 49.7 %",
+      "region": "main",
+      "x": 1309,
+      "y": 434,
+      "w": 46.8,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 52,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Mean visible Earth disc (flat horizon): 45.2 %. S",
+      "region": "main",
+      "x": 1380,
+      "y": 434,
+      "w": 46.1,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 53,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Time with Earth in view (terrain horizon): 54.2 %",
+      "region": "main",
+      "x": 1309,
+      "y": 463,
+      "w": 46.8,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 54,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Time with Earth in view (flat horizon): 49.8 %. S",
+      "region": "main",
+      "x": 1380,
+      "y": 463,
+      "w": 46.1,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 55,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Longest Earth outage (terrain horizon): 12.7 d. S",
+      "region": "main",
+      "x": 1314,
+      "y": 492,
+      "w": 42.2,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 56,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Longest Earth outage (flat horizon): 13.8 d. Show",
+      "region": "main",
+      "x": 1384,
+      "y": 492,
+      "w": 41.5,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 57,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Longest Earth pass (terrain horizon): 15.4 d. Sho",
+      "region": "main",
+      "x": 1314,
+      "y": 521,
+      "w": 42.2,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 58,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Longest Earth pass (flat horizon): 14.2 d. Show s",
+      "region": "main",
+      "x": 1384,
+      "y": 521,
+      "w": 41.5,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 59,
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-calculation",
+      "name": "Evidence for Terrain horizon: LUNARSEYE calculation",
+      "region": "main",
+      "x": 1156,
+      "y": 590,
+      "w": 44.2,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 60,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Horizon elevation, min … max: −3.36° … 1.29°. Show source, method and ",
+      "region": "main",
+      "x": 1330,
+      "y": 629,
+      "w": 96,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 61,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Surface height at site: 1942 m. Show source, method and limits.",
+      "region": "main",
+      "x": 1376,
+      "y": 670,
+      "w": 49.8,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 62,
+      "tag": "button",
+      "role": "",
+      "cls": "btn primary",
+      "name": "Play",
+      "region": "main",
+      "x": 304,
+      "y": 732,
+      "w": 92,
+      "h": 32,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 1,
+      "ringEl": "self"
+    },
+    {
+      "i": 63,
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "1 h/s",
+      "region": "main",
+      "x": 411,
+      "y": 734,
+      "w": 54.3,
+      "h": 28,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 16.69,
+      "ringEl": "self"
+    },
+    {
+      "i": 64,
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "6 h/s",
+      "region": "main",
+      "x": 467,
+      "y": 734,
+      "w": 54.3,
+      "h": 28,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 16.69,
+      "ringEl": "self"
+    },
+    {
+      "i": 65,
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "1 d/s",
+      "region": "main",
+      "x": 524,
+      "y": 734,
+      "w": 54.4,
+      "h": 28,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "rgb(230, 234, 239) 0px 0px 0px 1px inset",
+      "ringContrast": 15.17,
+      "ringEl": "self"
+    },
+    {
+      "i": 66,
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "5 d/s",
+      "region": "main",
+      "x": 580,
+      "y": 734,
+      "w": 54.4,
+      "h": 28,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 16.69,
+      "ringEl": "self"
+    },
+    {
+      "i": 67,
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "Year 2027",
+      "region": "main",
+      "x": 1191,
+      "y": 734,
+      "w": 84.9,
+      "h": 28,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "rgb(230, 234, 239) 0px 0px 0px 1px inset",
+      "ringContrast": 15.17,
+      "ringEl": "self"
+    },
+    {
+      "i": 68,
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "90 days",
+      "region": "main",
+      "x": 1278,
+      "y": 734,
+      "w": 70.4,
+      "h": 28,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 16.69,
+      "ringEl": "self"
+    },
+    {
+      "i": 69,
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "30 days",
+      "region": "main",
+      "x": 1351,
+      "y": 734,
+      "w": 70.4,
+      "h": 28,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 16.69,
+      "ringEl": "self"
+    },
+    {
+      "i": 70,
+      "tag": "div",
+      "role": "slider",
+      "cls": "track",
+      "name": "Timeline position",
+      "region": "main",
+      "x": 524,
+      "y": 584,
+      "w": 900,
+      "h": 316,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "4px"
+      },
+      "boxShadow": "",
+      "ringContrast": 16.69,
+      "ringEl": "self"
+    },
+    {
+      "i": 71,
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-calculation",
+      "name": "Evidence for Sun geometry and visibility: LUNARSEYE calculation",
+      "region": "main",
+      "x": 514,
+      "y": 665,
+      "w": 44.2,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 72,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sun azimuth and elevation: 40.61° / 1.42°. Show source, method and lim",
+      "region": "main",
+      "x": 671,
+      "y": 694,
+      "w": 89,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 73,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sun: terrain horizon at its azimuth: 0.61°. Show source, method and li",
+      "region": "main",
+      "x": 671,
+      "y": 722,
+      "w": 37,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 74,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Visible Sun disc: 100.0 %. Show source, method and limits.",
+      "region": "main",
+      "x": 671,
+      "y": 750,
+      "w": 53.9,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 75,
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-calculation",
+      "name": "Evidence for Earth geometry and visibility: LUNARSEYE calculation",
+      "region": "main",
+      "x": 1075,
+      "y": 665,
+      "w": 44.2,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 76,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth azimuth and elevation: 144.64° / −6.69°. Show source, method and",
+      "region": "main",
+      "x": 1222,
+      "y": 694,
+      "w": 104.6,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 77,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth: terrain horizon at its azimuth: −0.84°. Show source, method and",
+      "region": "main",
+      "x": 1222,
+      "y": 722,
+      "w": 44.8,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 78,
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Visible Earth disc: 0.0 %. Show source, method and limits.",
+      "region": "main",
+      "x": 1222,
+      "y": 750,
+      "w": 38.3,
+      "h": 24,
+      "visible": true,
+      "focusVisible": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(230, 234, 239)",
+        "offset": "2px"
+      },
+      "boxShadow": "",
+      "ringContrast": 15.91,
+      "ringEl": "self"
+    },
+    {
+      "i": 79,
+      "body": true
+    }
+  ],
+  "notes": [
+    "focus left the document at Tab 79"
+  ],
+  "summary": {
+    "totalStops": 78,
+    "firstMainStop": 34,
+    "firstSiteStop": 7,
+    "playStop": 62,
+    "sliderStop": 70,
+    "regionCounts": {
+      "header": 5,
+      "aside": 28,
+      "main": 45
+    },
+    "notVisible": [],
+    "noOutline": [],
+    "notFocusVisible": 0,
+    "ringContrastMin": 1,
+    "ringContrastMax": 16.69,
+    "ringWidths": [
+      "2px solid off 2px",
+      "2px solid off 4px"
+    ],
+    "minTargetPx": 24,
+    "stopsUnder24": 0,
+    "stopsUnder32": 41,
+    "stopsUnder44": 50
+  },
+  "ringPixels": [
+    {
+      "label": "nav link Illumination",
+      "box": {
+        "w": 144.4,
+        "h": 32
+      },
+      "ringPx": [
+        230,
+        234,
+        239
+      ],
+      "bgPx": [
+        11,
+        15,
+        20
+      ],
+      "contrast": 15.91,
+      "file": "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/ring-nav_link_Illumination.png"
+    },
+    {
+      "label": "site button (unselected)",
+      "box": {
+        "w": 263,
+        "h": 56.2
+      },
+      "ringPx": [
+        230,
+        234,
+        239
+      ],
+      "bgPx": [
+        11,
+        15,
+        20
+      ],
+      "contrast": 15.91,
+      "file": "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/ring-site_button_unselected_.png"
+    },
+    {
+      "label": "evidence chip",
+      "box": {
+        "w": 44.2,
+        "h": 24
+      },
+      "ringPx": [
+        11,
+        15,
+        20
+      ],
+      "bgPx": [
+        204,
+        208,
+        213
+      ],
+      "contrast": 12.4,
+      "file": "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/ring-evidence_chip.png"
+    },
+    {
+      "label": "inspect number",
+      "box": {
+        "w": 46.8,
+        "h": 24
+      },
+      "ringPx": [
+        230,
+        234,
+        239
+      ],
+      "bgPx": [
+        11,
+        15,
+        20
+      ],
+      "contrast": 15.91,
+      "file": "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/ring-inspect_number.png"
+    },
+    {
+      "label": "primary button (Play)",
+      "box": {
+        "w": 92,
+        "h": 32
+      },
+      "ringPx": [
+        230,
+        234,
+        239
+      ],
+      "bgPx": [
+        5,
+        7,
+        10
+      ],
+      "contrast": 16.69,
+      "file": "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/ring-primary_button_Play_.png"
+    },
+    {
+      "label": "segmented button",
+      "box": {
+        "w": 54.3,
+        "h": 28
+      },
+      "ringPx": [
+        230,
+        234,
+        239
+      ],
+      "bgPx": [
+        5,
+        7,
+        10
+      ],
+      "contrast": 16.69,
+      "file": "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/ring-segmented_button.png"
+    },
+    {
+      "label": "timeline slider",
+      "box": {
+        "w": 900,
+        "h": 316
+      },
+      "ringPx": [
+        230,
+        234,
+        239
+      ],
+      "bgPx": [
+        5,
+        7,
+        10
+      ],
+      "contrast": 16.69,
+      "file": "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/ring-timeline_slider.png"
+    }
+  ],
+  "ops": {
+    "siteEnter": {
+      "ok": true,
+      "ms": 4030,
+      "pressed": "true",
+      "url": "https://lunarseye.onrender.com/?site=077362d8-ff32-5440-b9e4-8358e4f411f0",
+      "activeAfter": "site|Malapert massifdemo85.995°S · "
+    },
+    "evidence": {
+      "label": "Sunlight: Mean visible Sun disc (terrain horizon): 41.4 %. Show source, method and limits.",
+      "open1": {
+        "open": true,
+        "active": "drawer-body",
+        "inDialog": true
+      },
+      "tabCycle": [
+        "dialog:Close evidence",
+        "dialog:https://naif.jpl.nasa.gov",
+        "dialog:https://naif.jpl.nasa.gov",
+        "dialog:https://naif.jpl.nasa.gov",
+        "dialog:https://naif.jpl.nasa.gov",
+        "dialog:https://naif.jpl.nasa.gov",
+        "dialog:https://pds-geosciences.w",
+        "OUT:(globalThis[\"TURBOPACK\"] ",
+        "dialog:EvidenceSunlight: Mean vi",
+        "dialog:Close evidence",
+        "dialog:https://naif.jpl.nasa.gov",
+        "dialog:https://naif.jpl.nasa.gov"
+      ],
+      "afterEsc": {
+        "open": false,
+        "activeLabel": "Sunlight: Mean visible Sun disc (terrain horizon): 41.4 %. Show source, method and limits."
+      },
+      "focusReturned": true
+    },
+    "play": {
+      "afterSpace": "Pause",
+      "epochWhilePlaying": "2027-01-02 06:23 UTC",
+      "afterEnter": "Play"
+    },
+    "rate": {
+      "pressed": "true"
+    },
+    "hudNote": {
+      "open": true
+    },
+    "slider": {
+      "home": "2027-01-01 00:00 UTC",
+      "right1": "2027-01-01 01:00 UTC",
+      "shiftRight": "2027-01-02 01:00 UTC",
+      "pageUp": "2027-01-03 01:00 UTC",
+      "end": "2028-01-01 00:00 UTC",
+      "toApr15": {
+        "presses": 104,
+        "reached": "2027-04-15 00:00 UTC",
+        "ms": 79154,
+        "msPerPress": 761.1
+      },
+      "ariaNow": "1807747200000",
+      "describedby": "timeline-help",
+      "tabindex": "0",
+      "atCursorText": "At 2027-04-15 00:00 UTC\ncomputed sample values (not interpolated)"
+    },
+    "canvas": {
+      "tabIndex": -1,
+      "focused": false,
+      "ariaLabel": null
+    }
+  },
+  "firstTabOnIllumination": {
+    "tag": "a",
+    "role": "",
+    "cls": "",
+    "name": "Overview",
+    "region": "header",
+    "x": 131,
+    "y": 6,
+    "w": 79.8,
+    "h": 32,
+    "visible": true,
+    "focusVisible": true,
+    "outline": {
+      "style": "solid",
+      "width": "2px",
+      "color": "rgb(230, 234, 239)",
+      "offset": "2px"
+    },
+    "boxShadow": "",
+    "ringContrast": 15.91,
+    "ringEl": "self"
+  },
+  "compareChipFocus": {
+    "tag": "input",
+    "role": "",
+    "cls": "",
+    "name": "INPUT",
+    "region": "main",
+    "x": 34,
+    "y": 497,
+    "w": 201,
+    "h": 26,
+    "visible": true,
+    "focusVisible": true,
+    "outline": {
+      "style": "solid",
+      "width": "2px",
+      "color": "rgb(230, 234, 239)",
+      "offset": "2px"
+    },
+    "boxShadow": "rgb(230, 234, 239) 0px 0px 0px 1px inset",
+    "ringContrast": 15.17,
+    "ringEl": "label"
+  },
+  "logs": {
+    "console": [],
+    "failed": [],
+    "http": [],
+    "requests": 105
+  }
+}

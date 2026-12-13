@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>unit 2D mock-up</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<style>
+  html, body { height: auto; min-height: 0; margin: 0; background: var(--bg); }
+  #stage { width: 1120px; padding: 16px; }           /* width = CSS width of the 'before' crop you are replacing */
+</style>
+<script src="/vendor/d3/dist/d3.min.js"></script>
+</head>
+<body>
+<div id="stage" class="mock-stage">
+  <span class="planned-chip">Planned design</span>
+  <h2 class="headline" id="headline">…</h2>
+  <svg id="chart" width="1088" height="320"></svg>
+</div>
+<script type="module">
+  import { loadTimeline, runsOf, longest, fmtDate, pct } from "/shared/data.js";
+  const tl = await loadTimeline("shackleton", "year");
+  document.getElementById("headline").textContent = `${tl.site.name}: Sun visible ${pct(tl.sun.summary.terrain.visible_time_fraction)} of 2027`;
+  // ... draw with d3 / plain SVG ...
+  window.__READY__ = true;     // ALWAYS set this when drawing is finished
+</script>
+</body>
+</html>

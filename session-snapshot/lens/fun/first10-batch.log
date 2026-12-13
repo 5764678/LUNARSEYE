@@ -1,0 +1,153 @@
+{
+ "label": "overview",
+ "mode": "fast",
+ "run": "2",
+ "frames": 31,
+ "seen_s": {
+  "topbar": 2.57,
+  "intro": 2.57,
+  "globeLoading": 2.57,
+  "hud": 2.57,
+  "sitelist": 3.52,
+  "health": 3.81,
+  "canvas": 4.67,
+  "sunReady": 8.92,
+  "summaryTable": 8.92,
+  "lanesSvg": 8.92,
+  "atcursor": 8.92
+ },
+ "paints": [
+  [
+   "first-paint",
+   0.62
+  ],
+  [
+   "first-contentful-paint",
+   2.62
+  ]
+ ],
+ "lcp": [
+  [
+   "P",
+   2.62,
+   35532
+  ]
+ ],
+ "css_animations_max": 0,
+ "longtasks": 29
+}
+{
+ "label": "overview",
+ "mode": "fast",
+ "run": "3",
+ "frames": 30,
+ "seen_s": {
+  "topbar": 2.67,
+  "intro": 2.67,
+  "globeLoading": 2.67,
+  "hud": 2.67,
+  "health": 3.19,
+  "sitelist": 3.97,
+  "canvas": 5.33,
+  "sunReady": 7.32,
+  "summaryTable": 8.35,
+  "lanesSvg": 8.35,
+  "atcursor": 8.35
+ },
+ "paints": [
+  [
+   "first-paint",
+   0.98
+  ],
+  [
+   "first-contentful-paint",
+   2.73
+  ]
+ ],
+ "lcp": [
+  [
+   "P",
+   2.73,
+   35532
+  ]
+ ],
+ "css_animations_max": 0,
+ "longtasks": 26
+}
+{
+ "label": "overview",
+ "mode": "slow4g",
+ "run": "1",
+ "frames": 47,
+ "seen_s": {
+  "topbar": 3.92,
+  "intro": 3.92,
+  "globeLoading": 3.92,
+  "hud": 3.92,
+  "health": 5.53,
+  "sitelist": 6.03,
+  "canvas": 6.26,
+  "sunReady": 14.72,
+  "summaryTable": 14.72,
+  "lanesSvg": 14.72,
+  "atcursor": 14.72
+ },
+ "paints": [
+  [
+   "first-paint",
+   0.7
+  ],
+  [
+   "first-contentful-paint",
+   3.95
+  ]
+ ],
+ "lcp": [
+  [
+   "P",
+   3.95,
+   35532
+  ]
+ ],
+ "css_animations_max": 0,
+ "longtasks": 43
+}
+{
+ "label": "overview",
+ "mode": "slow4g",
+ "run": "2",
+ "frames": 55,
+ "seen_s": {
+  "topbar": 2.73,
+  "intro": 2.73,
+  "globeLoading": 2.73,
+  "hud": 2.73,
+  "health": 2.9,
+  "sitelist": 3.09,
+  "canvas": 4.44,
+  "sunReady": 9,
+  "summaryTable": 9.43,
+  "lanesSvg": 9.43,
+  "atcursor": 9.43
+ },
+ "paints": [
+  [
+   "first-paint",
+   0.62
+  ],
+  [
+   "first-contentful-paint",
+   2.76
+  ]
+ ],
+ "lcp": [
+  [
+   "P",
+   2.76,
+   35532
+  ]
+ ],
+ "css_animations_max": 0,
+ "longtasks": 50
+}
+ALLDONE

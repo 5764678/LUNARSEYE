@@ -1,0 +1,726 @@
+{
+  "T1": {
+    "id": "T1",
+    "title": "What is this and what does it show? (30 s budget)",
+    "steps": [
+      {
+        "a": "read",
+        "d": "first viewport: 521 words, 53 interactive controls, intro 80 words",
+        "ms": 0
+      }
+    ],
+    "notes": [],
+    "ok": false,
+    "shots": [
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T1-first-viewport.png"
+    ],
+    "msResponse": 0,
+    "ssrHasIntro": false,
+    "htmlBytes": 7647,
+    "readyMs": 10027,
+    "perf": {
+      "lcp": {
+        "t": 2260,
+        "el": "P."
+      },
+      "fcp": 2260,
+      "cls": 0.004544706527228545,
+      "clsEntries": [
+        {
+          "t": 2486,
+          "v": 0,
+          "src": [
+            "DETAILS.hud-note"
+          ]
+        },
+        {
+          "t": 3207,
+          "v": 0,
+          "src": [
+            "DIV.",
+            "DETAILS.hud-note"
+          ]
+        },
+        {
+          "t": 3225,
+          "v": 0,
+          "src": [
+            "DIV.health ok"
+          ]
+        },
+        {
+          "t": 6836,
+          "v": 0.004,
+          "src": [
+            "SECTION.timeline"
+          ]
+        }
+      ],
+      "longTasks": 25,
+      "longTaskMs": 8517
+    },
+    "vt": {
+      "chars": 2806,
+      "words": 521,
+      "hist": {
+        "11": 84,
+        "12": 1330,
+        "13": 1335,
+        "15": 31,
+        "18": 26
+      },
+      "shareLt12": 3,
+      "shareLt13": 50.4,
+      "shareLt14": 98,
+      "text": "LUNARSEYE | Overview | Illumination | & Earth | Terrain | Compare | Data | API ready | · SPICE kernels and DEM verified | Candidate sites | 27 | cited | Coordinates are DEM tile centres from PGDA product 78, | not selected landing points | . | DERIVED | Connecting ridge | demo | 89.463°S | · | 222.510°E | Artemis III region (2022): | Connecting Ridge | Malapert massif | demo | 85.995°S | · | 359.764°E | Artemis III region (2022): | Malapert Massif | Peak near Shackleton | demo | 88.811°S | · | 123.690°E | Artemis III region (2022): | Peak Near Shackleton | Amundsen 1 | 83.905°S | · | 89.535°E | Amundsen rim | 84.229°S | · | 69.444°E | Artemis III region (2022): | Amundsen Rim | Cabeus exterior wall 1 | 86.924°S | · | 288.435°E | Connecting ridge extension | 89.032°S | · | 258.001°E | Artemis III region (2022): | Connecting Ridge Extension | Faustini Rim A | 87.890°S | · | 90.000°E | Artemis III region (2022): | Faustini Rim A | Haworth | 86.764°S | · | 337.223°E | Artemis III region (2022): | Haworth | Idel'son L crater 1 | 84.540°S | · | 126.904°E | Overview | · Connecting ridge | Which lunar south-pole sites get sunlight, and can see Earth? | LUNARSEYE | answers with SPICE geometry and the LOLA terrain, and shows the source, method and limits behind every number: click any | CALC | DERIVED | ASSUMED | tag. | 1 | Pick a cited site (list or globe marker) · | 2 | press Play or drag the timeline · | 3 | open the other pages for the horizon, the terrain and a side-by-side. | Compare the demo trio | Sky and horizon at this site | Terrain at this site | Connecting ridge | 89.463°S | · | 222.510°E | Sun | sub-solar point | 1.01°S | · | 263.12°E | MODEL | Surface | NASA SVS colour map (visualization only) | DERIVED | Lit sphere, no terrain shadows | Smooth sphere lit from the "
+    },
+    "interactiveInViewport": 53,
+    "primaryButtons": [
+      "Compare the demo trio",
+      "Play"
+    ],
+    "visibleH1": {
+      "text": "Overview · Connecting ridge",
+      "w": 1,
+      "h": 1,
+      "visible": false
+    },
+    "biggestText": {
+      "fs": 15,
+      "t": "Candidate sites"
+    },
+    "introWords": 80,
+    "words": 521,
+    "readingSecAt238wpm": 131.3,
+    "readingSecIntroOnly": 20.2
+  },
+  "T3": {
+    "id": "T3",
+    "title": "Longest dark spell at Connecting ridge, and when",
+    "steps": [
+      {
+        "a": "read",
+        "d": "Longest darkness row in first viewport = true (y=329): Longest darkness | 19.7 d | 137.5 d",
+        "ms": 0
+      },
+      {
+        "a": "click",
+        "d": "19.7 d number -> evidence drawer",
+        "ms": 4285
+      },
+      {
+        "a": "key",
+        "d": "Esc closes drawer",
+        "ms": 0
+      },
+      {
+        "a": "click",
+        "d": "nav: Illumination & Earth",
+        "ms": 4430
+      }
+    ],
+    "notes": [
+      "SCRIPT ERROR: Error: page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:207)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    ],
+    "ok": null,
+    "shots": [
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T3-evidence-drawer.png"
+    ],
+    "msResponse": 8715,
+    "tables": [
+      {
+        "caption": "Sunlight: terrain horizon against flat horizon",
+        "rows": [
+          "Mean visible Sun disc | 68.5 % | 51.9 %",
+          "Time with direct sunlight | 73.5 % | 57.3 %",
+          "Longest darkness | 19.7 d | 137.5 d",
+          "Longest sunlit run | ≥ 154.5 d | ≥ 139.8 d"
+        ]
+      },
+      {
+        "caption": "Earth line of sight: terrain horizon against flat horizon",
+        "rows": [
+          "Mean visible Earth disc | 49.7 % | 45.2 %",
+          "Time with Earth in view | 54.2 % | 49.8 %",
+          "Longest Earth outage | 12.7 d | 13.8 d",
+          "Longest Earth pass | 15.4 d | 14.2 d"
+        ]
+      },
+      {
+        "caption": "Terrain horizon",
+        "rows": [
+          "Horizon elevation, min … max1440 azimuths, 200 km; 0 truncated | −3.36° … 1.29°",
+          "Surface height at siteabove the 1737.4 km sphere; eye 2 m above it | 1942 m"
+        ]
+      }
+    ],
+    "rowText": "Longest darkness | 19.7 d | 137.5 d",
+    "rowPos": {
+      "y": 329,
+      "inViewport": true
+    },
+    "drawerText": "Evidence Sunlight: Longest darkness (terrain horizon) 19.7 d CALC LUNARSEYE calculation Visible fraction of the Sun's disk above the astronomical horizon and the terrain horizon, with summaries and windows, computed by LUNARIS. Method Visible disk fraction by chord integration in the tangent plane at the disk centre (128 chords), horizon sampled per chord (docs/SCIENCE.md §5.3); windows are maximal runs of samples, each standing for one step. Terrain horizon: Ray march along great circles of the reference sphere (ground distance on the sphere, step 120 m, from 240 m), bilinear DEM heights, exact 3D elevation angle above the site's radial horizontal plane (curvature included); truncated where a ray meets missing DEM coverage.. Sources (6) Leap seconds kernel (LSK): UTC ↔ ephemeris time. naif-generic-kernels-lunar/naif0012.tls https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls sha256 678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b Acton, C. H. (1996). Ancillary data services of NASA's Navigation and Ancillary Information Facility. Planetary and Space Science, 44(1), 65–70. doi:10.1016/0032-0633(95)00107-7. Park, R. S., Folkner, W. M., Williams, J. G., & Boggs, D. H. (2021). The JPL Planetary and Lunar Ephemerides DE440 and DE441. The Astronomical Journal, 161(3), 105. doi:10.3847/1538-3881/abd414 Generic text PCK: IAU body radii and orientation m",
+    "drawerHasDate": false,
+    "error": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:207)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  "T5": {
+    "id": "T5",
+    "title": "When is Earth NOT visible from a site",
+    "steps": [],
+    "notes": [
+      "SCRIPT ERROR: Error: page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:205)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    ],
+    "ok": null,
+    "shots": [],
+    "msResponse": 0,
+    "error": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:205)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  "T2": {
+    "id": "T2",
+    "title": "Find the sunniest candidate site",
+    "steps": [
+      {
+        "a": "click",
+        "d": "site 'Malapert massif' -> read 'Time with direct sunlight'",
+        "ms": 7820
+      },
+      {
+        "a": "click",
+        "d": "site 'Peak near Shackleton' -> read 'Time with direct sunlight'",
+        "ms": 6380
+      },
+      {
+        "a": "click",
+        "d": "site 'Amundsen 1' -> read 'Time with direct sunlight'",
+        "ms": 7059
+      },
+      {
+        "a": "click",
+        "d": "site 'Haworth' -> read 'Time with direct sunlight'",
+        "ms": 5590
+      },
+      {
+        "a": "click",
+        "d": "Compare nav + 3 demo unchecks + 10 checks per batch; 3 batches + 1 final (extrapolated, 1 batch measured)",
+        "ms": 2239
+      }
+    ],
+    "notes": [],
+    "ok": "partial",
+    "shots": [
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T2-last-site-overview.png",
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T2-compare-10.png"
+    ],
+    "msResponse": 29088,
+    "listShowsAnyMetric": false,
+    "listRows": 27,
+    "hasSortOrSearch": false,
+    "perSite": [
+      {
+        "name": "Malapert massif",
+        "ms": 7820,
+        "ok": true,
+        "sunlight": "Time with direct sunlight | 46.4 % | 51.0 %"
+      },
+      {
+        "name": "Peak near Shackleton",
+        "ms": 6380,
+        "ok": true,
+        "sunlight": "Time with direct sunlight | 88.3 % | 59.3 %"
+      },
+      {
+        "name": "Amundsen 1",
+        "ms": 7059,
+        "ok": true,
+        "sunlight": "Time with direct sunlight | 3.8 % | 51.2 %"
+      },
+      {
+        "name": "Haworth",
+        "ms": 5590,
+        "ok": true,
+        "sunlight": "Time with direct sunlight | 16.2 % | 52.2 %"
+      }
+    ],
+    "compareBatch10": {
+      "ms": 2239,
+      "ok": true,
+      "sunBest": {
+        "label": "Sun: illuminated",
+        "best": [
+          "Peak near Shackleton"
+        ]
+      },
+      "measureLabels": [
+        "Height",
+        "Slope at site",
+        "Slope p95 (footprint)",
+        "Roughness",
+        "Horizon min",
+        "Horizon max",
+        "Truncated azimuths",
+        "Sun: mean visible disk",
+        "Sun: illuminated",
+        "Sun: longest darkness",
+        "Sun: longest sunlit period",
+        "Earth: visible",
+        "Earth: longest outage"
+      ]
+    },
+    "clicksOverviewRoute": 27,
+    "clicksCompareRoute": 36
+  },
+  "T4": {
+    "id": "T4",
+    "title": "Select a different site and read its numbers; does every page follow?",
+    "steps": [
+      {
+        "a": "click",
+        "d": "Haworth in list",
+        "ms": 5725
+      },
+      {
+        "a": "click",
+        "d": "nav: Illumination",
+        "ms": 4682
+      },
+      {
+        "a": "click",
+        "d": "nav: Terrain",
+        "ms": 5173
+      },
+      {
+        "a": "click",
+        "d": "nav: Compare",
+        "ms": 2927
+      },
+      {
+        "a": "click",
+        "d": "nav: Data",
+        "ms": 253
+      }
+    ],
+    "notes": [],
+    "ok": true,
+    "shots": [
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T4-terrain-follows.png",
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T4-compare-does-not-follow.png"
+    ],
+    "msResponse": 18760,
+    "urlOverview": "https://lunarseye.onrender.com/?site=ed5d90f6-affb-50f8-ac3f-c8740de58b55",
+    "pages": {
+      "Illumination": {
+        "ms": 4682,
+        "url": "/illumination?site=ed5d90f6-affb-50f8-ac3f-c8740de58b55",
+        "h1": "Illumination & Earth · Haworth",
+        "sitePressed": [
+          "Haworth"
+        ],
+        "checkedChips": [],
+        "anyHaworth": true
+      },
+      "Terrain": {
+        "ms": 5173,
+        "url": "/terrain?site=ed5d90f6-affb-50f8-ac3f-c8740de58b55",
+        "h1": "Terrain · Haworth",
+        "sitePressed": [
+          "Haworth"
+        ],
+        "checkedChips": [],
+        "anyHaworth": true
+      },
+      "Compare": {
+        "ms": 2927,
+        "url": "/compare?site=ed5d90f6-affb-50f8-ac3f-c8740de58b55",
+        "h1": "Compare sites",
+        "sitePressed": [],
+        "checkedChips": [
+          "Connecting ridgedemo",
+          "Malapert massifdemo",
+          "Peak near Shackletondemo"
+        ],
+        "anyHaworth": true
+      },
+      "Data": {
+        "ms": 253,
+        "url": "/data?site=ed5d90f6-affb-50f8-ac3f-c8740de58b55",
+        "h1": "Data sources",
+        "sitePressed": [],
+        "checkedChips": [],
+        "anyHaworth": false
+      }
+    },
+    "follows": {
+      "Overview": true,
+      "Illumination": true,
+      "Terrain": true,
+      "Compare": true,
+      "Data": "n/a"
+    }
+  },
+  "T6": {
+    "id": "T6",
+    "title": "Compare two named sites and decide which is better for a lander",
+    "steps": [
+      {
+        "a": "click",
+        "d": "CTA 'Compare the demo trio' (primary button)",
+        "ms": 2701
+      },
+      {
+        "a": "click",
+        "d": "uncheck Connecting ridge",
+        "ms": 0
+      },
+      {
+        "a": "scroll",
+        "d": "scroll to recommendation (613 px down the page)",
+        "ms": 0,
+        "px": 613
+      },
+      {
+        "a": "click",
+        "d": "uncheck the other two demo sites",
+        "ms": 0
+      },
+      {
+        "a": "click",
+        "d": "check Haworth",
+        "ms": 0
+      },
+      {
+        "a": "click",
+        "d": "check Shoemaker",
+        "ms": 0
+      }
+    ],
+    "notes": [],
+    "ok": true,
+    "shots": [
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T6-pairA-recommendation.png",
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T6-pairB.png"
+    ],
+    "msResponse": 2701,
+    "defaultChecked": [
+      "Connecting ridgedemo",
+      "Malapert massifdemo",
+      "Peak near Shackletondemo"
+    ],
+    "recPosDefault": {
+      "top": 613,
+      "viewportTop": 657,
+      "vh": 900,
+      "inViewport": true
+    },
+    "pairA": {
+      "names": [
+        "Peak near Shackleton",
+        "Malapert massif"
+      ],
+      "ms": 1225,
+      "urlAfter": "https://lunarseye.onrender.com/compare?sites=077362d8-ff32-5440-b9e4-8358e4f411f0%2C6f10133c-c805-5f9a-bca5-2bbd2058efff",
+      "rec": {
+        "name": "Peak near Shackleton",
+        "score": "71.3 / 100",
+        "conf": "Clear lead",
+        "headline": "Peak near Shackleton is the best fit for this mission: 71.3/100 against 50.4/100 for Malapert massif (a clear lead).",
+        "why": [
+          "Sunlight and power (important, 33 % of the score): 83.6/100, the best of the 2 ranked sites; sunlit 88.3 % of ",
+          "Direct-to-Earth comms (important, 33 % of the score): 61.2/100, the best of the 2 ranked sites; Earth in view ",
+          "Landing safety (important, 33 % of the score): 69.2/100, behind Malapert massif (70.5/100); slope 3.7° at the "
+        ],
+        "robust": "Stable: the pick stays the same under all 6 one-step changes to the priorities."
+      },
+      "pos": {
+        "top": 613,
+        "viewportTop": 657,
+        "inViewport": true
+      }
+    },
+    "pairB": {
+      "names": [
+        "Haworth",
+        "Shoemaker"
+      ],
+      "ms": 242222,
+      "urlAfter": "https://lunarseye.onrender.com/compare?sites=91d5b1cd-a013-5587-a197-97254c02e844%2C077362d8-ff32-5440-b9e4-8358e4f411f0%2C6f10133c-c805-5f9a-bca5-2bbd2058efff%2Ced5d90f6-affb-50f8-ac3f-c8740de58b55%2C6e647e14-21d8-5b70-b58e-758d0b9ac053",
+      "rec": {
+        "name": "Peak near Shackleton",
+        "score": "71.3 / 100",
+        "conf": "Clear lead",
+        "headline": "Peak near Shackleton is the best fit for this mission: 71.3/100 against 58.2/100 for Connecting ridge (a clear lead)."
+      },
+      "checked": [
+        "Connecting ridgedemo",
+        "Malapert massifdemo",
+        "Peak near Shackletondemo",
+        "Haworth",
+        "Shoemaker"
+      ]
+    },
+    "jargon": [
+      "Pareto",
+      "dominance",
+      "need",
+      "ASSUMED",
+      "weights"
+    ]
+  },
+  "T8": {
+    "id": "T8",
+    "title": "Move the time cursor to 15 April 2027",
+    "steps": [
+      {
+        "a": "click",
+        "d": "click lane at x for Apr 15 (computed from the axis)",
+        "ms": 818
+      },
+      {
+        "a": "key",
+        "d": "1 arrow presses to land anywhere on 2027-04-15",
+        "ms": 0,
+        "presses": 1
+      }
+    ],
+    "notes": [],
+    "ok": true,
+    "shots": [
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T8-cursor-apr15.png"
+    ],
+    "msResponse": 818,
+    "trackPx": 900,
+    "hoursPerPx": 9.7,
+    "afterClick": "2027-04-14 23:59 UTC",
+    "atText": "At 2027-04-15 00:00 UTC\ncomputed sample values (not interpolated)",
+    "finalText": "2027-04-15 00:59 UTC",
+    "mouseOnlyErrorHours": 0,
+    "window90": {
+      "epoch": "2027-01-01 00:00 UTC",
+      "max": "2027-04-01"
+    },
+    "hasDateInput": false
+  },
+  "T7": {
+    "id": "T7",
+    "title": "Get the raw numbers / export",
+    "steps": [
+      {
+        "a": "drag",
+        "d": "mouse-drag over the Sunlight table + Ctrl+C",
+        "ms": 0
+      }
+    ],
+    "notes": [],
+    "ok": false,
+    "shots": [
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T7-data-page.png"
+    ],
+    "msResponse": 0,
+    "exportControls": [],
+    "dragSelection": "SunlightCALC Terrain Flat Mean visible Sun disc 68.5 % 51.9 % Time with direct sunlight 73.5 % 57.3 % Longest darkness 19.7 d 137.5 d Longest sunlit run ≥ 154.5 d ≥ 139.8 d",
+    "clipboard": "SunlightCALC Terrain Flat Mean visible Sun disc 68.5 % 51.9 % Time with direct sunlight 73.5 % 57.3 % Longest darkness 19.7 d 137.5 d Longest sunlit run ≥ 154.5 d ≥ 139.8 d",
+    "dragIncludesNumbers": true,
+    "userSelectLanes": "none",
+    "apiStatus": {
+      "v1Sites": 200,
+      "docs": 404,
+      "openapi": 404
+    },
+    "apiLinkedFromUi": false,
+    "dataPageLinks": [
+      {
+        "t": "source page",
+        "h": "https://pds-geosciences.wustl.edu/missions/lro/lola.htm"
+      },
+      {
+        "t": "source page",
+        "h": "https://naif.jpl.nasa.gov/naif/data_generic.html"
+      },
+      {
+        "t": "source page",
+        "h": "https://svs.gsfc.nasa.gov/4720"
+      },
+      {
+        "t": "source page",
+        "h": "https://pgda.gsfc.nasa.gov/products/90"
+      }
+    ],
+    "dataPageHasComputedResults": true
+  },
+  "T9": {
+    "id": "T9",
+    "title": "Share a link to exactly this view",
+    "steps": [],
+    "notes": [],
+    "ok": "partial",
+    "shots": [
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T9-after-reload.png",
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T9-recipient.png",
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T9-bogus-site.png"
+    ],
+    "msResponse": 0,
+    "sourceState": {
+      "url": "https://lunarseye.onrender.com/?site=6f10133c-c805-5f9a-bca5-2bbd2058efff&window=90d",
+      "cursor": "2027-02-15 00:00 UTC",
+      "windowPressed": "90 days",
+      "urlIllumination": "https://lunarseye.onrender.com/illumination?site=6f10133c-c805-5f9a-bca5-2bbd2058efff&window=90d",
+      "cursorOnIllumination": "2027-02-15 00:00 UTC"
+    },
+    "hasShareButton": false,
+    "afterReload": {
+      "url": "https://lunarseye.onrender.com/illumination?site=6f10133c-c805-5f9a-bca5-2bbd2058efff&window=90d",
+      "cursor": "2027-01-01 00:00 UTC",
+      "site": "Peak near Shackletondemo",
+      "windowPressed": "90 days"
+    },
+    "recipient": {
+      "url": "https://lunarseye.onrender.com/illumination?site=6f10133c-c805-5f9a-bca5-2bbd2058efff&window=90d",
+      "cursor": "2027-01-01 00:00 UTC",
+      "site": "Peak near Shackletondemo",
+      "windowPressed": "90 days"
+    },
+    "bogusSite": {
+      "alert": [
+        "Site not foundThis link names a site that is not in the catalogue: not-a-real-site. The link may be out of date or mistyped.Pick one of the 27 cited sites from the list, or start from the first one.Sh"
+      ]
+    },
+    "parts": {
+      "site": true,
+      "window": true,
+      "page": true,
+      "cursor": false,
+      "evidenceDrawer": false,
+      "sidebarScroll": false,
+      "compareChoices": "in URL (?sites=, mission answers)"
+    }
+  },
+  "T10": {
+    "id": "T10",
+    "title": "Browser Back / Forward after changing site, cursor and page",
+    "steps": [
+      {
+        "a": "state",
+        "d": "loaded /",
+        "url": "/",
+        "hist": 2,
+        "h1": "Overview · Connecting ridge",
+        "site": "Connecting ridgedemo",
+        "track": "2027-01-01 00:00 UTC",
+        "epoch": "2027-01-01 00:00 UTC"
+      },
+      {
+        "a": "state",
+        "d": "selected Malapert massif",
+        "url": "/?site=077362d8…",
+        "hist": 2,
+        "h1": "Overview · Malapert massif",
+        "site": "Malapert massifdemo",
+        "track": "2027-01-01 00:00 UTC",
+        "epoch": "2027-01-01 00:00 UTC"
+      },
+      {
+        "a": "state",
+        "d": "cursor moved to ~Apr 15",
+        "url": "/?site=077362d8…",
+        "hist": 2,
+        "h1": "Overview · Malapert massif",
+        "site": "Malapert massifdemo",
+        "track": "2027-04-15 00:36 UTC",
+        "epoch": "2027-04-15 00:36 UTC"
+      },
+      {
+        "a": "state",
+        "d": "clicked nav Illumination",
+        "url": "/illumination?site=077362d8…",
+        "hist": 3,
+        "h1": "Illumination & Earth · Malapert massif",
+        "site": "Malapert massifdemo",
+        "track": null,
+        "epoch": "2027-04-15 00:36 UTC"
+      },
+      {
+        "a": "state",
+        "d": "clicked nav Terrain",
+        "url": "/terrain?site=077362d8…",
+        "hist": 4,
+        "h1": "Terrain · Malapert massif",
+        "site": "Malapert massifdemo",
+        "track": null,
+        "epoch": "2027-04-15 00:36 UTC"
+      },
+      {
+        "a": "state",
+        "d": "BACK 1 (expect Illumination)",
+        "url": "/illumination?site=077362d8…",
+        "hist": 4,
+        "h1": "Illumination & Earth · Malapert massif",
+        "site": "Malapert massifdemo",
+        "track": null,
+        "epoch": "2027-04-15 00:36 UTC"
+      },
+      {
+        "a": "state",
+        "d": "BACK 2 (expect Overview + Malapert)",
+        "url": "/?site=077362d8…",
+        "hist": 4,
+        "h1": "Overview · Malapert massif",
+        "site": "Malapert massifdemo",
+        "track": "2027-04-15 00:36 UTC",
+        "epoch": "2027-04-15 00:36 UTC"
+      },
+      {
+        "a": "state",
+        "d": "BACK 3 (past the first entry)",
+        "url": "about:blank",
+        "resp": "no entry"
+      },
+      {
+        "a": "state",
+        "d": "FORWARD 1",
+        "url": "/?site=077362d8…",
+        "hist": 4,
+        "h1": "Overview · Malapert massif",
+        "site": "Malapert massifdemo",
+        "track": "2027-01-01 00:00 UTC",
+        "epoch": "2027-01-01 00:00 UTC"
+      },
+      {
+        "a": "state",
+        "d": "FORWARD 2",
+        "url": "/illumination?site=077362d8…",
+        "hist": 4,
+        "h1": "Illumination & Earth · Malapert massif",
+        "site": "Malapert massifdemo",
+        "track": null,
+        "epoch": null
+      },
+      {
+        "a": "state",
+        "d": "FORWARD 3",
+        "url": "/terrain?site=077362d8…",
+        "hist": 4,
+        "h1": "Terrain · Malapert massif",
+        "site": "Malapert massifdemo",
+        "track": null,
+        "epoch": "2027-01-01 00:00 UTC"
+      }
+    ],
+    "notes": [],
+    "ok": "partial",
+    "shots": [
+      "/tmp/claude-0/s/394161030896/scratchpad/lens/ease/shots/T10-after-forward.png"
+    ],
+    "msResponse": 0,
+    "siteOnlyBack": {
+      "historyBefore": 2,
+      "historyAfterTwoSelections": 2,
+      "urlAfterBack": "about:blank",
+      "leftTheApp": true
+    }
+  },
+  "_logs": {
+    "console": [],
+    "failed": [],
+    "http": [],
+    "requests": 357
+  }
+}

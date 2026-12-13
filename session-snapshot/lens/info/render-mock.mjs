@@ -1,0 +1,11 @@
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1.5 });
+await page.goto('file:///tmp/claude-0/s/394161030896/scratchpad/lens/info/mock-info.html');
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({ path: '/tmp/claude-0/s/394161030896/scratchpad/lens/info/mock-info.png', fullPage: true });
+for (const id of ['mockA','mockB','mockC','mockD']) await page.locator('#'+id).screenshot({ path: '/tmp/claude-0/s/394161030896/scratchpad/lens/info/mock-'+id+'.png' });
+await browser.close();
+console.log('rendered');

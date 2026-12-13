@@ -1,0 +1,129 @@
+{
+ "generated_from": "S/data real JSON; every number computed by make_beats.py",
+ "beats": [
+  {
+   "id": 0,
+   "title": "Where would you land?",
+   "big": {
+    "value": 27,
+    "unit": "candidate sites",
+    "count_up": true
+   },
+   "caption": "All 27 sit within 185 km of the lunar south pole.",
+   "scene": "globe, pole-centred; 27 pins drop in 25 ms apart; slow idle rotation until first touch",
+   "source": "/api/v1/sites (count=27); colatitude max 6.1 deg x 30.3 km/deg",
+   "duration_s": 4
+  },
+  {
+   "id": 1,
+   "title": "The Sun never climbs.",
+   "big": {
+    "value": 2.05,
+    "unit": "deg above the horizon, at its very highest",
+    "count_up": true
+   },
+   "caption": "Over 2027 the Sun at Connecting ridge stays between -2.06 and +2.05 deg and circles the whole compass 13 times.",
+   "scene": "sky chart: Sun dot sweeps the compass on a fading trail, play at 30 d/s for 6 s",
+   "source": "timeline.sun.elevation_deg, sun.azimuth_deg (13 azimuth wraps)",
+   "duration_s": 8
+  },
+  {
+   "id": 2,
+   "title": "The ground makes the difference.",
+   "big": {
+    "from_": 57.3,
+    "to": 73.5,
+    "unit": "% of 2027 in sunlight",
+    "count_up": true
+   },
+   "caption": "On a smooth Moon this site would be sunlit 57.3 % of the year with a 137.5-day dark spell. With its real skyline: 73.5 % and 19.7 days.",
+   "scene": "dumbbell: hollow flat marker slides to filled terrain marker; skyline strip draws in (brown)",
+   "source": "timeline.sun.astronomical / sun.terrain (visible_time_fraction, longest_hidden_s)",
+   "duration_s": 8
+  },
+  {
+   "id": 3,
+   "title": "Four 19-day dark spells, then 154 days of light.",
+   "big": {
+    "value": 19.7,
+    "unit": "days: the longest dark spell",
+    "count_up": true
+   },
+   "caption": "Four dark spells of 19.0-19.7 days (17 Mar to 2 Jul), separated by about 10 days of sunlight each (with brief dips); then, from 30 Jul 12:00 UTC, the Sun stays up to the end of the data (at least 154.5 days; the window is cut off at year end).",
+   "scene": "lane 2: gold run; four brackets labelled in days; open-ended arrow on the last run",
+   "source": "timeline.sun.terrain.visible_windows (gaps); last window censored_end=true",
+   "duration_s": 9,
+   "gaps": [
+    {
+     "days": 19.2,
+     "start": "2027-03-17T00:00:00Z",
+     "end": "2027-04-05T04:00:00Z"
+    },
+    {
+     "days": 19.7,
+     "start": "2027-04-15T05:00:00Z",
+     "end": "2027-05-04T21:00:00Z"
+    },
+    {
+     "days": 19.6,
+     "start": "2027-05-14T15:00:00Z",
+     "end": "2027-06-03T05:00:00Z"
+    },
+    {
+     "days": 19.0,
+     "start": "2027-06-13T07:00:00Z",
+     "end": "2027-07-02T06:00:00Z"
+    }
+   ],
+   "last_run": {
+    "start": "2027-07-30T12:00:00Z",
+    "days_at_least": 154.5
+   },
+   "note": "Between 2 Jul and 30 Jul there are two short gaps (3.8 d and 4.4 d); the 154.5 d run is censored at year end (window ends 2028-01-01T00:00Z). Sunlit stretches between the four long gaps: 5-15 Apr 10.0 d, 4-14 May 9.8 d, 3-13 Jun 10.1 d (windows and 0.3-0.9 d dips, from timeline-connecting-ridge-year.json)."
+  },
+  {
+   "id": 4,
+   "title": "Earth, in 14 visits.",
+   "big": {
+    "value": 54.2,
+    "unit": "% of 2027 with Earth in view",
+    "count_up": true
+   },
+   "caption": "13 full passes of 14.5-15.4 days (plus a short one at year end), then outages up to 12.7 days. Earth never leaves a 129.8-145.1 deg patch of sky. Two of the 27 sites never see it at all.",
+   "scene": "Earth lane (blue) with outages bracketed; a small Earth disc bobbing in the sky strip",
+   "source": "timeline.earth.terrain; /api/v1/compare earth_visible_fraction == 0 for 2 sites",
+   "duration_s": 8,
+   "zero_earth_sites": [
+    "Connecting ridge extension",
+    "Shackleton rim"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Sun and Earth together.",
+   "big": {
+    "value": 43.4,
+    "unit": "% of hours with both",
+    "count_up": true
+   },
+   "caption": "Both are up 43.4 % of the year; neither is 15.7 % of it. Label: arithmetic on the two returned series, not an API field.",
+   "scene": "stacked bar both / sun only / earth only / neither; the longest neither-run flashes on the lanes (12.3 days from 20 Mar 06:00 UTC)",
+   "source": "timeline.sun.terrain_visible_fraction + earth.terrain_visible_fraction (hourly)",
+   "duration_s": 6
+  },
+  {
+   "id": 6,
+   "title": "So where would you land?",
+   "big": {
+    "value": 71.3,
+    "unit": "/ 100 for the default mission",
+    "count_up": true
+   },
+   "caption": "Peak near Shackleton is the best fit for this mission: 71.3/100 against 58.2/100 for Connecting ridge (a clear lead). Peak near Shackleton: 88.3 % sunlit, longest dark 5.7 d; Connecting ridge 73.5 % / 19.7 d; Malapert massif 46.4 % / 27.5 d.",
+   "scene": "three bars re-sort (FLIP) as the visitor flips Critical / Not needed on three questions; robustness line under the pick",
+   "source": "/api/v1/compare summary.recommendation (assumed weights, label ASSUMED)",
+   "duration_s": 0,
+   "robustness": "Stable: the pick stays the same under all 6 one-step changes to the priorities."
+  }
+ ]
+}

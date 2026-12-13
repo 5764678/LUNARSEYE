@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>brand sheet — planned design</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<style>
+  html, body { height: auto; min-height: 0; margin: 0; background: var(--bg); }
+  #stage { width: 1152px; box-sizing: border-box; padding: 22px 22px 22px; }
+  h1.headline { font-size: 21px; line-height: 1.28; max-width: 900px; margin: 6px 0 6px; }
+  .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; max-width: 920px; }
+  .panel { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 8px; padding: 14px 16px; position: relative; }
+  .ph { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .ph .kicker { color: var(--fg-press); }
+  .ph .right { margin-left: auto; }
+  .ba { display: grid; grid-template-columns: 432px 1fr; gap: 14px; margin-bottom: 14px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+  /* repo-HEAD top bar, as shipped: logo.png on a light tile */
+  .strip { height: var(--topbar-h); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
+  .strip .topbar { height: var(--topbar-h); border-bottom: 0; padding: 0 12px; box-sizing: border-box; }
+  .brand { display: flex; align-items: center; gap: var(--space-2); }
+  .strip.old .brand img { background: var(--fg-hot); border-radius: var(--radius-md); padding: 2px; }  /* globals.css at repo HEAD */
+  .strip .topbar nav { margin-left: 8px; }
+  .strip .topbar nav a { font-size: 13px; padding: 0 10px; }
+  .strip svg { display: block; flex: none; }
+  .olds { display: flex; gap: 14px; margin: 4px 0 12px; }
+  .olds .tile { width: 168px; height: 168px; border-radius: 12px; display: grid; place-items: center; }
+  .olds .tile.light { background: var(--fg-hot); }
+  .olds .tile.dark { background: var(--plate); border: 1px solid var(--line-strong); }
+  .olds img { width: 140px; height: 140px; display: block; }
+  .probs { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13px; line-height: 1.35; color: var(--fg); }
+  .probs li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+  .probs li::before { content: "–"; color: var(--muted); font-family: var(--font-mono); }
+  .probs b { font-weight: 600; }
+  .probs .mono, .mono { font-family: var(--font-mono); font-size: 13px; }
+  /* after: annotated mark */
+  .afterbody { position: relative; height: 332px; }
+  .afterbody .plate { position: absolute; left: 172px; top: 4px; width: 318px; height: 324px; border-radius: 14px; background: var(--plate); border: 1px solid var(--line-strong); }
+  .afterbody .plate svg { position: absolute; left: 9px; top: 36px; }
+  .afterbody .plate .cap { position: absolute; left: 12px; top: 10px; }
+  .afterbody .plate .cap2 { position: absolute; left: 12px; bottom: 9px; font-size: 12px; color: var(--muted); }
+  .lab { position: absolute; width: 168px; font-size: 13.5px; line-height: 1.32; color: var(--fg); }
+  .lab b { font-weight: 600; display: block; }
+  .lab .d { color: var(--muted); font-size: 13px; }
+  .lab.l { text-align: right; }
+  .lab .sun { color: var(--sun); } .lab .terr { color: var(--horizon); }
+  #leaders { position: absolute; inset: 0; pointer-events: none; }
+  /* rows */
+  .row { margin-bottom: 14px; }
+  .tiles { display: flex; gap: 14px; align-items: flex-start; }
+  .tcell { width: 150px; }
+  .tcell .sw { width: 150px; height: 150px; display: grid; place-items: center; border-radius: 16px; position: relative; }
+  .tcell .cap { margin-top: 7px; font-size: 13px; line-height: 1.3; color: var(--fg); }
+  .tcell .cap .d { color: var(--muted); display: block; font-size: 13px; }
+  .vsep { width: 1px; align-self: stretch; background: var(--line-strong); margin: 0 6px; }
+  .dont .sw { position: relative; }
+  .x { position: absolute; right: -6px; top: -6px; width: 20px; height: 20px; border-radius: 50%; background: var(--plate); border: 1.5px solid var(--critical); color: var(--critical); font: 700 12px/17px var(--font-mono); text-align: center; z-index: 2; }
+  /* ladder */
+  .ladder { display: grid; grid-template-columns: 96px repeat(5, 1fr); gap: 0; }
+  .ladder > div { padding: 8px 8px; border-top: 1px solid var(--line); }
+  .ladder .h { border-top: 0; padding-bottom: 4px; }
+  .ladder .h .px { font: 600 16px/1.1 var(--font-mono); }
+  .ladder .h .cx { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+  .ladder .rl { font: 600 11px/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; }
+  .ladder .rl.new { color: var(--fg); }
+  .ladder .c { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-height: 150px; }
+  .ladder .c .tag { font: 400 11px/1 var(--font-mono); color: var(--muted); }
+  canvas.px { image-rendering: pixelated; display: block; }
+  canvas.sm, .sm { display: block; }
+  .bgdark { background: var(--plate); outline: 1px solid var(--line-strong); }
+  .bglight { background: var(--fg-hot); }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+  .browser { min-width: 0; border-radius: 8px; padding: 8px 8px 0; }
+  .browser.dk { background: var(--bg); border: 1px solid var(--line-strong); }
+  .browser.lt { background: var(--fg-press); }
+  .browser .lbl { font: 400 11px/1 var(--font-mono); margin: 0 0 6px 2px; }
+  .browser.dk .lbl { color: var(--muted); } .browser.lt .lbl { color: var(--on-fg); }
+  .tab { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 8px 8px 0 0; font: 400 13px/1 var(--font-sans); white-space: nowrap; overflow: hidden; }
+  .browser.dk .tab { background: var(--panel-raised); color: var(--fg); }
+  .browser.lt .tab { background: var(--fg-hot); color: var(--on-fg); }
+  .tab span { white-space: nowrap; }
+  /* lockups */
+  #lockups { display: flex; flex-direction: column; }
+  .lk { display: flex; gap: 14px; flex: 1; }
+  .lk .hzbox { display: flex; align-items: center; }
+  .lkbox { border-radius: 10px; padding: 18px 20px; position: relative; }
+  .lkbox.dark { background: var(--plate); border: 1px solid var(--line-strong); }
+  .lkbox.light { background: var(--fg-hot); color: var(--on-fg); }
+  .wm { font: 600 30px/1 var(--font-mono); letter-spacing: .18em; }
+  .tg { font: 400 14px/1.2 var(--font-sans); color: var(--muted); letter-spacing: 0; }
+  .lkbox.light .tg { color: color-mix(in srgb, var(--on-fg) 74%, var(--fg-hot)); }
+  .hz { display: flex; align-items: center; gap: 16px; }
+  .st { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .st .wm { font-size: 26px; }
+  .clear { position: relative; }
+  .clear .box { position: absolute; border: 1px dashed var(--control-line-hover); }
+  .clear .xs { position: absolute; background: color-mix(in srgb, var(--fg) 10%, transparent); border: 1px dashed var(--control-line); font: 600 11px/1 var(--font-mono); color: var(--fg-press); display: grid; place-items: center; }
+  .mins { display: flex; gap: 14px; align-items: flex-end; flex-wrap: nowrap; }
+  .mins .m { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .mins .m .t { font: 400 11.5px/1.3 var(--font-mono); color: var(--muted); white-space: nowrap; }
+  .two { display: grid; grid-template-columns: 1fr 438px; gap: 14px; margin-bottom: 14px; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.4; margin: 10px 0 0; }
+  .note b { color: var(--fg-press); font-weight: 600; }
+  .foot { font-size: 13px; color: var(--muted); line-height: 1.45; border-top: 1px solid var(--line); padding-top: 10px; }
+  .foot b { color: var(--fg-press); font-weight: 600; }
+  .ph .howto { margin-left: auto; width: 440px; }
+  .howto { font-size: 13px; }
+  .kicker.pk { margin-left: 32px; }
+  .pal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .pal .p { display: grid; grid-template-columns: 26px 1fr; gap: 3px 8px; align-items: center; }
+  .pal .sq { width: 26px; height: 26px; border-radius: 5px; border: 1px solid var(--control-line); grid-row: span 2; }
+  .pal .tk { font: 600 12px/1.1 var(--font-mono); color: var(--fg); }
+  .pal .rl { font: 400 13px/1.2 var(--font-sans); color: var(--muted); }
+  .cuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .cut .pl { background: var(--plate); border: 1px solid var(--line-strong); border-radius: 10px; height: 150px; display: grid; place-items: center; }
+  .cut .t { margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  .cut .t b { color: var(--fg); font-weight: 600; display: block; }
+  /* share image panel */
+  .sh { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 6px; }
+  .linkcard { background: var(--panel-raised); border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; margin-top: 8px; }
+  .linkcard img { display: block; width: 100%; height: auto; }
+  .linkcard .meta { padding: 10px 14px 12px; }
+  .linkcard .host { font: 400 11.5px/1 var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .linkcard .tt { font: 600 14.5px/1.3 var(--font-sans); color: var(--fg-hot); margin-top: 6px; }
+  .linkcard .ds { font: 400 13px/1.4 var(--font-sans); color: var(--muted); margin-top: 4px; }
+  .spec { display: grid; grid-template-columns: 74px 1fr; gap: 6px 10px; margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--fg); }
+  .spec dt { color: var(--muted); font: 400 12px/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .05em; }
+  .spec dd { margin: 0; }
+  .thumbs { display: flex; align-items: flex-end; gap: 18px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .thumbs figure img { display: block; border: 1px solid var(--line-strong); border-radius: 4px; }
+  .thumbs .txt { flex: 1; font-size: 13px; line-height: 1.45; color: var(--muted); align-self: center; }
+  .thumbs .txt b { color: var(--fg-press); font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="stage" class="mock-stage">
+  <span class="planned-chip">Planned design</span>
+  <div class="kicker">Brand · logo, icons and share image</div>
+  <h1 class="headline" id="headline">…</h1>
+  <p class="sub" id="sub"></p>
+
+  <section class="ba">
+    <div class="panel" id="before">
+      <div class="ph"><span class="kicker">Before · today</span></div>
+      <div class="olds">
+        <figure><div class="tile light"><img id="oldlogo" src="/assets/brand-logo-before.png" alt=""></div><figcaption><span class="mono" id="logofile"></span><br>on the tile the top bar gives it</figcaption></figure>
+        <figure><div class="tile dark"><img src="/assets/brand-logo-before.png" alt=""></div><figcaption><span class="mono">same file, no tile</span><br>navy ink on the dark page</figcaption></figure>
+      </div>
+      <div class="strip old" id="strip-old">
+        <header class="topbar"><div class="brand"><img src="/assets/brand-logo-before.png" width="26" height="26" alt=""><span class="bn"></span></div><nav><a aria-current="page">Overview</a><a>Illumination &amp; Earth</a></nav></header>
+      </div>
+      <figcaption style="margin:5px 0 10px">Top bar in the repo build (<span class="mono">layout.tsx</span> + <span class="mono">shell.tsx</span>), drawn with the product CSS.</figcaption>
+      <div class="strip" style="height:auto"><img id="livecrop" src="/assets/brand-before-live-brand.png" style="display:block;width:100%" alt=""></div>
+      <figcaption style="margin-top:5px" id="livecap"></figcaption>
+      <ul class="probs" id="probs"></ul>
+    </div>
+
+    <div class="panel" id="after">
+      <div class="ph"><span class="kicker pk" id="k-after">After · planned mark</span><span class="chip-row right" id="after-chips"></span></div>
+      <div class="afterbody" id="afterbody">
+        <div class="plate" id="bigplate"><span class="kicker cap">dark tile · full cut</span><span class="cap2" id="bigcap"></span></div>
+        <svg id="leaders"></svg>
+      </div>
+      <div class="strip" id="strip-new" style="margin-top:14px"></div>
+      <figcaption id="strip-cap" style="margin:5px 0 14px"></figcaption>
+      <div class="ph" style="margin-bottom:8px"><span class="kicker">Three optical cuts, each drawn for the size it is shown at</span></div>
+      <div class="cuts" id="cuts"></div>
+    </div>
+  </section>
+
+  <section class="panel row" id="versions">
+    <div class="ph"><span class="kicker pk" id="k-ver">Versions · neutral chrome, the Sun's gold is the only brand colour</span></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="pal" id="pal"></div>
+  </section>
+
+  <section class="panel row" id="ladder-panel">
+    <div class="ph" style="margin-bottom:8px"><span class="kicker pk" id="k-ladder">Icon ladder · real pixels</span></div>
+    <div class="howto" style="margin:0 0 10px"><span><b>How to read this:</b> each icon is rasterised at its real pixel size (1 icon pixel = 1 CSS px), then enlarged with hard edges so you can see what a tab or phone shows.</span></div>
+    <div class="ladder" id="ladder"></div>
+    <div class="ph" style="margin:16px 0 8px"><span class="kicker pk" id="k-tabs">Browser tab · dark and light browsers, today and planned</span></div>
+    <div class="tabs" id="tabs"></div>
+  </section>
+
+  <section class="two">
+    <div class="panel" id="lockups">
+      <div class="ph"><span class="kicker pk" id="k-lock">Wordmark lockups · IBM Plex Mono / Sans, exact strings from brand.ts</span></div>
+      <div class="lk" id="lk"></div>
+      <p class="note" id="lknote"></p>
+    </div>
+    <div class="panel" id="clearp">
+      <div class="ph"><span class="kicker">Clear space and minimum size</span></div>
+      <div class="clear" id="clear"></div>
+      <div class="mins" id="mins" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="panel row" id="share">
+    <div class="ph"><span class="kicker pk" id="k-share">Share image · 1200 × 630 · what a pasted link shows</span></div>
+    <div id="share-body"></div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script type="module">
+import { BRAND, TAGLINE, DESCRIPTION, PAGE_TITLE, SHARE, tokens, RHO, G, K, markInner, markSVG, tileSVG, rasterCanvas, svgToImage, profileFromHorizon, sitesToMark, detailFor, contrast } from "./brand-mark.js";
+import { loadSites, loadTimeline, deg } from "/shared/data.js";
+import { qaText } from "./qa.js";
+
+await document.fonts.load('600 30px "IBM Plex Mono"'); await document.fonts.load('400 14px "IBM Plex Sans"'); await document.fonts.load('600 14px "IBM Plex Sans"');
+const T = tokens();
+const $ = (id) => document.getElementById(id);
+const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const chip = (kind, text) => `<span class="ev ev-${kind}">${text}</span>`;
+const CALC = chip("calculation", "CALC");
+const loadImg = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error(src)); im.src = src; });
+
+// ---------- real data ----------
+const sites = await loadSites();
+const tl = await loadTimeline("shackleton", "30d");
+const H = tl.horizon;
+const SITE = tl.site.name;
+const LIVE_NAME = "LUNARSEYE";           // as spelled in the live-site snapshot (before/overview-desktop-fold.png, top bar)
+const km = (m) => (m / 1000).toFixed(1);
+// unroll the real horizon along the eye, with the highest ridge a little left of centre
+const probe = profileFromHorizon(H.az, H.el, 36, 0);
+const iMax = probe.values.indexOf(Math.max(...probe.values));
+const rot = ((iMax - 12) * 10 + 360) % 360;
+const profile = { full: profileFromHorizon(H.az, H.el, 36, rot).values, mid: profileFromHorizon(H.az, H.el, 9, rot).values };
+const msites = sitesToMark(sites);
+const latMin = Math.min(...sites.map((s) => s.lat)), latMax = Math.max(...sites.map((s) => s.lat));
+const opts = { profile, sites: msites };
+console.log("horizon", SITE, "min", H.minEl, "max", H.maxEl, "rot", rot, "n sites", sites.length, "lat", latMin, latMax, "rho80/85/88 km", km(RHO.r80), km(RHO.r85), km(RHO.r88));
+
+// ---------- head ----------
+$("headline").innerHTML = `One mark drawn from the real polar map: the iris reaches 80°S, the pupil is everything poleward of 88°S, and the lower lid is the real terrain horizon of the ${SITE}.`;
+$("sub").textContent = `Today's mark is a 512² raster on a light tile. The planned mark is vector, dark-native, neutral ink plus the Sun's gold, with three optical cuts so it still reads in a 16 px tab. Wordmark and tagline are the app's own strings.`;
+document.querySelectorAll(".bn").forEach((n) => (n.textContent = BRAND));
+
+// ---------- BEFORE ----------
+const logoBytes = (await (await fetch("/assets/brand-logo-before.png")).blob()).size;
+const iconBytes = (await (await fetch("/assets/brand-icon-before.png")).blob()).size;
+const iconImg = await loadImg("/assets/brand-icon-before.png"), appleImg = await loadImg("/assets/brand-apple-icon-before.png"), logoImg = await loadImg("/assets/brand-logo-before.png");
+// share of opaque pixels in icon.png that are near-white (the tile)
+const ic = document.createElement("canvas"); ic.width = ic.height = 256; const ix = ic.getContext("2d", { willReadFrequently: true }); ix.drawImage(iconImg, 0, 0, 256, 256);
+const idata = ix.getImageData(0, 0, 256, 256).data; let opaque = 0, white = 0;
+for (let i = 0; i < idata.length; i += 4) if (idata[i + 3] > 200) { opaque++; if (idata[i] > 225 && idata[i + 1] > 225 && idata[i + 2] > 225) white++; }
+const whitePct = Math.round((100 * white) / opaque);
+const tileContrast = contrast(T.fgHot, T.panel);
+$("livecap").innerHTML = `Top bar of the live site (snapshot): the wordmark is text only and spelled <span class="mono">${LIVE_NAME}</span>.`;
+$("logofile").textContent = `logo.png · 512² · ${(logoBytes / 1024).toFixed(1)} KB`;
+$("probs").innerHTML = [
+  `<b>A light tile in a dark UI.</b> The logo sits on a <span class="mono">--fg-hot</span> square: ${tileContrast.toFixed(1)} : 1 against the top bar, the brightest object on the page, brighter than any data.`,
+  `<b>Flat raster, one size.</b> A single 512² PNG; every other size is a blur-down of the same art, so spikes and iris turn to mush in a tab.`,
+  `<b>The favicon is a white tile.</b> ${whitePct} % of the opaque pixels in <span class="mono">icon.png</span> (256², ${(iconBytes / 1024).toFixed(1)} KB) are near-white: a bright square in a dark browser.`,
+  `<b>Navy and amber ink are not tokens.</b> The mark uses colours that exist nowhere else in the design system.`,
+  `<b>Two spellings of the name.</b> The live site says <span class="mono">${LIVE_NAME}</span>; the newest code (<span class="mono">brand.ts</span>) says <span class="mono">${BRAND}</span>. This plan follows the code constant, so one line renames everything.`,
+  `<b>No share image.</b> The page metadata has a title and a description only (<span class="mono">layout.tsx</span>): a pasted link shows nothing branded.`,
+].map((s) => `<li><span>${s}</span></li>`).join("");
+
+// ---------- AFTER: big annotated mark ----------
+const BIG = 300;                       // css px width of the tight mark
+const sc = BIG / 206;                  // px per mark unit
+const mx0 = 9, my0 = 36;               // svg offset inside the plate
+$("bigplate").insertAdjacentHTML("beforeend", markSVG({ size: BIG, box: "tight", theme: "dark", detail: "full", uid: "big", ...opts }));
+$("after-chips").innerHTML = `${CALC}<span class="ev ev-derived_product">DERIVED</span>`;
+$("bigcap").innerHTML = `0°E up · 90°E right · true map scale`;
+const plateX = 172, plateY = 4;        // plate position inside #afterbody
+const P = (u, v) => [plateX + 1 + mx0 + (u - 17) * sc, plateY + 1 + my0 + (v - 50) * sc];
+// anchors in mark units
+const aCres = [G.cx + G.irisR * 0.7071, G.cy - G.irisR * 0.7071];
+const aIris = [G.cx + G.irisR * Math.cos((-112 * Math.PI) / 180), G.cy + G.irisR * Math.sin((-112 * Math.PI) / 180)];
+const r85 = K * RHO.r85, r88 = K * RHO.r88;
+const aRing = [G.cx + r85 * Math.cos((35 * Math.PI) / 180), G.cy + r85 * Math.sin((35 * Math.PI) / 180)];
+const aPupil = [G.cx + r88 * Math.cos((200 * Math.PI) / 180), G.cy + r88 * Math.sin((200 * Math.PI) / 180)];
+const out = msites.filter((s) => s.y < 138 && Math.hypot(s.x - G.cx, s.y - G.cy) < G.irisR - 3).sort((a, b) => b.rho - a.rho)[0];
+const sky = profile.full.map((v, i) => [6 + (228 * i) / 35, 150 - 9 * (v - 0.5) * 2]);
+const peak = sky.reduce((a, b) => (b[1] < a[1] ? b : a));
+const aSky = [peak[0] + 0, peak[1]];
+const body = $("afterbody");
+const _oldLabels = [
+  { side: "l", top: 24, a: aSky, h: `Lower lid`, d: `<span class="terr">the real horizon</span> of the ${SITE}: ${H.az.length} azimuths, ${H.minEl.toFixed(2)}° … ${H.maxEl.toFixed(2)}°`, tag: "terrain" },
+  { side: "l", top: 128, a: [out.x, out.y], h: `${sites.length} dots`, d: `the ${sites.length} cited sites at their true map positions, ${Math.abs(latMax).toFixed(1)}°S … ${Math.abs(latMin).toFixed(1)}°S` },
+  { side: "l", top: 232, a: aPupil, h: `Pupil = the pole`, d: `everything poleward of 88°S, radius ${km(RHO.r88)} km` },
+  { side: "r", top: 2, a: aCres, h: `Crescent`, d: `<span class="sun">the Sun</span>, the only brand colour (<span class="mono">--sun</span>)` },
+  { side: "r", top: 112, a: aIris, h: `Iris edge = 80°S`, d: `radius ${km(RHO.r80)} km on the app's map plane` },
+  { side: "r", top: 218, a: aRing, h: `Ring = 85°S`, d: `radius ${km(RHO.r85)} km` },
+];
+const outL = msites.filter((s) => s.x < G.cx - 8 && s.y < 138 && Math.hypot(s.x - G.cx, s.y - G.cy) < G.irisR - 3).sort((a, b) => b.rho - a.rho)[0];
+const skyL = sky.filter((p) => p[0] > 36 && p[0] < 104).reduce((a, b) => (b[1] < a[1] ? b : a));
+const aIrisR = [G.cx + G.irisR * Math.cos(0.26), G.cy + G.irisR * Math.sin(0.26)];
+const labels = [
+  { side: "l", top: 10, a: [outL.x, outL.y], h: `${sites.length} dots`, d: `the ${sites.length} cited sites at their true map positions, ${Math.abs(latMax).toFixed(1)}°S to ${Math.abs(latMin).toFixed(1)}°S` },
+  { side: "l", top: 108, a: aPupil, h: `Pupil = the pole`, d: `everything poleward of 88°S, radius ${km(RHO.r88)} km` },
+  { side: "l", top: 206, a: skyL, h: `Lower lid`, d: `<span class="terr">the real horizon</span> of the ${SITE}: ${H.az.length} azimuths, ${deg(H.minEl, 2)} to ${deg(H.maxEl, 2)}` },
+  { side: "r", top: 2, a: aCres, h: `Crescent`, d: `<span class="sun">the Sun</span>, the only brand colour (<span class="mono">--sun</span>)` },
+  { side: "r", top: 108, a: aIrisR, h: `Iris edge = 80°S`, d: `radius ${km(RHO.r80)} km on the app's map plane` },
+  { side: "r", top: 206, a: aRing, h: `Ring = 85°S`, d: `radius ${km(RHO.r85)} km` },
+];
+// planned top bar + optical cuts + palette
+$("strip-new").innerHTML = `<header class="topbar"><div class="brand">${markSVG({ size: 40, box: "tight", theme: "dark", detail: "mid", uid: "tb", profile })}<span>${BRAND}</span></div><nav><a aria-current="page">Overview</a><a>Illumination &amp; Earth</a><a>Terrain</a></nav></header>`;
+{ const bar = $("strip-new").getBoundingClientRect().height, tbW = 40, tbH = Math.round((tbW * 140) / 206);
+  $("strip-cap").innerHTML = `Planned top bar: the same ${Math.round(bar)} px bar and wordmark. The mark is ${tbW} × ${tbH} px, sits straight on the bar with no tile, and uses the mid cut. Its lids are <span class="mono">--fg</span>, ${contrast(T.fg, T.panel).toFixed(1)} : 1 on the bar.`; }
+const cut = (w, detail, uid, t1, t2) => `<div class="cut"><div class="pl">${markSVG({ size: w, box: "tight", theme: "dark", detail, uid, ...opts })}</div><div class="t"><b>${t1}</b>${t2}</div></div>`;
+$("cuts").innerHTML = cut(100, "tiny", "k1", "Tiny · 16 to 34 px", "lids, iris, crescent, pupil") + cut(138, "mid", "k2", "Mid · 35 to 100 px", "+ terrain skyline (9 azimuth bins)") + cut(176, "full", "k3", "Full · above 100 px", "+ 85°S ring, 27 site dots, 36 bins");
+const palette = [["--fg", T.fg, "lids"], ["--fg-press", T.fgPress, "pupil ring"], ["--control-line", T.control, "iris rim, ring"], ["--sun", T.sun, "crescent: the Sun"], ["--horizon", T.horizon, "skyline: terrain"], ["--terrain-fill", T.ground, "ground (a fill)"], ["--plate", T.plate, "tile and pupil"]];
+$("pal").innerHTML = palette.map(([tk, hex, role]) => `<div class="p"><span class="sq" style="background:${hex}"></span><span class="tk">${tk}</span><span class="rl">${role}${tk === "--plate" ? "" : " · " + contrast(hex, T.plate).toFixed(1) + ":1"}</span></div>`).join("");
+const W = body.clientWidth;
+let svg = "";
+for (const L of labels) {
+  const lab = el(`<div class="lab ${L.side}"><b>${L.h}</b><span class="d">${L.d}</span></div>`);
+  lab.style.top = L.top + "px";
+  if (L.side === "l") lab.style.left = "0px"; else lab.style.left = plateX + 318 + 10 + "px";
+  lab.style.width = L.side === "l" ? "164px" : (W - (plateX + 318 + 10)) + "px";
+  body.appendChild(lab);
+  const [ax, ay] = P(...L.a);
+  const ex = L.side === "l" ? 168 : plateX + 318 + 6, ey = L.top + 11;
+  const mxp = L.side === "l" ? plateX - 4 : plateX + 318 + 2;
+  svg += `<path d="M${ex},${ey}L${mxp},${ey}L${ax},${ay}" fill="none" stroke="${T.muted}" stroke-width="1"/><circle cx="${ax}" cy="${ay}" r="2.6" fill="${T.plate}" stroke="${T.fgHot}" stroke-width="1.3"/>`;
+}
+$("leaders").setAttribute("width", W); $("leaders").setAttribute("height", body.clientHeight); $("leaders").innerHTML = svg;
+
+// ---------- VERSIONS ----------
+const tileCell = (inner, cap, d, bg) => `<div class="tcell"><div class="sw" style="${bg || ""}">${inner}</div><div class="cap">${cap}<span class="d">${d}</span></div></div>`;
+const tiles = [
+  tileCell(tileSVG({ size: 132, theme: "dark", scale: 0.8, uid: "v1", ...opts }), "Dark tile", "default, for the dark UI"),
+  tileCell(tileSVG({ size: 132, theme: "light", scale: 0.8, uid: "v2", ...opts }), "Light tile", "print, docs, light pages"),
+  tileCell(tileSVG({ size: 132, theme: "dark", scale: 0.8, uid: "v3", detail: "full", ...{ profile, sites: msites }, ...{} }).replace(/<g transform/, "<g transform"), "", "", ""),
+];
+// one-colour versions are built explicitly
+const mono = (ink, bg, uid) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="150" height="150"><rect width="240" height="240" rx="${0.22 * 240}" fill="${bg}"/><g transform="translate(120 120) scale(0.8) translate(-120 -120)">${markInner({ uid, theme: "mono", detail: "full", profile, ink })}</g></svg>`;
+const dontS = (extra = {}) => tileSVG({ size: 110, theme: "dark", scale: 0.8, ...opts, ...extra });
+$("tiles").innerHTML =
+  tileCell(tileSVG({ size: 150, theme: "dark", scale: 0.8, uid: "v1", ...opts }), "Dark tile", "default, for the dark UI") +
+  tileCell(tileSVG({ size: 150, theme: "light", scale: 0.8, uid: "v2", ...opts }), "Light tile", "docs, print, light pages") +
+  tileCell(mono(T.fg, T.plate, "v3"), "One colour, light", "engraving, stamps, dark") +
+  tileCell(mono(T.plate, T.fgHot, "v4"), "One colour, dark", "fax, emboss, light") +
+  `<div class="vsep"></div>` +
+  `<div class="tcell dont" style="width:118px"><div class="sw" style="width:110px;height:110px">${dontS({ uid: "d1", crescent: T.earth })}<span class="x">✕</span></div><div class="cap">No blue crescent<span class="d">blue means Earth</span></div></div>` +
+  `<div class="tcell dont" style="width:118px"><div class="sw" style="width:110px;height:110px;overflow:visible"><div style="transform:scaleX(1.2)">${dontS({ uid: "d2" })}</div><span class="x">✕</span></div><div class="cap">No stretching<span class="d">keep ${(206 / 140).toFixed(2)} : 1</span></div></div>` +
+  `<div class="tcell dont" style="width:118px"><div class="sw" style="width:110px;height:110px;background:var(--sun);border-radius:14px">${markSVG({ size: 88, theme: "dark", detail: "mid", uid: "d3", profile })}<span class="x">✕</span></div><div class="cap">Not on gold<span class="d">gold is the Sun</span></div></div>`;
+
+// ---------- LADDER ----------
+const SIZES = [
+  { n: 16, cx: "Browser tab", zoom: 6, old: iconImg }, { n: 32, cx: "Tab on a hi-dpi screen", zoom: 3, old: iconImg },
+  { n: 48, cx: "Pinned tab, taskbar", zoom: 2, old: iconImg }, { n: 180, cx: "iOS home screen", zoom: 1, old: appleImg },
+  { n: 512, cx: "PWA / store icon", zoom: 190 / 512, old: logoImg },
+];
+const newSvg = (n) => tileSVG({ size: n, theme: "dark", scale: n >= 180 ? 0.76 : n >= 48 ? 0.84 : 0.92, full: n >= 180, uid: "l" + n, ...opts });
+let lad = `<div class="h"></div>` + SIZES.map((s) => `<div class="h"><div class="px">${s.n} px</div><div class="cx">${s.cx}</div></div>`).join("");
+const cellFor = async (s, isNew) => {
+  const px = s.n <= 48 ? s.n : s.n; // raster at the real pixel size
+  const cv = isNew ? await rasterCanvas(newSvg(s.n), s.n) : await rasterCanvas(s.old, s.n);
+  const holder = document.createElement("div"); holder.className = "c";
+  if (s.n <= 48) {
+    const a = cv.cloneNode(); a.getContext("2d").drawImage(cv, 0, 0); a.className = "px"; a.style.width = s.n + "px"; a.style.height = s.n + "px";
+    const b = cv.cloneNode(); b.getContext("2d").drawImage(cv, 0, 0); b.className = "px"; b.style.width = s.n * s.zoom + "px"; b.style.height = s.n * s.zoom + "px";
+    holder.append(el(`<span class="tag">true size</span>`), a, el(`<span class="tag">× ${s.zoom}</span>`), b);
+  } else {
+    cv.className = s.n === 180 ? "px" : "sm"; cv.style.width = s.n * s.zoom + "px"; cv.style.height = s.n * s.zoom + "px";
+    cv.classList.add("bgdark");
+    if (s.n === 180) cv.style.borderRadius = "40px";
+    holder.append(el(`<span class="tag">${s.n === 180 ? "true size" : "shown at " + Math.round(s.zoom * 100) + " %"}</span>`), cv);
+  }
+  return holder;
+};
+const ladEl = $("ladder");
+ladEl.innerHTML = lad;
+ladEl.append(el(`<div class="rl">Today</div>`)); for (const s of SIZES) { const d = document.createElement("div"); d.append(await cellFor(s, false)); ladEl.append(d); }
+ladEl.append(el(`<div class="rl new">Planned</div>`)); for (const s of SIZES) { const d = document.createElement("div"); d.append(await cellFor(s, true)); ladEl.append(d); }
+// browser tabs
+const tabIcon = async (isNew) => { const c = isNew ? await rasterCanvas(newSvg(16), 16) : await rasterCanvas(iconImg, 16); c.className = "px"; c.style.width = "16px"; c.style.height = "16px"; return c; };
+const tabsEl = $("tabs");
+for (const [cls, name] of [["dk", "dark browser"], ["lt", "light browser"]]) for (const isNew of [false, true]) {
+  const b = el(`<div class="browser ${cls}"><div class="lbl">${name} · ${isNew ? "planned" : "today"}</div><div class="tab"><span class="ic"></span><span>${PAGE_TITLE}</span></div></div>`);
+  b.querySelector(".ic").append(await tabIcon(isNew)); tabsEl.append(b);
+}
+
+// ---------- LOCKUPS ----------
+const mkH = 62, mkW = (mkH * 206) / 140;
+const hz = (cls, theme, uid) => `<div class="lkbox hzbox ${cls}"><div class="hz">${markSVG({ size: mkW, box: "tight", theme, detail: "full", uid, ...opts })}<div><div class="wm">${BRAND}</div><div class="tg" style="margin-top:9px">${TAGLINE}</div></div></div></div>`;
+$("lk").innerHTML =
+  `<div style="display:grid;gap:14px;grid-template-rows:1fr 1fr">${hz("dark", "dark", "h1")}${hz("light", "light", "h2")}</div>` +
+  `<div class="lkbox dark st" style="flex:1;justify-content:center">${markSVG({ size: 150, box: "tight", theme: "dark", detail: "full", uid: "s1", ...opts })}<div class="wm">${BRAND}</div><div class="tg">${TAGLINE}</div></div>`;
+$("lknote").innerHTML = `<b>Wordmark:</b> IBM Plex Mono SemiBold, capitals, tracking 0.18 em: the same treatment the top bar already uses. <b>Tagline:</b> IBM Plex Sans Regular, sentence case, exactly <span class="mono">${TAGLINE}</span>.`;
+
+// ---------- CLEAR SPACE ----------
+{
+  const hh = 58, ww = (hh * 206) / 140, x = G.irisR * (hh / 140);
+  const wmW = 205; // measured below
+  const wrap = $("clear");
+  wrap.innerHTML = `<div class="lkbox dark" style="padding:0;height:${hh + 2 * x + 24}px;position:relative">
+    <div class="hz" id="clk" style="position:absolute;left:${x + 12}px;top:${x + 12}px;padding-right:4px">${markSVG({ size: ww, box: "tight", theme: "dark", detail: "full", uid: "c1", ...opts })}<div><div class="wm" style="font-size:17px">${BRAND}</div><div class="tg" style="font-size:11.5px;margin-top:6px">${TAGLINE}</div></div></div></div>`;
+  const lk = wrap.querySelector("#clk"); const r = lk.getBoundingClientRect(), pr = wrap.firstElementChild.getBoundingClientRect();
+  const L = r.left - pr.left, Tp = r.top - pr.top, Wd = r.width, Hd = r.height;
+  const box = wrap.firstElementChild;
+  box.insertAdjacentHTML("beforeend",
+    `<div class="box" style="left:${L - x}px;top:${Tp - x}px;width:${Wd + 2 * x}px;height:${Hd + 2 * x}px"></div>` +
+    `<div class="box" style="left:${L}px;top:${Tp}px;width:${Wd}px;height:${Hd}px;border-color:var(--control-line)"></div>` +
+    `<div class="xs" style="left:${L - x}px;top:${Tp + Hd / 2 - x / 2}px;width:${x}px;height:${x}px">x</div>` +
+    `<div class="xs" style="left:${L + Wd}px;top:${Tp + Hd / 2 - x / 2}px;width:${x}px;height:${x}px">x</div>` +
+    `<div class="xs" style="left:${L + Wd / 2 - x / 2}px;top:${Tp - x}px;width:${x}px;height:${x}px">x</div>` +
+    `<div class="xs" style="left:${L + Wd / 2 - x / 2}px;top:${Tp + Hd}px;width:${x}px;height:${x}px">x</div>`);
+  wrap.insertAdjacentHTML("beforeend", `<p class="note" style="margin-top:8px"><b>x = the iris radius</b> (${(x / hh * 100).toFixed(0)} % of the mark height) on every side of the lockup. Nothing enters the dashed frame.</p>`);
+}
+// minimum sizes: real pixels
+{
+  const mins = $("mins");
+  for (const w of [16, 32, 48, 64, 96]) {
+    const h = Math.round((w * 140) / 206), d = detailFor(w);
+    const svgS = markSVG({ size: w, box: "tight", theme: "dark", detail: d, uid: "m" + w, ...opts });
+    const im = await svgToImage(svgS); const c = document.createElement("canvas"); c.width = w; c.height = h; const cx = c.getContext("2d"); cx.drawImage(im, 0, 0, w, h);
+    c.className = "px"; c.style.width = w + "px"; c.style.height = h + "px";
+    const m = el(`<div class="m"><div class="bgdark" style="padding:6px;display:grid;place-items:center"></div><div class="t">${w} px<br>${d} cut</div></div>`);
+    m.firstElementChild.append(c); mins.append(m);
+  }
+  mins.insertAdjacentHTML("afterend", `<p class="note" style="margin-top:8px">Below 16 px wide the eye is not used: use the wordmark alone.</p>`);
+}
+
+// ---------- footer ----------
+$("foot").innerHTML = `<b>Honesty.</b> Ring radii use the app's polar-stereographic formula (<span class="mono">2R·tan(colatitude/2)</span>, R = 1 737.4 km). The skyline is the real horizon mask of the ${SITE}, ${H.az.length} azimuths, rotated so the highest ridge sits left of centre; its vertical scale is stylised. Site dots are catalogue coordinates (DEM tile centres, not landing points). Browser and chat chrome in the mock-ups is generic ILLUSTRATION. <b>Name:</b> <span class="mono">BRAND = "${BRAND}"</span> in <span class="mono">apps/web/src/shared/brand.ts</span>; the live snapshot still shows ${LIVE_NAME}.`;
+
+// ---------- SHARE IMAGE: what a pasted link shows ----------
+{
+  const url = "/out/brand/share-1200x630.png", host = "lunarseye.onrender.com";
+  const meta = `<div class="meta"><div class="host">${host}</div><div class="tt">${PAGE_TITLE}</div><div class="ds">${DESCRIPTION}</div></div>`;
+  const thumb = (w) => `<figure><img src="${url}" width="${w}" height="${Math.round((w * SHARE.h) / SHARE.w)}" alt=""><figcaption>${w} px wide</figcaption></figure>`;
+  const px = (v, w) => (v * w / SHARE.w).toFixed(0);
+  const shareBytes = (await (await fetch(url)).blob()).size, kb = (shareBytes / 1024).toFixed(0);
+  $("share-body").innerHTML = `<div class="sh">
+    <figure><div class="kicker">Today · a pasted link</div><div class="linkcard">${meta}</div><figcaption>Only the page title and description exist, so a pasted link is plain text.</figcaption>
+      <div class="kicker" style="margin-top:18px">Planned · what the page adds</div>
+      <dl class="spec">
+        <dt>File</dt><dd><span class="mono">apps/web/src/app/opengraph-image.png</span>: Next.js picks it up with no code.</dd>
+        <dt>Size</dt><dd>${SHARE.w} × ${SHARE.h} px (${(SHARE.w / SHARE.h).toFixed(2)} : 1, the shape of a large link card), ${kb} KB.</dd>
+        <dt>Alt text</dt><dd>Polar view of the Moon's south pole with ${sites.length} candidate sites marked.</dd>
+        <dt>Card</dt><dd><span class="mono">twitter:card = summary_large_image</span>, same image.</dd>
+        <dt>Labels</dt><dd>The PLANNED DESIGN chip belongs to this plan only; the shipped file keeps ILLUSTRATION · EXPOSURE BOOSTED.</dd>
+      </dl></figure>
+    <figure><div class="kicker">Planned · the same link</div><div class="linkcard"><img src="${url}" alt="">${meta}</div><figcaption>Real polar Moon, the ${sites.length} sites as gold dots by sunlit share of 2027, the wordmark and the app's tagline.</figcaption></figure>
+  </div>
+  <div class="thumbs">${thumb(300)}${thumb(200)}${thumb(120)}
+    <div class="txt"><b>Thumbnail test.</b> At 300 px wide the wordmark is set at ${px(SHARE.wm, 300)} px, the tagline at ${px(SHARE.tg, 300)} px and the two key numbers at ${px(SHARE.num, 300)} px, so they still read in a chat card; the fine print is meant for the full image. Link-card chrome is generic ILLUSTRATION.</div></div>`;
+}
+
+// ---------- numbered pins (same numbering as the 3D hero: 1 mark, 2 geometry-built mark, 3 versions, 4 ladder, 5 tabs, 6 lockups, 7 share image) ----------
+await Promise.all([...document.images].map((i) => (i.complete ? 0 : i.decode().catch(() => 0))));   // late images (the share card) change the page height
+await document.fonts.ready;
+const stageEl = $("stage"), sr = stageEl.getBoundingClientRect();
+const place = (n, x, y) => { stageEl.insertAdjacentHTML("beforeend", `<span class="pin" style="left:${x - sr.left}px;top:${y - sr.top}px">${n}</span>`); console.log(`PIN ${n} ${((x - sr.left) / sr.width).toFixed(3)} ${((y - sr.top) / sr.height).toFixed(3)}`); };
+const pinK = (n, id) => { const r = $(id).getBoundingClientRect(); place(n, r.left - 17, r.top + r.height / 2); };
+pinK(1, "k-after"); pinK(3, "k-ver"); pinK(4, "k-ladder"); pinK(5, "k-tabs"); pinK(6, "k-lock"); pinK(7, "k-share");
+{ const r = $("bigplate").getBoundingClientRect(); place(2, r.right - 22, r.bottom - 22); }
+console.log("stage size", sr.width, sr.height);
+console.log("page", document.documentElement.scrollWidth, document.documentElement.scrollHeight, "stage top", sr.top + window.scrollY);
+qaText(stageEl, "2D");
+window.__READY__ = true;
+</script>
+</body>
+</html>

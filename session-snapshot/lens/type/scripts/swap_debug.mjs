@@ -1,0 +1,31 @@
+import { createRequire } from "node:module";
+import fs from "node:fs";
+const require = createRequire("/opt/node22/lib/node_modules/");
+const { chromium } = require("playwright");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const BASE = "https://lunarseye.onrender.com";
+const GL = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox", "--enable-webgl", "--use-gl=angle"];
+const b = await chromium.launch({ args: GL });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+await ctx.addInitScript(() => {
+  window.__ls = []; window.__fonts = [];
+  new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__ls.push({ t: Math.round(e.startTime), v: +e.value.toFixed(5), recent: e.hadRecentInput, src: (e.sources || []).slice(0, 4).map((s) => (s.node ? s.node.nodeName + "." + (typeof s.node.className === "string" ? s.node.className.split(" ")[0] : "") : "?") + " " + JSON.stringify(s.previousRect && [Math.round(s.previousRect.y), Math.round(s.previousRect.height)]) + "->" + JSON.stringify(s.currentRect && [Math.round(s.currentRect.y), Math.round(s.currentRect.height)])) }); }).observe({ type: "layout-shift", buffered: true });
+  document.addEventListener("DOMContentLoaded", () => { document.fonts.addEventListener("loadingdone", () => window.__fonts.push(Math.round(performance.now()))); });
+});
+const page = await ctx.newPage();
+let released = 0;
+await page.route(/\.woff2(\?|$)/, async (route) => { await sleep(14000); if (!released) released = Date.now(); await route.continue(); });
+await page.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 180000 });
+await page.waitForSelector(".lanes-grid", { timeout: 240000 });
+await page.addStyleTag({ content: `@font-face{font-family:"plexSans Fallback";src:local("Liberation Sans");ascent-override:101.35%;descent-override:27.19%;line-gap-override:0%;size-adjust:101.13%}
+@font-face{font-family:"plexMono Fallback";src:local("Liberation Sans");ascent-override:77.95%;descent-override:20.91%;line-gap-override:0%;size-adjust:131.49%}` });
+const box = () => page.evaluate(() => { const r = (s) => { const e = document.querySelector(s); if (!e) return null; const q = e.getBoundingClientRect(); return [Math.round(q.x), Math.round(q.y + scrollY), Math.round(q.width), Math.round(q.height)]; }; return { now: Math.round(performance.now()), intro: r(".intro"), introP: r(".intro p"), globe: r(".globe"), side: r(".side"), summary: r(".summary"), timeline: r(".timeline"), lanes: r(".lanes-grid"), atCursor: r(".at-cursor"), docH: document.documentElement.scrollHeight }; });
+await sleep(4500);
+console.log("fallback", JSON.stringify(await box()), "ls so far", JSON.stringify(await page.evaluate(() => window.__ls.map((x) => [x.t, x.v]))));
+while (!released || Date.now() - released < 3500) await sleep(500);
+await page.evaluate(() => document.fonts.ready); await sleep(1500);
+console.log("plex    ", JSON.stringify(await box()));
+const res = await page.evaluate(() => ({ ls: window.__ls, fonts: window.__fonts }));
+console.log("fonts loadingdone at", JSON.stringify(res.fonts));
+for (const e of res.ls) console.log("LS", JSON.stringify(e));
+await b.close();

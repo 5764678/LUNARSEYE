@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>unit 3D mock-up</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<style>
+  html, body { height: auto; min-height: 0; margin: 0; background: #020305; }
+  #stage { position: relative; width: 1400px; height: 860px; }
+  #overlay { position: absolute; inset: 0; pointer-events: none; }   /* HTML furniture (legend, how-to-read, scale bar, pins) on top of the canvas */
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<script src="/vendor/d3/dist/d3.min.js"></script>
+</head>
+<body>
+<div id="stage" class="mock-stage">
+  <div id="overlay"><span class="planned-chip">Planned design</span></div>
+</div>
+<script type="module">
+  import { THREE, makeRenderer, renderStill, terrainGeometry, addSun, labelSprite, pin, sitePosition } from "/shared/three-kit.js";
+  import { loadScene, RAMPS } from "/shared/terrain.js";
+  import { loadSites, loadSun } from "/shared/data.js";
+  await document.fonts.load('600 28px "IBM Plex Sans"');
+  const W = 1400, H = 860;
+  const scene = new THREE.Scene();
+  const renderer = makeRenderer({ width: W, height: H, dsf: 2, shadows: true });
+  document.getElementById("stage").prepend(renderer.domElement);
+  const camera = new THREE.PerspectiveCamera(35, W / H, 1, 2000);
+  // ... build the scene ...
+  renderStill(renderer, scene, camera);   // sets window.__READY__ after two frames
+</script>
+</body>
+</html>

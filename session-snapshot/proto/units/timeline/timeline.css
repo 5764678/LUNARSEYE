@@ -1,0 +1,83 @@
+/* units/timeline/timeline.css — styles for the redesigned "Sun & Earth calendar" (2D) and its 3D twin. Tokens only; no raw hex. */
+html, body { height: auto; min-height: 0; margin: 0; background: var(--bg); }
+#stage { width: 1152px; padding: 14px 16px 14px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; }
+
+.hdr { display: flex; align-items: center; gap: 12px; min-height: 34px; padding-right: 128px; }
+.hdr h1 { font: 600 18px/1.15 var(--font-sans); margin: 0; white-space: nowrap; }
+.hdr .sitebar { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.hdr .sitebar b { color: var(--fg); font-weight: 600; }
+.hdr .grow { flex: 1; }
+.hdr .seglabel { color: var(--muted); font-size: 12px; margin-right: -6px; white-space: nowrap; }
+.segmented button { pointer-events: none; }
+.monthpick { pointer-events: none; min-block-size: 30px; font-family: var(--font-mono); font-size: 12px; }
+.monthpick i { font-style: normal; color: var(--muted); margin-left: 2px; }
+
+.headline { font: 600 19px/1.34 var(--font-sans); margin: 2px 0 0; max-width: 1110px; }
+.headline .nowrap { white-space: nowrap; }
+.headline .ev { margin-left: 8px; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px 10px; min-width: 0; }
+.tile .k { display: flex; justify-content: space-between; align-items: center; font: 600 11px/1 var(--font-mono); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; height: 16px; }
+.tile .v { font: 600 32px/1.05 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; margin-top: 6px; }
+.tile .v small { font: 400 15px/1 var(--font-sans); color: var(--muted); letter-spacing: 0; margin-left: 5px; }
+.tile .bar { height: 5px; border-radius: 3px; background: var(--line-strong); margin-top: 6px; overflow: hidden; }
+.tile .bar2 { display: grid; gap: 2px; margin-top: 6px; }
+.tile .bar2 i { display: block; height: 4px; border-radius: 2px; }
+.tile .bar i { display: block; height: 100%; }
+.tile .s { color: var(--muted); font-size: 12.5px; line-height: 1.35; margin-top: 5px; }
+.tile .s b { color: var(--fg); font-weight: 500; }
+
+#cal { position: relative; width: 1120px; box-sizing: border-box; background: var(--panel); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+#cal .plot { position: relative; width: 1120px; }
+#cal canvas { position: absolute; display: block; }
+#cal svg { position: absolute; left: 0; top: 0; overflow: visible; }
+#cal svg text { font-family: var(--font-sans); }
+#cal svg .mono { font-family: var(--font-mono); }
+#cal .t-mut { fill: var(--muted); }
+#cal .t-fg { fill: var(--fg); }
+#cal .t-hot { fill: var(--fg-hot); }
+#cal .t-sun { fill: var(--sun); }
+#cal .t-earth { fill: var(--earth); }
+#cal .halo { paint-order: stroke; stroke: var(--panel); stroke-width: 3.5px; stroke-linejoin: round; }
+#cal .halo-plate { paint-order: stroke; stroke: var(--plate); stroke-width: 3.5px; stroke-linejoin: round; }
+.jumps { display: flex; align-items: center; gap: 8px; padding: 2px 14px 11px 14px; font-size: 12px; }
+.jumps .jl { color: var(--muted); margin-right: 2px; white-space: nowrap; }
+.jumps .btn { pointer-events: none; gap: 7px; min-block-size: 26px; font-size: 12.5px; }
+.jumps .btn i { font: 500 11.5px/1 var(--font-mono); font-style: normal; color: var(--muted); }
+.jumps .btn.step { min-inline-size: 44px; font-family: var(--font-mono); }
+.jumps .sep { width: 1px; height: 18px; background: var(--line-strong); margin: 0 4px; }
+.jumps .grow { flex: 1; }
+
+.atc { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 16px 12px; }
+.atc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; flex-wrap: wrap; }
+.atc-head b { font-size: 15px; font-weight: 600; }
+.atc-head .dim { font-size: 12.5px; }
+.atc-body { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.body2 { display: flex; gap: 14px; min-width: 0; align-items: flex-start; }
+.disk-figure2 { flex: none; width: 148px; margin: 0; }
+.disk-figure2 figcaption { margin-top: 5px; color: var(--muted); font: 400 11px/1.3 var(--font-mono); }
+.disk-view2 { display: block; }
+.disk-view2 .tk { fill: var(--fg-press); font-size: 11px; paint-order: stroke; stroke: var(--plate); stroke-width: 3px; stroke-linejoin: round; }
+.disk-view2 .dim { stroke: var(--fg-hot); stroke-width: 1.5; fill: none; }
+.disk-view2 .dim .lead { stroke-dasharray: 2 2; stroke-width: 1; stroke-opacity: .85; }
+.disk-view2 .dim text { fill: var(--fg-hot); stroke: var(--plate); stroke-width: 3.5px; paint-order: stroke; font-size: 14px; font-weight: 600; }
+.disk-view2 .sb text { fill: var(--fg-hot); font-size: 11px; stroke-width: 3px; }
+.readout-block2 { flex: 1; min-width: 0; }
+.readout-title2 { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; font-size: 16px; color: var(--fg); }
+.state { font: 600 11px/1 var(--font-mono); letter-spacing: .03em; padding: 4px 7px; border: 1px solid currentColor; border-radius: 4px; white-space: nowrap; }
+.state.ok { color: var(--ok); } .state.part { color: var(--fg-press); } .state.blocked { color: var(--horizon); } .state.below { color: var(--muted); }
+.big2 { font: 600 23px/1.1 var(--font-mono); letter-spacing: -0.01em; color: var(--fg-hot); margin: 3px 0 7px; padding-bottom: 2px; }
+.subline { color: var(--muted); font-size: 12.5px; margin: 3px 0 8px; }
+.rd { font-size: 13px; row-gap: 3px; }
+.rd dd { gap: 8px; }
+.next { margin: 8px 0 0; font-size: 13px; line-height: 1.35; color: var(--fg); }
+.next b { color: var(--muted); font-weight: 500; margin-right: 6px; }
+.next b.when { color: var(--fg-hot); font: 600 12.5px/1 var(--font-mono); margin: 0; }
+.evv { border-bottom: 1px dotted var(--control-line); font-variant-numeric: tabular-nums; }
+
+.foot { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; align-items: stretch; }
+.foot .howto { font-size: 12.5px; line-height: 1.45; }
+.foot .honest { color: var(--muted); font-size: 12px; line-height: 1.45; padding: 2px 2px; }
+.foot .honest b { color: var(--fg-press); font-weight: 600; }
+.ramp { display: inline-block; width: 74px; height: 8px; border-radius: 2px; vertical-align: middle; }

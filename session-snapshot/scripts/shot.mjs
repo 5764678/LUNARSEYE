@@ -1,0 +1,13 @@
+import { createRequire } from "node:module";
+const require = createRequire("/opt/node22/lib/node_modules/");
+const { chromium } = require("playwright");
+const [url, out, w = "1280", h = "900", full = "1"] = process.argv.slice(2);
+const b = await chromium.launch({ args: ["--no-sandbox"] });
+const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 1 });
+p.on("console", (m) => { if (m.type() === "error") console.log("[console.error]", m.text().slice(0, 200)); });
+p.on("pageerror", (e) => console.log("[pageerror]", String(e).slice(0, 300)));
+await p.goto(url, { waitUntil: "load", timeout: 30000 }).catch((e) => console.log("goto:", String(e).slice(0, 200)));
+await p.waitForTimeout(800);
+await p.screenshot({ path: out, fullPage: full === "1" });
+await b.close();
+console.log("shot", out);

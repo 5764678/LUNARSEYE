@@ -1,0 +1,112 @@
+{
+ "fast-overview-run1": {
+  "first_moon_s": 2.5,
+  "first_summary_ink_s": 5.83,
+  "globe_lum_steps_after_first_moon": [
+   [
+    2.5,
+    6.3,
+    32.5
+   ],
+   [
+    4.6,
+    32.5,
+    43.8
+   ],
+   [
+    5.48,
+    43.8,
+    75.9
+   ]
+  ],
+  "final_globe_lum": 78.2,
+  "frames": 42
+ },
+ "fast-overview-run2": {
+  "first_moon_s": 5.54,
+  "first_summary_ink_s": 9.26,
+  "globe_lum_steps_after_first_moon": [
+   [
+    5.54,
+    6.3,
+    32.5
+   ],
+   [
+    8.86,
+    32.5,
+    43.8
+   ],
+   [
+    9.49,
+    42.6,
+    74.7
+   ]
+  ],
+  "final_globe_lum": 78.2,
+  "frames": 30
+ },
+ "fast-overview-run3": {
+  "first_moon_s": 6.14,
+  "first_summary_ink_s": 8.68,
+  "globe_lum_steps_after_first_moon": [
+   [
+    6.14,
+    6.3,
+    32.5
+   ],
+   [
+    8.31,
+    32.6,
+    75.9
+   ]
+  ],
+  "final_globe_lum": 78.2,
+  "frames": 29
+ },
+ "slow4g-overview-run1": {
+  "first_moon_s": 7.07,
+  "first_summary_ink_s": 15.13,
+  "globe_lum_steps_after_first_moon": [
+   [
+    7.07,
+    6.3,
+    32.5
+   ],
+   [
+    15.5,
+    31.3,
+    58.9
+   ],
+   [
+    21.92,
+    61.0,
+    78.2
+   ]
+  ],
+  "final_globe_lum": 78.2,
+  "frames": 46
+ },
+ "slow4g-overview-run2": {
+  "first_moon_s": 5.25,
+  "first_summary_ink_s": 9.86,
+  "globe_lum_steps_after_first_moon": [
+   [
+    5.25,
+    6.3,
+    32.5
+   ],
+   [
+    9.86,
+    32.6,
+    58.9
+   ],
+   [
+    17.43,
+    61.0,
+    78.2
+   ]
+  ],
+  "final_globe_lum": 78.2,
+  "frames": 54
+ }
+}

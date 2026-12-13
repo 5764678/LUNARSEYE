@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" ng-app="statsTotalsApp">
+	<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+
+    
+    <title>Discovery Statistics</title>
+    <meta name="description"
+        content="NASA's Near-Earth Object (NEO) web-site. Data related to Earth impact risk, close-approaches, and much more.
+">
+
+
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href=" /css/bootstrap.min.css">
+    <link type="text/css" rel="stylesheet" href=" /css/main.css">
+    <link rel="canonical" href="https://cneos.jpl.nasa.gov/stats/totals.html">
+    <script type="text/javascript" src=" /js/vendor/jquery.min.js"></script>
+    <script type="text/javascript" src=" /js/vendor/modernizr.js"></script>
+    <script type="text/javascript" src=" /js/vendor/fastclick.js"></script>
+    <script type="text/javascript" src=" /js/vendor/bootstrap.bundle.min.js"></script>
+
+    
+
+    
+    <link rel="stylesheet" href=" /js/vendor/DataTables/datatables.min.css">
+    <script type="text/javascript" src=" /js/vendor/DataTables/datatables.min.js"></script>
+    <script type="text/javascript" src=" /js/vendor/dataTables.conditionalPaging.min.js"></script>
+    <script type="text/javascript" src=" /js/vendor/sprintf.min.js"></script>
+    
+
+    
+
+    
+    
+
+    
+    
+    <script type="text/javascript" src=" /js/vendor/highcharts/highcharts.js"></script>
+    <script type="text/javascript" src=" /js/vendor/highcharts/exporting.js"></script>
+    <script type="text/javascript" src=" /js/vendor/highcharts/themes/grid.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" src=" /js/vendor/angular.min.js"></script>
+    <script type="text/javascript" src=" /js/vendor/angular-sanitize.min.js"></script>
+    
+    
+    
+    <script src="nea_vs_time_chart.js"></script>
+    
+    
+    
+
+    <link type="text/css" rel="stylesheet" href=" /css/app.css">
+    <link type="text/css" rel="stylesheet" href=" /css/font-awesome.min.css">
+
+    
+    <script type="text/javascript" src=" /js/Utils.js"></script>
+    <script>
+      $(function() {
+        const $dropdown = $('.navbar .dropdown');
+        const desktopBreakpoint = 992;
+
+        function bindHover() {
+          $dropdown.hover(
+            function() {
+              $(this).addClass('show');
+              $(this).find('.dropdown-toggle').attr('aria-expanded', 'true');
+              $(this).find('.dropdown-menu').addClass('show');
+            },
+            function() {
+              $(this).removeClass('show');
+              $(this).find('.dropdown-toggle').attr('aria-expanded', 'false');
+              $(this).find('.dropdown-menu').removeClass('show');
+            }
+          );
+        }
+
+        function unbindHover() {
+          $dropdown.off('mouseenter mouseleave');
+          $dropdown.removeClass('show');
+          $dropdown.find('.dropdown-toggle').attr('aria-expanded', 'false');
+          $dropdown.find('.dropdown-menu').removeClass('show');
+        }
+
+        function handleMenuMode() {
+          if ($(window).width() >= desktopBreakpoint) {
+            bindHover(); // desktop
+          } else {
+            unbindHover(); // mobile
+          }
+        }
+
+        // Run on load and when resizing
+        handleMenuMode();
+        $(window).on('resize', handleMenuMode);
+      });
+    </script>
+
+</head>
+
+
+	<body>
+		<div class="container-fluid">
+			<div class="row justify-content-center">
+				<div class="maxw-1300 mx-auto">
+					<a class="sr-only sr-only-focusable" href="#main_content">Skip Navigation</a>
+
+
+
+
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="mx-auto w-100 position-relative">
+      <img class="img-fluid d-block w-100" src="/images/cneos_banner.png" alt="CNEOS Banner">
+
+      <!-- OVERLAY: logo grid -->
+      <div class="d-flex align-items-center px-2 py-1 position-absolute" style="top:0; left:0; z-index:2;">
+        
+        <!-- Col 1 max-width 50px -->
+        <div class="col-auto p-0 mr-2" style="max-width:50px;">
+          <a href="https://www.nasa.gov/" title="NASA" class="no-ext-icon">
+            <img src="/images/logo_nasa.png" alt="NASA" class="img-fluid">
+          </a>
+        </div>
+
+        <!-- Col 2 (hidden on mobile) max-width 160px -->
+        <div class="col-auto d-none d-md-block p-0 mr-4" style="max-width:160px;">
+          <div>
+            <a href="https://www.jpl.nasa.gov/" title="JPL" class="no-ext-icon">
+              <img src="/images/jpl-top.png" alt="JPL" class="img-fluid">
+            </a>
+          </div>
+          <div>
+            <a href="https://www.caltech.edu/" title="Caltech" class="no-ext-icon">
+              <img src="/images/cal-tech-bottom.png" alt="Caltech" class="img-fluid">
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 3 max-width 180px -->
+        <div class="col-auto p-0 mr-2" style="max-width:180px;">
+          <a href="/" title="CNEOS" class="no-ext-icon">
+            <img src="/images/cneos.png" alt="CNEOS" class="img-fluid">
+          </a>
+        </div>
+
+        <!-- Col 4 (hidden on mobile) max-width 140px -->
+        <div class="col-auto d-none d-md-block p-0" style="max-width:140px;">
+          <a href="/" title="CNEOS" class="no-ext-icon">
+            <img src="/images/cneos_title_stacked.png" alt="CNEOS Title" class="img-fluid">
+          </a>
+        </div>
+      </div>
+      <!-- /OVERLAY -->
+
+      
+
+
+
+
+
+<div class="row no-gutters">
+	<div class="col-12">
+		<!-- force this div to stay at the top of the page to ensure we can always see the menu -->
+		<div class="sticky-top">
+			<!-- alert when Javascript is disabled -->
+			<noscript>
+				<div class="alert alert-warning alert-dismissible fade show">
+					<a href="#" class="close" data-dismiss="alert" aria-label="Close">&times;</a>This site requires
+					JavaScript for most of its functionality.
+					See <a href="http://www.enable-javascript.com">these instructions</a> for enabling JavaScript in
+					your web browser.
+				</div>
+			</noscript>
+			<!-- Top Nav-Bar (begin) -->
+			<nav class="navbar navbar-expand-lg navbar-dark small navbar-desktop-padding" role="navigation">
+				<!-- here is the left-side site-logo-go-to-our-home-page button/label -->
+				<a class="text-white nav-home-link" style="font-size: 1.0625rem; text-decoration: none !important;" href="/">Home</a>
+				<button class="navbar-toggler" style="min-height: 45px;" type="button" data-toggle="collapse" data-target="#topBarNav"
+					aria-controls="topBarNav" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<!-- start of main navigation buttons -->
+				<div class="collapse navbar-collapse  justify-content-end align-items-center" id="topBarNav">
+					<div style="max-width:768px;">
+						<ul class="navbar-nav ml-auto justify-content-between align-items-center" style="font-size:0.8125rem!important; ">
+
+							<li class="nav-item dropdown border-left border-secondary">
+								<a class="nav-link dropdown-toggle text-white" href="/about/" id="navAbout" data-toggle="dropdown"
+									aria-haspopup="true" aria-expanded="false">About</a>
+								<div class="dropdown-menu dropdown-menu-right bg-dark rounded-0 mt-0" aria-labelledby="navAbout">
+									<a class="dropdown-item two-line-menu text-white small" href="/about/cneos.html"><span>Center
+											for<br />NEO Studies</span></a>
+									<a class="dropdown-item text-white small" href="/about/basics.html">NEO Basics</a>
+									<a class="dropdown-item text-white small" href="/about/search_program.html">Search Program</a>
+								</div>
+							</li>
+						
+							<li class="nav-item dropdown border-left border-secondary">
+								<a class="nav-link dropdown-toggle text-white" href="/orbits/" id="navOrbits" data-toggle="dropdown"
+									aria-haspopup="true" aria-expanded="false">Orbits</a>
+								<div class="dropdown-menu dropdown-menu-right bg-dark small rounded-0 mt-0" aria-labelledby="navOrbits">
+									<a class="dropdown-item text-white small" href="/orbits/intro.html">Introduction</a>
+									<a class="dropdown-item text-white small" href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html">NEO Lookup</a>
+									<a class="dropdown-item text-white small" href="https://ssd.jpl.nasa.gov/tools/sbdb_query.html">NEO DB Query</a>
+									<a class="dropdown-item text-white small" href="https://ssd.jpl.nasa.gov/horizons/">Horizons</a>
+									<a class="dropdown-item text-white small" href="/orbits/elements.html">Orbit Elements</a>
+									<a class="dropdown-item text-white small" href="/nhats/">Accessible NEAs</a>
+									
+								</div>
+							</li>
+
+							<li class="nav-item dropdown border-left border-secondary">
+								<a class="nav-link dropdown-toggle two-line-menu text-white" href="/ca/intro.html" id="navCA"
+									data-toggle="dropdown" aria-haspopup="true"
+									aria-expanded="false"><span>Close<br />Approaches</span></a>
+								<div class="dropdown-menu dropdown-menu-right bg-dark rounded-0 mt-0" aria-labelledby="navCA">
+									<a class="dropdown-item text-white small" href="/ca/intro.html">Introduction</a>
+									<a class="dropdown-item text-white small" href="/ca/">NEOs</a>
+									<a class="dropdown-item text-white small" href="/fireballs/">Fireballs</a>
+									<a class="dropdown-item text-white small" href="/pi/">Pre-Impact Detections</a>
+								</div>
+							</li>
+
+							<li class="nav-item dropdown border-left border-secondary">
+								<a class="nav-link dropdown-toggle two-line-menu text-white" href="/risk/intro.html" id="navRisk"
+									data-toggle="dropdown" aria-haspopup="true"
+									aria-expanded="false"><span>Impact<br />Risk</span></a>
+								<div class="dropdown-menu dropdown-menu-right bg-dark rounded-0 mt-0" aria-labelledby="navRisk">
+									<a class="dropdown-item text-white small" href="/risk/intro.html">Introduction</a>
+									<a class="dropdown-item text-white small" href="/sentry/">Sentry</a>
+									<a class="dropdown-item text-white small" href="/scout/">Scout</a>
+								</div>
+							</li>
+
+							<li class="nav-item dropdown border-left border-secondary">
+								<a class="nav-link dropdown-toggle two-line-menu text-white" href="/pd/" id="navPD"
+									data-toggle="dropdown" aria-haspopup="true"
+									aria-expanded="false"><span>Planetary<br />Defense</span></a>
+								<div class="dropdown-menu dropdown-menu-right bg-dark rounded-0 mt-0" aria-labelledby="navPD">
+									<a class="dropdown-item text-white small" href="/pd/">Introduction</a>
+									<a class="dropdown-item text-white small" href="/nda/">NEO Deflection App</a>
+									<a class="dropdown-item text-white small" href="/pd/cs/">Impact Scenarios</a>
+									<a class="dropdown-item two-line-menu text-white small"
+										href="https://www.nasa.gov/planetarydefense/overview"><span>NASA Planetary
+											Defense<br />Coordination Office</span></a>
+								</div>
+							</li>
+
+							<li class="nav-item dropdown border-left border-secondary">
+								<a class="nav-link dropdown-toggle two-line-menu text-white" href="/stats/totals.html" id="navStats"
+									data-toggle="dropdown" aria-haspopup="true"
+									aria-expanded="false"><span>Discovery<br />Statistics</span></a>
+								<div class="dropdown-menu dropdown-menu-right bg-dark rounded-0 mt-0" aria-labelledby="navStats">
+									<a class="dropdown-item text-white small" href="/stats/">Introduction</a>
+									<a class="dropdown-item text-white small" href="/stats/totals.html">Cumulative Totals</a>
+									<a class="dropdown-item text-white small" href="/stats/size.html">by Size</a>
+									<a class="dropdown-item text-white small" href="/stats/site_all.html">by Survey (all)</a>
+									<a class="dropdown-item text-white small" href="/stats/site_140.html">by Survey (140m)</a>
+									<a class="dropdown-item text-white small" href="/stats/site_km.html">by Survey (km)</a>
+									<a class="dropdown-item text-white small" href="/stats/wise.html">WISE/NEOWISE</a>
+								</div>
+							</li>
+
+							<li class="nav-item dropdown border-left border-secondary">
+								<a class="nav-link dropdown-toggle text-white" href="/tools/" id="navTools" data-toggle="dropdown"
+									aria-haspopup="true" aria-expanded="false">Tools</a>
+								<div class="dropdown-menu dropdown-menu-right bg-dark rounded-0 mt-0" aria-labelledby="navTools">
+									<a class="dropdown-item text-white small" href="/tools/ast_size_est.html">Asteroid Size Estimator</a>
+									<a class="dropdown-item text-white small" href="https://ssd.jpl.nasa.gov/tools/sb_ident.html">Sky Search</a>
+									<a class="dropdown-item text-white small" href="https://ssd.jpl.nasa.gov/tools/sbwobs.html">What's Observable</a>
+									<a class="dropdown-item text-white small" href="https://ssd.jpl.nasa.gov/horizons/">Horizons</a>
+									<a class="dropdown-item text-white small" href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html">NEO Lookup</a>
+									<a class="dropdown-item text-white small" href="https://ssd.jpl.nasa.gov/tools/sbdb_query.html">NEO DB Query</a>
+								</div>
+							</li>
+
+							<li class="nav-item dropdown border-left border-secondary">
+								<a class="nav-link dropdown-toggle text-white" href="/extras.html" id="navExtras"
+									data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Extras</a>
+								<div class="dropdown-menu dropdown-menu-right bg-dark rounded-0 mt-0" aria-labelledby="navExtras">
+									<a class="dropdown-item text-white small" href="/news/">News Archive</a>
+									<a class="dropdown-item text-white small" href="/missions/">NEO Missions</a>
+									<a class="dropdown-item text-white small" href="/doc/">Documents</a>
+									<a class="dropdown-item text-white small" href="/faq/">FAQ</a>
+									<a class="dropdown-item text-white small" href="/glossary/">Glossary</a>
+									<a class="dropdown-item text-white small" href="/links/">Related Links</a>
+									<a class="dropdown-item text-white small" href="/feed/">RSS Feeds</a>
+									<a class="dropdown-item text-white small" href="/sitemap.html">Site Map</a>
+								</div>
+							</li>
+
+						</ul>
+					</div>
+				</div>
+			</nav>
+			<!-- Top Nav-Bar (end) -->
+<!-- <breadcrumbs> -->
+<nav aria-label="breadcrumb"><ol class="breadcrumb bg-light py-1 px-2 border rounded-0">
+<li class="breadcrumb-item small"><a href="/">Home</a></li>
+<li class="breadcrumb-item active small" aria-current="page">Discovery Statistics</li>
+</ol></nav>
+
+<!-- </breadcrumbs> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="px-4">
+  
+
+  
+  <!-- Page Title and Executive Summary (begin) -->
+  
+
+  
+  <div class="row">
+    <div class="col-12 pb-2 pl-1">
+      <h1 class="page-title.html">
+        
+       Discovery Statistics
+      </h1>
+    </div>
+  </div>
+  
+  
+  <!-- Page Title and Executive Summary (end) -->
+  
+
+  
+  
+  <!-- Page Sub-Nav (begin) -->
+  <div class="row">
+    <div class="col-12 cneos-sub-nav mb-4">
+      <dl class="sub-nav">
+<dt></dt>
+<dd><a href="/stats/">Introduction</a></dd>
+<dd class="active"><a href="/stats/totals.html">Cumulative Totals</a></dd>
+<dd><a href="/stats/size.html">by Size</a></dd>
+<dd><a href="/stats/site_all.html">by Survey (all)</a></dd>
+<dd><a href="/stats/site_140.html">by Survey (140m)</a></dd>
+<dd><a href="/stats/site_km.html">by Survey (km)</a></dd>
+<dd><a href="/stats/wise.html">NEOWISE</a></dd>
+</dl>
+
+    </div>
+  </div>
+  <!-- Page Sub-Nav (end) -->
+  
+
+  
+  <div class="row">
+    <div class="col-12 pl-1">
+      <h3>Cumulative Totals</h3>
+    </div>
+  </div>
+  
+
+  <!-- page content: begin -->
+  <a name="main_content"></a>
+</div>
+
+
+				</div>
+			</div>
+		</div>
+		<div class="maxw-1300 container-fluid">
+			<div ng-controller="statsTotalsAppCtrl">
+
+<div class="row">
+  <div class="col-12">
+    <p>
+The following chart shows the cumulative number of known Near-Earth Asteroids (NEAs) versus time.
+Totals are shown for NEAs of all sizes, those NEAs larger than ~140m in size,
+and those larger than ~1km in size.
+    </p>
+    <ul>
+      <li>Click on the <img src="images/prt_dload_icon.png" class="highcharts-menu-icon" alt="menu icon" />
+icon in the upper right corner of any chart to download or print it.</li>
+
+      <li>Click on the text in the legend to enable/disable display of that data-set.</li>
+      
+    </ul>
+    <div id="nea_vs_time_chart" style="width:600px; height:400px;"></div> 
+    <div><input type="checkbox" ng-model="chartTotals" ng-change="toggleChartTotals()" /> show group totals within the chart above</div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <h4>Table</h4>
+    <p>
+The table below shows the total number of NEOs known at selected dates.
+The most recent date at the top of the table is generally <em>not</em>
+the date the table was updated,
+but rather the <em>discovery date</em> of the most recently discovered NEO.
+    </p>
+    <blockquote class="border-left pl-2">
+    "PHA-km" and "NEA-km" are PHAs and NEAs with diameters roughly one kilometer and larger.
+    "NEA-140m" are NEAs with diameters roughly 140 meters and larger.
+    "NEC" are <a href="/about/neo_groups.html">Near-Earth comets</a>
+    (fragmented comets, such as 73P, are counted only once for the parent).
+    Other definitions, such as Apollo, are on the <a href="/about/neo_groups.html">NEO groups</a> page.
+    </blockquote>
+    <table id="totals_vs_time_table" class="table table-sm table-striped table-hover compact-table small nowrap mb-2 border"></table>
+    <div id="dt-button-notes" class="mt-4"><p>
+Use the "Print" button above to print data <em>contained in this table</em>.
+Use the "CSV" or "Excel" buttons to download the data for use in your spreadsheet program.
+Allow a few seconds for downloads of large datasets.
+</p>
+</div>
+  </div>
+</div>
+
+</div>
+
+		</div>
+		<div class="maxw-1300 container-fluid p-0">
+			<div class="row no-gutters site-footer">
+	<div class="col-12">
+		<!-- Main Footer Content Container -->
+		<footer class="site-footer">
+			<div class="row">
+
+				
+				<div class="col-md-4 logo-container">
+					<a href="/" class="">
+						<img src="/images/cneos_logo.png" alt="CNEOS" class="cneos-logo" />
+					</a>
+				</div>
+
+				
+				<div class="col-md-4 footer-links-container">
+					<ul class="list-unstyled">
+						<li><a href="/sitemap.html">Site Map</a></li>
+<li><a href="https://www.jpl.nasa.gov/caltechjpl-privacy-policies-and-important-notices">Privacy</a></li>
+<li><a href="https://www.jpl.nasa.gov/jpl-image-use-policy">Image Policy</a></li>
+
+					</ul>
+				</div>
+
+				
+				<div class="col-md-4 footer-credits-container">
+					<ul class="list-unstyled footer-credits-list">
+						<li class="d-block d-md-none"><a href="/contact/">Contact</a></li>
+						<li class="d-none d-md-block"><a href="/contact/">Contact CNEOS</a></li>
+						<li>
+							<span class="footer-credits footer-credits-title">Manager:</span>
+							<span class="footer-credits">Steve Chesley</span>
+						</li>
+						<li>
+							<span class="footer-credits footer-credits-title">Site Design:</span>
+							<span class="footer-credits">Shakeh Khudikyan,</span>
+							<span class="footer-credits">Alan Chamberlin</span>
+						</li>
+						<li>
+							<span class="footer-credits footer-credits-title">URS Clearance:</span>
+							<span class="footer-credits">CL 99-0118</span>
+						</li>
+					</ul>
+				</div>
+
+			</div>
+			
+			
+		</footer>
+	</div>
+</div>
+
+
+<!-- Initialize Foundation JS at the end of the BODY section -->
+<script>
+// Force external links to open in a new tab/window (A.Chamberlin)
+$(document).ready(function () {
+	$('a[href^="http"]').attr('target', '_blank');
+});
+</script>
+<script>
+$(function () {
+	$('body').tooltip({
+		selector: '[data-toggle="tooltip"]',
+		container: 'body',
+		html: true
+	});
+});
+</script>
+
+
+		</div>
+
+	</body>
+</html>

@@ -1,0 +1,29 @@
+--- T1 What is this and what does it show? (30 s budget)
+T1 ok= false steps= 1 responseMs= 0
+--- T3 Longest dark spell at Connecting ridge, and when
+ERR T3 Error: page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:207)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+T3 ok= null steps= 4 responseMs= 8715
+--- T5 When is Earth NOT visible from a site
+ERR T5 Error: page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:205)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+T5 ok= null steps= 0 responseMs= 0
+--- T2 Find the sunniest candidate site
+T2 ok= partial steps= 5 responseMs= 29088
+--- T4 Select a different site and read its numbers; does every page follow?
+T4 ok= true steps= 5 responseMs= 18760
+--- T6 Compare two named sites and decide which is better for a lander
+T6 ok= true steps= 6 responseMs= 2701
+--- T8 Move the time cursor to 15 April 2027
+T8 ok= true steps= 2 responseMs= 818
+--- T7 Get the raw numbers / export
+T7 ok= false steps= 1 responseMs= 0
+--- T9 Share a link to exactly this view
+T9 ok= partial steps= 0 responseMs= 0
+--- T10 Browser Back / Forward after changing site, cursor and page
+T10 ok= partial steps= 11 responseMs= 0
+saved /tmp/claude-0/s/394161030896/scratchpad/lens/ease/json/s03-tasks.json

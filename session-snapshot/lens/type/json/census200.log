@@ -1,0 +1,10 @@
+ok overview d1440 -root200 textNodes 324 sizes 22,24,26,30,36 docW 1450 / 1440 
+ok illumination d1440 -root200 textNodes 360 sizes 22,24,26,30,36 docW 1450 / 1440 
+ok terrain d1440 -root200 textNodes 238 sizes 22,24,26,30,36 docW 1450 / 1440 
+ok compare d1440 -root200 textNodes 273 sizes 22,24,26,30,36,44 docW 1450 / 1440 
+ok data d1440 -root200 textNodes 160 sizes 24,26,30,36 docW 1450 / 1440 
+ok overview m390 -root200 textNodes 186 sizes 22,24,26,30,36 docW 402 / 390 
+ok illumination m390 -root200 textNodes 214 sizes 22,24,26,30,36 docW 456 / 390 
+ok terrain m390 -root200 textNodes 102 sizes 22,24,26,30,36 docW 516 / 390 
+ok compare m390 -root200 textNodes 271 sizes 22,24,26,30,36 docW 564 / 390 
+ok data m390 -root200 textNodes 158 sizes 24,26,30,36 docW 390 / 390 

@@ -1,0 +1,318 @@
+- alert
+- banner:
+  - text: LUNARSEYE
+  - navigation "Pages":
+    - link "Overview":
+      - /url: /
+    - link "Illumination & Earth":
+      - /url: /illumination
+    - link "Terrain":
+      - /url: /terrain
+    - link "Compare":
+      - /url: /compare
+    - link "Data":
+      - /url: /data
+  - status "API ready · SPICE kernels and DEM verified"
+- complementary:
+  - heading "Candidate sites" [level=2]
+  - text: 27 cited
+  - paragraph:
+    - text: Coordinates are DEM tile centres from PGDA product 78, not selected landing points.
+    - 'button "Evidence for Catalogue site coordinates: Derived data product"': DERIVED
+  - list:
+    - listitem:
+      - 'button "Connecting ridge demo 89.463°S · 222.510°E Artemis III region (2022): Connecting Ridge" [pressed]'
+    - listitem:
+      - 'button "Malapert massif demo 85.995°S · 359.764°E Artemis III region (2022): Malapert Massif"'
+    - listitem:
+      - 'button "Peak near Shackleton demo 88.811°S · 123.690°E Artemis III region (2022): Peak Near Shackleton"'
+    - listitem:
+      - button "Amundsen 1 83.905°S · 89.535°E"
+    - listitem:
+      - 'button "Amundsen rim 84.229°S · 69.444°E Artemis III region (2022): Amundsen Rim"'
+    - listitem:
+      - button "Cabeus exterior wall 1 86.924°S · 288.435°E"
+    - listitem:
+      - 'button "Connecting ridge extension 89.032°S · 258.001°E Artemis III region (2022): Connecting Ridge Extension"'
+    - listitem:
+      - 'button "Faustini Rim A 87.890°S · 90.000°E Artemis III region (2022): Faustini Rim A"'
+    - listitem:
+      - 'button "Haworth 86.764°S · 337.223°E Artemis III region (2022): Haworth"'
+    - listitem:
+      - button "Idel'son L crater 1 84.540°S · 126.904°E"
+    - listitem:
+      - 'button "Leibnitz beta plateau 85.427°S · 31.743°E Artemis III region (2022): Leibnitz Beta Plateau"'
+    - listitem:
+      - 'button "Leibnitz beta plateau, extended boundaries 85.427°S · 31.743°E Artemis III region (2022): Leibnitz Beta Plateau"'
+    - listitem:
+      - button "Malapert crater 1 84.803°S · 8.387°E"
+    - listitem:
+      - 'button "Nobile rim 1 85.438°S · 37.367°E Artemis III region (2022): Nobile Rim 1"'
+    - listitem:
+      - 'button "Nobile rim 2 83.954°S · 58.822°E Artemis III region (2022): Nobile Rim 2"'
+    - listitem:
+      - button "Shackleton Rim B 89.524°S · 56.310°E"
+    - listitem:
+      - button "Shackleton rim 89.767°S · 188.130°E"
+    - listitem:
+      - button "Shoemaker 87.183°S · 62.835°E"
+    - listitem:
+      - button "Shoemaker Rim A 88.079°S · 11.889°E"
+    - listitem:
+      - button "Shoemaker Rim B 88.383°S · 16.587°E"
+    - listitem:
+      - button "Shoemaker Rim C 88.965°S · 37.235°E"
+    - listitem:
+      - button "Shoemaker Rim D 88.632°S · 74.624°E"
+    - listitem:
+      - button "Shoemaker Rim E 87.946°S · 71.274°E"
+    - listitem:
+      - button "Shoemaker Rim F 87.342°S · 60.255°E"
+    - listitem:
+      - 'button "de Gerlache rim (SL2) 88.230°S · 295.372°E Artemis III region (2022): de Gerlache Rim (1 or 2)"'
+    - listitem:
+      - 'button "de Gerlache rim (Site11) 88.683°S · 292.068°E Artemis III region (2022): de Gerlache Rim (1 or 2)"'
+    - listitem:
+      - 'button "de Gerlache-Kocher massif 85.830°S · 243.678°E Artemis III region (2022): de Gerlache-Kocher Massif"'
+- main:
+  - heading "Illumination & Earth · Connecting ridge" [level=1]
+  - text: 89.463°S · 222.510°E
+  - 'heading "Sky from the site Evidence for Terrain skyline: LUNARSEYE calculation" [level=2]':
+    - text: Sky from the site
+    - 'button "Evidence for Terrain skyline: LUNARSEYE calculation"': CALC
+  - text: "dots: positions at 2027-01-01 00:00 UTC"
+  - 'img "Sky chart: terrain skyline with Sun and Earth tracks"': −10° −8° −6° −4° −2° 0° 2° 4° 6° 8° N 45° E 135° S 225° W 315° N
+  - list:
+    - listitem: Terrain skyline (LOLA 240 m, 1440 azimuths, 200 km)
+    - listitem:
+      - text: Sun, bar = disc height
+      - 'button "Evidence for Sun azimuth and elevation: Model output"': MODEL
+    - listitem:
+      - text: Earth, bar = disc height
+      - 'button "Evidence for Earth azimuth and elevation: Model output"': MODEL
+    - listitem: "No truncated azimuths: every ray stayed inside DEM coverage"
+  - paragraph: Azimuth runs clockwise from local north. The two axes have different scales, so a disc appears as a bar. Where a bar dips under the skyline, that part of the disc is hidden by terrain.
+  - button "Play"
+  - group "Playback rate":
+    - button "1 h/s"
+    - button "6 h/s"
+    - button "1 d/s" [pressed]
+    - button "5 d/s"
+  - text: 2027-01-01 00:00 UTC
+  - group "Analysis window":
+    - button "Year 2027" [pressed]
+    - button "90 days"
+    - button "30 days"
+  - 'heading "Sunlight Evidence for Sunlight: LUNARSEYE calculation" [level=2]':
+    - text: Sunlight
+    - 'button "Evidence for Sunlight: LUNARSEYE calculation"': CALC
+  - table:
+    - rowgroup:
+      - row "Measure Terrain horizon No hills (0°)":
+        - columnheader "Measure"
+        - columnheader "Terrain horizon"
+        - columnheader "No hills (0°)"
+    - rowgroup:
+      - 'row "Mean visible disc Sunlight: Mean visible disc (terrain horizon): 68.5 %. Show source, method and limits. Sunlight: Mean visible disc (astronomical horizon): 51.9 %. Show source, method and limits."':
+        - rowheader "Mean visible disc"
+        - 'cell "Sunlight: Mean visible disc (terrain horizon): 68.5 %. Show source, method and limits."':
+          - 'button "Sunlight: Mean visible disc (terrain horizon): 68.5 %. Show source, method and limits."': 68.5 %
+        - 'cell "Sunlight: Mean visible disc (astronomical horizon): 51.9 %. Show source, method and limits."':
+          - 'button "Sunlight: Mean visible disc (astronomical horizon): 51.9 %. Show source, method and limits."': 51.9 %
+      - 'row "Time with direct sunlight Sunlight: Time with direct sunlight (terrain horizon): 73.5 %. Show source, method and limits. Sunlight: Time with direct sunlight (astronomical horizon): 57.3 %. Show source, method and limits."':
+        - rowheader "Time with direct sunlight"
+        - 'cell "Sunlight: Time with direct sunlight (terrain horizon): 73.5 %. Show source, method and limits."':
+          - 'button "Sunlight: Time with direct sunlight (terrain horizon): 73.5 %. Show source, method and limits."': 73.5 %
+        - 'cell "Sunlight: Time with direct sunlight (astronomical horizon): 57.3 %. Show source, method and limits."':
+          - 'button "Sunlight: Time with direct sunlight (astronomical horizon): 57.3 %. Show source, method and limits."': 57.3 %
+      - 'row "Time with the whole disc visible Sunlight: Time with the whole disc visible (terrain horizon): 62.6 %. Show source, method and limits. Sunlight: Time with the whole disc visible (astronomical horizon): 46.8 %. Show source, method and limits."':
+        - rowheader "Time with the whole disc visible"
+        - 'cell "Sunlight: Time with the whole disc visible (terrain horizon): 62.6 %. Show source, method and limits."':
+          - 'button "Sunlight: Time with the whole disc visible (terrain horizon): 62.6 %. Show source, method and limits."': 62.6 %
+        - 'cell "Sunlight: Time with the whole disc visible (astronomical horizon): 46.8 %. Show source, method and limits."':
+          - 'button "Sunlight: Time with the whole disc visible (astronomical horizon): 46.8 %. Show source, method and limits."': 46.8 %
+      - 'row "Longest sunlit run Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. Show source, method and limits. Sunlight: Longest sunlit run (astronomical horizon): ≥ 139.8 d. Show source, method and limits."':
+        - rowheader "Longest sunlit run"
+        - 'cell "Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. Show source, method and limits."':
+          - 'button "Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. Show source, method and limits."': ≥ 154.5 d
+        - 'cell "Sunlight: Longest sunlit run (astronomical horizon): ≥ 139.8 d. Show source, method and limits."':
+          - 'button "Sunlight: Longest sunlit run (astronomical horizon): ≥ 139.8 d. Show source, method and limits."': ≥ 139.8 d
+      - 'row "Longest darkness Sunlight: Longest darkness (terrain horizon): 19.7 d. Show source, method and limits. Sunlight: Longest darkness (astronomical horizon): 137.5 d. Show source, method and limits."':
+        - rowheader "Longest darkness"
+        - 'cell "Sunlight: Longest darkness (terrain horizon): 19.7 d. Show source, method and limits."':
+          - 'button "Sunlight: Longest darkness (terrain horizon): 19.7 d. Show source, method and limits."': 19.7 d
+        - 'cell "Sunlight: Longest darkness (astronomical horizon): 137.5 d. Show source, method and limits."':
+          - 'button "Sunlight: Longest darkness (astronomical horizon): 137.5 d. Show source, method and limits."': 137.5 d
+  - 'heading "Earth line of sight Evidence for Earth line of sight: LUNARSEYE calculation" [level=2]':
+    - text: Earth line of sight
+    - 'button "Evidence for Earth line of sight: LUNARSEYE calculation"': CALC
+  - table:
+    - rowgroup:
+      - row "Measure Terrain horizon No hills (0°)":
+        - columnheader "Measure"
+        - columnheader "Terrain horizon"
+        - columnheader "No hills (0°)"
+    - rowgroup:
+      - 'row "Mean visible disc Earth line of sight: Mean visible disc (terrain horizon): 49.7 %. Show source, method and limits. Earth line of sight: Mean visible disc (astronomical horizon): 45.2 %. Show source, method and limits."':
+        - rowheader "Mean visible disc"
+        - 'cell "Earth line of sight: Mean visible disc (terrain horizon): 49.7 %. Show source, method and limits."':
+          - 'button "Earth line of sight: Mean visible disc (terrain horizon): 49.7 %. Show source, method and limits."': 49.7 %
+        - 'cell "Earth line of sight: Mean visible disc (astronomical horizon): 45.2 %. Show source, method and limits."':
+          - 'button "Earth line of sight: Mean visible disc (astronomical horizon): 45.2 %. Show source, method and limits."': 45.2 %
+      - 'row "Time with Earth in view Earth line of sight: Time with Earth in view (terrain horizon): 54.2 %. Show source, method and limits. Earth line of sight: Time with Earth in view (astronomical horizon): 49.8 %. Show source, method and limits."':
+        - rowheader "Time with Earth in view"
+        - 'cell "Earth line of sight: Time with Earth in view (terrain horizon): 54.2 %. Show source, method and limits."':
+          - 'button "Earth line of sight: Time with Earth in view (terrain horizon): 54.2 %. Show source, method and limits."': 54.2 %
+        - 'cell "Earth line of sight: Time with Earth in view (astronomical horizon): 49.8 %. Show source, method and limits."':
+          - 'button "Earth line of sight: Time with Earth in view (astronomical horizon): 49.8 %. Show source, method and limits."': 49.8 %
+      - 'row "Time with the whole disc visible Earth line of sight: Time with the whole disc visible (terrain horizon): 45.1 %. Show source, method and limits. Earth line of sight: Time with the whole disc visible (astronomical horizon): 40.6 %. Show source, method and limits."':
+        - rowheader "Time with the whole disc visible"
+        - 'cell "Earth line of sight: Time with the whole disc visible (terrain horizon): 45.1 %. Show source, method and limits."':
+          - 'button "Earth line of sight: Time with the whole disc visible (terrain horizon): 45.1 %. Show source, method and limits."': 45.1 %
+        - 'cell "Earth line of sight: Time with the whole disc visible (astronomical horizon): 40.6 %. Show source, method and limits."':
+          - 'button "Earth line of sight: Time with the whole disc visible (astronomical horizon): 40.6 %. Show source, method and limits."': 40.6 %
+      - 'row "Longest Earth pass Earth line of sight: Longest Earth pass (terrain horizon): 15.4 d. Show source, method and limits. Earth line of sight: Longest Earth pass (astronomical horizon): 14.2 d. Show source, method and limits."':
+        - rowheader "Longest Earth pass"
+        - 'cell "Earth line of sight: Longest Earth pass (terrain horizon): 15.4 d. Show source, method and limits."':
+          - 'button "Earth line of sight: Longest Earth pass (terrain horizon): 15.4 d. Show source, method and limits."': 15.4 d
+        - 'cell "Earth line of sight: Longest Earth pass (astronomical horizon): 14.2 d. Show source, method and limits."':
+          - 'button "Earth line of sight: Longest Earth pass (astronomical horizon): 14.2 d. Show source, method and limits."': 14.2 d
+      - 'row "Longest Earth outage Earth line of sight: Longest Earth outage (terrain horizon): 12.7 d. Show source, method and limits. Earth line of sight: Longest Earth outage (astronomical horizon): 13.8 d. Show source, method and limits."':
+        - rowheader "Longest Earth outage"
+        - 'cell "Earth line of sight: Longest Earth outage (terrain horizon): 12.7 d. Show source, method and limits."':
+          - 'button "Earth line of sight: Longest Earth outage (terrain horizon): 12.7 d. Show source, method and limits."': 12.7 d
+        - 'cell "Earth line of sight: Longest Earth outage (astronomical horizon): 13.8 d. Show source, method and limits."':
+          - 'button "Earth line of sight: Longest Earth outage (astronomical horizon): 13.8 d. Show source, method and limits."': 13.8 d
+  - paragraph: Period 2027-01-01 → 2028-01-01, every 1 h (8761 samples). Published illumination values use other periods and DEMs, so they are not directly comparable. Earth visibility is geometric line of sight only and does not imply a radio link.
+  - 'heading "Sunlit windows Evidence for Sunlit windows: LUNARSEYE calculation" [level=2]':
+    - text: Sunlit windows
+    - 'button "Evidence for Sunlit windows: LUNARSEYE calculation"': CALC
+  - text: 13 windows · terrain horizon · edges ± 1.0 h
+  - table:
+    - rowgroup:
+      - row "Start (UTC) End (UTC) Duration":
+        - columnheader "Start (UTC)"
+        - columnheader "End (UTC)"
+        - columnheader "Duration"
+    - rowgroup:
+      - row "≤ 2027-01-01 00:00 2027-01-31 13:00 ≥ 30.5 d":
+        - cell "≤ 2027-01-01 00:00"
+        - cell "2027-01-31 13:00"
+        - cell "≥ 30.5 d"
+      - row "2027-02-03 02:00 2027-02-26 04:00 23.1 d":
+        - cell "2027-02-03 02:00"
+        - cell "2027-02-26 04:00"
+        - cell "23.1 d"
+      - row "2027-02-26 07:00 2027-02-27 10:00 27.0 h":
+        - cell "2027-02-26 07:00"
+        - cell "2027-02-27 10:00"
+        - cell "27.0 h"
+      - row "2027-03-06 02:00 2027-03-17 00:00 10.9 d":
+        - cell "2027-03-06 02:00"
+        - cell "2027-03-17 00:00"
+        - cell "10.9 d"
+      - row "2027-04-05 04:00 2027-04-12 18:00 7.6 d":
+        - cell "2027-04-05 04:00"
+        - cell "2027-04-12 18:00"
+        - cell "7.6 d"
+      - row "2027-04-13 07:00 2027-04-15 05:00 46.0 h":
+        - cell "2027-04-13 07:00"
+        - cell "2027-04-15 05:00"
+        - cell "46.0 h"
+      - row "2027-05-04 21:00 2027-05-12 00:00 7.1 d":
+        - cell "2027-05-04 21:00"
+        - cell "2027-05-12 00:00"
+        - cell "7.1 d"
+      - row "2027-05-12 21:00 2027-05-14 15:00 42.0 h":
+        - cell "2027-05-12 21:00"
+        - cell "2027-05-14 15:00"
+        - cell "42.0 h"
+      - row "2027-06-03 05:00 2027-06-10 21:00 7.7 d":
+        - cell "2027-06-03 05:00"
+        - cell "2027-06-10 21:00"
+        - cell "7.7 d"
+      - row "2027-06-11 05:00 2027-06-13 07:00 2.1 d":
+        - cell "2027-06-11 05:00"
+        - cell "2027-06-13 07:00"
+        - cell "2.1 d"
+      - row "2027-07-02 06:00 2027-07-13 15:00 11.4 d":
+        - cell "2027-07-02 06:00"
+        - cell "2027-07-13 15:00"
+        - cell "11.4 d"
+      - row "2027-07-17 10:00 2027-07-26 03:00 8.7 d":
+        - cell "2027-07-17 10:00"
+        - cell "2027-07-26 03:00"
+        - cell "8.7 d"
+      - row "2027-07-30 12:00 ≥ 2028-01-01 00:00 ≥ 154.5 d":
+        - cell "2027-07-30 12:00"
+        - cell "≥ 2028-01-01 00:00"
+        - cell "≥ 154.5 d"
+  - paragraph: "“≥” marks a window that touches the edge of the analysis period: it started before or continues after it, so its duration is a lower bound."
+  - 'heading "Earth-visible windows Evidence for Earth-visible windows: LUNARSEYE calculation" [level=2]':
+    - text: Earth-visible windows
+    - 'button "Evidence for Earth-visible windows: LUNARSEYE calculation"': CALC
+  - text: 14 windows · terrain horizon · edges ± 1.0 h
+  - table:
+    - rowgroup:
+      - row "Start (UTC) End (UTC) Duration":
+        - columnheader "Start (UTC)"
+        - columnheader "End (UTC)"
+        - columnheader "Duration"
+    - rowgroup:
+      - row "2027-01-09 21:00 2027-01-24 10:00 14.5 d":
+        - cell "2027-01-09 21:00"
+        - cell "2027-01-24 10:00"
+        - cell "14.5 d"
+      - row "2027-02-06 02:00 2027-02-20 21:00 14.8 d":
+        - cell "2027-02-06 02:00"
+        - cell "2027-02-20 21:00"
+        - cell "14.8 d"
+      - row "2027-03-05 09:00 2027-03-20 06:00 14.9 d":
+        - cell "2027-03-05 09:00"
+        - cell "2027-03-20 06:00"
+        - cell "14.9 d"
+      - row "2027-04-01 14:00 2027-04-16 10:00 14.8 d":
+        - cell "2027-04-01 14:00"
+        - cell "2027-04-16 10:00"
+        - cell "14.8 d"
+      - row "2027-04-28 17:00 2027-05-13 11:00 14.7 d":
+        - cell "2027-04-28 17:00"
+        - cell "2027-05-13 11:00"
+        - cell "14.7 d"
+      - row "2027-05-25 19:00 2027-06-09 13:00 14.7 d":
+        - cell "2027-05-25 19:00"
+        - cell "2027-06-09 13:00"
+        - cell "14.7 d"
+      - row "2027-06-21 23:00 2027-07-06 20:00 14.9 d":
+        - cell "2027-06-21 23:00"
+        - cell "2027-07-06 20:00"
+        - cell "14.9 d"
+      - row "2027-07-19 04:00 2027-08-03 06:00 15.1 d":
+        - cell "2027-07-19 04:00"
+        - cell "2027-08-03 06:00"
+        - cell "15.1 d"
+      - row "2027-08-15 10:00 2027-08-30 16:00 15.2 d":
+        - cell "2027-08-15 10:00"
+        - cell "2027-08-30 16:00"
+        - cell "15.2 d"
+      - row "2027-09-11 15:00 2027-09-27 00:00 15.4 d":
+        - cell "2027-09-11 15:00"
+        - cell "2027-09-27 00:00"
+        - cell "15.4 d"
+      - row "2027-10-08 19:00 2027-10-24 03:00 15.3 d":
+        - cell "2027-10-08 19:00"
+        - cell "2027-10-24 03:00"
+        - cell "15.3 d"
+      - row "2027-11-04 21:00 2027-11-20 04:00 15.3 d":
+        - cell "2027-11-04 21:00"
+        - cell "2027-11-20 04:00"
+        - cell "15.3 d"
+      - row "2027-12-02 01:00 2027-12-17 07:00 15.3 d":
+        - cell "2027-12-02 01:00"
+        - cell "2027-12-17 07:00"
+        - cell "15.3 d"
+      - row "2027-12-29 06:00 ≥ 2028-01-01 00:00 ≥ 2.8 d":
+        - cell "2027-12-29 06:00"
+        - cell "≥ 2028-01-01 00:00"
+        - cell "≥ 2.8 d"
+  - paragraph: "“≥” marks a window that touches the edge of the analysis period: it started before or continues after it, so its duration is a lower bound."

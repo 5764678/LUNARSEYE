@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:20px;font:13px system-ui, sans-serif;background:#888;color:#111}
+.row{display:flex;gap:14px;margin-bottom:16px;align-items:center}
+.cell{padding:12px 14px;display:flex;gap:12px;align-items:center;border-radius:8px}
+.cell small{font-size:11px;opacity:.9}
+.dark{background:#35363a;color:#e8eaed}.light{background:#dee1e6;color:#202124}.app{background:#05070a;color:#e6eaef}.white{background:#fff;color:#111}
+.lbl{width:170px;font-weight:600}
+img{display:block;image-rendering:auto}
+.wm{font:600 13px ui-monospace, monospace;letter-spacing:.18em}
+</style></head><body>
+<div class="row"><div class="lbl">NEW icon.png (repo, transparent)</div>
+ <div class="cell dark"><img src="icon.png" width="16" height="16"><img src="icon.png" width="32" height="32"><img src="icon.png" width="64" height="64"><small>dark tab #35363a</small></div>
+ <div class="cell light"><img src="icon.png" width="16" height="16"><img src="icon.png" width="32" height="32"><img src="icon.png" width="64" height="64"><small>light tab</small></div>
+ <div class="cell app"><img src="icon.png" width="16" height="16"><img src="icon.png" width="32" height="32"><img src="icon.png" width="64" height="64"><small>app bg #05070a</small></div>
+</div>
+<div class="row"><div class="lbl">LIVE icon.svg (deployed)</div>
+ <div class="cell dark"><img src="live-icon.svg" width="16" height="16"><img src="live-icon.svg" width="32" height="32"><img src="live-icon.svg" width="64" height="64"><small>dark tab</small></div>
+ <div class="cell light"><img src="live-icon.svg" width="16" height="16"><img src="live-icon.svg" width="32" height="32"><img src="live-icon.svg" width="64" height="64"><small>light tab</small></div>
+ <div class="cell app"><img src="live-icon.svg" width="16" height="16"><img src="live-icon.svg" width="32" height="32"><img src="live-icon.svg" width="64" height="64"><small>app bg</small></div>
+</div>
+<div class="row"><div class="lbl">NEW logo.png beside wordmark</div>
+ <div class="cell app" style="gap:10px"><img src="logo.png" width="24" height="24"><span class="wm">LUNARSEYE</span><small>app bg, as-is</small></div>
+ <div class="cell app" style="gap:10px;background:#0b0f14"><img src="logo.png" width="28" height="28"><span class="wm">LUNARSEYE</span><small>on --panel topbar</small></div>
+ <div class="cell white" style="gap:10px"><img src="logo.png" width="28" height="28"><span class="wm">LUNARSEYE</span><small>on white</small></div>
+</div>
+<div class="row"><div class="lbl">logo.png large</div>
+ <div class="cell app"><img src="logo.png" width="192" height="192"><small>on app bg: navy strokes lose contrast</small></div>
+ <div class="cell white"><img src="logo.png" width="192" height="192"></div>
+ <div class="cell app"><img src="apple-icon.png" width="120" height="120"><small>apple-icon.png (opaque white square)</small></div>
+</div>
+</body></html>

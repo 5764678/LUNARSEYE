@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>terrain 2D mock-up: relief map + cross-section</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<style>
+  html, body { height: auto; min-height: 0; margin: 0; background: var(--bg); }
+  #stage { width: 1152px; height: 1010px; }
+  .abs { position: absolute; }
+  .panel { position: absolute; background: var(--plate); border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
+  .panel canvas { position: absolute; left: 0; top: 0; display: block; }
+  .panel > svg { position: absolute; left: 0; top: 0; }
+  .card2 { position: absolute; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
+  .hudp { position: absolute; display: block; background: var(--hud); border: 1px solid var(--line-strong); border-radius: 6px; padding: 7px 10px; font: 400 13px/1.3 var(--font-sans); color: var(--fg); }
+  .halo { paint-order: stroke; stroke: rgba(2,3,5,.94); stroke-width: 3.4px; stroke-linejoin: round; }
+  .t13 { font: 600 13px/1.2 var(--font-sans); } .t12 { font: 400 12px/1.35 var(--font-sans); }
+  .hrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ch { display: flex; align-items: center; gap: 8px; padding: 9px 12px 0; white-space: nowrap; }
+  .ch h3 { margin: 0; font: 600 14px/1.2 var(--font-sans); color: var(--fg); }
+  .ch .sub { font: 400 12px/1.2 var(--font-sans); color: var(--muted); }
+  .grow { display: grid; grid-template-columns: 150px 206px 1fr; gap: 8px; align-items: center; padding: 0 12px; height: 52px; border-top: 1px solid var(--line); }
+  .grow .gl { font: 600 13px/1.25 var(--font-sans); color: var(--fg); } .grow .gl small { display: block; font: 400 12px/1.25 var(--font-sans); color: var(--muted); }
+  .grow .gv { font: 600 24px/1 var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; white-space: nowrap; } .grow .gv small { font: 400 13px/1 var(--font-mono); color: var(--muted); margin-left: 2px; letter-spacing: 0; }
+  .keyrow { display: flex; gap: 12px; align-items: center; font: 400 13px/1.2 var(--font-sans); color: var(--fg); margin-top: 5px; white-space: nowrap; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--control-line); vertical-align: -3px; margin-right: 5px; }
+  .dotk { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -2px; margin-right: 5px; }
+  .big { font: 600 28px/1 var(--font-mono); letter-spacing: -0.02em; }
+  svg text { font-family: var(--font-sans); } svg .mono { font-family: var(--font-mono); }
+</style>
+<script src="/vendor/d3/dist/d3.min.js"></script>
+</head>
+<body>
+<div id="stage" class="mock-stage">
+  <span class="planned-chip">Planned design</span>
+  <div class="abs" style="left:16px;top:10px;width:1120px">
+    <div class="kicker" id="kick"></div>
+    <h1 class="headline" id="hl" style="font-size:21px;line-height:30px;margin:6px 0 2px;width:960px;white-space:nowrap"></h1>
+    <div id="sub" style="font:400 13px/1.4 var(--font-sans);color:var(--muted);white-space:nowrap"></div>
+  </div>
+</div>
+<script type="module">
+import { loadAll, f0, f1, f2, fm, fdate, fdt, fdtShort } from "./common.js";
+import { RAMPS } from "/shared/terrain.js";
+import { fmtLat, fmtLon, R } from "/shared/geo.js";
+import { rayHeight } from "./tlib.js";
+
+await Promise.all(['400 13px "IBM Plex Sans"', '500 13px "IBM Plex Sans"', '600 13px "IBM Plex Sans"', 'italic 600 13px "IBM Plex Sans"', '400 11px "IBM Plex Mono"', '600 11px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
+const C = await loadAll();
+const { grid: g, ill, tl, tj, peak, P } = C;
+const DSF = 2;
+const stage = d3.select("#stage");
+const SUN = "var(--sun)", HOR = "var(--horizon)";
+const mctx = document.createElement("canvas").getContext("2d");
+const tw = (text, font) => { mctx.font = font; return mctx.measureText(text).width; };
+
+// ================= numbers used in the words (all computed) =================
+const spell = C.spell;
+const spellDays = (spell.n * tl.stepMs) / 86_400_000;
+const spellStart = fdate(spell.startMs), spellEnd = fdate(spell.endMs);
+const gap = C.horizonElNow - C.el;                                  // deg between the Sun's centre and the terrain horizon at the Sun's azimuth
+const litPct = (C.litFrac * 100).toFixed(1);
+const nIn = C.sites.filter((s) => s.inScene), nLit = nIn.filter((s) => s.lit).length;
+console.log("spell", spell.n, "h =", spellDays.toFixed(2), "d; API longest_hidden_s", C.apiHiddenS, "=", (C.apiHiddenS / 86400).toFixed(2), "d", spellStart, "->", spellEnd);
+console.log("instant", fdt(C.instantMs), "az", C.az.toFixed(2), "el", C.el.toFixed(3), "horizon", C.horizonElNow.toFixed(3), "gap", gap.toFixed(2), "lit", litPct, "% ; Sun el at pole", C.elPole.toFixed(2), "subLon", C.sunApi.subLon[C.idx].toFixed(2));
+console.log("R1", C.R1 && [(C.R1.s / 1000).toFixed(2), C.R1.h.toFixed(0), C.R1.eps.toFixed(2)], "R2", [(C.R2.s / 1000).toFixed(2), C.R2.h.toFixed(0), C.R2.eps.toFixed(3)], "B1", C.B1 && (C.B1.s / 1000).toFixed(2), "floor", C.floor && [(C.floor.s / 1000).toFixed(1), C.floor.h.toFixed(0)], "rim-to-rim", ((C.R2.s - C.R1.s) / 1000).toFixed(2));
+console.log("sites in scene", nIn.length, "lit", nLit, "percentile", (C.heightPercentile * 100).toFixed(1), "Peak site lit?", C.sites.find((s) => s.selected).lit, "peak vis", tl.sun.vis[C.idx]);
+
+document.getElementById("kick").textContent = `TERRAIN · ${peak.name.toUpperCase()} · ${fmtLat(peak.lat)} ${fmtLon(peak.lon)}`;
+document.getElementById("hl").innerHTML = `<span class="terrain">Ridges</span> hide <span class="sun">the Sun</span> from the ${peak.name} for up to <span class="big sun">${spellDays.toFixed(1)} days</span> (${spellStart} → ${spellEnd} 2027) <span class="ev ev-calculation" style="margin-left:4px">CALC</span>`;
+document.getElementById("sub").innerHTML =
+  `Colour = height. Shown: <b style="color:var(--fg-press)">${fdt(C.instantMs)}</b>, mid-spell: the Sun is <b style="color:var(--fg-press)">${f1(gap)}° under the skyline</b>, and only <b style="color:var(--fg-press)">${litPct} %</b> of this ${f0((2 * g.half) / 1000)} km square is in sunlight (Sun visible ${(tl.sun.summary.terrain.visible_time_fraction * 100).toFixed(1)} % of 2027).`;
+
+// ================= geometry helpers =================
+class View {
+  constructor({ left, top, w, h, cx, cy, wM }) { Object.assign(this, { left, top, w, h, cx, cy, wM, pxm: w / wM, hM: (h * wM) / w }); }
+  px(mx, my) { return [(mx - this.cx) * this.pxm + this.w / 2, this.h / 2 - (my - this.cy) * this.pxm]; }
+}
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const H0 = g.hMin, H1 = g.hMax, T0 = 0.13;
+const tOf = (h) => T0 + (1 - T0) * ((h - H0) / (H1 - H0));         // one mapping for the map, the legend and the gauge
+const hsArr = g.hillshade({ azDeg: C.sunApi.subLon[C.idx], altDeg: 38, exag: 3 });       // illustration: synthetic light from the Sun's side
+function compose(t, hs, S) {
+  const c = RAMPS.umber(t), k = 0.52 + 0.78 * hs;
+  let r = c[0] * k, gg = c[1] * k, b = c[2] * k;
+  const a = 0.5 * S; r = r * (1 - a) + 3 * a; gg = gg * (1 - a) + 5 * a; b = b * (1 - a) + 8 * a;      // neutral dark veil = shadow
+  const l = 1 - S; r += 12 * l; gg += 7 * l; b -= 2 * l;                                                   // faint gold lift = sunlit
+  return [r, gg, b];
+}
+function paintRelief(canvas, view) {
+  const W = Math.round(view.w * DSF), Hh = Math.round(view.h * DSF);
+  canvas.width = W; canvas.height = Hh; canvas.style.width = view.w + "px"; canvas.style.height = view.h + "px";
+  const ctx = canvas.getContext("2d"), img = ctx.createImageData(W, Hh), d = img.data;
+  const n = g.n, hA = g.h, mA = ill.margin, lim = n - 1.0001, e = 0.004;
+  for (let py = 0; py < Hh; py++) {
+    const my = view.cy - ((py + 0.5) / Hh - 0.5) * view.hM;
+    let row = (g.half - (my - g.cy)) / g.spacing; row = row < 0 ? 0 : row > lim ? lim : row;
+    const r0 = row | 0, fr = row - r0;
+    for (let px = 0; px < W; px++) {
+      const mx = view.cx + ((px + 0.5) / W - 0.5) * view.wM;
+      let col = (mx - g.cx + g.half) / g.spacing; col = col < 0 ? 0 : col > lim ? lim : col;
+      const c0 = col | 0, fc = col - c0, i = r0 * n + c0;
+      const w00 = (1 - fc) * (1 - fr), w01 = fc * (1 - fr), w10 = (1 - fc) * fr, w11 = fc * fr;
+      const h = hA[i] * w00 + hA[i + 1] * w01 + hA[i + n] * w10 + hA[i + n + 1] * w11;
+      const hs = hsArr[i] * w00 + hsArr[i + 1] * w01 + hsArr[i + n] * w10 + hsArr[i + n + 1] * w11;
+      const m = mA[i] * w00 + mA[i + 1] * w01 + mA[i + n] * w10 + mA[i + n + 1] * w11;
+      const col3 = compose(tOf(h), hs, 1 - smooth(-e, e, m));
+      const o = (py * W + px) * 4;
+      d[o] = col3[0]; d[o + 1] = col3[1]; d[o + 2] = col3[2]; d[o + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+// contours (shared by both map views). minor every 500 m, index every 1000 m.
+const levels = d3.range(-5000, 7001, 500);
+const contourSets = d3.contours().size([g.n, g.n]).thresholds(levels)(Array.from(g.h)).map((mp) => ({
+  level: mp.value,
+  rings: mp.coordinates.flatMap((poly) => poly).map((ring) => ring.map(([x, y]) => g.xy(y - 0.5, x - 0.5))),
+}));
+function ringPoints(ring, view, minStep = 1.2) {
+  const pts = []; let lx = -1e9, ly = -1e9, any = false;
+  for (const [mx, my] of ring) {
+    const [x, y] = view.px(mx, my);
+    if (Math.abs(x - lx) + Math.abs(y - ly) >= minStep) { pts.push([x, y]); lx = x; ly = y; }
+    if (x > -30 && y > -30 && x < view.w + 30 && y < view.h + 30) any = true;
+  }
+  return any && pts.length > 3 ? pts : null;
+}
+const pathD = (pts) => "M" + pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L") + "Z";
+
+// label placement bookkeeping
+const hit = (a, b) => !(a.x1 < b.x0 || a.x0 > b.x1 || a.y1 < b.y0 || a.y0 > b.y1);
+function makePlacer(view) {
+  const occ = [];
+  return {
+    occ,
+    reserve(x0, y0, x1, y1) { occ.push({ x0, y0, x1, y1 }); },
+    free(r) { return r.x0 >= 3 && r.y0 >= 3 && r.x1 <= view.w - 3 && r.y1 <= view.h - 3 && !occ.some((o) => hit(o, r)); },
+    near(text, font, x, y, h = 13, gapPx = 8) {
+      const w = tw(text, font), cands = [[gapPx, h * 0.35, "start"], [-gapPx, h * 0.35, "end"], [0, -gapPx - 2, "middle"], [0, h + gapPx - 2, "middle"], [gapPx - 2, -gapPx, "start"], [gapPx - 2, h + gapPx - 3, "start"], [-gapPx + 2, -gapPx, "end"], [-gapPx + 2, h + gapPx - 3, "end"]];
+      for (const [dx, dy, anc] of cands) {
+        const bx = anc === "start" ? x + dx : anc === "end" ? x + dx - w : x + dx - w / 2, by = y + dy - h + 2;
+        const r = { x0: bx - 2, y0: by - 1, x1: bx + w + 2, y1: by + h + 1 };
+        if (this.free(r)) { occ.push(r); return { x: x + dx, y: y + dy, anchor: anc }; }
+      }
+      return null;
+    },
+  };
+}
+
+// ================= layout =================
+const MAP = { left: 16, top: 90, w: 620, h: 620 };
+const ZOOM = { left: 652, top: 90, w: 484, h: 270 };
+const GA = { left: 652, top: 372, w: 484, h: 338 };
+const XS = { left: 16, top: 722, w: 744, h: 276 };
+const SK = { left: 776, top: 722, w: 360, h: 276 };
+
+// ================= MAP PANEL (+-125 km, native 240 m) =================
+const mapView = new View({ ...MAP, cx: 0, cy: 8000, wM: 250000 });
+const mapP = stage.append("div").attr("class", "panel").style("left", MAP.left + "px").style("top", MAP.top + "px").style("width", MAP.w + "px").style("height", MAP.h + "px");
+paintRelief(mapP.append("canvas").node(), mapView);
+const mapSvg = mapP.append("svg").attr("width", MAP.w).attr("height", MAP.h);
+const mplace = makePlacer(mapView);
+mplace.reserve(0, 0, 318, 134);                      // height + light legend
+mplace.reserve(0, MAP.h - 92, 306, MAP.h);           // how to read
+mplace.reserve(MAP.w - 236, 0, MAP.w, 62);           // Sun compass
+mplace.reserve(MAP.w - 204, MAP.h - 62, MAP.w, MAP.h); // scale bar
+
+function drawGraticule(svg, view, { rings, spokes, labels }) {
+  const [cx, cy] = view.px(0, 0);
+  const gg = svg.append("g").attr("fill", "none").attr("stroke", "#e6eaef").attr("stroke-opacity", 0.15).attr("stroke-width", 0.8);
+  for (const lat of rings) {
+    const rho = 2 * R * Math.tan(((90 + lat) * Math.PI) / 360) * view.pxm;
+    gg.append("circle").attr("cx", cx).attr("cy", cy).attr("r", rho).attr("stroke-dasharray", "2 4");
+    if (labels) { const a = (222 * Math.PI) / 180; svg.append("text").attr("class", "mono halo").attr("x", cx + rho * Math.sin(a)).attr("y", cy - rho * Math.cos(a)).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#8d97a6").text(`${Math.abs(lat)}°S`); }
+  }
+  for (const lon of spokes) { const a = (lon * Math.PI) / 180, L = view.w * 1.4; gg.append("line").attr("x1", cx).attr("y1", cy).attr("x2", cx + L * Math.sin(a)).attr("y2", cy - L * Math.cos(a)).attr("stroke-dasharray", "2 5"); }
+}
+drawGraticule(mapSvg, mapView, { rings: [-89, -88, -87, -86], spokes: d3.range(0, 360, 45), labels: true });
+const cg = mapSvg.append("g").attr("fill", "none").attr("stroke-linejoin", "round");
+for (const set of contourSets) {
+  const idx = set.level % 1000 === 0;
+  const d = set.rings.map((r) => ringPoints(r, mapView)).filter(Boolean).map(pathD).join("");
+  if (d) cg.append("path").attr("d", d).attr("stroke", "#efe2cc").attr("stroke-opacity", idx ? 0.36 : 0.15).attr("stroke-width", idx ? 0.8 : 0.45);
+}
+
+function pathPoints(view, s0, s1) { const out = []; for (let j = 0; j < P.s.length; j++) { if (P.s[j] < s0) continue; if (P.s[j] > s1) break; out.push(view.px(P.mx[j], P.my[j])); } return out; }
+const lineGen = d3.line();
+function drawSunLine(svg, view) {
+  const [x0, y0] = view.px(peak.x, peak.y), sB = C.B1 ? C.B1.s : 1e9;
+  const solid = [[x0, y0], ...pathPoints(view, 0, sB)]; if (C.B1) solid.push(view.px(C.B1.mx, C.B1.my));
+  svg.append("path").attr("d", lineGen(solid)).attr("fill", "none").attr("stroke", "#020305").attr("stroke-width", 5.2).attr("stroke-linecap", "round");
+  svg.append("path").attr("d", lineGen(solid)).attr("fill", "none").attr("stroke", SUN).attr("stroke-width", 2.3).attr("stroke-linecap", "round");
+  if (C.B1) {
+    const rest = [view.px(C.B1.mx, C.B1.my), ...pathPoints(view, sB, 200000)].filter((p) => p[0] > -40 && p[0] < view.w + 40 && p[1] > -40 && p[1] < view.h + 40);
+    svg.append("path").attr("d", lineGen(rest)).attr("fill", "none").attr("stroke", "#020305").attr("stroke-width", 4).attr("stroke-opacity", 0.75);
+    svg.append("path").attr("d", lineGen(rest)).attr("fill", "none").attr("stroke", SUN).attr("stroke-width", 1.5).attr("stroke-dasharray", "5 5").attr("stroke-opacity", 0.85);
+  }
+}
+drawSunLine(mapSvg, mapView);
+function ridgeMark(svg, view, pt, label, place) {
+  const [x, y] = view.px(pt.mx, pt.my), font = '600 11px "IBM Plex Mono"';
+  svg.append("path").attr("d", `M${x},${y - 6.5}L${x + 6},${y + 4.5}L${x - 6},${y + 4.5}Z`).attr("fill", "#b08968").attr("stroke", "#020305").attr("stroke-width", 1.7).attr("stroke-linejoin", "round");
+  place.reserve(x - 7, y - 8, x + 7, y + 6);
+  const pos = place.near(label, font, x, y, 11, 9);
+  if (pos) svg.append("text").attr("class", "mono halo").attr("x", pos.x).attr("y", pos.y).attr("text-anchor", pos.anchor).attr("font-size", 11).attr("font-weight", 600).attr("fill", "#efe2cc").text(label);
+}
+function blockMark(svg, view, pt) {
+  const [x, y] = view.px(pt.mx, pt.my), d = `M${x - 4.5},${y - 4.5}L${x + 4.5},${y + 4.5}M${x + 4.5},${y - 4.5}L${x - 4.5},${y + 4.5}`;
+  svg.append("path").attr("d", d).attr("stroke", "#020305").attr("stroke-width", 4.8).attr("stroke-linecap", "round");
+  svg.append("path").attr("d", d).attr("stroke", SUN).attr("stroke-width", 2.1).attr("stroke-linecap", "round");
+}
+const inSc = C.sites.filter((s) => s.inScene && Math.abs(s.y - 8000) < 124000);
+for (const s of inSc) { const [x, y] = mapView.px(s.x, s.y); mplace.reserve(x - 5, y - 5, x + 5, y + 5); }
+if (C.R1) { const [x, y] = mapView.px(C.R1.mx, C.R1.my); mplace.reserve(x - 7, y - 8, x + 7, y + 6); }
+{ const [x, y] = mapView.px(C.R2.mx, C.R2.my); mplace.reserve(x - 7, y - 8, x + 7, y + 6); }
+const shortName = (n) => n.replace("Leibnitz beta plateau, extended boundaries", "Leibnitz β plateau (ext.)").replace("Leibnitz beta plateau", "Leibnitz β plateau").replace("de Gerlache-Kocher massif", "de Gerlache–Kocher massif");
+function drawSite(svg, view, place, s) {
+  const [x, y] = view.px(s.x, s.y), r = s.selected ? 7 : s.isDemo ? 5.8 : 3.8, gS = svg.append("g");
+  gS.append("circle").attr("cx", x).attr("cy", y).attr("r", r + 2.4).attr("fill", "#020305");
+  if (s.selected) gS.append("circle").attr("cx", x).attr("cy", y).attr("r", r + 4.8).attr("fill", "none").attr("stroke", "#f4f7fa").attr("stroke-width", 2);
+  gS.append("circle").attr("cx", x).attr("cy", y).attr("r", r).attr("fill", s.lit ? SUN : "#0b0f14").attr("stroke", s.lit ? "#020305" : "#c3cbd6").attr("stroke-width", s.lit ? 1 : 1.7);
+  const label = shortName(s.name), font = s.isDemo ? '600 13px "IBM Plex Sans"' : '400 11px "IBM Plex Sans"';
+  const pos = place.near(label, font, x, y, s.isDemo ? 13 : 11, r + 6);
+  if (pos) svg.append("text").attr("class", "halo").attr("x", pos.x).attr("y", pos.y).attr("text-anchor", pos.anchor).attr("font-size", s.isDemo ? 13 : 11).attr("font-weight", s.isDemo ? 600 : 400).attr("fill", s.isDemo ? "#f4f7fa" : "#c3cbd6").text(label);
+}
+if (C.B1) blockMark(mapSvg, mapView, C.B1);
+if (C.R1) ridgeMark(mapSvg, mapView, C.R1, `R1 ${f1(C.R1.s / 1000)} km`, mplace);
+ridgeMark(mapSvg, mapView, C.R2, `R2 ${f1(C.R2.s / 1000)} km`, mplace);
+for (const s of inSc.filter((s) => s.isDemo)) drawSite(mapSvg, mapView, mplace, s);
+for (const s of inSc.filter((s) => !s.isDemo)) drawSite(mapSvg, mapView, mplace, s);
+function poleMark(svg, view, place, size = 7) {
+  const [x, y] = view.px(0, 0), d = `M${x - size},${y}H${x + size}M${x},${y - size}V${y + size}`;
+  svg.append("path").attr("d", d).attr("stroke", "#020305").attr("stroke-width", 4.6);
+  svg.append("path").attr("d", d).attr("stroke", "#e6eaef").attr("stroke-width", 1.8);
+  place.reserve(x - size - 2, y - size - 2, x + size + 2, y + size + 2);
+  const pos = place.near("South pole", '600 11px "IBM Plex Mono"', x, y, 11, 10);
+  if (pos) svg.append("text").attr("class", "mono halo").attr("x", pos.x).attr("y", pos.y).attr("text-anchor", pos.anchor).attr("font-size", 11).attr("font-weight", 600).attr("fill", "#e6eaef").text("South pole");
+}
+poleMark(mapSvg, mapView, mplace);
+
+function contourLabels(svg, view, place, { minLen = 260, every = 320, maxPer = 2 } = {}) {
+  const font = '400 11px "IBM Plex Mono"';
+  for (const set of contourSets) {
+    if (set.level % 1000 !== 0) continue;
+    const text = (set.level < 0 ? "−" : set.level > 0 ? "+" : "") + Math.abs(set.level).toLocaleString("en-US");
+    const w = tw(text, font); let placed = 0;
+    const rings = set.rings.map((r) => ringPoints(r, view, 2)).filter(Boolean).sort((a, b) => b.length - a.length);
+    for (const pts of rings) {
+      const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      if (len[len.length - 1] < minLen) continue;
+      for (let target = every * 0.5; target < len[len.length - 1] && placed < maxPer; target += every) {
+        let i = 1; while (i < pts.length - 1 && len[i] < target) i++;
+        let j0 = i, j1 = i; while (j0 > 0 && len[i] - len[j0] < w / 2 + 2) j0--; while (j1 < pts.length - 1 && len[j1] - len[i] < w / 2 + 2) j1++;
+        let ang = (Math.atan2(pts[j1][1] - pts[j0][1], pts[j1][0] - pts[j0][0]) * 180) / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+        if (Math.abs(ang) > 50) continue;
+        const [x, y] = pts[i]; if (x < 20 || y < 14 || x > view.w - 20 || y > view.h - 14) continue;
+        const ca = Math.abs(Math.cos((ang * Math.PI) / 180)), sa = Math.abs(Math.sin((ang * Math.PI) / 180));
+        const ex = (w / 2) * ca + 7 * sa + 4, ey = (w / 2) * sa + 7 * ca + 4, r = { x0: x - ex, y0: y - ey, x1: x + ex, y1: y + ey };
+        if (!place.free(r)) continue;
+        place.occ.push(r); placed++;
+        svg.append("text").attr("class", "mono halo").attr("transform", `translate(${x},${y}) rotate(${ang})`).attr("text-anchor", "middle").attr("dy", "0.35em").attr("font-size", 11).attr("fill", "#efe2cc").text(text);
+      }
+      if (placed >= maxPer) break;
+    }
+  }
+}
+contourLabels(mapSvg, mapView, mplace);
+for (const lon of [0, 90, 180, 270]) {
+  const anchor = lon === 90 ? "end" : lon === 270 ? "start" : "middle";
+  mapSvg.append("text").attr("class", "mono halo").attr("x", lon === 90 ? MAP.w - 8 : lon === 270 ? 8 : mapView.px(0, 0)[0]).attr("y", lon === 0 ? 14 : lon === 180 ? MAP.h - 8 : mapView.px(0, 0)[1] + 4).attr("text-anchor", anchor).attr("font-size", 11).attr("fill", "#8d97a6").text(`${lon}°E`);
+}
+
+// ---------- HUD furniture ----------
+function rampGradient(id, svg) {
+  const defs = svg.append("defs"), lg = defs.append("linearGradient").attr("id", id).attr("x1", 0).attr("x2", 1);
+  for (let i = 0; i <= 14; i++) { const h = H0 + (i / 14) * (H1 - H0), c = RAMPS.umber(tOf(h)).map(Math.round); lg.append("stop").attr("offset", i / 14).attr("stop-color", `rgb(${c})`); }
+}
+const swatch = (S, hs = 0.58) => `rgb(${compose(tOf(1000), hs, S).map(Math.round)})`;
+mapP.append("div").attr("class", "hudp").attr("style", "left:10px;top:10px;width:300px").html(`
+  <div class="hrow"><b class="t13">Height above the reference sphere</b><span class="ev ev-derived_product">DERIVED</span></div>
+  <svg id="rampsvg" width="280" height="34" style="display:block;margin-top:4px"></svg>
+  <div class="keyrow"><span><span class="sw" style="background:${swatch(0)}"></span>sunlit ${litPct} %</span><span><span class="sw" style="background:${swatch(1)}"></span>in shadow ${(100 - C.litFrac * 100).toFixed(1)} %</span><span class="ev ev-calculation">CALC</span></div>
+  <div class="keyrow"><span><span class="dotk" style="background:var(--sun)"></span>site sunlit (${nLit})</span><span><span class="dotk" style="background:#0b0f14;border:1.7px solid #c3cbd6;box-sizing:border-box"></span>in shadow (${nIn.length - nLit})</span></div>`);
+{
+  const s = d3.select("#rampsvg"); rampGradient("rg", s);
+  s.append("rect").attr("x", 0).attr("y", 0).attr("width", 280).attr("height", 10).attr("rx", 2).attr("fill", "url(#rg)").attr("stroke", "#667180").attr("stroke-width", 0.8);
+  const xs = d3.scaleLinear().domain([H0, H1]).range([0, 280]);
+  for (const v of [-4000, -2000, 0, 2000, 4000, 6000]) {
+    s.append("line").attr("x1", xs(v)).attr("x2", xs(v)).attr("y1", 10).attr("y2", 14).attr("stroke", "#8d97a6");
+    s.append("text").attr("class", "mono").attr("x", xs(v)).attr("y", 27).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#c3cbd6").text((v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toLocaleString("en-US"));
+  }
+  s.append("text").attr("class", "mono").attr("x", 280).attr("y", 27).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text("m").attr("dx", 0);
+}
+mapP.append("div").attr("class", "howto abs").attr("style", "left:10px;bottom:10px;width:292px;background:var(--hud);font-size:13px;line-height:1.35").html(`<span><b>How to read this</b> Brown = height. A dark veil = ground the real Sun cannot reach right now; gold = sunlit. The gold line runs from the Peak toward the Sun: the profile below cuts along it.</span>`);
+{
+  const a = (C.sunApi.subLon[C.idx] * Math.PI) / 180, cx = 20, cy = 20, L = 14, hx = cx + L * Math.sin(a), hy = cy - L * Math.cos(a), pa = Math.atan2(hy - cy, hx - cx);
+  const hud = mapP.append("div").attr("class", "hudp").attr("style", "right:10px;top:10px;width:218px;display:flex;gap:10px;align-items:center;padding:6px 9px");
+  hud.html(`<svg width="40" height="40" style="flex:none"><circle cx="20" cy="20" r="18" fill="#05070a" stroke="#2a3441"/><line x1="${cx - 0.55 * L * Math.sin(a)}" y1="${cy + 0.55 * L * Math.cos(a)}" x2="${hx}" y2="${hy}" stroke="#ffd166" stroke-width="2.6"/><path d="M${hx},${hy}L${hx - 7 * Math.cos(pa - 0.45)},${hy - 7 * Math.sin(pa - 0.45)}L${hx - 7 * Math.cos(pa + 0.45)},${hy - 7 * Math.sin(pa + 0.45)}Z" fill="#ffd166"/></svg>
+    <div style="line-height:1.3"><div class="hrow"><b class="sun-text">Sun</b><span class="ev ev-model">MODEL</span></div><div class="t12" style="color:var(--fg)">toward ${f1(C.sunApi.subLon[C.idx])}°E<br><span class="dim">${f1(C.elPole)}° at the pole</span></div></div>`);
+}
+{
+  const km = 50, wpx = km * 1000 * mapView.pxm, x0 = MAP.w - 24 - wpx, y0 = MAP.h - 20, gS = mapSvg.append("g");
+  gS.append("rect").attr("x", x0 - 14).attr("y", y0 - 32).attr("width", wpx + 46).attr("height", 50).attr("rx", 6).attr("fill", "rgb(8 11 15 / .88)").attr("stroke", "#2a3441");
+  gS.append("rect").attr("x", x0).attr("y", y0 - 4).attr("width", wpx / 2).attr("height", 5).attr("fill", "#020305").attr("stroke", "#e6eaef").attr("stroke-width", 0.8);
+  gS.append("rect").attr("x", x0 + wpx / 2).attr("y", y0 - 4).attr("width", wpx / 2).attr("height", 5).attr("fill", "#e6eaef").attr("stroke", "#e6eaef").attr("stroke-width", 0.8);
+  for (const [t, x, anc] of [["0", x0, "middle"], ["25", x0 + wpx / 2, "middle"], ["50 km", x0 + wpx, "middle"]]) gS.append("text").attr("class", "mono").attr("x", x).attr("y", y0 - 10).attr("text-anchor", anc).attr("font-size", 11).attr("fill", "#c3cbd6").text(t);
+  gS.append("path").attr("d", `M${x0 + wpx + 28},${y0 + 4}V${y0 - 22}M${x0 + wpx + 28},${y0 - 25}l-3.8,7.5h7.6z`).attr("stroke", "#e6eaef").attr("fill", "#e6eaef").attr("stroke-width", 1.4);
+  gS.append("text").attr("class", "mono").attr("x", x0 + wpx + 28).attr("y", y0 + 14).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", "#c3cbd6").text("0°E");
+}
+mapP.append("span").attr("class", "illus-chip").attr("style", "top:auto;right:10px;bottom:72px").text("Relief shading = illustration");
+
+// ================= ZOOM PANEL =================
+const zcx = (peak.x + C.R2.mx) / 2 - 2500, zcy = (peak.y + C.R2.my) / 2 + 800;
+const zoomView = new View({ ...ZOOM, cx: zcx, cy: zcy, wM: 68000 });
+const zP = stage.append("div").attr("class", "panel").style("left", ZOOM.left + "px").style("top", ZOOM.top + "px").style("width", ZOOM.w + "px").style("height", ZOOM.h + "px");
+paintRelief(zP.append("canvas").node(), zoomView);
+const zSvg = zP.append("svg").attr("width", ZOOM.w).attr("height", ZOOM.h);
+const zplace = makePlacer(zoomView);
+zplace.reserve(0, 0, 306, 40); zplace.reserve(ZOOM.w - 196, ZOOM.h - 44, ZOOM.w, ZOOM.h);
+drawGraticule(zSvg, zoomView, { rings: [-89], spokes: [], labels: true });
+const zcg = zSvg.append("g").attr("fill", "none");
+for (const set of contourSets) {
+  const idx = set.level % 1000 === 0;
+  const d = set.rings.map((r) => ringPoints(r, zoomView, 1.6)).filter(Boolean).map(pathD).join("");
+  if (d) zcg.append("path").attr("d", d).attr("stroke", "#efe2cc").attr("stroke-opacity", idx ? 0.42 : 0.18).attr("stroke-width", idx ? 0.9 : 0.5);
+}
+drawSunLine(zSvg, zoomView);
+for (const km of [5, 10, 15, 20, 25, 30]) {
+  const sM = km * 1000, j = Math.min(P.s.length - 2, Math.max(0, Math.round(sM / 240) - 1));
+  const [x, y] = zoomView.px(P.mx[j], P.my[j]), [xn, yn] = zoomView.px(P.mx[j + 1], P.my[j + 1]);
+  const a = Math.atan2(yn - y, xn - x), nx = -Math.sin(a), ny = Math.cos(a), sgn = nx < 0 ? -1 : 1;     // labels on the side facing up/right
+  zSvg.append("line").attr("x1", x - nx * 4).attr("y1", y - ny * 4).attr("x2", x + nx * 4).attr("y2", y + ny * 4).attr("stroke", "#020305").attr("stroke-width", 3.6);
+  zSvg.append("line").attr("x1", x - nx * 4).attr("y1", y - ny * 4).attr("x2", x + nx * 4).attr("y2", y + ny * 4).attr("stroke", SUN).attr("stroke-width", 1.4);
+  const lx = x + sgn * nx * 12, ly = y + sgn * ny * 12;
+  zSvg.append("text").attr("class", "mono halo").attr("x", lx).attr("y", ly + 4).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#ffd166").text(km);
+  zplace.reserve(lx - 9, ly - 8, lx + 9, ly + 8);
+}
+if (C.B1) blockMark(zSvg, zoomView, C.B1);
+poleMark(zSvg, zoomView, zplace, 6);
+// crater name first (priority for the free space), at the middle of the two rims
+if (C.R1 && C.floor) {
+  const mid = [(C.R1.mx + C.R2.mx) / 2, (C.R1.my + C.R2.my) / 2], [x, y] = zoomView.px(mid[0], mid[1]);
+  const t = `Shackleton crater · ${f0((C.R2.s - C.R1.s) / 1000)} km wide`, font = 'italic 600 13px "IBM Plex Sans"', w = tw(t, font);
+  const r = { x0: x - w / 2 - 6, y0: y - 30, x1: x + w / 2 + 6, y1: y - 12 }; zplace.reserve(r.x0, r.y0, r.x1, r.y1);
+  zSvg.append("text").attr("class", "halo").attr("x", x).attr("y", y - 17).attr("text-anchor", "middle").attr("font-size", 13).attr("font-style", "italic").attr("font-weight", 600).attr("fill", "#e6eaef").text(t);
+}
+const zIn = C.sites.filter((s) => { const [x, y] = zoomView.px(s.x, s.y); return x > 8 && y > 8 && x < ZOOM.w - 8 && y < ZOOM.h - 8; });
+for (const s of zIn) { const [x, y] = zoomView.px(s.x, s.y); zplace.reserve(x - 5, y - 5, x + 5, y + 5); }
+if (C.R1) ridgeMark(zSvg, zoomView, C.R1, `R1 · ${f1(C.R1.s / 1000)} km · ${f0(C.R1.h)} m`, zplace);
+ridgeMark(zSvg, zoomView, C.R2, `R2 · ${f1(C.R2.s / 1000)} km · ${f0(C.R2.h)} m`, zplace);
+for (const s of zIn.filter((s) => s.isDemo)) drawSite(zSvg, zoomView, zplace, s);
+for (const s of zIn.filter((s) => !s.isDemo)) drawSite(zSvg, zoomView, zplace, s);
+contourLabels(zSvg, zoomView, zplace, { minLen: 140, every: 220, maxPer: 2 });
+zP.append("div").attr("class", "hudp").attr("style", "left:8px;top:8px;padding:5px 9px;white-space:nowrap").html(`<b class="t13">Zoom ×${(zoomView.pxm / mapView.pxm).toFixed(1)}</b> <span class="t12 dim">· the Peak, the pole and the crater between</span>`);
+{
+  const km = 10, wpx = km * 1000 * zoomView.pxm, x0 = ZOOM.w - 22 - wpx, y0 = ZOOM.h - 14;
+  zSvg.append("rect").attr("x", x0 - 14).attr("y", y0 - 28).attr("width", wpx + 48).attr("height", 40).attr("rx", 6).attr("fill", "rgb(8 11 15 / .88)").attr("stroke", "#2a3441");
+  zSvg.append("rect").attr("x", x0).attr("y", y0 - 4).attr("width", wpx / 2).attr("height", 5).attr("fill", "#020305").attr("stroke", "#e6eaef").attr("stroke-width", .8);
+  zSvg.append("rect").attr("x", x0 + wpx / 2).attr("y", y0 - 4).attr("width", wpx / 2).attr("height", 5).attr("fill", "#e6eaef").attr("stroke", "#e6eaef").attr("stroke-width", .8);
+  for (const [t, x] of [["0", x0], ["5", x0 + wpx / 2], ["10 km", x0 + wpx]]) zSvg.append("text").attr("class", "mono").attr("x", x).attr("y", y0 - 10).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#c3cbd6").text(t);
+}
+
+// ================= GAUGES CARD =================
+const gcard = stage.append("div").attr("class", "card2").style("left", GA.left + "px").style("top", GA.top + "px").style("width", GA.w + "px").style("height", GA.h + "px");
+const fp = tj.footprint;
+gcard.html(`<div class="ch"><h3>Terrain at the ${peak.name}</h3><span class="ev ev-calculation">CALC</span><span style="flex:1"></span><span class="mono dim" style="font-size:11px">${fmtLat(peak.lat)} · ${fmtLon(peak.lon)}</span></div>
+<div class="ch" style="padding-top:3px;padding-bottom:7px"><span class="sub">${tj.footprint.cell_count} cells of a ${tj.dem.resolution_m.toFixed(0)} m DEM window, ${tj.footprint.radius_m.toFixed(0)} m footprint · the map uses the 240 m grid</span></div><div id="grows"></div>`);
+const rows = [
+  { label: "How high", sub: `above the sphere · higher than ${(C.heightPercentile * 100).toFixed(0)} % of the map`, value: f1(tj.height_m), unit: "m", gauge: "height" },
+  { label: "Slope at the site", sub: `ground tilt, ${tj.slope_at_site.baseline_m.toFixed(0)} m baseline · ${(Math.tan((tj.slope_at_site.slope_deg * Math.PI) / 180) * 100).toFixed(1)} m rise per 100 m`, value: f2(tj.slope_at_site.slope_deg), unit: "°", gauge: "slope" },
+  { label: "Slope around it", sub: `within ${fp.radius_m.toFixed(0)} m: mean ${f2(fp.slope_mean_deg)}° · 95 % ≤ ${f2(fp.slope_p95_deg)}°`, value: f2(fp.slope_max_deg), unit: "° max", gauge: "slopeRange" },
+  { label: "Roughness", sub: `bumpiness, RMS over ${fp.roughness_baseline_m.toFixed(0)} m`, value: f2(fp.roughness_rms_m), unit: "m", gauge: "rough" },
+  { label: "Skyline from here", sub: "lowest … highest terrain horizon", value: `${f1(tl.horizon.minEl)}…${f1(tl.horizon.maxEl).replace("-", "")}`, unit: "°", gauge: "sky" },
+];
+const growsSel = d3.select("#grows");
+rows.forEach((r, i) => {
+  const row = growsSel.append("div").attr("class", "grow");
+  row.append("div").attr("class", "gl").html(`${r.label}<small>${r.sub}</small>`);
+  const svg = row.append("svg").attr("width", 206).attr("height", 48);
+  row.append("div").attr("class", "gv").html(`${r.value}<small>${r.unit}</small>`);
+  const x0 = 4, x1 = 200, ty = 18;
+  const track = () => svg.append("rect").attr("x", x0).attr("y", ty - 4).attr("width", x1 - x0).attr("height", 8).attr("rx", 4).attr("fill", "#1c232d").attr("stroke", "#2a3441");
+  const tick = (x, label, anchor = "middle") => { svg.append("line").attr("x1", x).attr("x2", x).attr("y1", ty + 5).attr("y2", ty + 9).attr("stroke", "#667180"); svg.append("text").attr("class", "mono").attr("x", x).attr("y", ty + 23).attr("text-anchor", anchor).attr("font-size", 11).attr("fill", "#8d97a6").text(label); };
+  const marker = (x) => { svg.append("path").attr("d", `M${x},${ty - 6}l-5.5,-10h11z`).attr("fill", "#f4f7fa").attr("stroke", "#020305"); svg.append("line").attr("x1", x).attr("x2", x).attr("y1", ty - 7).attr("y2", ty + 7).attr("stroke", "#f4f7fa").attr("stroke-width", 2.4); };
+  const fillTo = (sx, v) => svg.append("rect").attr("x", x0).attr("y", ty - 4).attr("width", sx(v) - x0).attr("height", 8).attr("rx", 4).attr("fill", "#68717d");
+  if (r.gauge === "height") {
+    rampGradient(`rg${i}`, svg); svg.append("rect").attr("x", x0).attr("y", ty - 4).attr("width", x1 - x0).attr("height", 8).attr("rx", 4).attr("fill", `url(#rg${i})`).attr("stroke", "#667180");
+    const sx = d3.scaleLinear().domain([H0, H1]).range([x0, x1]); marker(sx(tj.height_m)); tick(x0, f0(H0), "start"); tick(sx(0), "0"); tick(x1, "+" + f0(H1), "end");
+  }
+  if (r.gauge === "slope") { const sx = d3.scaleLinear().domain([0, 10]).range([x0, x1]); track(); fillTo(sx, tj.slope_at_site.slope_deg); marker(sx(tj.slope_at_site.slope_deg)); tick(x0, "0°", "start"); tick(sx(5), "5°"); tick(x1, "10°", "end"); }
+  if (r.gauge === "slopeRange") {
+    const sx = d3.scaleLinear().domain([0, 10]).range([x0, x1]); track();
+    svg.append("rect").attr("x", sx(fp.slope_mean_deg)).attr("y", ty - 4).attr("width", sx(fp.slope_max_deg) - sx(fp.slope_mean_deg)).attr("height", 8).attr("fill", "#68717d");
+    for (const v of [fp.slope_mean_deg, fp.slope_p95_deg, fp.slope_max_deg]) svg.append("line").attr("x1", sx(v)).attr("x2", sx(v)).attr("y1", ty - 8).attr("y2", ty + 8).attr("stroke", "#f4f7fa").attr("stroke-width", 2);
+    tick(x0, "0°", "start"); tick(sx(5), "5°"); tick(x1, "10°", "end");
+  }
+  if (r.gauge === "rough") { const sx = d3.scaleLinear().domain([0, 2]).range([x0, x1]); track(); fillTo(sx, fp.roughness_rms_m); marker(sx(fp.roughness_rms_m)); tick(x0, "0", "start"); tick(sx(1), "1 m"); tick(x1, "2 m", "end"); }
+  if (r.gauge === "sky") {
+    const sx = d3.scaleLinear().domain([-4, 1]).range([x0, x1]); track(); svg.append("rect").attr("x", sx(tl.horizon.minEl)).attr("y", ty - 4).attr("width", sx(tl.horizon.maxEl) - sx(tl.horizon.minEl)).attr("height", 8).attr("fill", "#b08968");
+    svg.append("line").attr("x1", sx(0)).attr("x2", sx(0)).attr("y1", ty - 9).attr("y2", ty + 9).attr("stroke", "#e6eaef").attr("stroke-width", 1.6).attr("stroke-dasharray", "2 2");
+    tick(sx(-4), "−4°", "start"); tick(sx(0), "0° flat"); tick(x1, "+1°", "end");
+  }
+});
+gcard.append("div").attr("class", "abs t12 dim").attr("style", "left:12px;bottom:6px;right:12px;line-height:1.3;border-top:1px solid var(--line);padding-top:5px").html(`<span class="ev ev-assumption" style="margin-right:5px;block-size:20px">ASSUMED</span>eye height 2 m · no “safe” limits are drawn: the app ships none`);
+
+// ================= CROSS-SECTION =================
+const xcard = stage.append("div").attr("class", "card2").style("left", XS.left + "px").style("top", XS.top + "px").style("width", XS.w + "px").style("height", XS.h + "px");
+xcard.html(`<div class="ch"><h3>Cross-section toward the Sun</h3><span class="ev ev-calculation">CALC</span><span class="sub">along the gold line · ground every 240 m · the Moon's curvature is included</span></div>`);
+const xsvg = xcard.append("svg").attr("class", "abs").attr("width", XS.w).attr("height", XS.h).style("left", 0).style("top", 0);
+const lab = (svg, txt, px, py, o = {}) => svg.append("text").attr("class", "halo").attr("x", px).attr("y", py).attr("text-anchor", o.anchor || "start").attr("font-size", o.size || 13).attr("font-weight", o.weight || 600).attr("font-style", o.style || null).attr("fill", o.fill || "#e6eaef").text(txt);
+{
+  const L = 58, Rr = 132, T = 44, B = 40, pw = XS.w - L - Rr, ph = XS.h - T - B, X1 = 45;
+  const jEnd = P.s.findIndex((s) => s > X1 * 1000);
+  const hs = [C.hDem, ...P.h.slice(0, jEnd)], ss = [0, ...P.s.slice(0, jEnd)];
+  const yLo = -3300, yHi = 3300;
+  const x = d3.scaleLinear().domain([0, X1]).range([L, L + pw]), y = d3.scaleLinear().domain([yLo, yHi]).range([T + ph, T]);
+  const exag = (ph / (yHi - yLo)) / (pw / (X1 * 1000));
+  xsvg.append("defs").append("clipPath").attr("id", "xclip").append("rect").attr("x", L).attr("y", T).attr("width", pw).attr("height", ph);
+  const gx = xsvg.append("g");
+  for (const v of d3.range(-3000, 3001, 1000)) { gx.append("line").attr("x1", L).attr("x2", L + pw).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", v === 0 ? "#3a4656" : "#161c25").attr("stroke-dasharray", v === 0 ? "3 4" : null); gx.append("text").attr("class", "mono").attr("x", L - 8).attr("y", y(v) + 4).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text((v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toLocaleString("en-US")); }
+  for (const v of d3.range(0, X1 + 1, 5)) { gx.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", T + ph).attr("y2", T + ph + 4).attr("stroke", "#667180"); gx.append("text").attr("class", "mono").attr("x", x(v)).attr("y", T + ph + 17).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#8d97a6").text(v); }
+  gx.append("text").attr("class", "mono").attr("x", L - 8).attr("y", T - 8).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text("m above sphere");
+  gx.append("text").attr("x", L + pw / 2).attr("y", T + ph + 33).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#8d97a6").text(`distance from the ${peak.name} along azimuth ${f1(C.az)}° (km)`);
+  const cl = xsvg.append("g").attr("clip-path", "url(#xclip)");
+  const sGrid = d3.range(0, X1 * 1000 + 1, 240);
+  const rayPts = (el) => sGrid.map((s) => [x(s / 1000), y(rayHeight(P.rO, el, s))]);
+  const up = rayPts(C.el + C.rSun), dn = rayPts(C.el - C.rSun);
+  const gpts = ss.map((s, i) => [x(s / 1000), y(hs[i])]);
+  cl.append("path").attr("d", `M${x(0)},${y(yLo)}L` + gpts.map((p) => p.join(",")).join("L") + `L${x(ss[ss.length - 1] / 1000)},${y(yLo)}Z`).attr("fill", "#2b2622");
+  cl.append("path").attr("d", d3.line()(up) + "L" + dn.slice().reverse().map((p) => p.join(",")).join("L") + "Z").attr("fill", SUN).attr("fill-opacity", 0.24);
+  cl.append("path").attr("d", d3.line()(gpts)).attr("fill", "none").attr("stroke", HOR).attr("stroke-width", 1.9).attr("stroke-linejoin", "round");
+  cl.append("path").attr("d", d3.line()(rayPts(C.R2.eps))).attr("fill", "none").attr("stroke", HOR).attr("stroke-width", 1.5).attr("stroke-dasharray", "6 4");
+  const sB = C.B1 ? C.B1.s : 1e9, sol = sGrid.filter((s) => s <= sB), dsh = sGrid.filter((s) => s >= sB);
+  const sunLine = (arr) => d3.line()(arr.map((s) => [x(s / 1000), y(rayHeight(P.rO, C.el, s))]));
+  cl.append("path").attr("d", sunLine(sol)).attr("fill", "none").attr("stroke", "#020305").attr("stroke-width", 4.6);
+  cl.append("path").attr("d", sunLine(sol)).attr("fill", "none").attr("stroke", SUN).attr("stroke-width", 2.3);
+  cl.append("path").attr("d", sunLine(dsh)).attr("fill", "none").attr("stroke", SUN).attr("stroke-width", 1.5).attr("stroke-dasharray", "4 4").attr("stroke-opacity", 0.8);
+  // the observer: a stem and a head at the eye (2 m above the ground; the stem is drawn tall for visibility)
+  const sx0 = x(0), sy0 = y(C.hDem);
+  xsvg.append("line").attr("x1", sx0).attr("x2", sx0).attr("y1", sy0).attr("y2", sy0 - 16).attr("stroke", "#020305").attr("stroke-width", 4.6);
+  xsvg.append("line").attr("x1", sx0).attr("x2", sx0).attr("y1", sy0).attr("y2", sy0 - 16).attr("stroke", "#f4f7fa").attr("stroke-width", 2);
+  xsvg.append("circle").attr("cx", sx0).attr("cy", sy0 - 16).attr("r", 5).attr("fill", "#f4f7fa").attr("stroke", "#020305").attr("stroke-width", 2);
+  lab(xsvg, `${peak.name} · ${f0(C.hDem)} m`, sx0 + 10, sy0 - 26, { size: 13, fill: "#f4f7fa" });
+  // ridge call-outs in the lane above the ground
+  const laneY = T + 15;
+  const ridge = (pt, line1, line2, anchor, lx) => {
+    const rx = x(pt.s / 1000), ry = y(pt.h);
+    xsvg.append("line").attr("x1", rx).attr("x2", rx).attr("y1", laneY + 21).attr("y2", ry - 9).attr("stroke", "#8d97a6").attr("stroke-width", 1);
+    xsvg.append("path").attr("d", `M${rx},${ry - 7}L${rx + 6.5},${ry + 5}L${rx - 6.5},${ry + 5}Z`).attr("fill", "#b08968").attr("stroke", "#020305").attr("stroke-width", 1.8);
+    lab(xsvg, line1, lx, laneY, { anchor, size: 13 });
+    xsvg.append("text").attr("class", "halo").attr("x", lx).attr("y", laneY + 15).attr("text-anchor", anchor).attr("font-size", 12).attr("fill", "#c3cbd6").text(line2);
+  };
+  if (C.R1) ridge(C.R1, `R1 · crater rim · ${f1(C.R1.s / 1000)} km`, `${f0(C.R1.h)} m — blocks the Sun's ray`, "start", x(C.R1.s / 1000) - 14);
+  ridge(C.R2, `R2 · far rim · ${f1(C.R2.s / 1000)} km`, `${f0(C.R2.h)} m — highest skyline`, "end", x(C.R2.s / 1000) + 40);
+  if (C.B1) {
+    const bx = x(C.B1.s / 1000), by = y(C.ray[C.B1.j]), d = `M${bx - 4.5},${by - 4.5}L${bx + 4.5},${by + 4.5}M${bx + 4.5},${by - 4.5}L${bx - 4.5},${by + 4.5}`;
+    xsvg.append("path").attr("d", d).attr("stroke", "#020305").attr("stroke-width", 4.8); xsvg.append("path").attr("d", d).attr("stroke", SUN).attr("stroke-width", 2.1);
+    lab(xsvg, `ray cut off at ${f1(C.B1.s / 1000)} km`, bx - 9, by + 26, { anchor: "end", size: 12.5, fill: "#ffd166" });
+  }
+  if (C.R1 && C.floor) {
+    const cx = x((C.R1.s + C.R2.s) / 2 / 1000), fy = y(C.floor.h);
+    lab(xsvg, "Shackleton crater", cx, fy - 62, { anchor: "middle", size: 13, style: "italic" });
+    xsvg.append("text").attr("class", "halo").attr("x", cx).attr("y", fy - 46).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#c3cbd6").text(`${f0((C.R2.s - C.R1.s) / 1000)} km rim to rim · floor ${fm(C.floor.h)}`);
+  }
+  // right margin: names of the two lines
+  const endS = X1 * 1000, hyEnd = y(rayHeight(P.rO, C.R2.eps, endS)), syEnd = y(rayHeight(P.rO, C.el, endS));
+  lab(xsvg, "terrain horizon", L + pw + 8, hyEnd - 1, { size: 13, fill: "#d4b89b" });
+  xsvg.append("text").attr("class", "halo mono").attr("x", L + pw + 8).attr("y", hyEnd + 14).attr("font-size", 12).attr("fill", "#d4b89b").text(`${f2(C.R2.eps)}° (via R2)`);
+  lab(xsvg, "toward the Sun", L + pw + 8, syEnd - 1, { size: 13, fill: "#ffd166" });
+  xsvg.append("text").attr("class", "halo mono").attr("x", L + pw + 8).attr("y", syEnd + 14).attr("font-size", 12).attr("fill", "#ffd166").text(`elevation ${f2(C.el)}°`);
+  const gxk = 25000, g0 = y(rayHeight(P.rO, C.R2.eps, gxk)), g1 = y(rayHeight(P.rO, C.el, gxk)), gxp = x(gxk / 1000);
+  xsvg.append("path").attr("d", `M${gxp - 4},${g0}H${gxp}V${g1}H${gxp - 4}`).attr("fill", "none").attr("stroke", "#e6eaef").attr("stroke-width", 1.5);
+  lab(xsvg, `${f1(gap)}° gap`, gxp + 7, (g0 + g1) / 2 + 4.5, { size: 13, fill: "#f4f7fa" });
+  xsvg.append("text").attr("class", "mono").attr("x", L + pw - 4).attr("y", T + ph - 6).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text(`vertical scale ×${exag.toFixed(1)}`);
+}
+
+// ================= SKYLINE VS THE SUN'S PATH =================
+const skcard = stage.append("div").attr("class", "card2").style("left", SK.left + "px").style("top", SK.top + "px").style("width", SK.w + "px").style("height", SK.h + "px");
+skcard.html(`<div class="ch"><h3>Why ${spellDays.toFixed(1)} days: the Sun runs under the skyline</h3></div><div class="ch" style="padding-top:5px"><span class="ev ev-calculation">CALC</span><span class="sub">terrain horizon</span><span class="ev ev-model">MODEL</span><span class="sub">Sun path, ${spellStart}–${spellEnd}</span></div>`);
+const ssvg = skcard.append("svg").attr("class", "abs").attr("width", SK.w).attr("height", SK.h).style("left", 0).style("top", 0);
+{
+  const L = 40, Rr = 12, T = 66, B = 44, pw = SK.w - L - Rr, ph = SK.h - T - B, a0 = 110, a1 = 240;
+  const y = d3.scaleLinear().domain([-3.8, 0.7]).range([T + ph, T]), xa = d3.scaleLinear().domain([a0, a1]).range([L, L + pw]);
+  ssvg.append("defs").append("clipPath").attr("id", "skclip").append("rect").attr("x", L).attr("y", T).attr("width", pw).attr("height", ph);
+  for (const v of [-3, -2, -1, 0]) { ssvg.append("line").attr("x1", L).attr("x2", L + pw).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", v === 0 ? "#667180" : "#161c25").attr("stroke-dasharray", v === 0 ? "3 4" : null); ssvg.append("text").attr("class", "mono").attr("x", L - 6).attr("y", y(v) + 4).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text((v < 0 ? "−" : "") + Math.abs(v) + "°"); }
+  for (const v of [120, 150, 180, 210]) { ssvg.append("line").attr("x1", xa(v)).attr("x2", xa(v)).attr("y1", T + ph).attr("y2", T + ph + 4).attr("stroke", "#667180"); ssvg.append("text").attr("class", "mono").attr("x", xa(v)).attr("y", T + ph + 17).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#8d97a6").text(v + "°"); }
+  ssvg.append("text").attr("x", L + pw / 2).attr("y", T + ph + 34).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#8d97a6").text("azimuth from north · 180° = toward the pole");
+  const cl = ssvg.append("g").attr("clip-path", "url(#skclip)");
+  const hz = [], H = tl.horizon; for (let i = 0; i < H.az.length; i++) if (H.az[i] >= a0 - 1 && H.az[i] <= a1 + 1) hz.push([xa(H.az[i]), y(H.el[i])]);
+  cl.append("path").attr("d", `M${hz[0][0]},${y(-3.8)}L` + hz.map((p) => p.join(",")).join("L") + `L${hz[hz.length - 1][0]},${y(-3.8)}Z`).attr("fill", "#2b2622");
+  cl.append("path").attr("d", d3.line()(hz)).attr("fill", "none").attr("stroke", HOR).attr("stroke-width", 1.9);
+  const i0 = Math.max(0, spell.i0 - 30), i1 = Math.min(tl.n - 1, spell.i1 + 30), trk = [];
+  for (let i = i0; i <= i1; i++) trk.push([xa(tl.sun.az[i]), y(tl.sun.el[i]), i]);
+  const inSpell = trk.filter((p) => p[2] >= spell.i0 && p[2] < spell.i1);
+  cl.append("path").attr("d", d3.line()(trk.map((p) => [p[0], p[1]]))).attr("fill", "none").attr("stroke", "#020305").attr("stroke-width", 4.6);
+  cl.append("path").attr("d", d3.line()(trk.map((p) => [p[0], p[1]]))).attr("fill", "none").attr("stroke", SUN).attr("stroke-width", 1.4).attr("stroke-opacity", 0.6).attr("stroke-dasharray", "3 3");
+  cl.append("path").attr("d", d3.line()(inSpell.map((p) => [p[0], p[1]]))).attr("fill", "none").attr("stroke", SUN).attr("stroke-width", 2.8);
+  for (const p of inSpell) { const t = tl.t[p[2]]; if (new Date(t).getUTCHours() === 0) { cl.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 2.8).attr("fill", SUN); ssvg.append("text").attr("class", "mono halo").attr("x", p[0]).attr("y", p[1] + 16).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#ffd166").text(new Date(t).getUTCDate()); } }
+  const nx = xa(C.az), ny = y(C.el), hy = y(C.horizonElNow);
+  ssvg.append("path").attr("d", `M${nx + 5},${hy}H${nx + 9}V${ny}H${nx + 5}`).attr("fill", "none").attr("stroke", "#e6eaef").attr("stroke-width", 1.4);
+  ssvg.append("circle").attr("cx", nx).attr("cy", ny).attr("r", 5.4).attr("fill", SUN).attr("stroke", "#f4f7fa").attr("stroke-width", 2);
+  lab(ssvg, `${f1(gap)}°`, nx + 14, (hy + ny) / 2 + 4.5, { size: 13, fill: "#f4f7fa" });
+  ssvg.append("path").attr("d", `M${nx},${hy - 7}L${nx + 5.5},${hy + 3}L${nx - 5.5},${hy + 3}Z`).attr("fill", "#b08968").attr("stroke", "#020305").attr("stroke-width", 1.6);
+  ssvg.append("text").attr("class", "halo mono").attr("x", nx - 9).attr("y", hy - 4).attr("text-anchor", "end").attr("font-size", 11).attr("font-weight", 600).attr("fill", "#efe2cc").text("R2");
+  const p0 = inSpell[0], p1 = inSpell[inSpell.length - 1];
+  ssvg.append("text").attr("class", "halo mono").attr("x", Math.min(p0[0] + 8, L + pw - 2)).attr("y", y(-2.0) - 6).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#ffd166").text("start " + fdtShort(tl.t[spell.i0]));
+  ssvg.append("text").attr("class", "halo mono").attr("x", Math.max(p1[0] - 8, L + 2)).attr("y", y(-2.0) - 6).attr("text-anchor", "start").attr("font-size", 11).attr("fill", "#ffd166").text("end " + fdtShort(tl.t[spell.i1 - 1] + tl.stepMs));
+  lab(ssvg, "sky", L + pw - 6, y(0.3), { anchor: "end", size: 12, weight: 400, fill: "#c3cbd6" });
+  lab(ssvg, "ground", L + 6, y(-3.55), { size: 12, weight: 400, fill: "#d4b89b" });
+}
+
+window.__READY__ = true;
+</script>
+</body>
+</html>

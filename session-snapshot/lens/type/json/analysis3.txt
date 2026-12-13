@@ -1,0 +1,234 @@
+=== PARAGRAPH MEASURE (blocks >= 38 chars, with spaces). sorted by maxCPL; desktop ===
+-- overview: 30 text blocks
+   maxCPL 160 avg   160 lines  2 w   992 px 13px lh 1.45 mb    4px wrap wrap | main.main > section.intro > p | 'Which lunar south-pole sites get sunlight, and'
+   maxCPL 148 avg   148 lines  1 w   992 px 13px lh 1.45 mb    4px wrap wrap | main.main > section.intro > p.dim | '1 Pick a cited site (list or globe marker) · 2'
+   maxCPL 147 avg   147 lines  1 w  1086 px 12px lh 1.45 mb    8px wrap wrap | section.timeline > div.at-cursor > p.dim.sma | 'The disc drawings illustrate the computed geom'
+   maxCPL 140 avg   140 lines  1 w     1 px 13px lh 1.45 mb   -1px wrap nowrap | div.lanes-grid > div.track > span.sr-only | 'Left and right arrows move one sample, Shift w'
+   maxCPL  64 avg    64 lines  2 w   367 px 12px lh 1.45 mb    0px wrap wrap | div.side > div.summary > p.summary-caption | '2027-01-01 → 2028-01-01 · every 1 h · 8761 sam'
+   maxCPL  62 avg    62 lines  1 w   335 px 12px lh 1.45 mb    0px wrap wrap | details.hud-note > div.hud-note-body > p | 'Drag to rotate, scroll to zoom, click a marker'
+   maxCPL  61 avg    61 lines  1 w   367 px 12px lh 1.45 mb    0px wrap wrap | div.summary > div.stat-group > p.summary-foo | 'Geometric line of sight only. It does not impl'
+   maxCPL  59 avg  57.5 lines  3 w   335 px 12px lh 1.45 mb    0px wrap wrap | details.hud-note > div.hud-note-body > p | 'Smooth sphere lit from the computed Sun direct'
+   maxCPL  57 avg    57 lines  1 w     1 px 13px lh 1.45 mb   -1px wrap nowrap | div.stat-group > table.data.stats > caption. | 'Earth line of sight : terrain horizon against '
+-- illumination: 25 text blocks
+   maxCPL 202 avg   202 lines  2 w  1120 px 12px lh 1.45 mb    8px wrap wrap | main.main > div.page > p.dim.small | 'Period 2027-01-01 → 2028-01-01 , every 1 h ( 8'
+   maxCPL 184 avg   184 lines  1 w  1086 px 12px lh 1.45 mb    8px wrap wrap | div.page > div.card > p.dim.small | 'Azimuth runs clockwise from local north. The t'
+   maxCPL  96 avg    96 lines  2 w   520 px 12px lh 1.45 mb    8px wrap wrap | div.cols > div.card > p.dim.small | '“≥” marks a window that touches the edge of th'
+   maxCPL  96 avg    96 lines  2 w   520 px 12px lh 1.45 mb    8px wrap wrap | div.cols > div.card > p.dim.small | '“≥” marks a window that touches the edge of th'
+   maxCPL  59 avg    59 lines  1 w   330 px 12px lh 1.45 mb    0px wrap wrap | div.card > ul.legend > li | 'No truncated azimuths: every ray stayed inside'
+   maxCPL  48 avg    48 lines  1 w   307 px 12px lh 1.45 mb    0px wrap wrap | div.card > ul.legend > li | 'Terrain skyline (LOLA 240 m, 1440 azimuths, 20'
+   maxCPL  44 avg    44 lines  2 w   237 px 12px lh 1.45 mb    0px wrap wrap | li > button.site > span.dim.small | 'Artemis III region (2022): Connecting Ridge Ex'
+   maxCPL  43 avg  41.5 lines  3 w   263 px 12px lh 1.45 mb    0px wrap wrap | aside.sidebar > div.sites > p.caveat | 'Coordinates are DEM tile centres from PGDA pro'
+   maxCPL  43 avg    43 lines  1 w   237 px 12px lh 1.45 mb    0px wrap wrap | li > button.site > span.dim.small | 'Artemis III region (2022): Connecting Ridge'
+-- terrain: 23 text blocks
+   maxCPL  90 avg    90 lines  2 w   520 px 12px lh 1.45 mb    8px wrap wrap | div.cols > div.card > p.dim.small | 'LUNARSEYE ships no default “safe” slope or rou'
+   maxCPL  82 avg    82 lines  2 w   520 px 12px lh 1.45 mb    8px wrap wrap | div.cols > div.card > p.dim.small | 'DEM window: PGDA LOLA south-pole DEM, 80°S–90°'
+   maxCPL  54 avg    54 lines  2 w   344 px 12px lh 1.45 mb    0px wrap wrap | div.scene-overlay > div.hud > div | 'Connecting ridge computed: Sun elevation 1.42°'
+   maxCPL  51 avg    51 lines  2 w   344 px 12px lh 1.45 mb    0px wrap wrap | details.hud-note > div.hud-note-body > p | 'Shading and shadows are drawn by the 3D engine'
+   maxCPL  50 avg    50 lines  1 w   520 px 12px lh 1.45 mb    8px wrap wrap | div.cols > div.card > p.dim.small | 'No thresholds entered: no hazard flag is compu'
+   maxCPL  44 avg    44 lines  2 w   237 px 12px lh 1.45 mb    0px wrap wrap | li > button.site > span.dim.small | 'Artemis III region (2022): Connecting Ridge Ex'
+   maxCPL  44 avg    44 lines  1 w   344 px 12px lh 1.45 mb    0px wrap wrap | div.scene-overlay > div.hud > div | 'South-pole terrain ±125 km, LOLA 240 m DERIVED'
+   maxCPL  43 avg  41.5 lines  3 w   263 px 12px lh 1.45 mb    0px wrap wrap | aside.sidebar > div.sites > p.caveat | 'Coordinates are DEM tile centres from PGDA pro'
+   maxCPL  43 avg    43 lines  1 w   237 px 12px lh 1.45 mb    0px wrap wrap | li > button.site > span.dim.small | 'Artemis III region (2022): Connecting Ridge'
+-- compare: 29 text blocks
+   maxCPL 257 avg   255 lines  4 w  1374 px 12px lh 1.45 mb    8px wrap wrap | div.page > div.card.recommendation > p.dim.s | 'Each need is scored on fixed scales, so a site'
+   maxCPL 252 avg   252 lines  2 w  1374 px 12px lh 1.45 mb    8px wrap wrap | div.page > div.card.verdict > p.dim.small | 'Built only from per-measure leads, trails and '
+   maxCPL 202 avg   202 lines  2 w  1374 px 15px lh 1.5 mb    8px wrap wrap | div.page > div.card.verdict > p.verdict-text | 'No single site is best on every directed metri'
+   maxCPL 175 avg   175 lines  1 w  1374 px 12px lh 1.45 mb    8px wrap wrap | div.page > div.card.table-scroll > p.dim.sma | 'best or tied among the compared sites · worst.'
+   maxCPL 136 avg   136 lines  1 w   815 px 13px lh 1.45 mb    0px wrap wrap | div.page > div.page-head > span.dim | 'Up to 10 cited sites, same window. Say what th'
+   maxCPL 133 avg   133 lines  1 w  1358 px 13px lh 1.45 mb    0px wrap wrap | div.card.verdict > ul.standings > li | 'Malapert massif · Best or tied on 1 of 9 direc'
+   maxCPL 131 avg   131 lines  1 w  1374 px 12px lh 1.45 mb    8px wrap wrap | div.page > div.card.mission > p.dim.small | 'A site that breaks a limit is excluded and lis'
+   maxCPL 117 avg   117 lines  1 w   992 px 15px lh 1.5 mb    4px wrap wrap | div.page > div.card.recommendation > p.rec-h | 'Peak near Shackleton is the best fit for this '
+   maxCPL 114 avg   114 lines  2 w   659 px 13px lh 1.45 mb    4px wrap wrap | div > ul > li | 'Sunlight and power (important, 33 % of the sco'
+-- data: 50 text blocks
+   maxCPL 258 avg   258 lines  2 w  1374 px 12px lh 1.45 mb    8px wrap wrap | section.card > details.more > p.dim.small | 'Cite: Acton, C. H. (1996). Ancillary data serv'
+   maxCPL 244 avg   244 lines  2 w  1374 px 12px lh 1.45 mb    8px wrap wrap | section.card > details.more > p.dim.small | 'Cite: Smith, D. E., et al. (2010). The Lunar O'
+   maxCPL 238 avg   238 lines  2 w  1334 px 12px lh 1.45 mb    0px wrap wrap | details.more > ul.small.dim > li | 'After acquisition, run `uv run lunaris-data bu'
+   maxCPL 233 avg   233 lines  2 w  1374 px 13px lh 1.45 mb    8px wrap wrap | div.page > section.card > p | 'Regional context topography of the lunar south'
+   maxCPL 228 avg   217 lines  2 w  1334 px 12px lh 1.45 mb    0px wrap wrap | details.more > ul.small.dim > li | 'Label contents observed on 2026-11-04 (indepen'
+   maxCPL 225 avg   225 lines  2 w  1374 px 13px lh 1.45 mb    8px wrap wrap | div.page > section.card > p | 'Leap seconds, planetary and lunar ephemeris (D'
+   maxCPL 223 avg   223 lines  2 w  1334 px 12px lh 1.45 mb    0px wrap wrap | details.more > ul.small.dim > li | 'A newer 16-bit map (lroc_color_16bit_srgb_4k.t'
+   maxCPL 223 avg   223 lines  2 w  1374 px 13px lh 1.45 mb    8px wrap wrap | div.page > section.card > p | 'LOLA-derived south-polar topography at 20 m/pi'
+   maxCPL 207 avg   207 lines  2 w  1334 px 12px lh 1.45 mb    0px wrap wrap | details.more > ul.small.dim > li | 'moon_de440_250416.tf keeps the frame names MOO'
+
+=== MOBILE ===
+-- overview: 15 text blocks
+   maxCPL 140 avg   140 lines  1 w     1 px 13px lh 1.45 | div.lanes-grid > div.track > span.sr-only | 'Left and right arrows move one sample, S'
+   maxCPL  64 avg  60.5 lines  3 w   366 px 13px lh 1.45 | main.main > section.intro > p.dim | '1 Pick a cited site (list or globe marke'
+   maxCPL  62 avg    62 lines  1 w   335 px 12px lh 1.45 | details.hud-note > div.hud-note-body > p | 'Drag to rotate, scroll to zoom, click a '
+   maxCPL  61 avg  55.7 lines  4 w   366 px 13px lh 1.45 | main.main > section.intro > p | 'Which lunar south-pole sites get sunligh'
+   maxCPL  61 avg    61 lines  1 w   358 px 12px lh 1.45 | div.summary > div.stat-group > p.summary-foo | 'Geometric line of sight only. It does no'
+-- illumination: 10 text blocks
+   maxCPL  73 avg  64.3 lines  4 w   366 px 12px lh 1.45 | main.main > div.page > p.dim.small | 'Period 2027-01-01 → 2028-01-01 , every 1'
+   maxCPL  68 avg  62.5 lines  3 w   332 px 12px lh 1.45 | div.cols > div.card > p.dim.small | '“≥” marks a window that touches the edge'
+   maxCPL  68 avg  62.5 lines  3 w   332 px 12px lh 1.45 | div.cols > div.card > p.dim.small | '“≥” marks a window that touches the edge'
+   maxCPL  63 avg    61 lines  3 w   332 px 12px lh 1.45 | div.page > div.card > p.dim.small | 'Azimuth runs clockwise from local north.'
+   maxCPL  59 avg    59 lines  2 w   366 px 12px lh 1.45 | aside.sidebar > div.sites > p.caveat | 'Coordinates are DEM tile centres from PG'
+-- terrain: 8 text blocks
+   maxCPL  62 avg  60.5 lines  3 w   332 px 12px lh 1.45 | div.cols > div.card > p.dim.small | 'LUNARSEYE ships no default “safe” slope '
+   maxCPL  59 avg    59 lines  2 w   366 px 12px lh 1.45 | aside.sidebar > div.sites > p.caveat | 'Coordinates are DEM tile centres from PG'
+   maxCPL  54 avg    54 lines  2 w   340 px 12px lh 1.45 | div.scene-overlay > div.hud > div | 'Connecting ridge computed: Sun elevation'
+   maxCPL  52 avg    49 lines  4 w   332 px 12px lh 1.45 | div.cols > div.card > p.dim.small | 'DEM window: PGDA LOLA south-pole DEM, 80'
+   maxCPL  51 avg    51 lines  2 w   340 px 12px lh 1.45 | details.hud-note > div.hud-note-body > p | 'Shading and shadows are drawn by the 3D '
+-- compare: 28 text blocks
+   maxCPL  66 avg    66 lines  2 w   332 px 12px lh 1.45 | div.question > div > div.dim.small | 'Solar only: critical. Solar with storage'
+   maxCPL  65 avg    65 lines  2 w   332 px 12px lh 1.45 | div.question > div > div.dim.small | 'Direct-to-Earth only: critical. A relay '
+   maxCPL  65 avg    60 lines 14 w   332 px 12px lh 1.45 | div.page > div.card.recommendation > p.dim.s | 'Each need is scored on fixed scales, so '
+   maxCPL  63 avg    61 lines  3 w   332 px 12px lh 1.45 | div.page > div.card.mission > p.dim.small | 'A site that breaks a limit is excluded a'
+   maxCPL  61 avg  57.3 lines  8 w   332 px 12px lh 1.45 | div.page > div.card.verdict > p.dim.small | 'Built only from per-measure leads, trail'
+-- data: 49 text blocks
+   maxCPL  66 avg  51.8 lines  6 w   292 px 12px lh 1.45 | details.more > ul.small.dim > li | 'A newer 16-bit map (lroc_color_16bit_srg'
+   maxCPL  64 avg    64 lines  2 w   332 px 12px lh 1.45 | section.card > details.more > p.dim.small | "Cite: NASA's Scientific Visualization St"
+   maxCPL  63 avg    63 lines  2 w   332 px 12px lh 1.45 | div.page > section.card > p.small | 'NAIF generic kernels are publicly availa'
+   maxCPL  63 avg  56.2 lines  7 w   332 px 12px lh 1.45 | section.card > details.more > p.dim.small | 'Cite: Acton, C. H. (1996). Ancillary dat'
+   maxCPL  63 avg    63 lines  3 w   332 px 12px lh 1.45 | div.page > section.card > p.small | 'NASA visualization product, freely usabl'
+
+d1440: multi-line blocks 53; maxCPL min 24 median 44 max 258; >75: 21; >90: 19; <45: 28
+    long: (225, 'div.page > section.card > p', 'data', 'Leap seconds, planetary and lunar epheme', 225, 1374, 13)
+    long: (228, 'details.more > ul.small.dim > li', 'data', 'Label contents observed on 2026-11-04 (i', 217, 1334, 12)
+    long: (233, 'div.page > section.card > p', 'data', 'Regional context topography of the lunar', 233, 1374, 13)
+    long: (238, 'details.more > ul.small.dim > li', 'data', 'After acquisition, run `uv run lunaris-d', 238, 1334, 12)
+    long: (244, 'section.card > details.more > p.dim.small', 'data', 'Cite: Smith, D. E., et al. (2010). The L', 244, 1374, 12)
+    long: (252, 'div.page > div.card.verdict > p.dim.small', 'compare', 'Built only from per-measure leads, trail', 252, 1374, 12)
+    long: (257, 'div.page > div.card.recommendation > p.dim.small', 'compare', 'Each need is scored on fixed scales, so ', 255, 1374, 12)
+    long: (258, 'section.card > details.more > p.dim.small', 'data', 'Cite: Acton, C. H. (1996). Ancillary dat', 258, 1374, 12)
+    short: (24, 'div.form > div.field > span.field-msg', 'terrain', '20 … 2000; sets the roughness baseline (', 22, 165, 12)
+    short: (32, 'li > button.site > span.site-name', 'illumination', 'Leibnitz beta plateau, extended boundari', 32, 237, 13)
+    short: (32, 'li > button.site > span.site-name', 'overview', 'Leibnitz beta plateau, extended boundari', 32, 237, 13)
+    short: (32, 'li > button.site > span.site-name', 'terrain', 'Leibnitz beta plateau, extended boundari', 32, 237, 13)
+    short: (37, 'li > button.site > span.dim.small', 'illumination', 'Artemis III region (2022): Peak Near Sha', 37, 237, 12)
+
+m390: multi-line blocks 82; maxCPL min 29 median 55.0 max 73; >75: 0; >90: 0; <45: 14
+    long: (64, 'section.card > details.more > p.dim.small', 'data', "Cite: NASA's Scientific Visualization St", 64, 332, 12)
+    long: (65, 'div.page > div.card.recommendation > p.dim.small', 'compare', 'Each need is scored on fixed scales, so ', 60, 332, 12)
+    long: (65, 'div.question > div > div.dim.small', 'compare', 'Direct-to-Earth only: critical. A relay ', 65, 332, 12)
+    long: (66, 'details.more > ul.small.dim > li', 'data', 'A newer 16-bit map (lroc_color_16bit_srg', 51.8, 292, 12)
+    long: (66, 'div.question > div > div.dim.small', 'compare', 'Solar only: critical. Solar with storage', 66, 332, 12)
+    long: (68, 'div.cols > div.card > p.dim.small', 'illumination', '“≥” marks a window that touches the edge', 62.5, 332, 12)
+    long: (68, 'div.cols > div.card > p.dim.small', 'illumination', '“≥” marks a window that touches the edge', 62.5, 332, 12)
+    long: (73, 'main.main > div.page > p.dim.small', 'illumination', 'Period 2027-01-01 → 2028-01-01 , every 1', 64.3, 366, 12)
+    short: (29, 'div.card.mission > div.form.limits > label.field', 'compare', 'Unbroken sunlight needed for the surface', 29, 160, 12)
+    short: (38, 'tbody > tr.hash-row > td.mono.sha', 'data', 'SHA-256 not hashed (remote file; HTTP va', 38, 332, 12)
+    short: (40, 'div.card > ul > li', 'compare', 'Footprint radius 50 m for slope p95 and ', 40, 292, 13)
+    short: (40, 'section.card > div.panel-head > h2', 'data', 'LOLA GDR south-polar stereographic DEM, ', 40, 332, 15)
+    short: (40, 'section.card > div.panel-head > h2', 'data', 'PGDA LOLA south-pole DEM, 80°S–90°S, 20 ', 40, 332, 15)
+
+=== NUMBER + UNIT whitespace kinds ===
+d1440 unit/kind counts: [(('°', 'none'), 230), (('d', 'space'), 57), (('%', 'space'), 47), (('m', 'space'), 28), (('h', 'space'), 13), (('s', 'none'), 6), (('km', 'space'), 5), (('°', 'space'), 4), (('m', 'none'), 1)]
+   breakable (space, not nowrap-protected): {('overview', 'h'): 2, ('overview', 'km'): 2, ('overview', 'm'): 1, ('overview', '%'): 6, ('illumination', 'm'): 1, ('illumination', 'h'): 2, ('terrain', 'km'): 2, ('terrain', 'm'): 7, ('compare', '%'): 9, ('compare', 'd'): 2, ('compare', 'm'): 3, ('data', 'm'): 6, ('data', 'km'): 1}
+   examples: {('overview', 'h'): (' 1 h', 'div.side > div.summary > p.summary-caption'), ('overview', 'km'): (' 200 km', 'tr > th > span.row-note'), ('overview', 'm'): (' 2 m', 'tr > th > span.row-note'), ('overview', '%'): ('100 %', 'div.lane-label > div.lane-axis > span.top'), ('illumination', 'm'): (' 240 m', 'div.card > ul.legend > li'), ('illumination', 'h'): ('1.0 h', 'div.card > div.panel-head > span.dim.small'), ('terrain', 'km'): ('±125 km', 'div.scene-overlay > div.hud > div'), ('terrain', 'm'): (' 240 m', 'div.scene-overlay > div.hud > div'), ('compare', '%'): (' 33 %', 'div > ul > li'), ('compare', 'd'): (' 5.7 d', 'div > ul > li'), ('compare', 'm'): (' 0.52 m', 'div > ul > li'), ('data', 'm'): (' 240 m', 'section.card > div.panel-head > h2'), ('data', 'km'): (' 1737.4 km', 'details.more > ul.small.dim > li')}
+   ACTUAL line breaks inside a number+unit token: {}
+m390 unit/kind counts: [(('°', 'none'), 62), (('d', 'space'), 57), (('%', 'space'), 47), (('m', 'space'), 28), (('h', 'space'), 13), (('s', 'none'), 6), (('km', 'space'), 5), (('°', 'space'), 4), (('m', 'none'), 1)]
+   breakable (space, not nowrap-protected): {('overview', 'h'): 2, ('overview', 'km'): 2, ('overview', 'm'): 1, ('overview', '%'): 2, ('illumination', 'm'): 1, ('illumination', 'h'): 2, ('terrain', 'km'): 2, ('terrain', 'm'): 7, ('compare', '%'): 9, ('compare', 'd'): 2, ('compare', 'm'): 3, ('data', 'm'): 6, ('data', 'km'): 1}
+   examples: {('overview', 'h'): (' 1 h', 'div.side > div.summary > p.summary-caption'), ('overview', 'km'): (' 200 km', 'tr > th > span.row-note'), ('overview', 'm'): (' 2 m', 'tr > th > span.row-note'), ('overview', '%'): ('100.0 %', 'dl.readout > dd > span.dim'), ('illumination', 'm'): (' 240 m', 'div.card > ul.legend > li'), ('illumination', 'h'): ('1.0 h', 'div.card > div.panel-head > span.dim.small'), ('terrain', 'km'): ('±125 km', 'div.scene-overlay > div.hud > div'), ('terrain', 'm'): (' 240 m', 'div.scene-overlay > div.hud > div'), ('compare', '%'): (' 33 %', 'div > ul > li'), ('compare', 'd'): (' 5.7 d', 'div > ul > li'), ('compare', 'm'): (' 0.52 m', 'div > ul > li'), ('data', 'm'): (' 240 m', 'section.card > div.panel-head > h2'), ('data', 'km'): (' 1737.4 km', 'details.more > ul.small.dim > li')}
+   ACTUAL line breaks inside a number+unit token: {('terrain', 'm'): 2, ('data', 'm'): 2}
+      BROKE: terrain  100 m tbody > tr > td.dim.small
+      BROKE: terrain  20 m div.cols > div.card > p.dim.small
+      BROKE: data 20 m details.more > ul.small.dim > li
+      BROKE: data  20 m section.card > div.panel-head > h2
+
+=== TRUNCATION / overflow-clipped text ===
+overview d1440 {'kind': 'overflow-x:hidden', 'sel': 'div.app > main.main > h1.sr-only', 'txt': 'Overview · Connecting ridge', 'sw': 234, 'cw': 1}
+overview d1440 {'kind': 'overflow-x:hidden', 'sel': 'div.stat-group > table.data.stats > caption.sr-only', 'txt': 'Sunlight: terrain horizon against flat horizon', 'sw': 254, 'cw': 1}
+overview d1440 {'kind': 'overflow-x:hidden', 'sel': 'div.stat-group > table.data.stats > caption.sr-only', 'txt': 'Earth line of sight: terrain horizon against flat horizon', 'sw': 307, 'cw': 1}
+overview d1440 {'kind': 'overflow-x:hidden', 'sel': 'div.stat-group > table.data.stats > caption.sr-only', 'txt': 'Terrain horizon', 'sw': 87, 'cw': 1}
+overview d1440 {'kind': 'overflow-x:hidden', 'sel': 'div.lanes-grid > div.track > span.sr-only', 'txt': 'Left and right arrows move one sample, Shift with an arrow, ', 'sw': 853, 'cw': 1}
+overview m390 {'kind': 'overflow-x:hidden', 'sel': 'span.site-toggle-text > span.site-name > span.sr-only', 'txt': 'Selected site:', 'sw': 82, 'cw': 1}
+overview m390 {'kind': 'overflow-x:hidden', 'sel': 'div.app > main.main > h1.sr-only', 'txt': 'Overview · Connecting ridge', 'sw': 234, 'cw': 1}
+overview m390 {'kind': 'overflow-x:hidden', 'sel': 'div.stat-group > table.data.stats > caption.sr-only', 'txt': 'Sunlight: terrain horizon against flat horizon', 'sw': 254, 'cw': 1}
+overview m390 {'kind': 'overflow-x:hidden', 'sel': 'div.stat-group > table.data.stats > caption.sr-only', 'txt': 'Earth line of sight: terrain horizon against flat horizon', 'sw': 307, 'cw': 1}
+overview m390 {'kind': 'overflow-x:hidden', 'sel': 'div.stat-group > table.data.stats > caption.sr-only', 'txt': 'Terrain horizon', 'sw': 87, 'cw': 1}
+overview m390 {'kind': 'overflow-x:hidden', 'sel': 'div.lanes-grid > div.track > span.sr-only', 'txt': 'Left and right arrows move one sample, Shift with an arrow, ', 'sw': 853, 'cw': 1}
+illumination m390 {'kind': 'overflow-x:hidden', 'sel': 'span.site-toggle-text > span.site-name > span.sr-only', 'txt': 'Selected site:', 'sw': 82, 'cw': 1}
+illumination m390 {'kind': 'overflow-x:auto', 'sel': 'div.cols > div.card > div.table-scroll', 'txt': 'Start (UTC)End (UTC)Duration≤ 2027-01-01 00:002027-01-31 13:', 'sw': 360, 'cw': 332}
+illumination m390 {'kind': 'overflow-x:auto', 'sel': 'div.cols > div.card > div.table-scroll', 'txt': 'Start (UTC)End (UTC)Duration2027-01-09 21:002027-01-24 10:00', 'sw': 338, 'cw': 332}
+terrain d1440 {'kind': 'overflow-x:hidden', 'sel': 'main.main > div.terrain-page > h1.sr-only', 'txt': 'Terrain · Connecting ridge', 'sw': 215, 'cw': 1}
+terrain d1440 {'kind': 'overflow-x:hidden', 'sel': 'div.card > table.data > caption.sr-only', 'txt': 'Terrain at the site', 'sw': 102, 'cw': 1}
+terrain m390 {'kind': 'overflow-x:hidden', 'sel': 'span.site-toggle-text > span.site-name > span.sr-only', 'txt': 'Selected site:', 'sw': 82, 'cw': 1}
+terrain m390 {'kind': 'overflow-x:hidden', 'sel': 'main.main > div.terrain-page > h1.sr-only', 'txt': 'Terrain · Connecting ridge', 'sw': 215, 'cw': 1}
+terrain m390 {'kind': 'overflow-x:hidden', 'sel': 'div.card > table.data > caption.sr-only', 'txt': 'Terrain at the site', 'sw': 102, 'cw': 1}
+compare d1440 {'kind': 'overflow-x:hidden', 'sel': 'td.worst > span.mark.worst-mark > span.sr-only', 'txt': 'worst', 'sw': 33, 'cw': 1}
+compare d1440 {'kind': 'overflow-x:hidden', 'sel': 'td.best > span.mark.best-mark > span.sr-only', 'txt': 'best or tied', 'sw': 66, 'cw': 1}
+compare d1440 {'kind': 'overflow-x:hidden', 'sel': 'td.worst > span.mark.worst-mark > span.sr-only', 'txt': 'worst', 'sw': 33, 'cw': 1}
+compare d1440 {'kind': 'overflow-x:hidden', 'sel': 'td.best > span.mark.best-mark > span.sr-only', 'txt': 'best or tied', 'sw': 66, 'cw': 1}
+compare d1440 {'kind': 'overflow-x:hidden', 'sel': 'td.best > span.mark.best-mark > span.sr-only', 'txt': 'best or tied', 'sw': 66, 'cw': 1}
+compare d1440 {'kind': 'overflow-x:hidden', 'sel': 'td.worst > span.mark.worst-mark > span.sr-only', 'txt': 'worst', 'sw': 33, 'cw': 1}
+compare d1440 {'kind': 'overflow-x:hidden', 'sel': 'td.worst > span.mark.worst-mark > span.sr-only', 'txt': 'worst', 'sw': 33, 'cw': 1}
+compare d1440 {'kind': 'overflow-x:hidden', 'sel': 'td.best > span.mark.best-mark > span.sr-only', 'txt': 'best or tied', 'sw': 66, 'cw': 1}
+compare m390 {'kind': 'overflow-x:auto', 'sel': 'div.page > div.card.recommendation > div.table-scroll', 'txt': '#SiteMission fit (0–100)Sunlight and power33 % of the scoreD', 'sw': 368, 'cw': 332}
+compare m390 {'kind': 'overflow-x:auto', 'sel': 'main.main > div.page > div.card.table-scroll', 'txt': 'MeasuresMeasureBetterConnecting ridge−89.46° / 222.51°EMalap', 'sw': 631, 'cw': 364}
+compare m390 {'kind': 'overflow-x:hidden', 'sel': 'td.worst > span.mark.worst-mark > span.sr-only', 'txt': 'worst', 'sw': 33, 'cw': 1}
+compare m390 {'kind': 'overflow-x:hidden', 'sel': 'td.best > span.mark.best-mark > span.sr-only', 'txt': 'best or tied', 'sw': 66, 'cw': 1}
+compare m390 {'kind': 'overflow-x:hidden', 'sel': 'td.worst > span.mark.worst-mark > span.sr-only', 'txt': 'worst', 'sw': 33, 'cw': 1}
+compare m390 {'kind': 'overflow-x:hidden', 'sel': 'td.best > span.mark.best-mark > span.sr-only', 'txt': 'best or tied', 'sw': 66, 'cw': 1}
+compare m390 {'kind': 'overflow-x:hidden', 'sel': 'td.best > span.mark.best-mark > span.sr-only', 'txt': 'best or tied', 'sw': 66, 'cw': 1}
+compare m390 {'kind': 'overflow-x:hidden', 'sel': 'td.worst > span.mark.worst-mark > span.sr-only', 'txt': 'worst', 'sw': 33, 'cw': 1}
+
+=== FORM CONTROLS (font-size) ===
+terrain d1440 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 165, 'h': 32, 'vis': True, 'sel': 'div.form > div.field > input'}
+terrain d1440 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 165, 'h': 32, 'vis': True, 'sel': 'div.form > div.field > input'}
+terrain d1440 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 165, 'h': 32, 'vis': True, 'sel': 'div.form > div.field > input'}
+terrain m390 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 332, 'h': 44, 'vis': True, 'sel': 'div.form > div.field > input'}
+terrain m390 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 332, 'h': 44, 'vis': True, 'sel': 'div.form > div.field > input'}
+terrain m390 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 332, 'h': 44, 'vis': True, 'sel': 'div.form > div.field > input'}
+compare d1440 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 321, 'h': 32, 'vis': True, 'sel': 'label.field > span.limit-field > input'}
+compare d1440 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 301, 'h': 32, 'vis': True, 'sel': 'label.field > span.limit-field > input'}
+compare d1440 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 301, 'h': 32, 'vis': True, 'sel': 'label.field > span.limit-field > input'}
+compare d1440 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 301, 'h': 32, 'vis': True, 'sel': 'label.field > span.limit-field > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 201, 'h': 26, 'vis': True, 'sel': 'li > label.chip.on > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 196, 'h': 26, 'vis': True, 'sel': 'li > label.chip.on > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 229, 'h': 26, 'vis': True, 'sel': 'li > label.chip.on > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 122, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 133, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 178, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 206, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 131, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 98, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 154, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 170, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 300, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 149, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 119, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 119, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 151, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 136, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 114, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 152, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 152, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 151, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 152, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 151, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 151, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 174, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 191, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare d1440 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 206, 'h': 26, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 146, 'h': 44, 'vis': True, 'sel': 'label.field > span.limit-field > input'}
+compare m390 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 127, 'h': 44, 'vis': True, 'sel': 'label.field > span.limit-field > input'}
+compare m390 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 127, 'h': 44, 'vis': True, 'sel': 'label.field > span.limit-field > input'}
+compare m390 {'tag': 'input', 'type': 'text', 'size': 13, 'fam': 'Plex Mono', 'w': 127, 'h': 44, 'vis': True, 'sel': 'label.field > span.limit-field > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 201, 'h': 42, 'vis': True, 'sel': 'li > label.chip.on > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 196, 'h': 42, 'vis': True, 'sel': 'li > label.chip.on > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 229, 'h': 42, 'vis': True, 'sel': 'li > label.chip.on > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 122, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 133, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 178, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 206, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 131, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 98, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 154, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 170, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 300, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 149, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 119, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 119, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 151, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 136, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 114, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 152, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 152, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 151, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 152, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 151, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 151, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 174, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 191, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}
+compare m390 {'tag': 'input', 'type': 'checkbox', 'size': 13, 'fam': 'Plex Sans', 'w': 206, 'h': 42, 'vis': True, 'sel': 'li > label.chip > input'}

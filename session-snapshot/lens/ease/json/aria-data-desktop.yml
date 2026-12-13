@@ -1,0 +1,58 @@
+- alert
+- banner:
+  - text: LUNARSEYE
+  - navigation "Pages":
+    - link "Overview":
+      - /url: /
+    - link "Illumination & Earth":
+      - /url: /illumination
+    - link "Terrain":
+      - /url: /terrain
+    - link "Compare":
+      - /url: /compare
+    - link "Data":
+      - /url: /data
+  - status "API ready · SPICE kernels and DEM verified"
+- main:
+  - heading "Data sources" [level=1]
+  - text: Every number in LUNARSEYE traces to one of these. Acquired files are SHA-256 checked.
+  - region "LOLA GDR south-polar stereographic DEM, 75°S–90°S, 240 m/pixel":
+    - heading "LOLA GDR south-polar stereographic DEM, 75°S–90°S, 240 m/pixel" [level=2]
+    - text: Acquired and verified locally
+    - paragraph: Regional context topography of the lunar south-polar region from the Lunar Orbiter Laser Altimeter Gridded Data Record. The first terrain product for ingestion development; site-scale analysis requires the higher-resolution products listed in docs/DATA_SOURCES.md.
+    - paragraph:
+      - text: NASA Planetary Data System — Geosciences Node · terrain · lola-ldem-75s-240m ·
+      - link "source page":
+        - /url: https://pds-geosciences.wustl.edu/missions/lro/lola.htm
+    - paragraph: NASA PDS archive data, publicly available. Cite the instrument paper and the PDS data set.
+    - group: Files, SHA-256 hashes, citation and notes (2 files)
+  - region "NAIF SPICE generic kernel set for lunar surface geometry":
+    - heading "NAIF SPICE generic kernel set for lunar surface geometry" [level=2]
+    - text: Acquired and verified locally
+    - paragraph: Leap seconds, planetary and lunar ephemeris (DE440, short span), lunar orientation (binary PCK) and lunar frame definitions (MOON_PA / MOON_ME), plus the generic text PCK. Required for Sun and Earth geometry as seen from the lunar surface.
+    - paragraph:
+      - text: NASA Navigation and Ancillary Information Facility (NAIF), JPL · ephemeris · naif-generic-kernels-lunar ·
+      - link "source page":
+        - /url: https://naif.jpl.nasa.gov/naif/data_generic.html
+    - paragraph: NAIF generic kernels are publicly available. Cite SPICE (Acton 1996) and the ephemeris (Park et al. 2021).
+    - group: Files, SHA-256 hashes, citation and notes (5 files)
+  - region "NASA SVS CGI Moon Kit — global color map (visualization only)":
+    - heading "NASA SVS CGI Moon Kit — global color map (visualization only)" [level=2]
+    - text: Acquired and verified locally
+    - paragraph: Global color map of the Moon produced by NASA's Scientific Visualization Studio for rendering. LUNARIS uses it ONLY as the visual surface of the 3D globe. It is never an input to any analysis.
+    - paragraph:
+      - text: NASA Scientific Visualization Studio (SVS), Goddard Space Flight Center · visualization · nasa-svs-cgi-moon-kit ·
+      - link "source page":
+        - /url: https://svs.gsfc.nasa.gov/4720
+    - paragraph: NASA visualization product, freely usable with the credit line "NASA's Scientific Visualization Studio". Visualization only — not an analysis input.
+    - group: Files, SHA-256 hashes, citation and notes (1 file)
+  - region "PGDA LOLA south-pole DEM, 80°S–90°S, 20 m/pixel (LDEM_80S_20MPP_ADJ)":
+    - heading "PGDA LOLA south-pole DEM, 80°S–90°S, 20 m/pixel (LDEM_80S_20MPP_ADJ)" [level=2]
+    - text: Read over HTTP byte ranges (not stored whole)
+    - paragraph: LOLA-derived south-polar topography at 20 m/pixel from the NASA GSFC Planetary Geodesy Data Archive (product 90), crossover-adjusted. Used for site-scale slope, roughness and hazard analysis (docs/DECISIONS.md D3). Read as windows over HTTP byte ranges; never downloaded whole (2.7 GB).
+    - paragraph:
+      - text: NASA Goddard Space Flight Center — Planetary Geodesy Data Archive (PGDA) · terrain · pgda-lola-20mpp-80s ·
+      - link "source page":
+        - /url: https://pgda.gsfc.nasa.gov/products/90
+    - paragraph: NASA PGDA data, publicly available. Cite the paper and the data DOI.
+    - group: Files, SHA-256 hashes, citation and notes (1 file)

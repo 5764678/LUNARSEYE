@@ -1,0 +1,1125 @@
+{
+ "summary": {
+  "n_terms": 58,
+  "inline": 7,
+  "hover_only": 14,
+  "elsewhere": 9,
+  "never": 28,
+  "kinds": {
+   "acronym": 7,
+   "identifier": 1,
+   "internal label": 8,
+   "label": 3,
+   "evidence tag": 7,
+   "notation": 2,
+   "concept": 13,
+   "measure": 10,
+   "control": 3,
+   "jargon": 4
+  }
+ },
+ "rows": [
+  {
+   "term": "SPICE",
+   "kind": "acronym",
+   "defined": "E",
+   "plain": "NASA orbit maths",
+   "definition": "NASA's toolkit that computes where the Sun, Earth and Moon are, and how the Moon is turned, at any moment.",
+   "note": "Never expanded; Data card 2 describes the kernels only",
+   "first_page": "Overview",
+   "first_ctx": "in / Compare / Data / API ready \u00b7 SPICE kernels and DEM verified / Ca",
+   "first_heading": "",
+   "occurrences": 9,
+   "by_page": {
+    "Overview": 2,
+    "Illumination": 1,
+    "Terrain": 2,
+    "Compare": 1,
+    "Data": 3
+   }
+  },
+  {
+   "term": "LOLA",
+   "kind": "acronym",
+   "defined": "E",
+   "plain": "Laser height map",
+   "definition": "Lunar Orbiter Laser Altimeter: an instrument on NASA's LRO spacecraft that measured the Moon's surface heights with laser pulses.",
+   "note": "Expanded only inside a Data-page dataset title",
+   "first_page": "Overview",
+   "first_ctx": "with SPICE geometry and the LOLA terrain, and shows the sour",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 7,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 2,
+    "Compare": 0,
+    "Data": 3
+   }
+  },
+  {
+   "term": "LDEM_80S_20MPP_ADJ",
+   "kind": "identifier",
+   "defined": "N",
+   "plain": "Height-map name",
+   "definition": "A LOLA digital elevation model file; the numbers in the name give the latitude limit and the grid spacing.",
+   "note": "File id shown in a Terrain footnote and Data titles",
+   "first_page": "Terrain",
+   "first_ctx": "DEM, 80\u00b0S\u201390\u00b0S, 20 m/pixel (LDEM_80S_20MPP_ADJ), 20 m, 14\u00d714",
+   "first_heading": "Terrain at Connecting ridge CALC",
+   "occurrences": 2,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 1,
+    "Compare": 0,
+    "Data": 1
+   }
+  },
+  {
+   "term": "DEM",
+   "kind": "acronym",
+   "defined": "N",
+   "plain": "Height map",
+   "definition": "Digital elevation model: a grid of ground heights; each cell holds the height of the Moon's surface there.",
+   "note": "17+ uses on 5 pages, never expanded anywhere",
+   "first_page": "Overview",
+   "first_ctx": "I ready \u00b7 SPICE kernels and DEM verified / Candidate sites / 27",
+   "first_heading": "",
+   "occurrences": 14,
+   "by_page": {
+    "Overview": 2,
+    "Illumination": 3,
+    "Terrain": 4,
+    "Compare": 2,
+    "Data": 3
+   }
+  },
+  {
+   "term": "PGDA",
+   "kind": "acronym",
+   "defined": "E",
+   "plain": "NASA terrain archive",
+   "definition": "NASA Goddard's Planetary Geodesy Data Archive, a public library of lunar height maps and the source of the site list.",
+   "note": "Expanded only on the Data page",
+   "first_page": "Overview",
+   "first_ctx": "s are DEM tile centres from PGDA product 78, not selected la",
+   "first_heading": "Candidate sites",
+   "occurrences": 7,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 2,
+    "Compare": 0,
+    "Data": 3
+   }
+  },
+  {
+   "term": "SVS",
+   "kind": "acronym",
+   "defined": "E",
+   "plain": "NASA visuals studio",
+   "definition": "NASA's Scientific Visualization Studio, maker of the Moon colour picture on the globe; used for looks, never for numbers.",
+   "note": "HUD says '(visualization only)' but not what SVS is",
+   "first_page": "Overview",
+   "first_ctx": "263.12\u00b0E MODEL / Surface NASA SVS colour map (visualization o",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 3,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 2
+   }
+  },
+  {
+   "term": "UTC",
+   "kind": "acronym",
+   "defined": "N",
+   "plain": "Universal time",
+   "definition": "Coordinated Universal Time, the world's standard clock; every time on this site is UTC, with no local time zone.",
+   "note": "Lane axis shows months with no zone",
+   "first_page": "Overview",
+   "first_ctx": "d/s / 5 d/s / 2027-01-01 00:00 UTC / Year 2027 / 90 days / 30 days / S",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 9,
+   "by_page": {
+    "Overview": 2,
+    "Illumination": 6,
+    "Terrain": 1,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "API ready",
+   "kind": "internal label",
+   "defined": "N",
+   "plain": "Data ready",
+   "definition": "Application programming interface: the server that computes the numbers; 'ready' means it is running and its data files check out.",
+   "note": "Permanent top-bar chip, developer wording",
+   "first_page": "Overview",
+   "first_ctx": "Earth / Terrain / Compare / Data / API ready \u00b7 SPICE kernels and DEM ver",
+   "first_heading": "",
+   "occurrences": 5,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 1,
+    "Compare": 1,
+    "Data": 1
+   }
+  },
+  {
+   "term": "NAIF / JPL / PDS / GSFC",
+   "kind": "acronym",
+   "defined": "I",
+   "plain": "NASA data centres",
+   "definition": "Names of the NASA centres and archives that publish each dataset: navigation facility, jet propulsion lab, planetary data system, Goddard.",
+   "note": "Data page expands most inline",
+   "first_page": "Data",
+   "first_ctx": "itation and notes (2 files) / NAIF SPICE generic kernel set fo",
+   "first_heading": "NAIF SPICE generic kernel set for lunar surface geometry",
+   "occurrences": 5,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 5
+   }
+  },
+  {
+   "term": "Artemis III region (2022)",
+   "kind": "label",
+   "defined": "N",
+   "plain": "NASA landing region",
+   "definition": "NASA's 2022 list of candidate regions for the Artemis III landing; rows carrying this note sit inside one of them.",
+   "note": "11 of 14 row notes only repeat the row name",
+   "first_page": "Overview",
+   "first_ctx": "e / demo / 89.463\u00b0S \u00b7 222.510\u00b0E / Artemis III region (2022): Connecting Ridge / Ma",
+   "first_heading": "Candidate sites",
+   "occurrences": 42,
+   "by_page": {
+    "Overview": 14,
+    "Illumination": 14,
+    "Terrain": 14,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "demo / demo trio",
+   "kind": "internal label",
+   "defined": "N",
+   "plain": "Example sites",
+   "definition": "Three example sites highlighted as starting points: Connecting ridge, Malapert massif and Peak near Shackleton. It is not a ranking.",
+   "note": "'Compare the demo trio' is the primary button",
+   "first_page": "Overview",
+   "first_ctx": ". DERIVED /  / Connecting ridge / demo / 89.463\u00b0S \u00b7 222.510\u00b0E / Artemi",
+   "first_heading": "Candidate sites",
+   "occurrences": 13,
+   "by_page": {
+    "Overview": 4,
+    "Illumination": 3,
+    "Terrain": 3,
+    "Compare": 3,
+    "Data": 0
+   }
+  },
+  {
+   "term": "27 cited / Candidate sites",
+   "kind": "label",
+   "defined": "I",
+   "plain": "Site list",
+   "definition": "The 27 places analysed: each a map-tile centre from NASA's list, not a site chosen for landing.",
+   "note": "Caveat sentence is bold and visible; 'cited' is not explained",
+   "first_page": "Overview",
+   "first_ctx": "EM verified / Candidate sites / 27 cited /  / Coordinates are DEM tile c",
+   "first_heading": "",
+   "occurrences": 3,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 1,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "CALC",
+   "kind": "evidence tag",
+   "defined": "T",
+   "plain": "Computed here",
+   "definition": "LUNARSEYE worked this number out itself from NASA terrain and orbit data; open the tag for method and limits.",
+   "note": "Hover title 'LUNARSEYE calculation'; intro lists the tag without its meaning",
+   "first_page": "Overview",
+   "first_ctx": "ind every number: click any CALC DERIVED ASSUMED tag. /  / 1 Pic",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 9,
+   "by_page": {
+    "Overview": 3,
+    "Illumination": 5,
+    "Terrain": 1,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "DERIVED",
+   "kind": "evidence tag",
+   "defined": "T",
+   "plain": "Processed data",
+   "definition": "Taken from a published data product that others processed from raw measurements; LUNARSEYE did not measure it.",
+   "note": "Hover title 'Derived data product'",
+   "first_page": "Overview",
+   "first_ctx": "ot selected landing points. DERIVED /  / Connecting ridge / demo / 89.4",
+   "first_heading": "Candidate sites",
+   "occurrences": 6,
+   "by_page": {
+    "Overview": 4,
+    "Illumination": 1,
+    "Terrain": 1,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "MODEL",
+   "kind": "evidence tag",
+   "defined": "T",
+   "plain": "Model output",
+   "definition": "Produced by a physics or orbit model, for example NASA's ephemeris giving the Sun's direction, not by direct measurement.",
+   "note": "Hover title 'Model output'",
+   "first_page": "Overview",
+   "first_ctx": "lar point 1.01\u00b0S \u00b7 263.12\u00b0E MODEL / Surface NASA SVS colour map",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 3,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 2,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "ASSUMED",
+   "kind": "evidence tag",
+   "defined": "T",
+   "plain": "Our assumption",
+   "definition": "A choice or limit set by the tool or you, such as a weight; not a fact about the Moon.",
+   "note": "Hover title 'Assumption'",
+   "first_page": "Overview",
+   "first_ctx": "ber: click any CALC DERIVED ASSUMED tag. /  / 1 Pick a cited site (",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 3,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 2,
+    "Data": 0
+   }
+  },
+  {
+   "term": "OBS",
+   "kind": "evidence tag",
+   "defined": "N",
+   "plain": "Measured",
+   "definition": "Observed: read straight from an instrument measurement rather than computed, modelled or assumed. No page shows this tag today.",
+   "note": "Exists in code; zero occurrences on any page reviewed",
+   "first_page": "?",
+   "first_ctx": "",
+   "first_heading": "",
+   "occurrences": 0,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "PLACEHOLDER",
+   "kind": "evidence tag",
+   "defined": "N",
+   "plain": "Stand-in",
+   "definition": "A temporary stand-in, not real lunar data and not decision grade; it appears only when real data fails to load.",
+   "note": "Only on a missing globe texture",
+   "first_page": "?",
+   "first_ctx": "",
+   "first_heading": "",
+   "occurrences": 0,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "N/C",
+   "kind": "evidence tag",
+   "defined": "T",
+   "plain": "Not computed",
+   "definition": "Not computed: the tool could not or did not calculate this value, so nothing is shown rather than a guess.",
+   "note": "Also shown while data is still loading (Terrain HUD)",
+   "first_page": "Terrain",
+   "first_ctx": "terrain \u00b1125 km, LOLA 240 m N/C / Light computing the SPICE S",
+   "first_heading": "Terrain \u00b7 Connecting ridge",
+   "occurrences": 2,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 2,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "\u2265 / \u2264",
+   "kind": "notation",
+   "defined": "E",
+   "plain": "At least",
+   "definition": "A run that touches the edge of the period is cut off, so the true length is at least this.",
+   "note": "Explained under the Illumination tables, not on Overview",
+   "first_page": "Overview",
+   "first_ctx": "s. Run lengths are \u00b1 1.0 h; \u2264 and \u2265 mark bounds. /  / Sunlight",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 14,
+   "by_page": {
+    "Overview": 4,
+    "Illumination": 8,
+    "Terrain": 0,
+    "Compare": 2,
+    "Data": 0
+   }
+  },
+  {
+   "term": "\u00b1 1.0 h",
+   "kind": "notation",
+   "defined": "I",
+   "plain": "Give or take",
+   "definition": "Start and end times are only known to the hour because the calculation steps one hour at a time.",
+   "note": "Overview: 'Run lengths are \u00b1 1.0 h'",
+   "first_page": "Overview",
+   "first_ctx": "61 samples. Run lengths are \u00b1 1.0 h; \u2264 and \u2265 mark bounds.",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 4,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 2,
+    "Terrain": 1,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Terrain vs Flat",
+   "kind": "concept",
+   "defined": "N",
+   "plain": "Real vs flat",
+   "definition": "Terrain uses the real skyline of hills and craters; Flat pretends the Moon is smooth, horizon at zero degrees.",
+   "note": "Illumination calls the same column 'No hills (0\u00b0)'",
+   "first_page": "Overview",
+   "first_ctx": "orizon / SunlightCALC\tTerrain\tFlat / Mean visible Sun disc\t68.5",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 2,
+   "by_page": {
+    "Overview": 2,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Terrain horizon / skyline / horizon mask",
+   "kind": "concept",
+   "defined": "N",
+   "plain": "Skyline",
+   "definition": "The hills' outline against the sky from the site: its angle above flat ground in each compass direction.",
+   "note": "Three names for one thing: horizon, skyline, mask",
+   "first_page": "Overview",
+   "first_ctx": "d \u2265 mark bounds. /  / Sunlight: terrain horizon against flat horizon / Sunlig",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 16,
+   "by_page": {
+    "Overview": 9,
+    "Illumination": 6,
+    "Terrain": 0,
+    "Compare": 1,
+    "Data": 0
+   }
+  },
+  {
+   "term": "azimuth",
+   "kind": "concept",
+   "defined": "E",
+   "plain": "Compass direction",
+   "definition": "Compass direction of a body or skyline point, counted clockwise from north: 0\u00b0 north, 90\u00b0 east, 180\u00b0 south.",
+   "note": "Used 7x on Overview; defined only on Illumination",
+   "first_page": "Overview",
+   "first_ctx": "n elevation, min \u2026 max / 1440 azimuths, 200 km; 0 truncated / \t\u22123.3",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 11,
+   "by_page": {
+    "Overview": 7,
+    "Illumination": 3,
+    "Terrain": 0,
+    "Compare": 1,
+    "Data": 0
+   }
+  },
+  {
+   "term": "elevation",
+   "kind": "concept",
+   "defined": "N",
+   "plain": "Angle above horizon",
+   "definition": "How high something is in the sky as an angle: 0\u00b0 on the flat horizon, 90\u00b0 straight up.",
+   "note": "Also used for skyline angle ('Horizon elevation') and ground height",
+   "first_page": "Overview",
+   "first_ctx": "Terrain horizonCALC / Horizon elevation, min \u2026 max / 1440 azimuths, 2",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 5,
+   "by_page": {
+    "Overview": 5,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Sun disc / visible disc",
+   "kind": "concept",
+   "defined": "T",
+   "plain": "Sun's face",
+   "definition": "The Sun's round face as seen from the site; 'visible disc' is the share of that face above the skyline.",
+   "note": "Spelled 'disc' and 'disk'; Compare hover titles define it",
+   "first_page": "Overview",
+   "first_ctx": "rrain\tFlat / Mean visible Sun disc\t68.5 %\t51.9 % / Time with dir",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 18,
+   "by_page": {
+    "Overview": 8,
+    "Illumination": 8,
+    "Terrain": 0,
+    "Compare": 2,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Time with direct sunlight",
+   "kind": "measure",
+   "defined": "T",
+   "plain": "Sunlit time",
+   "definition": "The share of all hourly readings in 2027 in which any part of the Sun's disc is above the skyline.",
+   "note": "Three labels: 'Time with direct sunlight', 'Sun: illuminated', 'sunlit ... of the time'",
+   "first_page": "Overview",
+   "first_ctx": "ible Sun disc\t68.5 %\t51.9 % / Time with direct sunlight\t73.5 %\t57.3 % / Longest darkn",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 3,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 0,
+    "Compare": 1,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Mean visible Sun disc",
+   "kind": "measure",
+   "defined": "T",
+   "plain": "Average sunlight",
+   "definition": "Average share of the Sun's disc visible over the year: 0 % when hidden, 100 % when whole.",
+   "note": "Reads as a near-duplicate of 'Time with direct sunlight'",
+   "first_page": "Overview",
+   "first_ctx": "n / SunlightCALC\tTerrain\tFlat / Mean visible Sun disc\t68.5 %\t51.9 % / Time",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 6,
+   "by_page": {
+    "Overview": 2,
+    "Illumination": 2,
+    "Terrain": 0,
+    "Compare": 2,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Longest darkness",
+   "kind": "measure",
+   "defined": "T",
+   "plain": "Longest dark spell",
+   "definition": "The longest unbroken stretch when the Sun's disc is entirely hidden below the skyline; shorter means smaller battery needs.",
+   "note": "Mission-critical row, third in the table",
+   "first_page": "Overview",
+   "first_ctx": "rect sunlight\t73.5 %\t57.3 % / Longest darkness\t19.7 d\t137.5 d / Longest sunl",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 5,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 0,
+    "Compare": 3,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Longest sunlit run",
+   "kind": "measure",
+   "defined": "T",
+   "plain": "Longest sunny stretch",
+   "definition": "The longest unbroken stretch with any Sun above the skyline; '\u2265' means it was still going at year end.",
+   "note": "'run' on Overview, 'period' on Compare",
+   "first_page": "Overview",
+   "first_ctx": "est darkness\t19.7 d\t137.5 d / Longest sunlit run\t\u2265 154.5 d\t\u2265 139.8 d / Earth l",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 2,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Earth line of sight / in view",
+   "kind": "measure",
+   "defined": "T",
+   "plain": "Earth in view",
+   "definition": "Whether the centre of Earth is above the skyline, so a straight line from the site to Earth is clear.",
+   "note": "",
+   "first_page": "Overview",
+   "first_ctx": "lit run\t\u2265 154.5 d\t\u2265 139.8 d / Earth line of sight: terrain horizon against fl",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 7,
+   "by_page": {
+    "Overview": 3,
+    "Illumination": 2,
+    "Terrain": 0,
+    "Compare": 2,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Earth pass / outage",
+   "kind": "measure",
+   "defined": "T",
+   "plain": "Earth up/gap",
+   "definition": "A pass is an unbroken stretch with Earth in view; an outage is an unbroken stretch without it.",
+   "note": "",
+   "first_page": "Overview",
+   "first_ctx": "view\t54.2 %\t49.8 % / Longest Earth outage\t12.7 d\t13.8 d / Longest Earth",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 4,
+   "by_page": {
+    "Overview": 2,
+    "Illumination": 2,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "geometric line of sight",
+   "kind": "concept",
+   "defined": "I",
+   "plain": "Straight-line view",
+   "definition": "Only geometry is checked: nothing blocks a straight line to Earth. Radio power, antennas and signal strength are not modelled.",
+   "note": "Caveat sentence present but uses 'geometric'",
+   "first_page": "Overview",
+   "first_ctx": "t Earth pass\t15.4 d\t14.2 d /  / Geometric line of sight only. It does",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 3,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 0,
+    "Compare": 1,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Line of sight states",
+   "kind": "concept",
+   "defined": "N",
+   "plain": "View status",
+   "definition": "Clear: Earth is in view. Blocked: a hill is in the way. Below the horizon: the Moon itself hides it.",
+   "note": "Shown only in the cursor readout",
+   "first_page": "Overview",
+   "first_ctx": "% / flat: 0.0 % / Line of sight / below the horizon /  / The disc drawings illustra",
+   "first_heading": "Earth CALC",
+   "occurrences": 1,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "windows",
+   "kind": "concept",
+   "defined": "N",
+   "plain": "Sunlit periods",
+   "definition": "A window is one unbroken period when the Sun (or Earth) is visible, listed with its start, end and length.",
+   "note": "'13 windows' in a card subtitle",
+   "first_page": "Overview",
+   "first_ctx": "End jump to the ends of the window. / Jan / Feb / Mar / Apr / May / Jun / Ju",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 11,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 6,
+    "Terrain": 2,
+    "Compare": 1,
+    "Data": 1
+   }
+  },
+  {
+   "term": "analysis window (Year / 90 d / 30 d)",
+   "kind": "control",
+   "defined": "N",
+   "plain": "Time span",
+   "definition": "The stretch of time analysed; '90 days' and '30 days' mean the first 90 and 30 days of 2027.",
+   "note": "Aria label only says 'Analysis window'",
+   "first_page": "Overview",
+   "first_ctx": "7-01-01 00:00 UTC / Year 2027 / 90 days / 30 days / Sun elevation / vs te",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 4,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 1,
+    "Compare": 1,
+    "Data": 0
+   }
+  },
+  {
+   "term": "1 h/s \u2026 5 d/s",
+   "kind": "control",
+   "defined": "N",
+   "plain": "Playback speed",
+   "definition": "Simulated time per real second while playing: 1 h/s is one hour each second, 1 d/s one day.",
+   "note": "",
+   "first_page": "Overview",
+   "first_ctx": "e 2 m above it / \t1942 m / Play / 1 h/s / 6 h/s / 1 d/s / 5 d/s / 2027-01-0",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 6,
+   "by_page": {
+    "Overview": 2,
+    "Illumination": 2,
+    "Terrain": 2,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "sub-solar point",
+   "kind": "concept",
+   "defined": "N",
+   "plain": "Sun's overhead point",
+   "definition": "The spot on the Moon where the Sun is straight overhead; it moves around the Moon as time passes.",
+   "note": "HUD, Overview only",
+   "first_page": "Overview",
+   "first_ctx": "ge 89.463\u00b0S \u00b7 222.510\u00b0E / Sun sub-solar point 1.01\u00b0S \u00b7 263.12\u00b0E MOD",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 1,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "1440 azimuths / 200 km / truncated",
+   "kind": "internal label",
+   "defined": "E",
+   "plain": "Skyline scan",
+   "definition": "The skyline is scanned in 1,440 directions (every 0.25\u00b0) out to 200 km; 'truncated' means a ray left the map.",
+   "note": "Compare hover title gives the truncation meaning",
+   "first_page": "Overview",
+   "first_ctx": "orizon elevation, min \u2026 max / 1440 azimuths, 200 km; 0 truncated / \t\u22123.36",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 4,
+   "by_page": {
+    "Overview": 2,
+    "Illumination": 2,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "samples / every 1 h",
+   "kind": "internal label",
+   "defined": "N",
+   "plain": "Hourly readings",
+   "definition": "Sun and Earth positions are computed hourly through 2027 (8,761 readings), so times are good to about an hour.",
+   "note": "'8761 samples' in the Overview caption",
+   "first_page": "Overview",
+   "first_ctx": "28-01-01 \u00b7 every 1 h \u00b7 8761 samples. Run lengths are \u00b1 1.0 h; \u2264",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 2,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "not interpolated",
+   "kind": "internal label",
+   "defined": "N",
+   "plain": "Exact samples",
+   "definition": "Values shown are the hourly calculated points themselves; the readout never estimates between two hours.",
+   "note": "At-cursor header",
+   "first_page": "Overview",
+   "first_ctx": "computed sample values (not interpolated) / 3\u00b0 \u00d7 3\u00b0 \u00b7 az 40.6\u00b0 / Sun / CAL",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 1,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "baseline 40 m / 100 m",
+   "kind": "concept",
+   "defined": "N",
+   "plain": "Measuring distance",
+   "definition": "The distance over which slope or roughness is measured: slope over 40 m, roughness over 100 m by default.",
+   "note": "9x on Compare, 6x on Terrain, never defined",
+   "first_page": "Terrain",
+   "first_ctx": "linear / Slope at site\t5.45 \u00b0\tbaseline 40 m / Footprint slope, mean",
+   "first_heading": "Terrain at Connecting ridge CALC",
+   "occurrences": 15,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 6,
+    "Compare": 9,
+    "Data": 0
+   }
+  },
+  {
+   "term": "footprint",
+   "kind": "concept",
+   "defined": "I",
+   "plain": "Landing area",
+   "definition": "The circle around the site (default radius 50 m) over which slope and roughness are summarised.",
+   "note": "Form hint says '2 \u00d7 radius' but not what a footprint is",
+   "first_page": "Terrain",
+   "first_ctx": "t site\t5.45 \u00b0\tbaseline 40 m / Footprint slope, mean\t5.42 \u00b0\tbaseline",
+   "first_heading": "Terrain at Connecting ridge CALC",
+   "occurrences": 8,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 5,
+    "Compare": 3,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Slope / p95 / Horn slope",
+   "kind": "measure",
+   "defined": "T",
+   "plain": "Steepness",
+   "definition": "Ground tilt in degrees; 'p95' means 95 % of the landing area is flatter than this value.",
+   "note": "'Horn slope' appears only in Compare hover titles",
+   "first_page": "Terrain",
+   "first_ctx": "1737.4 km sphere, bilinear / Slope at site\t5.45 \u00b0\tbaseline 40",
+   "first_heading": "Terrain at Connecting ridge CALC",
+   "occurrences": 17,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 7,
+    "Compare": 9,
+    "Data": 1
+   }
+  },
+  {
+   "term": "Roughness (RMS about best-fit plane)",
+   "kind": "measure",
+   "defined": "T",
+   "plain": "Bumpiness",
+   "definition": "How much the ground bumps up and down around a flat tilted plane fitted to it, in metres.",
+   "note": "",
+   "first_page": "Terrain",
+   "first_ctx": "e, max\t7.83 \u00b0\tbaseline 40 m / Roughness (RMS about best-fit plane)",
+   "first_heading": "Terrain at Connecting ridge CALC",
+   "occurrences": 3,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 2,
+    "Compare": 1,
+    "Data": 0
+   }
+  },
+  {
+   "term": "relief 1\u00d7 / 2\u00d7 / 4\u00d7",
+   "kind": "control",
+   "defined": "I",
+   "plain": "Height exaggeration",
+   "definition": "Stretches heights in the 3D scene so features are easier to see; 1\u00d7 is true scale, and shadows change too.",
+   "note": "Warning appears only when 2\u00d7/4\u00d7 is chosen",
+   "first_page": "Terrain",
+   "first_ctx": "stration, not a measurement / relief 1\u00d7 / relief 2\u00d7 / relief 4\u00d7 / Play / 1",
+   "first_heading": "",
+   "occurrences": 3,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 3,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Height at site / sphere",
+   "kind": "measure",
+   "defined": "N",
+   "plain": "Height above reference",
+   "definition": "Ground height above a perfectly round Moon of radius 1,737.4 km; a negative number means below that sphere.",
+   "note": "Overview 1942 m vs Terrain 1944.8 m, both 'height'",
+   "first_page": "Overview",
+   "first_ctx": "0 truncated / \t\u22123.36\u00b0 \u2026 1.29\u00b0 / Surface height at site / above the 1737.4 km",
+   "first_heading": "Overview \u00b7 Connecting ridge",
+   "occurrences": 4,
+   "by_page": {
+    "Overview": 2,
+    "Illumination": 0,
+    "Terrain": 2,
+    "Compare": 0,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Mission fit (0\u2013100)",
+   "kind": "measure",
+   "defined": "E",
+   "plain": "Match score",
+   "definition": "A 0\u2013100 score of how well a site meets your needs; weights are assumptions, so it is a guide only.",
+   "note": "Weights live behind the ASSUMED tag",
+   "first_page": "Compare",
+   "first_ctx": "/  / All compared sites / #\tSite\tMission fit (0\u2013100)\tSunlight and power /",
+   "first_heading": "All compared sites",
+   "occurrences": 1,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 1,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Clear lead / moderate / narrow",
+   "kind": "concept",
+   "defined": "E",
+   "plain": "Clear winner",
+   "definition": "The top site leads the runner-up by 5+ points; 2 to 5 is 'moderate', under 2 is 'narrow'.",
+   "note": "Thresholds are in a dense paragraph",
+   "first_page": "Compare",
+   "first_ctx": "near Shackleton / 71.3 / 100 / Clear lead /  / Peak near Shackleton is th",
+   "first_heading": "All compared sites",
+   "occurrences": 2,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 2,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Hard limits",
+   "kind": "concept",
+   "defined": "I",
+   "plain": "Must-meet limits",
+   "definition": "A site that breaks a limit is removed from the ranking and listed with the reason, not just scored lower.",
+   "note": "Explained inline: good",
+   "first_page": "Compare",
+   "first_ctx": "to have / Important / Critical / Hard limits (optional) /  / A site that bre",
+   "first_heading": "What does this mission need?",
+   "occurrences": 1,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 1,
+    "Data": 0
+   }
+  },
+  {
+   "term": "directed metric",
+   "kind": "internal label",
+   "defined": "N",
+   "plain": "Ranked measure",
+   "definition": "A measure where higher or lower is clearly better, so sites can be ranked; height and horizon are not.",
+   "note": "'Best on 7 of 9 directed metrics'",
+   "first_page": "Compare",
+   "first_ctx": "ingle site is best on every directed metric. Peak near Shackleto",
+   "first_heading": "",
+   "occurrences": 5,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 5,
+    "Data": 0
+   }
+  },
+  {
+   "term": "Pareto dominance",
+   "kind": "jargon",
+   "defined": "N",
+   "plain": "Better everywhere",
+   "definition": "Site A dominates B when it is at least as good on every measure and better on one.",
+   "note": "Method paragraph",
+   "first_page": "Compare",
+   "first_ctx": "r-measure leads, trails and Pareto dominance. No weights are i",
+   "first_heading": "",
+   "occurrences": 2,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 2,
+    "Data": 0
+   }
+  },
+  {
+   "term": "one-step changes to the priorities",
+   "kind": "jargon",
+   "defined": "N",
+   "plain": "Pick holds",
+   "definition": "Each need was made one level more, then less, important in turn; the recommended site never changed.",
+   "note": "'Stable: the pick stays the same ...'",
+   "first_page": "Compare",
+   "first_ctx": "stays the same under all 6 one-step changes to the priorities. /",
+   "first_heading": "All compared sites",
+   "occurrences": 1,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 1,
+    "Data": 0
+   }
+  },
+  {
+   "term": "ephemeris / kernel / PCK / DE440",
+   "kind": "jargon",
+   "defined": "N",
+   "plain": "Planet position table",
+   "definition": "A table of where the Sun, Earth and Moon are at each moment, computed from orbit models and tracking data.",
+   "note": "Data page card 2",
+   "first_page": "Overview",
+   "first_ctx": "pare / Data / API ready \u00b7 SPICE kernels and DEM verified / Candidate",
+   "first_heading": "",
+   "occurrences": 11,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 1,
+    "Terrain": 1,
+    "Compare": 1,
+    "Data": 7
+   }
+  },
+  {
+   "term": "SHA-256",
+   "kind": "jargon",
+   "defined": "N",
+   "plain": "File fingerprint",
+   "definition": "A fixed-length fingerprint of a file; if one byte changes, the fingerprint changes, proving the data is unaltered.",
+   "note": "Data page headline sentence",
+   "first_page": "Data",
+   "first_ctx": "f these. Acquired files are SHA-256 checked. / LOLA GDR south-pol",
+   "first_heading": "Data sources",
+   "occurrences": 5,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 5
+   }
+  },
+  {
+   "term": "ETag / window cache / byte ranges",
+   "kind": "internal label",
+   "defined": "N",
+   "plain": "Download details",
+   "definition": "Internal download bookkeeping (cache tag, partial downloads); readers do not need it, so it belongs in the evidence drawer.",
+   "note": "Terrain footnote; Data card 4",
+   "first_page": "Terrain",
+   "first_ctx": "4 px, served from the local window cache. ETag W/\"a0b2f283-189327867",
+   "first_heading": "Terrain at Connecting ridge CALC",
+   "occurrences": 4,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 2,
+    "Compare": 0,
+    "Data": 2
+   }
+  },
+  {
+   "term": "docs/DATA_SOURCES.md, docs/DECISIONS.md, 'LUNARIS'",
+   "kind": "internal label",
+   "defined": "N",
+   "plain": "(remove)",
+   "definition": "Repository file names and an old product name leaked into visitor-facing copy on the Data page; remove them.",
+   "note": "Product is LUNARSEYE everywhere else",
+   "first_page": "Data",
+   "first_ctx": "solution products listed in docs/DATA_SOURCES.md. /  / NASA Plane",
+   "first_heading": "LOLA GDR south-polar stereographic DEM, 75\u00b0S\u201390\u00b0S, 240 m/pix",
+   "occurrences": 3,
+   "by_page": {
+    "Overview": 0,
+    "Illumination": 0,
+    "Terrain": 0,
+    "Compare": 0,
+    "Data": 3
+   }
+  },
+  {
+   "term": "Illumination & Earth",
+   "kind": "label",
+   "defined": "N",
+   "plain": "Sun and Earth",
+   "definition": "The page showing when the Sun and Earth are visible from a site over the year.",
+   "note": "Tab name; page body says 'Sky from the site'",
+   "first_page": "Overview",
+   "first_ctx": "LUNARSEYE / Overview / Illumination & Earth / Terrain / Compare / Dat",
+   "first_heading": "",
+   "occurrences": 6,
+   "by_page": {
+    "Overview": 1,
+    "Illumination": 2,
+    "Terrain": 1,
+    "Compare": 1,
+    "Data": 1
+   }
+  }
+ ]
+}

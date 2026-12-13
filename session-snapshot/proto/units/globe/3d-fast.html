@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>globe 3D: the Moon's south polar cap with the 27 sites (planned design)</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<style>
+  html, body { height: auto; min-height: 0; margin: 0; background: #020305; }
+  #stage { position: relative; width: 1400px; height: 860px; background: #020305; overflow: hidden; }
+  #gl { position: absolute; left: 0; top: 0; width: 1100px; height: 860px; }
+  #ov { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .abs { position: absolute; }
+  svg text { font-family: var(--font-sans); } svg .mono { font-family: var(--font-mono); }
+  .halo { paint-order: stroke; stroke: #05070a; stroke-width: 3.4px; stroke-linejoin: round; }
+  #panel { position: absolute; left: 1100px; top: 0; width: 300px; height: 860px; background: var(--panel); border-left: 1px solid var(--line-strong); box-sizing: border-box; }
+  #headline { left: 20px; top: 26px; width: 1040px; font: 600 21px/1.27 var(--font-sans); }
+  #headline .num { color: var(--sun); font-family: var(--font-mono); }
+  #sub { left: 20px; top: 86px; width: 1040px; color: var(--muted); font-size: 13px; line-height: 18px; }
+  #sub b { color: var(--fg); font-weight: 600; }
+  .lbl { position: absolute; box-sizing: border-box; padding: 3px 8px; border-radius: 5px; background: rgb(2 3 5 / .86); border: 1px solid var(--control-line); font-size: 13px; line-height: 16px; color: var(--fg); white-space: nowrap; }
+  .lbl .ttl { font-weight: 600; } .lbl .mono { font: 500 12px/15px var(--font-mono); color: var(--fg-press); }
+  .lbl .ev { block-size: 18px; margin-block: -2px; padding: 0 5px; font-size: 10px; }
+  .lbl.sunb { border-color: rgb(255 209 102 / .7); } .lbl.earthb { border-color: rgb(108 195 255 / .7); } .lbl.sel { border-color: #f4f7fa; border-width: 1.6px; }
+  .lbl .tag { font: 700 10px/1 var(--font-mono); letter-spacing: .06em; padding: 2px 4px; border-radius: 3px; background: #f4f7fa; color: #05070a; margin-left: 6px; vertical-align: 1px; }
+  .panelbox { position: absolute; box-sizing: border-box; background: rgb(2 3 5 / .88); border: 1px solid var(--control-line); border-radius: 6px; }
+  .row { display: flex; align-items: center; height: 19.4px; font-size: 13px; line-height: 16px; white-space: nowrap; padding: 0 4px; border-radius: 3px; }
+  .row .rk { flex: none; width: 17px; height: 17px; margin-right: 8px; border-radius: 50%; border: 1.1px solid #c3cbd6; font: 700 10.5px/15px var(--font-mono); text-align: center; box-sizing: border-box; }
+  .row .rk.demo { box-shadow: 0 0 0 1.5px #05070a, 0 0 0 3.2px #f4f7fa; }
+  .row .nm { flex: none; width: 152px; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+  .row .bar { flex: none; width: 34px; height: 7px; margin: 0 7px 0 3px; background: var(--line-strong); position: relative; }
+  .row .bar i { position: absolute; left: 0; top: 0; bottom: 0; }
+  .row .sv { flex: none; width: 46px; text-align: right; font: 500 12.5px/16px var(--font-mono); color: var(--sun); }
+  .row.sel { background: rgb(244 247 250 / .12); outline: 1.4px solid #f4f7fa; }
+  .row.sel .nm { font-weight: 600; }
+  .tagd { font: 700 9.5px/1 var(--font-mono); letter-spacing: .05em; color: var(--muted); border: 1px solid var(--control-line); border-radius: 3px; padding: 1px 3px; margin-left: 5px; vertical-align: 1px; }
+  .tagd.s { background: #f4f7fa; color: #05070a; border-color: #f4f7fa; }
+  .illus-chip { left: 884px; right: auto; }
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage">
+  <div id="gl"></div>
+  <svg id="ov" width="1400" height="860"></svg>
+  <div id="html"></div>
+  <svg id="ov2" class="abs" style="left:0;top:0;pointer-events:none" width="1400" height="860"></svg>
+  <div id="panel"></div>
+  <span class="planned-chip">Planned design</span>
+  <span class="illus-chip">Relief x3 · pin height = illustration</span>
+  <div id="headline" class="abs headline">…</div>
+  <div id="sub" class="abs"></div>
+</div>
+
+<script type="module">
+import { THREE, makeRenderer } from "/shared/three-kit.js";
+import { Line2 } from "three/addons/lines/Line2.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+import { loadWide, RAMPS } from "/shared/terrain.js";
+import { R, RAD, mapToLocalKm, moonMeToLocalKm, mapToLatLon, latLonToMap, latLonToVec, dirToLocal, fmtLat, fmtLon } from "/shared/geo.js";
+import { pct } from "/shared/data.js";
+import { loadGlobeData, INSTANT_ISO, css } from "/units/globe/common.js";
+import { placeLabels, auditLayout } from "/units/globe/layout.js";
+import { loadMoonTexture, drawMoon } from "/units/globe/moonview.js";
+
+const FAST = 1;                         // 1 = quick preview (coarser mesh)
+const STEP = FAST ? 4 : 2, SHADOW = FAST ? 2048 : 4096, EXAG = 3;
+const W = 1400, H = 860, GLW = 1100, DSF = window.devicePixelRatio || 2;
+const OFF = 35, CAMLON = 180, DIST_R = 2.2, FOV = 13, SHIFT_Y = 105;   // camera: 35 deg off the polar axis on the 180E side, 3 lunar radii out
+const KM = R / 1000, RHO_CAP = 330000, FADE0 = 262000, FADE1 = 322000;
+const $ = (id) => document.getElementById(id);
+
+await Promise.all(['600 13px "IBM Plex Sans"', '400 13px "IBM Plex Sans"', '500 13px "IBM Plex Sans"', '600 21px "IBM Plex Sans"', '700 11px "IBM Plex Mono"', '500 12px "IBM Plex Mono"', '600 12px "IBM Plex Mono"', '600 21px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
+const D = await loadGlobeData();
+const grid = await loadWide({ cropKm: 340 });
+const utc = INSTANT_ISO.replace("T", " ").replace(":00Z", " UTC");
+const mctx = document.createElement("canvas").getContext("2d");
+const tw = (text, font) => { mctx.font = font; return mctx.measureText(text).width; };
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const relief = (rho) => 1 - smooth(FADE0, FADE1, rho);
+
+// ------------------------------------------------------------------ renderer, scene, camera
+const scene = new THREE.Scene();
+const renderer = makeRenderer({ width: GLW, height: H, dsf: DSF, shadows: true });
+renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
+$("gl").appendChild(renderer.domElement);
+const C0 = new THREE.Vector3(0, -KM, 0);
+const camera = new THREE.PerspectiveCamera(FOV, GLW / H, 200, 12000);
+{
+  const c = dirToLocal(latLonToVec(-(90 - OFF), CAMLON));
+  camera.position.set(c[0] * DIST_R * KM + C0.x, c[1] * DIST_R * KM + C0.y, c[2] * DIST_R * KM + C0.z);
+  camera.up.set(0, 1, 0); camera.lookAt(0, 0, 0);
+  camera.setViewOffset(GLW, H, 0, -SHIFT_Y, GLW, H);      // moves the pole down the frame so the limb fits above it
+  camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+}
+const V = new THREE.Vector3();
+const proj = (v) => { V.copy(v).project(camera); return [(V.x * 0.5 + 0.5) * GLW, (-V.y * 0.5 + 0.5) * H, V.z]; };
+
+// ------------------------------------------------------------------ the Moon: NASA SVS colour map (desaturated so mare never reads as Earth-blue) on a sphere + a LOLA relief cap
+const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = "/data/tex/moon-color.jpg"; });
+const tcv = document.createElement("canvas"); tcv.width = img.naturalWidth; tcv.height = img.naturalHeight;
+{
+  const t = tcv.getContext("2d"); t.filter = "saturate(0.35)"; t.drawImage(img, 0, 0); t.filter = "none";
+  const yOf = (lat) => ((90 - lat) / 180) * tcv.height, band = t.getImageData(0, Math.round(yOf(-70)), tcv.width, Math.round(yOf(-66) - yOf(-70))).data;
+  let r = 0, g = 0, b = 0, n = 0; for (let i = 0; i < band.length; i += 4) { r += band[i]; g += band[i + 1]; b += band[i + 2]; n++; }
+  const m = [r / n, g / n, b / n].map((v) => Math.round(v * 1.05)), gr = t.createLinearGradient(0, yOf(-68), 0, yOf(-76));
+  gr.addColorStop(0, `rgba(${m},0)`); gr.addColorStop(1, `rgba(${m},1)`); t.fillStyle = gr; t.fillRect(0, yOf(-68), tcv.width, tcv.height - yOf(-68));
+  window.__POLAR_ALBEDO__ = m;
+}
+const tex = new THREE.CanvasTexture(tcv); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.anisotropy = 8;
+const moonMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0 });
+
+function sphereMesh(latMin, latMax, step) {
+  const nLat = Math.round((latMax - latMin) / step), nLon = Math.round(360 / step), cols = nLon + 1;
+  const pos = new Float32Array((nLat + 1) * cols * 3), nor = new Float32Array((nLat + 1) * cols * 3), uv = new Float32Array((nLat + 1) * cols * 2);
+  for (let i = 0; i <= nLat; i++) for (let j = 0; j <= nLon; j++) {
+    const lat = latMin + i * step, lon = -180 + j * step, v = latLonToVec(lat, lon), k = i * cols + j;
+    pos.set(moonMeToLocalKm(v.map((x) => x * R * (1 - 1e-4))), k * 3); nor.set(dirToLocal(v), k * 3); uv.set([(lon + 180) / 360, (lat + 90) / 180], k * 2);
+  }
+  const idx = [];
+  for (let i = 0; i < nLat; i++) for (let j = 0; j < nLon; j++) { const a = i * cols + j, b = a + 1, c = a + cols, d = c + 1; idx.push(a, b, c, b, d, c); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
+  return g;
+}
+function capMesh(step) {
+  const n = grid.n, m = Math.floor(n / step), slot = new Int32Array(m * m).fill(-1), pos = [], uv = [];
+  for (let rr = 0; rr < m; rr++) for (let cc = 0; cc < m; cc++) {
+    const r0 = rr * step, c0 = cc * step, [x, y] = grid.xy(r0 + (step - 1) / 2, c0 + (step - 1) / 2), rho = Math.hypot(x, y);
+    if (rho > RHO_CAP) continue;
+    let h = 0; for (let a = 0; a < step; a++) for (let b = 0; b < step; b++) h += grid.h[(r0 + a) * n + c0 + b]; h /= step * step;
+    const p = mapToLocalKm(x, y, h * EXAG * relief(rho)), ll = mapToLatLon(x, y), lon = ll.lonDeg > 180 ? ll.lonDeg - 360 : ll.lonDeg;
+    slot[rr * m + cc] = pos.length / 3; pos.push(p[0], p[1], p[2]); uv.push((lon + 180) / 360, (ll.latDeg + 90) / 180);
+  }
+  const idx = [];
+  const tri = (a, b, c) => {      // fix the texture seam on the 180E meridian by cloning the vertices that sit on the small-u side
+    const u = [uv[a * 2], uv[b * 2], uv[c * 2]];
+    if (Math.max(...u) - Math.min(...u) > 0.5) {
+      const f = (i) => { if (uv[i * 2] >= 0.5) return i; pos.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); uv.push(uv[i * 2] + 1, uv[i * 2 + 1]); return pos.length / 3 - 1; };
+      idx.push(f(a), f(b), f(c));
+    } else idx.push(a, b, c);
+  };
+  for (let rr = 0; rr < m - 1; rr++) for (let cc = 0; cc < m - 1; cc++) {
+    const A = slot[rr * m + cc], B = slot[(rr + 1) * m + cc], Cc = slot[rr * m + cc + 1], Dd = slot[(rr + 1) * m + cc + 1];
+    if (A < 0 || B < 0 || Cc < 0 || Dd < 0) continue;
+    tri(A, B, Cc); tri(Cc, B, Dd);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(uv), 2)); g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+const DEC = (() => { const n = grid.n, m = Math.floor(n / STEP), h = new Float32Array(m * m); for (let rr = 0; rr < m; rr++) for (let cc = 0; cc < m; cc++) { let a = 0; for (let i = 0; i < STEP; i++) for (let j = 0; j < STEP; j++) a += grid.h[(rr * STEP + i) * n + cc * STEP + j]; h[rr * m + cc] = a / (STEP * STEP); } return { m, h }; })();
+function hMesh(x, y) {   // height (m) of the decimated mesh at a map point, bilinear
+  const { m, h } = DEC, o = (STEP - 1) / 2, rf = ((grid.half - y) / grid.spacing - o) / STEP, cf = ((x + grid.half) / grid.spacing - o) / STEP;
+  if (rf < 0 || cf < 0 || rf > m - 1 || cf > m - 1) return null;
+  const r0 = Math.min(m - 2, Math.floor(rf)), c0 = Math.min(m - 2, Math.floor(cf)), fr = rf - r0, fc = cf - c0;
+  return h[r0 * m + c0] * (1 - fc) * (1 - fr) + h[r0 * m + c0 + 1] * fc * (1 - fr) + h[(r0 + 1) * m + c0] * (1 - fc) * fr + h[(r0 + 1) * m + c0 + 1] * fc * fr;
+}
+const sphere = new THREE.Mesh(sphereMesh(-79.5, -12, 0.35), moonMat); sphere.receiveShadow = true; scene.add(sphere);
+const cap = new THREE.Mesh(capMesh(STEP), moonMat); cap.castShadow = true; cap.receiveShadow = true; scene.add(cap);
+
+// real Sun at the stated instant (JPL DE440 via the saved sun-year.json) + a low neutral fill so shadow is dark grey, never black or blue
+scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+{
+  const d = dirToLocal(D.sun.dir), reach = 345;
+  const light = new THREE.DirectionalLight(0xfff0d2, 4.4);
+  light.position.set(d[0] * reach * 2, d[1] * reach * 2, d[2] * reach * 2); light.target.position.set(0, 0, 0); scene.add(light.target);
+  light.castShadow = true; light.shadow.mapSize.set(SHADOW, SHADOW);
+  Object.assign(light.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: reach * 0.2, far: reach * 4 });
+  light.shadow.bias = -0.0004; light.shadow.normalBias = 0.35; light.shadow.camera.updateProjectionMatrix(); scene.add(light);
+}
+
+// ------------------------------------------------------------------ helpers: points on the (exaggerated) surface, fat lines
+function surf(latDeg, lonDeg, liftKm = 2.2) {
+  const [mx, my] = latLonToMap(latDeg, lonDeg), rho = Math.hypot(mx, my);
+  let h = 0; if (rho < RHO_CAP - 3000) { const g = hMesh(mx, my); if (g !== null) h = g * EXAG * relief(rho); }
+  return new THREE.Vector3(...mapToLocalKm(mx, my, h + liftKm * 1000));
+}
+function siteBase(x, y, liftKm = 0.5) {
+  const rho = Math.hypot(x, y), g = hMesh(x, y) ?? 0;
+  return new THREE.Vector3(...mapToLocalKm(x, y, g * EXAG * relief(rho) + liftKm * 1000));
+}
+const fat = (pts, { color = 0xffffff, width = 1.5, opacity = 1, dashed = false, dash = 6, gap = 5, depthTest = true, order = 5 } = {}) => {
+  const g = new LineGeometry(); g.setPositions(pts.flatMap((p) => [p.x, p.y, p.z]));
+  const m = new LineMaterial({ color, linewidth: width, transparent: opacity < 1, opacity, dashed, dashSize: dash, gapSize: gap, depthTest, worldUnits: false });
+  m.resolution.set(GLW, H);
+  const l = new Line2(g, m); if (dashed) l.computeLineDistances(); l.renderOrder = order; scene.add(l); return l;
+};
+const ringPts = (lat, step = 1.5, lift = 2.2) => Array.from({ length: Math.round(360 / step) + 1 }, (_, i) => surf(lat, i * step, lift));
+const meridianPts = (lon, latFrom = -90, latTo = -15, step = 0.5, lift = 2.2) => { const out = []; for (let la = latFrom; la <= latTo + 1e-9; la += step) out.push(surf(la, lon, lift)); return out; };
+
+// graticule: latitude every 15 deg (80S and 85S emphasised), longitude every 30 deg, pole marker
+for (const lat of [-75, -60, -45, -30]) fat(ringPts(lat, 1.5), { width: 1, opacity: 0.32 });
+fat(ringPts(-80, 1, 2.6), { color: 0x05070a, width: 4.6, opacity: 0.55, order: 4 });
+fat(ringPts(-80, 1, 2.6), { width: 2.4, opacity: 0.95, order: 6 });
+fat(ringPts(-85, 2, 1.2), { width: 1.5, opacity: 0.8, dashed: true, dash: 7, gap: 6 });
+for (let lon = 0; lon < 360; lon += 30) fat(meridianPts(lon, -90, lon % 90 === 0 ? -72 : -78, 0.6), { width: lon % 90 === 0 ? 1.4 : 1, opacity: lon % 90 === 0 ? 0.62 : 0.34 });
+// terminator (smooth-sphere day/night line from the real Sun direction)
+{
+  const d = D.sun.dir, z = [0, 0, 1], cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nz = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
+  const u = nz(cr(z, d)), v = cr(d, u), pts = [];
+  for (let k = 0; k <= 2400; k++) { const th = (k / 2400) * 2 * Math.PI, p = [0, 1, 2].map((i) => Math.cos(th) * u[i] + Math.sin(th) * v[i]), lat = Math.asin(p[2]) / RAD, lon = Math.atan2(p[1], p[0]) / RAD; if (lat < -14) pts.push(surf(lat, lon, 3)); }
+  // split where consecutive points are far apart (the great circle leaves the southern cap)
+  let seg = []; const segs = [];
+  for (const p of pts) { if (seg.length && seg[seg.length - 1].distanceTo(p) > 40) { segs.push(seg); seg = []; } seg.push(p); } if (seg.length) segs.push(seg);
+  for (const s of segs) if (s.length > 2) { fat(s, { color: 0x05070a, width: 4, opacity: 0.5, order: 4 }); fat(s, { color: 0xe6eaef, width: 1.8, opacity: 0.95, dashed: true, dash: 14, gap: 9, order: 6 }); }
+}
+
+// ------------------------------------------------------------------ markers: merge identical coordinates (Leibnitz beta plateau x2), one pin each; height + colour = sunlit share of 2027
+const groups = new Map();
+for (const r of D.rows) { const k = r.lat.toFixed(5) + "," + r.lon.toFixed(5); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+const markers = [...groups.values()].map((rows) => ({ rows, r: rows[0], rank: Math.min(...rows.map((q) => q.rank)), label: rows.map((q) => q.rank).sort((a, b) => a - b).join("·"), merged: rows.length > 1 }));
+const heroM = markers.find((m) => m.r.hero);
+const PIN0 = 14, PINK = 74;
+for (const m of markers) {
+  m.base = siteBase(m.r.x, m.r.y, 0.4);
+  const n = m.base.clone().sub(C0).normalize(); m.n = n;
+  m.len = PIN0 + PINK * m.r.t; m.top = m.base.clone().addScaledVector(n, m.len);
+  fat([m.base, m.top], { color: 0x05070a, width: m.r.hero ? 5.4 : 3.8, order: 7 });
+  fat([m.base, m.top], { color: 0xdfe5ec, width: m.r.hero ? 2.8 : 1.8, order: 8 });
+}
+// Sun and Earth rays from the selected site (az/el at the stated instant from its saved timeline)
+const hero = D.hero;
+const rayDir = (vecME) => new THREE.Vector3(...dirToLocal(vecME)).normalize();
+const RAYLEN = 300;
+const sunDirL = rayDir(hero.sun.vec), earthDirL = rayDir(hero.earth.vec);
+const sunA = heroM.base.clone().addScaledVector(heroM.n, 0.6), sunB = sunA.clone().addScaledVector(sunDirL, RAYLEN);
+const earthA = sunA.clone(), earthB = earthA.clone().addScaledVector(earthDirL, RAYLEN);
+fat([sunA, sunB], { color: 0x05070a, width: 7, opacity: 0.7, depthTest: false, order: 20 }); fat([sunA, sunB], { color: 0xffd166, width: 3.4, depthTest: false, order: 21 });
+fat([earthA, earthB], { color: 0x05070a, width: 7, opacity: 0.7, depthTest: false, order: 20 }); fat([earthA, earthB], { color: 0x6cc3ff, width: 3.4, dashed: true, dash: 9, gap: 6, depthTest: false, order: 21 });
+// ------------------------------------------------------------------ render (one frame; shadow map is built once)
+renderer.render(scene, camera);
+
+// ------------------------------------------------------------------ overlay: heads, rings tags, rays, cards (all positions projected from the same camera)
+const OV = [], HT = [], OV2 = [];
+const add = (s) => OV.push(s);
+const WHITE = "#f4f7fa";
+const earthA2 = proj(earthA), earthB2 = proj(earthB), sunA2 = proj(sunA), sunB2 = proj(sunB);
+const arrowHead = (p0, p1, color) => { const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux; return `<path d="M${p1[0] + ux * 9},${p1[1] + uy * 9}L${p1[0] - ux * 8 + nx * 8},${p1[1] - uy * 8 + ny * 8}L${p1[0] - ux * 8 - nx * 8},${p1[1] - uy * 8 - ny * 8}Z" fill="${color}" stroke="#05070a" stroke-width="1.6" stroke-linejoin="round"/>`; };
+add(arrowHead(sunA2, sunB2, "#ffd166")); add(arrowHead(earthA2, earthB2, "#6cc3ff"));
+
+// meridian labels on the 80S ring + ring tags + pole
+const rects = [];
+const meridTag = (lon, txt) => { const p = proj(surf(-80, lon, 1.4)), q = proj(surf(-83.3, lon, 1.4)); const dx = p[0] - q[0], dy = p[1] - q[1], L = Math.hypot(dx, dy) || 1; const x = p[0] + (dx / L) * 22, y = p[1] + (dy / L) * 14; add(`<text x="${x}" y="${y}" dy="0.36em" text-anchor="middle" class="mono halo" font-size="12" font-weight="700" fill="${WHITE}">${txt}</text>`); rects.push({ x0: x - 22, y0: y - 9, x1: x + 22, y1: y + 9 }); };
+[[0, "0°E"], [90, "90°E"], [180, "180°E"], [270, "270°E"]].forEach(([l, t]) => meridTag(l, t));
+const ringTag = (lat, lon, txt, boxed) => { const p = proj(surf(lat, lon, 1.4)); const w = 40; add(`<rect x="${p[0] - w / 2}" y="${p[1] - 9}" width="${w}" height="18" rx="3" fill="#05070a" fill-opacity=".92" stroke="${WHITE}" stroke-opacity="${boxed ? 0.8 : 0.45}"/><text x="${p[0]}" y="${p[1]}" dy="0.36em" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="${WHITE}">${txt}</text>`); rects.push({ x0: p[0] - w / 2, y0: p[1] - 9, x1: p[0] + w / 2, y1: p[1] + 9 }); };
+ringTag(-80, 135, "80°S", true); ringTag(-85, 135, "85°S", false);
+{ const p = proj(surf(-90, 0, 1.4)); add(`<g stroke="${WHITE}" stroke-width="1.6" fill="none"><circle cx="${p[0]}" cy="${p[1]}" r="3.4"/><path d="M${p[0] - 9},${p[1]}H${p[0] - 5.5}M${p[0] + 5.5},${p[1]}H${p[0] + 9}M${p[0]},${p[1] - 9}V${p[1] - 5.5}M${p[0]},${p[1] + 5.5}V${p[1] + 9}"/></g>`); }
+// heads
+const HR = 9.5;
+const dots = [];
+for (const m of markers) {
+  const [x, y] = proj(m.top); m.sx = x; m.sy = y; const [bx, by] = proj(m.base); m.bx = bx; m.by = by;
+  const hero_ = m.r.hero, demo = m.r.demo, rr = hero_ ? 13 : HR;
+  m.dotR = rr + (hero_ ? 8 : demo ? 5 : 3);
+  dots.push({ id: m.rank, x, y, r: m.dotR, rl: rr + 1.5 });
+  let s = `<circle cx="${bx}" cy="${by}" r="4.2" fill="${m.r.fill}" stroke="#05070a" stroke-width="2.4" paint-order="stroke"/><circle cx="${bx}" cy="${by}" r="3.4" fill="${m.r.fill}" stroke="#dfe5ec" stroke-width="1"/>`;
+  s += `<circle cx="${x}" cy="${y}" r="${rr + 2.6}" fill="none" stroke="#020305" stroke-opacity=".92" stroke-width="3"/>`;
+  if (hero_) s += `<circle cx="${x}" cy="${y}" r="${rr + 8}" fill="none" stroke="${WHITE}" stroke-width="1.6" stroke-dasharray="3 2.4"/>`;
+  if (demo || hero_) s += `<circle cx="${x}" cy="${y}" r="${rr + 4}" fill="none" stroke="${WHITE}" stroke-width="2.2"/>`;
+  if (m.merged) s += `<rect x="${x - 15}" y="${y - rr}" width="30" height="${2 * rr}" rx="${rr}" fill="${m.r.fill}" stroke="#c3cbd6" stroke-width="1.2"/>`;
+  else s += `<circle cx="${x}" cy="${y}" r="${rr}" fill="${m.r.fill}" stroke="#c3cbd6" stroke-width="1.2"/>`;
+  s += `<text x="${x}" y="${y}" dy="0.36em" text-anchor="middle" class="mono" font-size="${hero_ ? 13 : m.merged ? 10.5 : 11}" font-weight="700" fill="${m.r.ink}">${m.label}</text>`;
+  HT.push(s);
+}
+
+// cards (names + numbers) through the collision-free placer
+const nm = (r) => r.name;
+const cardSize = (title, l2, extra = 0) => ({ w: Math.ceil(Math.max(tw(title, '600 13px "IBM Plex Sans"') + extra, tw(l2, '500 12px "IBM Plex Mono"')) + 20), h: 38 });
+const byRank = (k) => D.rows[k - 1];
+const cardRows = [heroM.r, byRank(1), byRank(2), byRank(4), byRank(5), D.minRow];
+const seen = new Set(), items = [], cardHtml = [];
+const mOf = (r) => markers.find((m) => m.rows.includes(r));
+for (const r of cardRows) {
+  if (seen.has(r.id)) continue; seen.add(r.id);
+  const m = mOf(r), l2 = `${pct(r.sunFrac)} · ${Math.round(r.groundKm)} km from pole`, sz = cardSize(r.name, l2, r.hero ? 78 : 0);
+  items.push({ id: "card-" + r.rank, ax: m.sx, ay: m.sy, dotId: m.rank, ...sz, row: r, l2 });
+}
+// Sun / Earth ray cards
+const sunTxt = `${hero.sun.el.toFixed(1)}° above the horizon`, earthTxt = `${Math.abs(hero.earth.el).toFixed(1)}° below the horizon`;
+const raySz = (l1, l2) => ({ w: Math.ceil(Math.max(tw(l1, '600 13px "IBM Plex Sans"') + 62, tw(l2, '500 12px "IBM Plex Mono"')) + 20), h: 38 });
+items.push({ id: "sun", ax: sunB2[0], ay: sunB2[1], dotId: "sun", ...raySz("Sun direction", sunTxt + " at " + hero.name), l1: "Sun direction", l2: sunTxt });
+items.push({ id: "earth", ax: earthB2[0], ay: earthB2[1], dotId: "earth", ...raySz("Earth direction", earthTxt), l1: "Earth direction", l2: earthTxt });
+items.find((i) => i.id === "sun").w = Math.ceil(Math.max(tw("Sun direction", '600 13px "IBM Plex Sans"') + 62, tw(sunTxt, '500 12px "IBM Plex Mono"') + 0) + 20);
+dots.push({ id: "sun", x: sunB2[0], y: sunB2[1], r: 9 }, { id: "earth", x: earthB2[0], y: earthB2[1], r: 9 });
+// the "2 sites" flag for the merged Leibnitz marker
+const mm = markers.find((m) => m.merged);
+if (mm) items.push({ id: "two", ax: mm.sx, ay: mm.sy, dotId: mm.rank, w: Math.ceil(tw("2 sites", '600 12px "IBM Plex Mono"') + 16), h: 22, two: true });
+
+// fixed boxes: headline block, inset, legend, how-to, compass, scale label, chips
+const inset = { x0: 18, y0: 140, x1: 18 + 176, y1: 140 + 232 };
+const legendBox = { x0: 530, y0: 786, x1: 1088, y1: 852 };
+const howBox = { x0: 12, y0: 786, x1: 518, y1: 852 };
+const compassBox = { x0: 868, y0: 134, x1: 1090, y1: 262 };
+const headBox = { x0: 0, y0: 0, x1: 1100, y1: 132 };
+const sbP = [proj(new THREE.Vector3(0, 0, 0)), proj(new THREE.Vector3(0, 0, 50))], sbLbl = { x0: 0, y0: 0, x1: 0, y1: 0 };
+const allRects = [...rects, inset, legendBox, howBox, compassBox, headBox, sbLbl];
+const bounds = { x0: 10, y0: 134, x1: 1090, y1: 852 };
+const placed = placeLabels(items, { dots, rects: allRects, bounds, gap: 6 });
+const audit = auditLayout(items, placed, { dots, rects: allRects, gap: 6 });
+let lead = "", html = "";
+placed.forEach((p, i) => {
+  const it = items[i];
+  lead += `<line x1="${it.ax}" y1="${it.ay}" x2="${p.nx}" y2="${p.ny}" stroke="#05070a" stroke-width="4" stroke-linecap="round"/><line x1="${it.ax}" y1="${it.ay}" x2="${p.nx}" y2="${p.ny}" stroke="${it.id === "sun" ? "#ffd166" : it.id === "earth" ? "#6cc3ff" : WHITE}" stroke-width="1.3"/>`;
+  const st = `left:${p.x0}px;top:${p.y0}px;width:${it.w}px;height:${it.h}px`;
+  if (it.two) html += `<div class="lbl" style="${st};padding:1px 8px;font:600 12px/18px var(--font-mono)">2 sites</div>`;
+  else if (it.id === "sun") html += `<div class="lbl sunb" style="${st}"><span class="ttl sun-text">${it.l1}</span> <span class="ev ev-${D.sun.evKind}">MODEL</span><br><span class="mono">${it.l2}</span></div>`;
+  else if (it.id === "earth") html += `<div class="lbl earthb" style="${st}"><span class="ttl earth-text">${it.l1}</span> <span class="ev ev-${D.earth.evKind}">MODEL</span><br><span class="mono">${it.l2}</span></div>`;
+  else html += `<div class="lbl${it.row.hero ? " sel" : ""}" style="${st}"><span class="ttl">${nm(it.row)}</span>${it.row.hero ? '<span class="tag">SELECTED</span>' : ""}<br><span class="mono">${it.l2}</span></div>`;
+});
+
+// inset: where on the Moon (same viewpoint, whole disc)
+{
+  const tex2 = await loadMoonTexture();
+  const cv = document.createElement("canvas"); cv.style.cssText = "position:absolute;left:0;top:0";
+  const c = latLonToVec(-(90 - OFF), CAMLON), z = [0, 0, 1], k = c[2], uvec = [-(z[0] - k * c[0]), -(z[1] - k * c[1]), -(z[2] - k * c[2])], ul = Math.hypot(...uvec), u = uvec.map((x) => x / ul);
+  const r = [-c[1] * u[2] + c[2] * u[1], -c[2] * u[0] + c[0] * u[2], -c[0] * u[1] + c[1] * u[0]], rl = Math.hypot(...r), basis = { c, u, r: r.map((x) => x / rl) };   // south-up, same as the main view
+  const SZ = 152, X0 = 30, Y0 = 188;
+  const mv = drawMoon(cv, { size: SZ, basis, sunDir: D.sun.dir, tex: tex2, ambient: 0.1 });
+  const box = document.createElement("div"); box.className = "abs"; box.style.cssText = `left:${X0}px;top:${Y0}px;width:${SZ}px;height:${SZ}px`; box.appendChild(cv); $("html").appendChild(box);
+  const ring = (lat, step = 3) => { let d = ""; for (let lon = 0; lon <= 360; lon += step) { const [x, y] = mv.toXY(latLonToVec(lat, lon)); d += (lon === 0 ? "M" : "L") + (X0 + x).toFixed(1) + "," + (Y0 + y).toFixed(1); } return d + "Z"; };
+  OV2.push(`<path d="${ring(-80)}" fill="${WHITE}" fill-opacity=".3" stroke="${WHITE}" stroke-width="1.6"/><path d="${ring(-75)}" fill="none" stroke="#c3cbd6" stroke-width="1.2" stroke-dasharray="3 2.5"/>`);
+  // the frame of the main view (where the camera looks), drawn as a small ellipse around the cap
+  const ex = (lat, lon) => { const [x, y] = mv.toXY(latLonToVec(lat, lon)); return [X0 + x, Y0 + y]; };
+  add(`<text x="${X0 + SZ / 2}" y="${Y0 - 28}" text-anchor="middle" class="mono halo" font-size="11" font-weight="600" fill="#a9b3c1">WHERE ON THE MOON</text>`);
+  add(`<text x="${X0 + SZ / 2}" y="${Y0 - 13}" text-anchor="middle" class="mono halo" font-size="11.5" fill="#c3cbd6">same view, whole Moon</text>`);
+  html += `<div class="abs" style="left:${X0 - 12}px;top:${Y0 + SZ + 8}px;width:176px;font-size:12.5px;line-height:15.5px;color:var(--fg-press)">Ring = this map: south of 80°S, ${(D.capFracRim * 100).toFixed(2)} % of the Moon’s surface. All ${D.n} sites fit in ${D.maxColatDeg.toFixed(1)}° of the pole.</div>`;
+  if (mm) { /* nothing */ }
+}
+
+// bottom-left how-to, bottom legend, top-right compass + scale
+html += `<div class="panelbox howto" style="left:${howBox.x0}px;top:${howBox.y0}px;width:${howBox.x1 - howBox.x0}px;height:${howBox.y1 - howBox.y0}px;font-size:13px;line-height:17px;padding:6px 9px;color:var(--fg-press)"><span><b>How to read this:</b> we look from the 180°E side, so 0°E is far and 90°E is right, as on the 2D map. One pin per site: taller and more gold = sunlit more of 2027.</span></div>`;
+{
+  const x0 = legendBox.x0, y0 = legendBox.y0;
+  const ramp = `linear-gradient(90deg,${[0, 0.25, 0.5, 0.75, 1].map((t) => css(RAMPS.gold(t))).join(",")})`;
+  html += `<div class="panelbox" style="left:${x0}px;top:${y0}px;width:${legendBox.x1 - x0}px;height:${legendBox.y1 - y0}px"></div>`;
+  html += `<div class="abs" style="left:${x0 + 10}px;top:${y0 + 5}px;font:600 13px/18px var(--font-sans);display:flex;gap:8px;align-items:center"><span class="sun-text">Pin height and colour = sunlit share of 2027</span><span class="ev ev-calculation" style="block-size:18px;padding:0 5px;font-size:10px">CALC</span></div>`;
+  html += `<div class="abs" style="left:${x0 + 10}px;top:${y0 + 29}px;width:250px;height:11px;border-radius:2px;border:1px solid rgb(195 203 214 / .55);background:${ramp};box-sizing:border-box"></div>`;
+  html += `<div class="abs" style="left:${x0 + 10}px;top:${y0 + 44}px;width:250px;display:flex;justify-content:space-between;font:600 12px/15px var(--font-mono);color:var(--fg)"><span>${pct(D.vmin)} short</span><span>${pct(D.vmax)} tall</span></div>`;
+  html += `<div class="abs" style="left:${x0 + 276}px;top:${y0 + 24}px;width:${legendBox.x1 - x0 - 286}px;font-size:12.5px;line-height:16px;color:var(--muted)">White ring = demo site; dashed ring = selected. Pin length is an illustration scale, not altitude.</div>`;
+}
+{ // compass (convention) + scale bar computed at the pole
+  const x = compassBox.x0 + 36, y = compassBox.y0 + 62;
+  add(`<g stroke="${WHITE}" stroke-width="1.6" fill="${WHITE}"><line x1="${x}" y1="${y}" x2="${x}" y2="${y - 26}"/><path d="M${x},${y - 33}L${x - 4.5},${y - 24}L${x + 4.5},${y - 24}Z"/><line x1="${x}" y1="${y}" x2="${x + 26}" y2="${y}"/><path d="M${x + 33},${y}L${x + 24},${y - 4.5}L${x + 24},${y + 4.5}Z"/><circle cx="${x}" cy="${y}" r="2.6"/></g>`);
+  add(`<text x="${x}" y="${y - 42}" text-anchor="middle" class="mono halo" font-size="11.5" font-weight="700" fill="${WHITE}">0°E (far)</text><text x="${x + 40}" y="${y}" dy="0.36em" class="mono halo" font-size="11.5" font-weight="700" fill="${WHITE}">90°E</text>`);
+  const el = (Math.atan2(camera.position.y, Math.hypot(camera.position.x, camera.position.z)) / RAD).toFixed(0);
+  add(`<text x="${compassBox.x0 + 90}" y="${compassBox.y0 + 50}" class="mono halo" font-size="11.5" fill="#a9b3c1">view from the 180°E</text><text x="${compassBox.x0 + 90}" y="${compassBox.y0 + 65}" class="mono halo" font-size="11.5" fill="#a9b3c1">side, tilted ${el}° above</text><text x="${compassBox.x0 + 90}" y="${compassBox.y0 + 80}" class="mono halo" font-size="11.5" fill="#a9b3c1">the horizon</text>`);
+  const L = Math.hypot(sbP[1][0] - sbP[0][0], sbP[1][1] - sbP[0][1]), bx = compassBox.x0 + 14, by = compassBox.y0 + 112;
+  add(`<g stroke="${WHITE}" stroke-width="2.2" fill="none"><path d="M${bx},${by - 6}V${by}H${bx + L}V${by - 6}"/></g><text x="${bx + L + 10}" y="${by - 2}" class="mono halo" font-size="12" font-weight="600" fill="${WHITE}">50 km</text><text x="${bx}" y="${by + 16}" class="mono halo" font-size="11" fill="#a9b3c1">at the pole, across the view</text>`);
+}
+
+// credits
+html += `<div class="abs" style="left:600px;top:842px;width:480px;text-align:right;font:400 11px/14px var(--font-mono);color:var(--muted)">NASA / LRO / SVS colour map · LOLA 480 m relief x${EXAG}</div>`;
+$("ov").innerHTML = lead + HT.join("") + OV.join("");   // leaders under the heads
+$("html").insertAdjacentHTML("beforeend", html); $("ov2").innerHTML = OV2.join("");
+
+// ------------------------------------------------------------------ header text + right panel (all numbers computed from the saved data)
+const ss = hero.sun;
+$("headline").innerHTML = `The south pole sits on the day-night line: at ${utc} the Sun is only <span class="num">${ss.el.toFixed(1)}°</span> above ${hero.name}’s horizon, so only high ground catches it. <span class="ev ev-model">MODEL</span>`;
+$("sub").innerHTML = `<b>The day-night line passes ${(Math.abs(D.sun.subLat) * RAD * KM).toFixed(0)} km from the pole</b> (sub-solar point ${fmtLat(D.sun.subLat, 2)} ${fmtLon(D.sun.subLon, 2)}). Real Sun, real relief, shadows cast by the terrain; the Sun clears ${hero.name}’s skyline by ${(ss.el - ss.skyline).toFixed(1)}°. Pins are the ${D.n} candidate tiles, numbered by rank of sunlit share, same as the 2D map.`;
+{
+  const short = (n) => n.replace("extended boundaries", "ext. boundaries");
+  let h = `<div class="abs kicker" style="left:16px;top:42px">Ranked · same numbers as the 2D map</div><div class="abs" style="left:12px;top:64px;width:280px">`;
+  h += `<div class="row" style="height:20px;font:600 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line-strong);border-radius:0;margin-bottom:3px"><span style="width:25px"></span><span style="width:152px">Site</span><span style="width:41px"></span><span style="width:46px;text-align:right;color:var(--sun)">Sunlit</span></div>`;
+  for (const r of D.rows) h += `<div class="row${r.hero ? " sel" : ""}"><span class="rk${r.demo ? " demo" : ""}" style="background:${r.fill};color:${r.ink}">${r.rank}</span><span class="nm">${short(r.name)}</span><span class="bar"><i style="width:${(r.sunFrac * 100).toFixed(1)}%;background:${r.fill}"></i></span><span class="sv">${pct(r.sunFrac)}</span></div>`;
+  h += `</div><div class="abs" style="left:16px;top:640px;width:272px;font-size:13px;line-height:17px;color:var(--fg-press)"><b style="color:var(--fg)">Selected: ${hero.name}</b> <span class="tagd s">SELECTED</span><br>Sunlit ${pct(D.heroRow.sunFrac)} of 2027 (#${D.heroRow.rank} of ${D.n}) <span class="ev ev-calculation" style="block-size:18px;padding:0 5px;font-size:10px;margin-block:-3px">CALC</span><br>${Math.round(D.heroRow.groundKm)} km from the pole; Earth in view ${pct(D.heroRow.earthFrac)}.</div>`;
+  h += `<div class="abs" style="left:16px;top:728px;width:272px;font-size:12.5px;line-height:16px;color:var(--muted)"><b style="color:var(--fg-press);font-weight:600">Tiles are DEM centres, not landing points</b> <span class="ev ev-derived_product" style="block-size:18px;padding:0 5px;font-size:10px;margin-block:-3px">DERIVED</span> Relief is exaggerated x${EXAG} and fades out beyond ${Math.round(FADE1 / 1000)} km. Night is a lit smooth sphere; the polar cap carries real cast shadows (${Math.round(grid.spacing * STEP)} m mesh). Earth = geometric line of sight only, not a radio link. ${D.n} tiles, ${markers.length} pins: 8 and 9 share one centre.</div>`;
+  $("panel").innerHTML = h;
+}
+
+console.log("CLAIMS3D " + JSON.stringify({
+  audit, camera: { elevAtPoleDeg: Math.atan2(camera.position.y, Math.hypot(camera.position.x, camera.position.z)) / RAD, distToPoleKm: camera.position.length() },
+  hero: { sunEl: ss.el, sunSky: ss.skyline, sunVis: ss.vis, earthEl: hero.earth.el, earthSky: hero.earth.skyline, earthVis: hero.earth.vis, los: hero.earth.los },
+  terminatorKm: Math.abs(D.sun.subLat) * RAD * KM, markers: markers.length, headPx: markers.map((m) => [m.rank, Math.round(m.sx), Math.round(m.sy)]),
+  poleXY: proj(new THREE.Vector3(0, 0, 0)).map(Math.round), vertices: { cap: cap.geometry.attributes.position.count, sphere: sphere.geometry.attributes.position.count },
+}));
+requestAnimationFrame(() => requestAnimationFrame(() => { window.__READY__ = true; }));
+</script>
+</body>
+</html>

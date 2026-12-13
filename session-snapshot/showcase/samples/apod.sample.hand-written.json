@@ -1,0 +1,11 @@
+{
+  "_note": "HAND-WRITTEN sample that follows the documented APOD schema. The real endpoint returned HTTP 503 (plain-text body 'upstream connect error or disconnect/reset before headers') when the brief was written - treat that as a normal condition, not an exception.",
+  "copyright": "Example Observer",
+  "date": "2026-12-12",
+  "explanation": "Example explanation text. Real APOD explanations run 600-1200 characters and contain no HTML.",
+  "hdurl": "https://apod.nasa.gov/apod/image/2612/Example_4000.jpg",
+  "media_type": "image",
+  "service_version": "v1",
+  "title": "Example Title",
+  "url": "https://apod.nasa.gov/apod/image/2612/Example_1024.jpg"
+}

@@ -1,0 +1,1562 @@
+{
+ "tokens": {
+  "bg": "#ffffff",
+  "panel": "#f5f5f7",
+  "panel-raised": "#ffffff",
+  "hover": "#e8e8ed",
+  "plate": "#ffffff",
+  "hud": "rgb(255 255 255 / 0.82)",
+  "scrim": "rgb(29 29 31 / 0.32)",
+  "fg": "#1d1d1f",
+  "muted": "#66666b",
+  "fg-hot": "#000000",
+  "fg-press": "#48484a",
+  "on-fg": "#ffffff",
+  "line": "rgb(0 0 0 / 0.06)",
+  "line-strong": "rgb(0 0 0 / 0.12)",
+  "control-line": "#7d7d82",
+  "control-line-hover": "#4b4b50",
+  "focus": "#1d1d1f",
+  "sun": "#896100",
+  "earth": "#066f99",
+  "horizon": "#745532",
+  "ok": "#086857",
+  "critical": "#b63840",
+  "caution": "#894a06",
+  "terrain-fill": "#e9e1d7",
+  "on-caution": "#ffffff",
+  "ev-model": "#6b55c7",
+  "scene-terrain": "#9a958d",
+  "site-marker": "#48484a",
+  "site-marker-selected": "#000000",
+  "site-halo": "#ffffff"
+ },
+ "pairs": {},
+ "tests": [
+  {
+   "pair": "fg text on bg",
+   "fg": "#1d1d1f",
+   "bg": "#ffffff",
+   "ratio": 16.83,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 103.8
+  },
+  {
+   "pair": "muted text on bg",
+   "fg": "#66666b",
+   "bg": "#ffffff",
+   "ratio": 5.71,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 78.6
+  },
+  {
+   "pair": "fg-press text on bg",
+   "fg": "#48484a",
+   "bg": "#ffffff",
+   "ratio": 9.12,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 91.0
+  },
+  {
+   "pair": "sun text on bg",
+   "fg": "#896100",
+   "bg": "#ffffff",
+   "ratio": 5.57,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.6
+  },
+  {
+   "pair": "sun mark on bg",
+   "fg": "#896100",
+   "bg": "#ffffff",
+   "ratio": 5.57,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.6
+  },
+  {
+   "pair": "earth text on bg",
+   "fg": "#066f99",
+   "bg": "#ffffff",
+   "ratio": 5.61,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.5
+  },
+  {
+   "pair": "earth mark on bg",
+   "fg": "#066f99",
+   "bg": "#ffffff",
+   "ratio": 5.61,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.5
+  },
+  {
+   "pair": "horizon text on bg",
+   "fg": "#745532",
+   "bg": "#ffffff",
+   "ratio": 6.8,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "horizon mark on bg",
+   "fg": "#745532",
+   "bg": "#ffffff",
+   "ratio": 6.8,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "ok text on bg",
+   "fg": "#086857",
+   "bg": "#ffffff",
+   "ratio": 6.71,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 82.7
+  },
+  {
+   "pair": "ok mark on bg",
+   "fg": "#086857",
+   "bg": "#ffffff",
+   "ratio": 6.71,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 82.7
+  },
+  {
+   "pair": "critical text on bg",
+   "fg": "#b63840",
+   "bg": "#ffffff",
+   "ratio": 5.79,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.9
+  },
+  {
+   "pair": "critical mark on bg",
+   "fg": "#b63840",
+   "bg": "#ffffff",
+   "ratio": 5.79,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.9
+  },
+  {
+   "pair": "caution text on bg",
+   "fg": "#894a06",
+   "bg": "#ffffff",
+   "ratio": 6.89,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "caution mark on bg",
+   "fg": "#894a06",
+   "bg": "#ffffff",
+   "ratio": 6.89,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "ev-model text on bg",
+   "fg": "#6b55c7",
+   "bg": "#ffffff",
+   "ratio": 5.6,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.7
+  },
+  {
+   "pair": "ev-model mark on bg",
+   "fg": "#6b55c7",
+   "bg": "#ffffff",
+   "ratio": 5.6,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.7
+  },
+  {
+   "pair": "control-line on bg",
+   "fg": "#7d7d82",
+   "bg": "#ffffff",
+   "ratio": 4.1,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 68.1
+  },
+  {
+   "pair": "control-line-hover on bg",
+   "fg": "#4b4b50",
+   "bg": "#ffffff",
+   "ratio": 8.67,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 89.8
+  },
+  {
+   "pair": "focus ring on bg",
+   "fg": "#1d1d1f",
+   "bg": "#ffffff",
+   "ratio": 16.83,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 103.8
+  },
+  {
+   "pair": "fg text on panel",
+   "fg": "#1d1d1f",
+   "bg": "#f5f5f7",
+   "ratio": 15.46,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 97.9
+  },
+  {
+   "pair": "muted text on panel",
+   "fg": "#66666b",
+   "bg": "#f5f5f7",
+   "ratio": 5.24,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 72.7
+  },
+  {
+   "pair": "fg-press text on panel",
+   "fg": "#48484a",
+   "bg": "#f5f5f7",
+   "ratio": 8.38,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 85.2
+  },
+  {
+   "pair": "sun text on panel",
+   "fg": "#896100",
+   "bg": "#f5f5f7",
+   "ratio": 5.11,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 71.7
+  },
+  {
+   "pair": "sun mark on panel",
+   "fg": "#896100",
+   "bg": "#f5f5f7",
+   "ratio": 5.11,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 71.7
+  },
+  {
+   "pair": "earth text on panel",
+   "fg": "#066f99",
+   "bg": "#f5f5f7",
+   "ratio": 5.15,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 71.6
+  },
+  {
+   "pair": "earth mark on panel",
+   "fg": "#066f99",
+   "bg": "#f5f5f7",
+   "ratio": 5.15,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 71.6
+  },
+  {
+   "pair": "horizon text on panel",
+   "fg": "#745532",
+   "bg": "#f5f5f7",
+   "ratio": 6.25,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.5
+  },
+  {
+   "pair": "horizon mark on panel",
+   "fg": "#745532",
+   "bg": "#f5f5f7",
+   "ratio": 6.25,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.5
+  },
+  {
+   "pair": "ok text on panel",
+   "fg": "#086857",
+   "bg": "#f5f5f7",
+   "ratio": 6.17,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 76.8
+  },
+  {
+   "pair": "ok mark on panel",
+   "fg": "#086857",
+   "bg": "#f5f5f7",
+   "ratio": 6.17,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 76.8
+  },
+  {
+   "pair": "critical text on panel",
+   "fg": "#b63840",
+   "bg": "#f5f5f7",
+   "ratio": 5.31,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 72.0
+  },
+  {
+   "pair": "critical mark on panel",
+   "fg": "#b63840",
+   "bg": "#f5f5f7",
+   "ratio": 5.31,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 72.0
+  },
+  {
+   "pair": "caution text on panel",
+   "fg": "#894a06",
+   "bg": "#f5f5f7",
+   "ratio": 6.33,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.5
+  },
+  {
+   "pair": "caution mark on panel",
+   "fg": "#894a06",
+   "bg": "#f5f5f7",
+   "ratio": 6.33,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.5
+  },
+  {
+   "pair": "ev-model text on panel",
+   "fg": "#6b55c7",
+   "bg": "#f5f5f7",
+   "ratio": 5.14,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 71.8
+  },
+  {
+   "pair": "ev-model mark on panel",
+   "fg": "#6b55c7",
+   "bg": "#f5f5f7",
+   "ratio": 5.14,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 71.8
+  },
+  {
+   "pair": "control-line on panel",
+   "fg": "#7d7d82",
+   "bg": "#f5f5f7",
+   "ratio": 3.76,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 62.3
+  },
+  {
+   "pair": "control-line-hover on panel",
+   "fg": "#4b4b50",
+   "bg": "#f5f5f7",
+   "ratio": 7.96,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 83.9
+  },
+  {
+   "pair": "focus ring on panel",
+   "fg": "#1d1d1f",
+   "bg": "#f5f5f7",
+   "ratio": 15.46,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 97.9
+  },
+  {
+   "pair": "fg text on panel-raised",
+   "fg": "#1d1d1f",
+   "bg": "#ffffff",
+   "ratio": 16.83,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 103.8
+  },
+  {
+   "pair": "muted text on panel-raised",
+   "fg": "#66666b",
+   "bg": "#ffffff",
+   "ratio": 5.71,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 78.6
+  },
+  {
+   "pair": "fg-press text on panel-raised",
+   "fg": "#48484a",
+   "bg": "#ffffff",
+   "ratio": 9.12,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 91.0
+  },
+  {
+   "pair": "sun text on panel-raised",
+   "fg": "#896100",
+   "bg": "#ffffff",
+   "ratio": 5.57,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.6
+  },
+  {
+   "pair": "sun mark on panel-raised",
+   "fg": "#896100",
+   "bg": "#ffffff",
+   "ratio": 5.57,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.6
+  },
+  {
+   "pair": "earth text on panel-raised",
+   "fg": "#066f99",
+   "bg": "#ffffff",
+   "ratio": 5.61,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.5
+  },
+  {
+   "pair": "earth mark on panel-raised",
+   "fg": "#066f99",
+   "bg": "#ffffff",
+   "ratio": 5.61,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.5
+  },
+  {
+   "pair": "horizon text on panel-raised",
+   "fg": "#745532",
+   "bg": "#ffffff",
+   "ratio": 6.8,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "horizon mark on panel-raised",
+   "fg": "#745532",
+   "bg": "#ffffff",
+   "ratio": 6.8,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "ok text on panel-raised",
+   "fg": "#086857",
+   "bg": "#ffffff",
+   "ratio": 6.71,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 82.7
+  },
+  {
+   "pair": "ok mark on panel-raised",
+   "fg": "#086857",
+   "bg": "#ffffff",
+   "ratio": 6.71,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 82.7
+  },
+  {
+   "pair": "critical text on panel-raised",
+   "fg": "#b63840",
+   "bg": "#ffffff",
+   "ratio": 5.79,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.9
+  },
+  {
+   "pair": "critical mark on panel-raised",
+   "fg": "#b63840",
+   "bg": "#ffffff",
+   "ratio": 5.79,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.9
+  },
+  {
+   "pair": "caution text on panel-raised",
+   "fg": "#894a06",
+   "bg": "#ffffff",
+   "ratio": 6.89,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "caution mark on panel-raised",
+   "fg": "#894a06",
+   "bg": "#ffffff",
+   "ratio": 6.89,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "ev-model text on panel-raised",
+   "fg": "#6b55c7",
+   "bg": "#ffffff",
+   "ratio": 5.6,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.7
+  },
+  {
+   "pair": "ev-model mark on panel-raised",
+   "fg": "#6b55c7",
+   "bg": "#ffffff",
+   "ratio": 5.6,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.7
+  },
+  {
+   "pair": "control-line on panel-raised",
+   "fg": "#7d7d82",
+   "bg": "#ffffff",
+   "ratio": 4.1,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 68.1
+  },
+  {
+   "pair": "control-line-hover on panel-raised",
+   "fg": "#4b4b50",
+   "bg": "#ffffff",
+   "ratio": 8.67,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 89.8
+  },
+  {
+   "pair": "focus ring on panel-raised",
+   "fg": "#1d1d1f",
+   "bg": "#ffffff",
+   "ratio": 16.83,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 103.8
+  },
+  {
+   "pair": "fg text on hover",
+   "fg": "#1d1d1f",
+   "bg": "#e8e8ed",
+   "ratio": 13.78,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 90.4
+  },
+  {
+   "pair": "muted text on hover",
+   "fg": "#66666b",
+   "bg": "#e8e8ed",
+   "ratio": 4.68,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 65.2
+  },
+  {
+   "pair": "fg-press text on hover",
+   "fg": "#48484a",
+   "bg": "#e8e8ed",
+   "ratio": 7.47,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.6
+  },
+  {
+   "pair": "sun text on hover",
+   "fg": "#896100",
+   "bg": "#e8e8ed",
+   "ratio": 4.56,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 64.2
+  },
+  {
+   "pair": "sun mark on hover",
+   "fg": "#896100",
+   "bg": "#e8e8ed",
+   "ratio": 4.56,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 64.2
+  },
+  {
+   "pair": "earth text on hover",
+   "fg": "#066f99",
+   "bg": "#e8e8ed",
+   "ratio": 4.6,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 64.1
+  },
+  {
+   "pair": "earth mark on hover",
+   "fg": "#066f99",
+   "bg": "#e8e8ed",
+   "ratio": 4.6,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 64.1
+  },
+  {
+   "pair": "horizon text on hover",
+   "fg": "#745532",
+   "bg": "#e8e8ed",
+   "ratio": 5.57,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 70.0
+  },
+  {
+   "pair": "horizon mark on hover",
+   "fg": "#745532",
+   "bg": "#e8e8ed",
+   "ratio": 5.57,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 70.0
+  },
+  {
+   "pair": "ok text on hover",
+   "fg": "#086857",
+   "bg": "#e8e8ed",
+   "ratio": 5.5,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 69.3
+  },
+  {
+   "pair": "ok mark on hover",
+   "fg": "#086857",
+   "bg": "#e8e8ed",
+   "ratio": 5.5,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 69.3
+  },
+  {
+   "pair": "critical text on hover",
+   "fg": "#b63840",
+   "bg": "#e8e8ed",
+   "ratio": 4.74,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 64.5
+  },
+  {
+   "pair": "critical mark on hover",
+   "fg": "#b63840",
+   "bg": "#e8e8ed",
+   "ratio": 4.74,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 64.5
+  },
+  {
+   "pair": "caution text on hover",
+   "fg": "#894a06",
+   "bg": "#e8e8ed",
+   "ratio": 5.65,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 70.0
+  },
+  {
+   "pair": "caution mark on hover",
+   "fg": "#894a06",
+   "bg": "#e8e8ed",
+   "ratio": 5.65,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 70.0
+  },
+  {
+   "pair": "ev-model text on hover",
+   "fg": "#6b55c7",
+   "bg": "#e8e8ed",
+   "ratio": 4.59,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 64.3
+  },
+  {
+   "pair": "ev-model mark on hover",
+   "fg": "#6b55c7",
+   "bg": "#e8e8ed",
+   "ratio": 4.59,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 64.3
+  },
+  {
+   "pair": "control-line on hover",
+   "fg": "#7d7d82",
+   "bg": "#e8e8ed",
+   "ratio": 3.35,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 54.8
+  },
+  {
+   "pair": "control-line-hover on hover",
+   "fg": "#4b4b50",
+   "bg": "#e8e8ed",
+   "ratio": 7.1,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 76.4
+  },
+  {
+   "pair": "focus ring on hover",
+   "fg": "#1d1d1f",
+   "bg": "#e8e8ed",
+   "ratio": 13.78,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 90.4
+  },
+  {
+   "pair": "fg text on plate",
+   "fg": "#1d1d1f",
+   "bg": "#ffffff",
+   "ratio": 16.83,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 103.8
+  },
+  {
+   "pair": "muted text on plate",
+   "fg": "#66666b",
+   "bg": "#ffffff",
+   "ratio": 5.71,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 78.6
+  },
+  {
+   "pair": "fg-press text on plate",
+   "fg": "#48484a",
+   "bg": "#ffffff",
+   "ratio": 9.12,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 91.0
+  },
+  {
+   "pair": "sun text on plate",
+   "fg": "#896100",
+   "bg": "#ffffff",
+   "ratio": 5.57,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.6
+  },
+  {
+   "pair": "sun mark on plate",
+   "fg": "#896100",
+   "bg": "#ffffff",
+   "ratio": 5.57,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.6
+  },
+  {
+   "pair": "earth text on plate",
+   "fg": "#066f99",
+   "bg": "#ffffff",
+   "ratio": 5.61,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.5
+  },
+  {
+   "pair": "earth mark on plate",
+   "fg": "#066f99",
+   "bg": "#ffffff",
+   "ratio": 5.61,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.5
+  },
+  {
+   "pair": "horizon text on plate",
+   "fg": "#745532",
+   "bg": "#ffffff",
+   "ratio": 6.8,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "horizon mark on plate",
+   "fg": "#745532",
+   "bg": "#ffffff",
+   "ratio": 6.8,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "ok text on plate",
+   "fg": "#086857",
+   "bg": "#ffffff",
+   "ratio": 6.71,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 82.7
+  },
+  {
+   "pair": "ok mark on plate",
+   "fg": "#086857",
+   "bg": "#ffffff",
+   "ratio": 6.71,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 82.7
+  },
+  {
+   "pair": "critical text on plate",
+   "fg": "#b63840",
+   "bg": "#ffffff",
+   "ratio": 5.79,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.9
+  },
+  {
+   "pair": "critical mark on plate",
+   "fg": "#b63840",
+   "bg": "#ffffff",
+   "ratio": 5.79,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.9
+  },
+  {
+   "pair": "caution text on plate",
+   "fg": "#894a06",
+   "bg": "#ffffff",
+   "ratio": 6.89,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "caution mark on plate",
+   "fg": "#894a06",
+   "bg": "#ffffff",
+   "ratio": 6.89,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 83.4
+  },
+  {
+   "pair": "ev-model text on plate",
+   "fg": "#6b55c7",
+   "bg": "#ffffff",
+   "ratio": 5.6,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 77.7
+  },
+  {
+   "pair": "ev-model mark on plate",
+   "fg": "#6b55c7",
+   "bg": "#ffffff",
+   "ratio": 5.6,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 77.7
+  },
+  {
+   "pair": "control-line on plate",
+   "fg": "#7d7d82",
+   "bg": "#ffffff",
+   "ratio": 4.1,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 68.1
+  },
+  {
+   "pair": "control-line-hover on plate",
+   "fg": "#4b4b50",
+   "bg": "#ffffff",
+   "ratio": 8.67,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 89.8
+  },
+  {
+   "pair": "focus ring on plate",
+   "fg": "#1d1d1f",
+   "bg": "#ffffff",
+   "ratio": 16.83,
+   "need": 3.0,
+   "kind": "ui-boundary",
+   "pass": true,
+   "apca": 103.8
+  },
+  {
+   "pair": "on-fg on fg (primary button)",
+   "fg": "#ffffff",
+   "bg": "#1d1d1f",
+   "ratio": 16.83,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": -106.2
+  },
+  {
+   "pair": "on-fg on fg-hot (hover)",
+   "fg": "#ffffff",
+   "bg": "#000000",
+   "ratio": 21.0,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": -107.9
+  },
+  {
+   "pair": "on-fg on fg-press (active)",
+   "fg": "#ffffff",
+   "bg": "#48484a",
+   "ratio": 9.12,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": -95.4
+  },
+  {
+   "pair": "on-caution on caution (PLACEHOLDER chip)",
+   "fg": "#ffffff",
+   "bg": "#894a06",
+   "ratio": 6.89,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": -88.4
+  },
+  {
+   "pair": "fg on best cell tint (ok 10 %)",
+   "fg": "#1d1d1f",
+   "bg": "#dde7e7",
+   "ratio": 13.35,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 88.4
+  },
+  {
+   "pair": "muted on best cell tint (ok 10 %)",
+   "fg": "#66666b",
+   "bg": "#dde7e7",
+   "ratio": 4.53,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 63.2
+  },
+  {
+   "pair": "fg on worst cell tint (critical 9 %)",
+   "fg": "#1d1d1f",
+   "bg": "#efe4e7",
+   "ratio": 13.56,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 89.4
+  },
+  {
+   "pair": "muted on worst cell tint (critical 9 %)",
+   "fg": "#66666b",
+   "bg": "#efe4e7",
+   "ratio": 4.6,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 64.2
+  },
+  {
+   "pair": "ok mark on best tint",
+   "fg": "#086857",
+   "bg": "#dde7e7",
+   "ratio": 5.33,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 67.3
+  },
+  {
+   "pair": "critical mark on worst tint",
+   "fg": "#b63840",
+   "bg": "#efe4e7",
+   "ratio": 4.66,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 63.5
+  },
+  {
+   "pair": "horizon stroke on terrain-fill",
+   "fg": "#745532",
+   "bg": "#e9e1d7",
+   "ratio": 5.25,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 66.3
+  },
+  {
+   "pair": "sun mark on terrain-fill",
+   "fg": "#896100",
+   "bg": "#e9e1d7",
+   "ratio": 4.3,
+   "need": 3.0,
+   "kind": "mark",
+   "pass": true,
+   "apca": 60.5
+  },
+  {
+   "pair": "terrain-fill vs plate (ground area)",
+   "fg": "#e9e1d7",
+   "bg": "#ffffff",
+   "ratio": 1.3,
+   "need": 1.15,
+   "kind": "decorative",
+   "pass": true,
+   "apca": 14.6
+  },
+  {
+   "pair": "chip DERIVED (fg-press) on panel",
+   "fg": "#48484a",
+   "bg": "#f5f5f7",
+   "ratio": 8.38,
+   "need": 4.5,
+   "kind": "text",
+   "pass": true,
+   "apca": 85.2
+  },
+  {
+   "pair": "hairline line-strong over panel (decorative)",
+   "fg": "#d8d8d9",
+   "bg": "#f5f5f7",
+   "ratio": 1.31,
+   "need": 1.1,
+   "kind": "decorative",
+   "pass": true,
+   "apca": 14.5
+  }
+ ],
+ "pair_distance_dark_vs_light": [
+  {
+   "pair": "sun|earth",
+   "light": {
+    "normal": 47.2,
+    "protanopia": 44.1,
+    "deuteranopia": 47.6,
+    "tritanopia": 42.9
+   },
+   "dark": {
+    "normal": 53.4,
+    "protanopia": 49.2,
+    "deuteranopia": 53.2,
+    "tritanopia": 44.5
+   }
+  },
+  {
+   "pair": "sun|horizon",
+   "light": {
+    "normal": 11.3,
+    "protanopia": 10.2,
+    "deuteranopia": 10.4,
+    "tritanopia": 6.1
+   },
+   "dark": {
+    "normal": 24.4,
+    "protanopia": 23.6,
+    "deuteranopia": 22.6,
+    "tritanopia": 18.1
+   }
+  },
+  {
+   "pair": "sun|ok",
+   "light": {
+    "normal": 34.4,
+    "protanopia": 18.9,
+    "deuteranopia": 24.7,
+    "tritanopia": 43.9
+   },
+   "dark": {
+    "normal": 35.7,
+    "protanopia": 14.2,
+    "deuteranopia": 21.1,
+    "tritanopia": 46.7
+   }
+  },
+  {
+   "pair": "sun|critical",
+   "light": {
+    "normal": 32.8,
+    "protanopia": 15.6,
+    "deuteranopia": 7.5,
+    "tritanopia": 12.9
+   },
+   "dark": {
+    "normal": 38.9,
+    "protanopia": 26.4,
+    "deuteranopia": 17.3,
+    "tritanopia": 23.8
+   }
+  },
+  {
+   "pair": "sun|caution",
+   "light": {
+    "normal": 11.3,
+    "protanopia": 6.4,
+    "deuteranopia": 4.8,
+    "tritanopia": 7.2
+   },
+   "dark": {
+    "normal": 20.3,
+    "protanopia": 11.8,
+    "deuteranopia": 7.9,
+    "tritanopia": 14.5
+   }
+  },
+  {
+   "pair": "sun|ev-model",
+   "light": {
+    "normal": 55.7,
+    "protanopia": 54.9,
+    "deuteranopia": 55.7,
+    "tritanopia": 34.2
+   },
+   "dark": {
+    "normal": 56.1,
+    "protanopia": 53.6,
+    "deuteranopia": 54.2,
+    "tritanopia": 24.8
+   }
+  },
+  {
+   "pair": "earth|horizon",
+   "light": {
+    "normal": 38.0,
+    "protanopia": 36.6,
+    "deuteranopia": 39.1,
+    "tritanopia": 41.5
+   },
+   "dark": {
+    "normal": 39.6,
+    "protanopia": 40.0,
+    "deuteranopia": 42.1,
+    "tritanopia": 47.6
+   }
+  },
+  {
+   "pair": "earth|ok",
+   "light": {
+    "normal": 24.3,
+    "protanopia": 24.4,
+    "deuteranopia": 19.6,
+    "tritanopia": 7.4
+   },
+   "dark": {
+    "normal": 35.4,
+    "protanopia": 35.9,
+    "deuteranopia": 32.0,
+    "tritanopia": 6.7
+   }
+  },
+  {
+   "pair": "earth|critical",
+   "light": {
+    "normal": 48.6,
+    "protanopia": 30.8,
+    "deuteranopia": 41.0,
+    "tritanopia": 55.1
+   },
+   "dark": {
+    "normal": 50.6,
+    "protanopia": 41.8,
+    "deuteranopia": 47.0,
+    "tritanopia": 64.4
+   }
+  },
+  {
+   "pair": "earth|caution",
+   "light": {
+    "normal": 43.9,
+    "protanopia": 43.6,
+    "deuteranopia": 46.3,
+    "tritanopia": 47.9
+   },
+   "dark": {
+    "normal": 47.6,
+    "protanopia": 47.2,
+    "deuteranopia": 51.6,
+    "tritanopia": 57.0
+   }
+  },
+  {
+   "pair": "earth|ev-model",
+   "light": {
+    "normal": 20.9,
+    "protanopia": 9.8,
+    "deuteranopia": 7.3,
+    "tritanopia": 15.5
+   },
+   "dark": {
+    "normal": 23.4,
+    "protanopia": 5.8,
+    "deuteranopia": 1.5,
+    "tritanopia": 23.7
+   }
+  },
+  {
+   "pair": "horizon|ok",
+   "light": {
+    "normal": 31.1,
+    "protanopia": 11.2,
+    "deuteranopia": 16.6,
+    "tritanopia": 41.8
+   },
+   "dark": {
+    "normal": 38.3,
+    "protanopia": 16.3,
+    "deuteranopia": 12.8,
+    "tritanopia": 50.0
+   }
+  },
+  {
+   "pair": "horizon|critical",
+   "light": {
+    "normal": 24.3,
+    "protanopia": 6.0,
+    "deuteranopia": 6.8,
+    "tritanopia": 16.4
+   },
+   "dark": {
+    "normal": 20.0,
+    "protanopia": 3.6,
+    "deuteranopia": 6.4,
+    "tritanopia": 15.0
+   }
+  },
+  {
+   "pair": "horizon|caution",
+   "light": {
+    "normal": 9.6,
+    "protanopia": 7.6,
+    "deuteranopia": 7.7,
+    "tritanopia": 8.5
+   },
+   "dark": {
+    "normal": 16.4,
+    "protanopia": 13.3,
+    "deuteranopia": 15.9,
+    "tritanopia": 12.5
+   }
+  },
+  {
+   "pair": "horizon|ev-model",
+   "light": {
+    "normal": 43.8,
+    "protanopia": 46.0,
+    "deuteranopia": 46.6,
+    "tritanopia": 32.6
+   },
+   "dark": {
+    "normal": 39.4,
+    "protanopia": 41.6,
+    "deuteranopia": 42.5,
+    "tritanopia": 25.7
+   }
+  },
+  {
+   "pair": "ok|critical",
+   "light": {
+    "normal": 55.0,
+    "protanopia": 6.5,
+    "deuteranopia": 19.8,
+    "tritanopia": 56.9
+   },
+   "dark": {
+    "normal": 65.1,
+    "protanopia": 19.8,
+    "deuteranopia": 14.8,
+    "tritanopia": 69.2
+   }
+  },
+  {
+   "pair": "ok|caution",
+   "light": {
+    "normal": 39.8,
+    "protanopia": 18.1,
+    "deuteranopia": 22.8,
+    "tritanopia": 48.5
+   },
+   "dark": {
+    "normal": 50.3,
+    "protanopia": 13.6,
+    "deuteranopia": 18.2,
+    "tritanopia": 61.1
+   }
+  },
+  {
+   "pair": "ok|ev-model",
+   "light": {
+    "normal": 38.4,
+    "protanopia": 32.9,
+    "deuteranopia": 25.7,
+    "tritanopia": 18.6
+   },
+   "dark": {
+    "normal": 43.4,
+    "protanopia": 39.6,
+    "deuteranopia": 32.6,
+    "tritanopia": 25.5
+   }
+  },
+  {
+   "pair": "critical|caution",
+   "light": {
+    "normal": 23.2,
+    "protanopia": 13.1,
+    "deuteranopia": 8.5,
+    "tritanopia": 9.2
+   },
+   "dark": {
+    "normal": 19.7,
+    "protanopia": 15.5,
+    "deuteranopia": 10.0,
+    "tritanopia": 9.8
+   }
+  },
+  {
+   "pair": "critical|ev-model",
+   "light": {
+    "normal": 34.9,
+    "protanopia": 39.3,
+    "deuteranopia": 48.5,
+    "tritanopia": 42.7
+   },
+   "dark": {
+    "normal": 36.8,
+    "protanopia": 43.0,
+    "deuteranopia": 47.5,
+    "tritanopia": 34.7
+   }
+  },
+  {
+   "pair": "caution|ev-model",
+   "light": {
+    "normal": 48.6,
+    "protanopia": 53.7,
+    "deuteranopia": 54.5,
+    "tritanopia": 37.5
+   },
+   "dark": {
+    "normal": 45.3,
+    "protanopia": 50.4,
+    "deuteranopia": 52.5,
+    "tritanopia": 29.6
+   }
+  }
+ ],
+ "ramps_light": {
+  "ramp_sun": [
+   "#f6f1de",
+   "#e6dfc6",
+   "#d7cdae",
+   "#c9ba95",
+   "#bba87c",
+   "#ae9763",
+   "#a18449",
+   "#95732d",
+   "#896100"
+  ],
+  "ramp_height": [
+   "#f7eec5",
+   "#dcd6b6",
+   "#c2bda8",
+   "#a8a69a",
+   "#8c8e91",
+   "#717882",
+   "#566373",
+   "#3c4f64",
+   "#233a55"
+  ],
+  "sun_dLstar": [
+   6.3,
+   6.3,
+   6.6,
+   6.4,
+   6.1,
+   6.7,
+   6.1,
+   6.5
+  ],
+  "height_dLstar": [
+   8.5,
+   8.9,
+   8.5,
+   9.0,
+   8.8,
+   8.7,
+   8.6,
+   9.1
+  ],
+  "sun_first_vs_white": 1.13,
+  "height_first_vs_white": 1.17,
+  "sun_min_adjacent_dE00": {
+   "normal": 4.5,
+   "protanopia": 4.6,
+   "deuteranopia": 4.4,
+   "tritanopia": 4.3
+  },
+  "height_min_adjacent_dE00": {
+   "normal": 5.9,
+   "protanopia": 5.8,
+   "deuteranopia": 5.9,
+   "tritanopia": 5.7
+  }
+ }
+}

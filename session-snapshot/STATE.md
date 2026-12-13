@@ -1,0 +1,41 @@
+# LUNARSEYE session state — written 2026-12-13 ~05:00 UTC (resume from here)
+
+Nothing in /home/user/LUNARSEYE is modified. Nothing committed or pushed. All work lives in this scratchpad (S):
+S = /tmp/claude-0/s/394161030896/scratchpad  (it survived one container restart already)
+
+## The user's requests
+1. Recheck the live site (https://lunarseye.onrender.com) + repo; make the app, pictures and infographics much better and more detailed/easier to understand.
+   Deliverable = PLAN shown as PNG pictures, 2D and 3D (NOT implementing the app changes). Finish with a go-ahead question.
+2. Orchestrate subagents to review colours, fonts, information display, readability, ease, fun, animation smoothness (Apple-launch smooth),
+   and build the NASA Space & Telemetry Showcase (+ QA pass + first-visitor UX friction list). Prompts verbatim in S/showcase/SPEC.md.
+3. "yes restart all that i press stoped" -> everything restarted.
+4. "continue at 02.00 and don't lose progress" -> this file + wake-up check-in.
+
+## Background workflows (restart any dead one with Workflow({scriptPath, resumeFromRunId}))
+| what | runId | script |
+|---|---|---|
+| audit page 3 + research | wf_a8b4a1f2-8dc | /root/.claude/projects/-home-user-LUNARSEYE/186040e9-073c-55d2-af93-35ca6ef6ed50/workflows/scripts/recheck-lunarseye-web-wf_a8b4a1f2-8dc.js |
+| builds globe, terrain | wf_681daab2-990 | .../workflows/scripts/build-redesign-mockups-wf_681daab2-990.js |
+| builds sky, timeline | wf_bfeb4e30-edf | same script (args differ) |
+| builds summary, compare | wf_2dd8f2c0-6da | same script |
+| builds data, brand | wf_71740130-e38 | same script |
+| lens colour, type | wf_f1f34635-e0b | S/workflows/lens-panel.js |
+| lens info, ease | wf_fd20dd7a-52e | S/workflows/lens-panel.js |
+| lens fun, motion | wf_10eedf0c-348 | S/workflows/lens-panel.js |
+| NASA showcase build | wf_bad0a1c4-86c | S/workflows/showcase-build.js |
+Status helper: python3 S/peek.py <runId...>. Journals: /root/.claude/projects/-home-user-LUNARSEYE/186040e9-073c-55d2-af93-35ca6ef6ed50/subagents/workflows/<runId>/journal.jsonl
+
+## Where results land
+- Pictures: S/proto/out/<unit>/after-2d.png, after-3d.png, notes.json (units: globe terrain sky timeline summary compare data brand). Boards: `cd S/proto && node compose.mjs` -> S/proto/out/boards/. PLAN.md: makeplan.py. Gallery: makegallery.py.
+- Interim contact sheet already sent to user: S/proto/out/boards/drafts-overview.jpg
+- Audits: S/findings/audit-*.md (overview, illumination-and-terrain done; compare-data-brand running), research-*.md
+- Look-and-feel: S/findings/lens-{colour,type,info,ease,fun,motion}.md (+ -verify.md)
+- NASA page: S/showcase/app (source), S/showcase/assets-out (image/facts, marker DONE when ready), S/showcase/shots, S/showcase/verify-notes.md
+
+## Remaining steps
+1. Wait for build critics/fixers; if overlaps/Connecting-ridge/3D items not met, run a fix workflow.
+2. compose boards, view every board, fix layout, PLAN.md, send poster + 2D + 3D sheets (SendUserFile).
+3. Synthesize six lens reports into the user-facing look-and-feel findings (scores, <=25-word quick fixes, light-theme tokens, motion spec).
+4. NASA page: after build -> QA wave (theme/contrast incl. canvas in light mode, sticky/scroll/responsive 1366x768, canvas DPR/rAF cleanup, API fallbacks, code cleanliness, first-visitor UX friction list with 1-line fixes, Apple-craft review) -> fixer -> verify -> deliver folder + private artifact + friction list.
+5. Final message ends with go-ahead question (own paragraph, no links): start implementing? which branch (live = claude/gifted-allen-smvncn 5 pages vs main 3 pages).
+Constraints: commit/push only if the user asks; branch claude/great-archimedes-rqdc42; PRs draft; keep status messages short and frequent.

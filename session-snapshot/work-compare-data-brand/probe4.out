@@ -1,0 +1,438 @@
+== desktop {
+ "rows": [
+  {
+   "sel": ".page-head .dim",
+   "font": 13,
+   "w": 815,
+   "h": 19,
+   "lines": 1,
+   "charsPerLine": 137,
+   "totalChars": 137
+  },
+  {
+   "sel": ".question-text",
+   "font": 13,
+   "w": 1005,
+   "h": 19,
+   "lines": 1,
+   "charsPerLine": 45,
+   "totalChars": 45
+  },
+  {
+   "sel": ".question .dim",
+   "font": 12,
+   "w": 1005,
+   "h": 17,
+   "lines": 1,
+   "charsPerLine": 86,
+   "totalChars": 86
+  },
+  {
+   "sel": ".rec-headline",
+   "font": 15,
+   "w": 992,
+   "h": 23,
+   "lines": 1,
+   "charsPerLine": 117,
+   "totalChars": 117
+  },
+  {
+   "sel": ".rec-why li",
+   "font": 13,
+   "w": 659,
+   "h": 38,
+   "lines": 2,
+   "charsPerLine": 85,
+   "totalChars": 169
+  },
+  {
+   "sel": ".rec-robust",
+   "font": 13,
+   "w": 1374,
+   "h": 19,
+   "lines": 1,
+   "charsPerLine": 79,
+   "totalChars": 79
+  },
+  {
+   "sel": ".recommendation > p.dim.small",
+   "font": 12,
+   "w": 1374,
+   "h": 70,
+   "lines": 4,
+   "charsPerLine": 200,
+   "totalChars": 801
+  },
+  {
+   "sel": ".verdict-text",
+   "font": 15,
+   "w": 1374,
+   "h": 45,
+   "lines": 2,
+   "charsPerLine": 180,
+   "totalChars": 359
+  },
+  {
+   "sel": ".verdict .dim.small",
+   "font": 12,
+   "w": 1374,
+   "h": 35,
+   "lines": 2,
+   "charsPerLine": 205,
+   "totalChars": 410
+  },
+  {
+   "sel": ".standings li",
+   "font": 13,
+   "w": 1358,
+   "h": 19,
+   "lines": 1,
+   "charsPerLine": 75,
+   "totalChars": 75
+  },
+  {
+   "sel": "table.compare tbody th",
+   "font": 13,
+   "w": 298,
+   "h": 33,
+   "lines": 2,
+   "charsPerLine": 3,
+   "totalChars": 6
+  },
+  {
+   "sel": "table.compare td .dim.small",
+   "font": 12,
+   "w": 267,
+   "h": 17,
+   "lines": 1,
+   "charsPerLine": 13,
+   "totalChars": 13
+  },
+  {
+   "sel": "table.compare .inspect",
+   "font": 13,
+   "w": 50,
+   "h": 24,
+   "lines": 1,
+   "charsPerLine": 6,
+   "totalChars": 6
+  },
+  {
+   "sel": ".conf-chip",
+   "font": 11,
+   "w": 70,
+   "h": 20,
+   "lines": 1,
+   "charsPerLine": 10,
+   "totalChars": 10
+  },
+  {
+   "sel": ".ev",
+   "font": 11,
+   "w": 65,
+   "h": 24,
+   "lines": 2,
+   "charsPerLine": 4,
+   "totalChars": 7
+  },
+  {
+   "sel": ".tag",
+   "font": 11,
+   "w": 47,
+   "h": 18,
+   "lines": 1,
+   "charsPerLine": 4,
+   "totalChars": 4
+  },
+  {
+   "sel": ".chip",
+   "font": 13,
+   "w": 203,
+   "h": 28,
+   "lines": 1,
+   "charsPerLine": 20,
+   "totalChars": 20
+  },
+  null,
+  {
+   "sel": ".card h3",
+   "font": 12,
+   "w": 1374,
+   "h": 15,
+   "lines": 1,
+   "charsPerLine": 22,
+   "totalChars": 22
+  }
+ ],
+ "titleOnly": {
+  "thWithTitle": 13,
+  "tdBetterWithTitle": 13,
+  "totalRows": 13,
+  "bestMarksTitle": 18
+ },
+ "targets": {
+  "segmentedBtn": {
+   "n": 15,
+   "minH": 28,
+   "maxH": 28,
+   "minW": 66
+  },
+  "chips": {
+   "n": 27,
+   "minH": 28,
+   "maxH": 28,
+   "minW": 100
+  },
+  "inspect": {
+   "n": 39,
+   "minH": 24,
+   "maxH": 24,
+   "minW": 12
+  },
+  "ev": {
+   "n": 1,
+   "minH": 24,
+   "maxH": 24,
+   "minW": 65
+  },
+  "navLinks": {
+   "n": 5,
+   "minH": 32,
+   "maxH": 32,
+   "minW": 52
+  },
+  "inputs": {
+   "n": 4,
+   "minH": 32,
+   "maxH": 32,
+   "minW": 301
+  },
+  "detailsSummary": null
+ },
+ "sticky": "sticky",
+ "pageHeight": 900,
+ "recTop": 657,
+ "measuresTop": 1385,
+ "chipsTop": 496,
+ "chipsHeight": 136,
+ "questionsHeight": 307
+}
+== phone {
+ "rows": [
+  {
+   "sel": ".page-head .dim",
+   "font": 13,
+   "w": 366,
+   "h": 57,
+   "lines": 3,
+   "charsPerLine": 46,
+   "totalChars": 137
+  },
+  {
+   "sel": ".question-text",
+   "font": 13,
+   "w": 332,
+   "h": 19,
+   "lines": 1,
+   "charsPerLine": 45,
+   "totalChars": 45
+  },
+  {
+   "sel": ".question .dim",
+   "font": 12,
+   "w": 332,
+   "h": 35,
+   "lines": 2,
+   "charsPerLine": 43,
+   "totalChars": 86
+  },
+  {
+   "sel": ".rec-headline",
+   "font": 15,
+   "w": 332,
+   "h": 68,
+   "lines": 3,
+   "charsPerLine": 39,
+   "totalChars": 117
+  },
+  {
+   "sel": ".rec-why li",
+   "font": 13,
+   "w": 316,
+   "h": 75,
+   "lines": 4,
+   "charsPerLine": 42,
+   "totalChars": 169
+  },
+  {
+   "sel": ".rec-robust",
+   "font": 13,
+   "w": 332,
+   "h": 38,
+   "lines": 2,
+   "charsPerLine": 40,
+   "totalChars": 79
+  },
+  {
+   "sel": ".recommendation > p.dim.small",
+   "font": 12,
+   "w": 332,
+   "h": 243,
+   "lines": 14,
+   "charsPerLine": 57,
+   "totalChars": 801
+  },
+  {
+   "sel": ".verdict-text",
+   "font": 15,
+   "w": 332,
+   "h": 180,
+   "lines": 8,
+   "charsPerLine": 45,
+   "totalChars": 359
+  },
+  {
+   "sel": ".verdict .dim.small",
+   "font": 12,
+   "w": 332,
+   "h": 139,
+   "lines": 8,
+   "charsPerLine": 51,
+   "totalChars": 410
+  },
+  {
+   "sel": ".standings li",
+   "font": 13,
+   "w": 316,
+   "h": 38,
+   "lines": 2,
+   "charsPerLine": 38,
+   "totalChars": 75
+  },
+  {
+   "sel": "table.compare tbody th",
+   "font": 13,
+   "w": 78,
+   "h": 33,
+   "lines": 2,
+   "charsPerLine": 3,
+   "totalChars": 6
+  },
+  {
+   "sel": "table.compare td .dim.small",
+   "font": 12,
+   "w": 138,
+   "h": 17,
+   "lines": 1,
+   "charsPerLine": 13,
+   "totalChars": 13
+  },
+  {
+   "sel": "table.compare .inspect",
+   "font": 13,
+   "w": 50,
+   "h": 24,
+   "lines": 1,
+   "charsPerLine": 6,
+   "totalChars": 6
+  },
+  {
+   "sel": ".conf-chip",
+   "font": 11,
+   "w": 70,
+   "h": 20,
+   "lines": 1,
+   "charsPerLine": 10,
+   "totalChars": 10
+  },
+  {
+   "sel": ".ev",
+   "font": 11,
+   "w": 65,
+   "h": 24,
+   "lines": 2,
+   "charsPerLine": 4,
+   "totalChars": 7
+  },
+  {
+   "sel": ".tag",
+   "font": 11,
+   "w": 47,
+   "h": 18,
+   "lines": 1,
+   "charsPerLine": 4,
+   "totalChars": 4
+  },
+  {
+   "sel": ".chip",
+   "font": 13,
+   "w": 203,
+   "h": 44,
+   "lines": 2,
+   "charsPerLine": 10,
+   "totalChars": 20
+  },
+  null,
+  {
+   "sel": ".card h3",
+   "font": 12,
+   "w": 332,
+   "h": 15,
+   "lines": 1,
+   "charsPerLine": 22,
+   "totalChars": 22
+  }
+ ],
+ "titleOnly": {
+  "thWithTitle": 13,
+  "tdBetterWithTitle": 13,
+  "totalRows": 13,
+  "bestMarksTitle": 18
+ },
+ "targets": {
+  "segmentedBtn": {
+   "n": 15,
+   "minH": 44,
+   "maxH": 44,
+   "minW": 70
+  },
+  "chips": {
+   "n": 27,
+   "minH": 44,
+   "maxH": 44,
+   "minW": 100
+  },
+  "inspect": {
+   "n": 39,
+   "minH": 24,
+   "maxH": 24,
+   "minW": 12
+  },
+  "ev": {
+   "n": 1,
+   "minH": 24,
+   "maxH": 24,
+   "minW": 65
+  },
+  "navLinks": {
+   "n": 5,
+   "minH": 44,
+   "maxH": 44,
+   "minW": 52
+  },
+  "inputs": {
+   "n": 4,
+   "minH": 44,
+   "maxH": 44,
+   "minW": 127
+  },
+  "detailsSummary": null
+ },
+ "sticky": "sticky",
+ "pageHeight": 4877,
+ "recTop": 2110,
+ "measuresTop": 3743,
+ "chipsTop": 1105,
+ "chipsHeight": 980,
+ "questionsHeight": 754
+}

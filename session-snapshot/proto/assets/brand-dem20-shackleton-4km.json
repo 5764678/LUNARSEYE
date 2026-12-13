@@ -1,0 +1,15 @@
+{
+ "site": "Peak near Shackleton",
+ "col0": 16500,
+ "row0": 16000,
+ "n": 400,
+ "spacing_m": 20.0,
+ "mx": 30000.227292064064,
+ "my": -20000.100457166518,
+ "col": 16700.011364603204,
+ "row": 16200.005022858326,
+ "dtype": "float32",
+ "note": "heights in metres relative to the 1737400 m sphere as stored in the TIFF (see fetch_dem20.py); row-major, row 0 = top (map y largest), col 0 = left (map x smallest)",
+ "format": "float32 little-endian, row-major, n x n",
+ "source": "PGDA LOLA south-pole DEM 80S-90S, 20 m/pixel (LDEM_80S_20MPP_ADJ.TIF), HTTP byte-range window; same product the LUNARSEYE API uses for slope/roughness"
+}

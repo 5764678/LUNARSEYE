@@ -1,0 +1,6 @@
+ok overview d1440 swapCLS 0.0293 n 1 docH 900 -> 900 | plexSans 400 loading; plexSans 500 loading; plexSans 600 loading; plexSans Fallback normal error; plexMono 400 loading; 
+ok illumination d1440 swapCLS 0.1902 n 5 docH 900 -> 900 | plexSans 400 loading; plexSans 500 loading; plexSans 600 loading; plexSans Fallback normal error; plexMono 400 loading; 
+ok compare d1440 swapCLS 0.0010 n 4 docH 900 -> 900 | plexSans 400 loading; plexSans 500 loading; plexSans 600 loading; plexSans Fallback normal error; plexMono 400 loading; 
+ok overview m390 swapCLS 0.2529 n 2 docH 3041 -> 2996 | plexSans 400 loading; plexSans 500 loading; plexSans 600 loading; plexSans Fallback normal error; plexMono 400 loading; 
+ok illumination m390 swapCLS 0.0194 n 3 docH 2690 -> 2729 | plexSans 400 loading; plexSans 500 loading; plexSans 600 loading; plexSans Fallback normal error; plexMono 400 loading; 
+ok compare m390 swapCLS 0.0001 n 1 docH 4877 -> 4877 | plexSans 400 loading; plexSans 500 loading; plexSans 600 loading; plexSans Fallback normal error; plexMono 400 loading; 

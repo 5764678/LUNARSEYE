@@ -1,0 +1,42 @@
+{
+  "generated": "2026-12-13",
+  "iss": {
+    "nominal_altitude_km": 408, "nominal_velocity_km_s": 7.66, "inclination_deg": 51.64, "period_min": 92.9, "orbits_per_day": 15.5,
+    "note": "Nominal figures. The station is periodically re-boosted, so the live altitude differs by a few km to tens of km.",
+    "sources": [{ "label": "NASA ISS facts and figures", "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/", "retrieved": "2026-12-13" }]
+  },
+  "perseverance": {
+    "landing_utc": "2021-02-18T20:55:00Z", "landing_site": "Jezero Crater", "lat_deg": 18.4446, "lon_deg_e": 77.4509, "sol_length_s": 88775.244,
+    "sol_convention_note": "Sol 0 is landing day; sol = floor(elapsed seconds / 88,775.244).",
+    "temperature_reference": { "mean_c": -55, "low_c": -85, "high_c": -5, "label": "Typical Jezero air temperature, MEDA (reference)", "source": { "label": "NASA Mars 2020 MEDA", "url": "https://mars.nasa.gov/mars2020/spacecraft/instruments/meda/", "retrieved": "2026-12-13" } },
+    "instruments": [
+      { "name": "Mastcam-Z", "short": "Mastcam-Z", "status": "active", "status_label": "Active", "as_of": "2026-12", "source": { "label": "NASA Mars 2020 instruments", "url": "https://mars.nasa.gov/mars2020/spacecraft/instruments/", "retrieved": "2026-12-13" } },
+      { "name": "SuperCam", "short": "SuperCam", "status": "active", "status_label": "Active", "as_of": "2026-12", "source": { "label": "NASA Mars 2020 instruments", "url": "https://mars.nasa.gov/mars2020/spacecraft/instruments/", "retrieved": "2026-12-13" } },
+      { "name": "PIXL", "short": "PIXL", "status": "active", "status_label": "Active", "as_of": "2026-12", "source": { "label": "NASA Mars 2020 instruments", "url": "https://mars.nasa.gov/mars2020/spacecraft/instruments/", "retrieved": "2026-12-13" } },
+      { "name": "SHERLOC", "short": "SHERLOC", "status": "active", "status_label": "Active", "as_of": "2026-12", "source": { "label": "NASA Mars 2020 instruments", "url": "https://mars.nasa.gov/mars2020/spacecraft/instruments/", "retrieved": "2026-12-13" } },
+      { "name": "MEDA", "short": "MEDA", "status": "active", "status_label": "Active", "as_of": "2026-12", "source": { "label": "NASA Mars 2020 instruments", "url": "https://mars.nasa.gov/mars2020/spacecraft/instruments/", "retrieved": "2026-12-13" } },
+      { "name": "MOXIE", "short": "MOXIE", "status": "retired", "status_label": "Completed", "as_of": "2026-12", "source": { "label": "NASA Mars 2020 instruments", "url": "https://mars.nasa.gov/mars2020/spacecraft/instruments/", "retrieved": "2026-12-13" } },
+      { "name": "RIMFAX", "short": "RIMFAX", "status": "active", "status_label": "Active", "as_of": "2026-12", "source": { "label": "NASA Mars 2020 instruments", "url": "https://mars.nasa.gov/mars2020/spacecraft/instruments/", "retrieved": "2026-12-13" } }
+    ],
+    "sources": [{ "label": "NASA Mars 2020 mission", "url": "https://mars.nasa.gov/mars2020/", "retrieved": "2026-12-13" }]
+  },
+  "jwst": {
+    "launch_utc": "2021-12-25T12:20:00Z", "l2_arrival_utc": "2022-01-24T00:00:00Z", "distance_from_earth_km": 1500000, "orbit_period_days": 180, "mirror_m": 6.5, "operating_temp_k": 40,
+    "instruments": ["NIRCam", "NIRSpec", "MIRI", "NIRISS/FGS"],
+    "note": "Webb orbits the Sun-Earth L2 point in a halo orbit rather than orbiting Earth.",
+    "sources": [{ "label": "NASA Webb orbit", "url": "https://science.nasa.gov/mission/webb/orbit/", "retrieved": "2026-12-13" }]
+  },
+  "stages": [
+    { "id": 1, "title": "Deep Space Network & Telemetry Latency", "fact_big": "3-22 min", "fact_big_label": "one-way signal time to Mars", "body": "Antennas in California, Spain and Australia keep a line open to spacecraft. Everything travels at the speed of light, so distance becomes delay.", "sources": [{ "label": "NASA Deep Space Network", "url": "https://www.nasa.gov/communicating-with-missions/dsn/", "retrieved": "2026-12-13" }] },
+    { "id": 2, "title": "Solar Wind & Magnetosphere Flux", "fact_big": "~400 km/s", "fact_big_label": "typical solar wind speed", "body": "A constant stream of charged particles leaves the Sun. Earth's magnetic field deflects most of it, carving a protective bubble around the planet.", "sources": [{ "label": "NOAA SWPC solar wind", "url": "https://www.swpc.noaa.gov/phenomena/solar-wind", "retrieved": "2026-12-13" }] },
+    { "id": 3, "title": "Near-Earth Asteroid Trajectory Tracking", "fact_big": "384,400 km", "fact_big_label": "one lunar distance (LD)", "body": "Radar and optical surveys refine asteroid orbits until their paths can be predicted far ahead. Passes are measured in lunar distances.", "sources": [{ "label": "NASA CNEOS", "url": "https://cneos.jpl.nasa.gov/", "retrieved": "2026-12-13" }] }
+  ],
+  "glossary": [
+    { "term": "LD", "plain": "Lunar distance: the average Earth-Moon distance, about 384,400 km." },
+    { "term": "L2", "plain": "Sun-Earth Lagrange point 2, about 1.5 million km from Earth on the side away from the Sun." },
+    { "term": "Sol", "plain": "A Martian solar day: 24 hours 39 minutes 35 seconds." },
+    { "term": "NEO", "plain": "Near-Earth object: an asteroid or comet whose orbit brings it close to Earth." },
+    { "term": "UTC", "plain": "Coordinated Universal Time, the world's reference clock." },
+    { "term": "DSN", "plain": "Deep Space Network: NASA's worldwide set of giant radio antennas." }
+  ]
+}

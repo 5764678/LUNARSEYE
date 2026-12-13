@@ -1,0 +1,652 @@
+{
+  "mode": "fast",
+  "run": "1",
+  "path": "/",
+  "label": "overview",
+  "watch_ms": 13000,
+  "doc_origin_offset_s": 0,
+  "frames": 43,
+  "frame_times_s": [
+    0,
+    0.348,
+    0.648,
+    0.748,
+    1.032,
+    1.065,
+    1.582,
+    2.498,
+    2.865,
+    3.248,
+    3.615,
+    3.981,
+    4.598,
+    4.898,
+    5.215,
+    5.481,
+    5.831,
+    6.065,
+    6.348,
+    6.631,
+    6.898,
+    7.181,
+    7.448,
+    7.715,
+    7.981,
+    8.265,
+    8.531,
+    8.815,
+    9.081,
+    9.348,
+    9.615,
+    9.898,
+    10.164,
+    10.431,
+    10.714,
+    10.981,
+    11.264,
+    11.564,
+    11.848,
+    12.114,
+    12.381,
+    12.648,
+    12.931
+  ],
+  "paints": [
+    [
+      "first-paint",
+      0.36
+    ],
+    [
+      "first-contentful-paint",
+      0.66
+    ]
+  ],
+  "lcp": [
+    [
+      "P",
+      0.66,
+      35532
+    ]
+  ],
+  "long_tasks_s": [
+    [
+      1.64,
+      74
+    ],
+    [
+      1.71,
+      778
+    ],
+    [
+      2.5,
+      367
+    ],
+    [
+      2.88,
+      363
+    ],
+    [
+      3.24,
+      364
+    ],
+    [
+      3.61,
+      369
+    ],
+    [
+      4,
+      596
+    ],
+    [
+      4.59,
+      292
+    ],
+    [
+      4.91,
+      286
+    ],
+    [
+      5.2,
+      268
+    ],
+    [
+      5.51,
+      282
+    ],
+    [
+      5.79,
+      267
+    ],
+    [
+      6.07,
+      268
+    ],
+    [
+      6.34,
+      278
+    ],
+    [
+      6.62,
+      272
+    ],
+    [
+      6.89,
+      279
+    ],
+    [
+      7.17,
+      275
+    ],
+    [
+      7.45,
+      267
+    ],
+    [
+      7.71,
+      266
+    ],
+    [
+      7.98,
+      268
+    ],
+    [
+      8.25,
+      275
+    ],
+    [
+      8.52,
+      277
+    ],
+    [
+      8.8,
+      270
+    ],
+    [
+      9.07,
+      263
+    ],
+    [
+      9.34,
+      265
+    ],
+    [
+      9.6,
+      279
+    ],
+    [
+      9.88,
+      272
+    ],
+    [
+      10.15,
+      274
+    ],
+    [
+      10.43,
+      281
+    ],
+    [
+      10.71,
+      269
+    ],
+    [
+      10.98,
+      282
+    ],
+    [
+      11.26,
+      295
+    ],
+    [
+      11.56,
+      275
+    ],
+    [
+      11.83,
+      268
+    ],
+    [
+      12.1,
+      268
+    ],
+    [
+      12.37,
+      274
+    ],
+    [
+      12.65,
+      270
+    ],
+    [
+      12.92,
+      278
+    ],
+    [
+      13.2,
+      267
+    ]
+  ],
+  "seen_s": {
+    "topbar": 0.62,
+    "intro": 0.62,
+    "globeLoading": 0.62,
+    "hud": 0.62,
+    "health": 1.02,
+    "sitelist": 1.03,
+    "canvas": 1.58,
+    "sunReady": 4.9,
+    "summaryTable": 5.51,
+    "lanesSvg": 5.51,
+    "atcursor": 5.51
+  },
+  "css_animations_max": 0,
+  "css_animation_samples": 29,
+  "picks": {
+    "1": {
+      "frame": 3,
+      "at_s": 0.748
+    },
+    "2": {
+      "frame": 6,
+      "at_s": 1.582
+    },
+    "4": {
+      "frame": 11,
+      "at_s": 3.981
+    },
+    "8": {
+      "frame": 24,
+      "at_s": 7.981
+    },
+    "10": {
+      "frame": 31,
+      "at_s": 9.898
+    },
+    "0.3": {
+      "frame": 0,
+      "at_s": 0
+    }
+  },
+  "net": [
+    {
+      "url": "/",
+      "type": "Document",
+      "status": 200,
+      "mime": "text/html",
+      "start_s": 0,
+      "resp_s": 0.11,
+      "end_s": 0.11,
+      "kB": 2.7
+    },
+    {
+      "url": "/_next/static/media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2",
+      "type": "Font",
+      "status": 200,
+      "mime": "font/woff2",
+      "start_s": 0.12,
+      "resp_s": 0.52,
+      "end_s": 0.52,
+      "kB": 48.5
+    },
+    {
+      "url": "/_next/static/media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2",
+      "type": "Font",
+      "status": 200,
+      "mime": "font/woff2",
+      "start_s": 0.12,
+      "resp_s": 0.55,
+      "end_s": 0.54,
+      "kB": 49.9
+    },
+    {
+      "url": "/_next/static/media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2",
+      "type": "Font",
+      "status": 200,
+      "mime": "font/woff2",
+      "start_s": 0.12,
+      "resp_s": 0.46,
+      "end_s": 0.45,
+      "kB": 65.6
+    },
+    {
+      "url": "/_next/static/media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2",
+      "type": "Font",
+      "status": 200,
+      "mime": "font/woff2",
+      "start_s": 0.12,
+      "resp_s": 0.27,
+      "end_s": 0.26,
+      "kB": 62
+    },
+    {
+      "url": "/_next/static/media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2",
+      "type": "Font",
+      "status": 200,
+      "mime": "font/woff2",
+      "start_s": 0.12,
+      "resp_s": 0.3,
+      "end_s": 0.29,
+      "kB": 65.9
+    },
+    {
+      "url": "/_next/static/chunks/2mwsshx8b07_v.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "mime": "text/css",
+      "start_s": 0.12,
+      "resp_s": 0.24,
+      "end_s": 0.24,
+      "kB": 6.8
+    },
+    {
+      "url": "/_next/static/chunks/3y705tc4v-41-.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.12,
+      "resp_s": 0.36,
+      "end_s": 0.35,
+      "kB": 4.2
+    },
+    {
+      "url": "/_next/static/chunks/1k2w3nq2-wg_-.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.12,
+      "resp_s": 0.38,
+      "end_s": 0.38,
+      "kB": 8.7
+    },
+    {
+      "url": "/_next/static/chunks/3b7zaxjchngh_.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.12,
+      "resp_s": 0.41,
+      "end_s": 0.41,
+      "kB": 70.6
+    },
+    {
+      "url": "/_next/static/chunks/3_-scul-bpw8-.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.12,
+      "resp_s": 0.49,
+      "end_s": 0.49,
+      "kB": 43.7
+    },
+    {
+      "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.12,
+      "resp_s": 0.48,
+      "end_s": 0.48,
+      "kB": 4.4
+    },
+    {
+      "url": "/_next/static/chunks/2p0y_qdxq670i.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.12,
+      "resp_s": 0.52,
+      "end_s": 0.52,
+      "kB": 5.4
+    },
+    {
+      "url": "/_next/static/chunks/0fcrt84gk3u-8.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.12,
+      "resp_s": 0.55,
+      "end_s": 0.55,
+      "kB": 10.2
+    },
+    {
+      "url": "/_next/static/chunks/2mvvznii7ubvo.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.12,
+      "resp_s": 0.58,
+      "end_s": 0.58,
+      "kB": 9.4
+    },
+    {
+      "url": "/_next/static/chunks/3akxfrohhhw6_.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.12,
+      "resp_s": 0.58,
+      "end_s": 0.58,
+      "kB": 9
+    },
+    {
+      "url": "/_next/static/chunks/1ahceihhd6g_5.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.61,
+      "resp_s": 0.72,
+      "end_s": 0.72,
+      "kB": 4.5
+    },
+    {
+      "url": "/_next/static/chunks/2vj9ymld5wbl2.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.61,
+      "resp_s": 1.53,
+      "end_s": 1.52,
+      "kB": 243.6
+    },
+    {
+      "url": "/api/health",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "application/json",
+      "start_s": 0.63,
+      "resp_s": 1.02,
+      "end_s": 1.01,
+      "kB": 0.7
+    },
+    {
+      "url": "/api/v1/sites",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "application/json",
+      "start_s": 0.63,
+      "resp_s": 1.02,
+      "end_s": 1.02,
+      "kB": 3.9
+    },
+    {
+      "url": "/api/v1/ephemeris/sun?start_utc=2027-01-01T00%3A00%3A00Z&end_utc=2028-01-01T00%3A00%3A00Z&step_s=3600",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "application/json",
+      "start_s": 0.63,
+      "resp_s": 3.61,
+      "end_s": 3.56,
+      "kB": 235.9
+    },
+    {
+      "url": "/textures/moon/manifest.json",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "application/json",
+      "start_s": 0.63,
+      "resp_s": 0.73,
+      "end_s": 0.73,
+      "kB": 1.2
+    },
+    {
+      "url": "/?_rsc=5CB68i4pnAekjehf",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 0.64,
+      "resp_s": 1.02,
+      "end_s": 1.01,
+      "kB": 0.9
+    },
+    {
+      "url": "/illumination?_rsc=5CB68i4pnAekjehf",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 0.64,
+      "resp_s": 1.01,
+      "end_s": 1.02,
+      "kB": 0.9
+    },
+    {
+      "url": "/terrain?_rsc=5CB68i4pnAekjehf",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 0.64,
+      "resp_s": 1.35,
+      "end_s": 1.34,
+      "kB": 0.9
+    },
+    {
+      "url": "/compare?_rsc=5CB68i4pnAekjehf",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 0.64,
+      "resp_s": 1.22,
+      "end_s": 1.34,
+      "kB": 0.9
+    },
+    {
+      "url": "/data?_rsc=5CB68i4pnAekjehf",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 1.02,
+      "resp_s": 1.22,
+      "end_s": 1.34,
+      "kB": 0.9
+    },
+    {
+      "url": "/?_rsc=8nTjltbQWvg6NcbE",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 1.02,
+      "resp_s": 2.5,
+      "end_s": 1.81,
+      "kB": 1.8
+    },
+    {
+      "url": "/api/v1/sites/91d5b1cd-a013-5587-a197-97254c02e844/timeline?start_utc=2027-01-01T00%3A00%3A00Z&end_utc=2028-01",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "application/json",
+      "start_s": 1.03,
+      "resp_s": 4.59,
+      "end_s": 4.05,
+      "kB": 199.5
+    },
+    {
+      "url": "/illumination?_rsc=VDzkfJfXbcywfNIJ",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 1.34,
+      "resp_s": 2.5,
+      "end_s": 2.27,
+      "kB": 1.8
+    },
+    {
+      "url": "/compare?_rsc=d6gsQpXOX6Qck2s5",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 1.35,
+      "resp_s": 2.5,
+      "end_s": 2.27,
+      "kB": 1.8
+    },
+    {
+      "url": "/terrain?_rsc=llLwi0_ucb4yMQsD",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 1.35,
+      "resp_s": 2.5,
+      "end_s": 2.27,
+      "kB": 1.8
+    },
+    {
+      "url": "/textures/moon/moon-color.jpg",
+      "type": "Image",
+      "status": 200,
+      "mime": "image/jpeg",
+      "start_s": 1.58,
+      "resp_s": 2.49,
+      "end_s": 2.5,
+      "kB": 1745.2
+    },
+    {
+      "url": "/data?_rsc=Kzg0MJzQkVU_6FgF",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 2.87,
+      "resp_s": 3.24,
+      "end_s": 3.43,
+      "kB": 1.8
+    },
+    {
+      "url": "/_next/static/chunks/23-1f6o8c13wt.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 2.87,
+      "resp_s": 3.61,
+      "end_s": 3.44,
+      "kB": 4.1
+    },
+    {
+      "url": "/_next/static/chunks/0k3f6jk3_iq9x.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 2.87,
+      "resp_s": 3.61,
+      "end_s": 3.44,
+      "kB": 6.6
+    },
+    {
+      "url": "/_next/static/chunks/0hrya6l8_jhca.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 2.87,
+      "resp_s": 3.61,
+      "end_s": 3.44,
+      "kB": 5.1
+    },
+    {
+      "url": "/_next/static/chunks/2-jkbfzzzto7t.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 3.61,
+      "resp_s": 3.99,
+      "end_s": 3.73,
+      "kB": 1.7
+    }
+  ]
+}

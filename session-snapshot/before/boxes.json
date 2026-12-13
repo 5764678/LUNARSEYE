@@ -1,0 +1,108 @@
+{
+  "overview": {
+    "globe": {
+      "x": 288,
+      "y": 170,
+      "width": 752,
+      "height": 549
+    },
+    "side": {
+      "x": 1040,
+      "y": 170,
+      "width": 400,
+      "height": 549
+    },
+    "timeline": {
+      "x": 288,
+      "y": 719,
+      "width": 1152,
+      "height": 661
+    },
+    "lanes": {
+      "x": 304,
+      "y": 777,
+      "width": 1120,
+      "height": 316
+    },
+    "atCursor": {
+      "x": 304,
+      "y": 1105,
+      "width": 1120,
+      "height": 259
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 44,
+      "width": 288,
+      "height": 2556
+    },
+    "main": {
+      "x": 288,
+      "y": 44,
+      "width": 1152,
+      "height": 2556
+    }
+  },
+  "illumination": {
+    "skyChart": {
+      "x": 321,
+      "y": 134,
+      "width": 1086,
+      "height": 326
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 44,
+      "width": 288,
+      "height": 2556
+    },
+    "main": {
+      "x": 288,
+      "y": 44,
+      "width": 1152,
+      "height": 2556
+    }
+  },
+  "terrain": {
+    "terrainView": {
+      "x": 288,
+      "y": 44,
+      "width": 1152,
+      "height": 520
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 44,
+      "width": 288,
+      "height": 2556
+    },
+    "main": {
+      "x": 288,
+      "y": 44,
+      "width": 1152,
+      "height": 2556
+    }
+  },
+  "compare": {
+    "recommendation": {
+      "x": 16,
+      "y": 657,
+      "width": 1408,
+      "height": 504
+    },
+    "main": {
+      "x": 0,
+      "y": 44,
+      "width": 1440,
+      "height": 2556
+    }
+  },
+  "data": {
+    "main": {
+      "x": 0,
+      "y": 44,
+      "width": 1440,
+      "height": 2556
+    }
+  }
+}
