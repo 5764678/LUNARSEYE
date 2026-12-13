@@ -1,0 +1,258 @@
+{
+ "unit": "globe",
+ "title": "Where are the 27 sites? The Overview Moon picture, redesigned",
+ "one_line": "A pole-centred south-pole map and a lit 3D Moon cap, both showing all 27 sites ranked by sunlight with Connecting ridge selected.",
+ "before": [
+  "/before/overview-crop-globe.png",
+  "/before/overview-desktop-fold.png"
+ ],
+ "problems_in_current": [
+  "The globe is zoomed so tightly that it reads as a flat grey crop: you cannot tell it is a sphere, where the pole is, or that it is the south pole.",
+  "The 27 sites are identical unlabelled white dots: no names, no ranking, no size or colour meaning, and Connecting ridge (the selected site) is not marked.",
+  "No graticule, no 80/85 degree S rings, no 0/90 degree E compass, no scale bar and no legend, so nobody can read distance or direction.",
+  "The markers sit in the darkest part of the picture even when the numbers beside it say the site is sunlit, so the hero picture contradicts the numbers.",
+  "The day/night line and the Sun and Earth directions are not shown or explained, and there is no 'where on the Moon is this' context.",
+  "The Terrain page tile (+-125 km) misses 5 of the 27 sites; the Overview has no map that shows all 27 at once."
+ ],
+ "improvements_2d": [
+  {
+   "n": 1,
+   "title": "Pole-centred map with graticule",
+   "text": "A polar stereographic map of the cap south of 80 degrees S with the 85 and 80 degree S rings, spokes every 30 degrees labelled 0 to 330 degrees E, a pole marker, a compass and a 50 km scale bar; the relief carries a visible umber height tint (LOLA) under a labelled synthetic light.",
+   "pin": {
+    "x": 0.32,
+    "y": 0.158
+   }
+  },
+  {
+   "n": 2,
+   "title": "All 27 sites as ranked, coloured dots",
+   "text": "Every candidate tile is a numbered dot whose number is its sunlight rank and whose gold shade is its share of 2027 with the Sun above the skyline; identical coordinates (8 and 9) merge into one marker flagged '2 sites'.",
+   "pin": {
+    "x": 0.456,
+    "y": 0.4
+   }
+  },
+  {
+   "n": 3,
+   "title": "Connecting ridge is selected everywhere",
+   "text": "The app's default site carries a dashed white ring, a 'SELECTED' card, a highlighted row in the ranked list, a ringed dot in the share strip and its tile-centre coordinates (89.463 degrees S, 222.510 degrees E) in the sub-headline.",
+   "pin": {
+    "x": 0.286,
+    "y": 0.732
+   }
+  },
+  {
+   "n": 4,
+   "title": "x2.2 lens on the crowded centre",
+   "text": "A magnifier over the empty lower map shows the central 46.5 km (8 sites) at x2.2 with 89 degree S ring, 20 km scale and numbered dots, so the selected site and its neighbour #25 no longer touch and nothing is hidden.",
+   "pin": {
+    "x": 0.373,
+    "y": 0.658
+   }
+  },
+  {
+   "n": 5,
+   "title": "Collision-free direct labels",
+   "text": "Names with sunlit share and distance sit beside the key sites (Connecting ridge, Peak near Shackleton, Shackleton rim, Malapert massif, de Gerlache-Kocher massif, Amundsen 1) with leader lines that never cross, keep a 6 px gap and never graze the 80 degree S rim.",
+   "pin": {
+    "x": 0.221,
+    "y": 0.347
+   }
+  },
+  {
+   "n": 6,
+   "title": "Real Sun, Earth and day/night line",
+   "text": "Gold Sun arrow, blue Earth arrow and the dashed day/night line are drawn for 2027-01-01 00:00 UTC; the Sun card also gives the sub-solar point (1.01 degrees S, 263.12 degrees E) and the Earth card says 'below the horizon, not in view now'.",
+   "pin": {
+    "x": 0.11,
+    "y": 0.534
+   }
+  },
+  {
+   "n": 7,
+   "title": "'Where on the Moon' thumbnail",
+   "text": "A lit Moon disc (south up, the same view as the 3D inset) shows the 80 degree S region (0.76 % of the surface) and the 6.1 degree cap that holds all 27 tiles.",
+   "pin": {
+    "x": 0.738,
+    "y": 0.168
+   }
+  },
+  {
+   "n": 8,
+   "title": "Ranked list tied to the dots",
+   "text": "The 27 sites ranked by sunlit share with a bar, the sunlit and Earth-in-view percentages (Earth column carries a CALC chip) and a dot-strip of the whole range with its median.",
+   "pin": {
+    "x": 0.628,
+    "y": 0.47
+   }
+  },
+  {
+   "n": 9,
+   "title": "Insight headline from the data",
+   "text": "One sentence states the takeaway with computed numbers at 28 px (all within 185 km, 23-fold range, 88.3 % down to 3.8 %) and a CALC evidence chip.",
+   "pin": {
+    "x": 0.84,
+    "y": 0.083
+   }
+  },
+  {
+   "n": 10,
+   "title": "How to read and honesty note",
+   "text": "A dashed 'how to read this' box and a note that tiles are DEM centres, shading is illustration, the thumbnail is the NASA SVS colour map (visualization only), Earth means geometric line of sight and ranks are not a recommendation, all at 13 px.",
+   "pin": {
+    "x": 0.5,
+    "y": 0.905
+   }
+  },
+  {
+   "n": 11,
+   "title": "Earth column says when Earth is never in view",
+   "text": "Sites where Earth is never above the horizon in 2027 (#11 and #25, a 365-day outage) show a slashed-circle mark before 0.0 %, explained in the footnote.",
+   "pin": {
+    "x": 0.91,
+    "y": 0.397
+   }
+  }
+ ],
+ "improvements_3d": [
+  {
+   "n": 1,
+   "title": "Real relief and real cast shadows",
+   "text": "The LOLA 480 m relief (x3 exaggerated, labelled) sits on a sphere textured with the NASA SVS colour map and is lit by the real Sun with terrain shadows; the fill light is low and neutral so the night half is about half as bright as the lit half.",
+   "pin": {
+    "x": 0.5,
+    "y": 0.76
+   }
+  },
+  {
+   "n": 2,
+   "title": "Pin height and colour = sunlit share",
+   "text": "Each of the 27 sites is a thin pin whose length and gold shade encode its share of 2027 in sunlight, with the same numbers as the 2D map; heads keep a 6 px gap and the sub-headline says colour is the annual share, not the light now.",
+   "pin": {
+    "x": 0.465,
+    "y": 0.44
+   }
+  },
+  {
+   "n": 3,
+   "title": "Selected site and top-ranked labels",
+   "text": "Connecting ridge has the largest pin, a dashed ring and a SELECTED card; ranks 1, 2, 4, 5 and the darkest site are labelled with collision-free cards whose leaders are at most 131 px long and never cross a pin stem.",
+   "pin": {
+    "x": 0.375,
+    "y": 0.49
+   }
+  },
+  {
+   "n": 4,
+   "title": "Sun ray and a short Earth stub",
+   "text": "A gold ray leaves Connecting ridge along the real Sun azimuth and elevation; the Earth direction is a short hollow-headed stub that the terrain hides where it runs under the ground, because Earth is 6.7 degrees below the horizon at this instant.",
+   "pin": {
+    "x": 0.2,
+    "y": 0.595
+   }
+  },
+  {
+   "n": 5,
+   "title": "Day/night line",
+   "text": "The terminator is drawn as a dashed line and labelled DAY | NIGHT; the headline says it passes 31 km from the pole and the night half is visibly darker.",
+   "pin": {
+    "x": 0.46,
+    "y": 0.852
+   }
+  },
+  {
+   "n": 6,
+   "title": "Whole-Moon inset",
+   "text": "A small lit Moon seen from the same viewpoint (south up, same as the 2D thumbnail) shows where the cap sits on the Moon, with the 80 and 75 degree S rings.",
+   "pin": {
+    "x": 0.145,
+    "y": 0.235
+   }
+  },
+  {
+   "n": 7,
+   "title": "Same ranked list as the 2D map",
+   "text": "The right panel repeats the ranking with the same numbers, highlights Connecting ridge and gives its tile-centre coordinates (89.463 degrees S, 222.510 degrees E).",
+   "pin": {
+    "x": 0.785,
+    "y": 0.195
+   }
+  },
+  {
+   "n": 8,
+   "title": "Rings, meridians and furniture",
+   "text": "80 and 85 degree S rings, 0/90/180/270 degree E meridian tags, a pole marker, and a compass, view note and 50 km scale on a dark plate clear of the limb.",
+   "pin": {
+    "x": 0.63,
+    "y": 0.85
+   }
+  },
+  {
+   "n": 9,
+   "title": "How to read and legend",
+   "text": "A dashed-outline how-to box (including 'up the screen means farther, not higher in the sky') and a gold legend (3.8 % short to 88.3 % tall) explain the pins; pin length is marked as an illustration scale.",
+   "pin": {
+    "x": 0.36,
+    "y": 0.895
+   }
+  },
+  {
+   "n": 10,
+   "title": "Earth direction key card",
+   "text": "A blue key card with a hollow arrow reads 'Earth direction, 6.7 degrees below the horizon, not in view now, at Connecting ridge' (MODEL), so the short stub is never mistaken for a visible Earth.",
+   "pin": {
+    "x": 0.643,
+    "y": 0.372
+   }
+  }
+ ],
+ "data_used": [
+  "sites.json: id, name, latitude_deg, longitude_deg (27 sites; demo flags); coordinates are DEM tile centres; the selected tile centre 89.463 S / 222.510 E is printed in both pictures",
+  "compare-all-0/1/2.json (via loadSiteStats): cells.sun_illuminated_fraction, earth_visible_fraction, earth_longest_outage_s (365 d = never in view -> slashed-circle mark) (+ evidence.kind = calculation)",
+  "timeline-connecting-ridge-30d.json (and shackleton, malapert): sun/earth azimuth_deg, elevation_deg, terrain horizon elevation, terrain_visible_fraction, line_of_sight at 2027-01-01 00:00 UTC; Earth direction evidence kind = model",
+  "sun-year.json: Sun direction in MOON_ME and sub-solar point (1.01 S, 263.12 E) at the stated instant (JPL DE440 via SPICE, evidence kind = model); terminator great circle",
+  "ldem-wide-480m.json/.i16: LOLA 480 m polar DEM, 75 S to 90 S (hillshade, height tint, height range, 3D relief mesh and cast shadows)",
+  "tex/moon-color.jpg + tex/manifest.json: NASA SVS colour map (thumbnail, 3D whole-Moon inset and 3D sphere texture; visualization only)"
+ ],
+ "honesty": [
+  "Hillshade in the 2D map uses a synthetic north-west light and is an illustration, not a measurement (chip 'SHADING: ILLUSTRATION'); the umber tint is the real LOLA height, mixed 40 % with the shading.",
+  "Night side in the 2D map is a lit smooth sphere dimmed by the real Sun's smooth-sphere elevation; in 3D the neutral fill light is low (night half about half as bright as the lit half) and only the polar cap carries real terrain-cast shadows from the real Sun.",
+  "3D relief is exaggerated x3 (fading out beyond 437 km) and pin length is an illustration scale, not altitude; both are labelled.",
+  "Dots are nudged by at most 10 px in the 2D map and the 3D heads are relaxed apart (at most 30 px); true centres are joined by thin connectors.",
+  "Per-site 'lit now' is only known for the 3 demo sites; the pictures show the annual share for all 27 and the instant only for Connecting ridge.",
+  "The Earth arrow is geometric line of sight only (not a radio link); at the stated instant Earth is 6.7 degrees below the horizon at Connecting ridge. In 3D the Earth direction is a short stub with a hollow head; where it runs under the ground it is drawn faint (x-ray).",
+  "In the oblique 3D view up the screen means farther away, not higher in the sky; the how-to box says so.",
+  "Ranks describe sunlight only; they are not a recommendation (that stays on Compare). Tiles are DEM centres, not landing points.",
+  "Sun and Earth directions come from the three saved demo-site timelines (Sun cross-check vs sun-year.json 0.01 degrees; Earth spread 0.004 degrees)."
+ ],
+ "implementation": {
+  "files_to_change": [
+   "apps/web/src/viewport/moon-globe.tsx",
+   "apps/web/src/features/overview/overview.tsx",
+   "apps/web/src/shared/lib/globe/sun.ts",
+   "apps/web/src/app/globals.css"
+  ],
+  "new_components": [
+   "PolarSiteMap (SVG/canvas polar stereographic map with graticule, rings, scale, compass)",
+   "SiteDot with rank number and gold ramp",
+   "CentreLens (x2 magnifier)",
+   "LabelLayout (collision-free label placer, ported from units/globe/layout.js)",
+   "RankedSiteList with dot-strip",
+   "MoonLocatorThumb",
+   "three.js PolarCapScene (SVS texture + LOLA relief + shadow map + pins) behind a 2D | 3D toggle",
+   "EarthNeverInViewMark (slashed circle when the longest Earth outage equals the whole year)"
+  ],
+  "new_data_needed": [
+   "LOLA 480 m polar tile covering 75 S to 90 S (ldem-wide-480m) so all 27 sites fit (the live +-125 km tile misses 5)",
+   "Per-site sunlit share for all 27 already exists in compare-all; per-site 'lit now' would need a 27-site timeline (optional)"
+  ],
+  "effort": "L",
+  "risks": [
+   "Software WebGL shadow map of a 900x900 mesh is heavy on phones: use the 2D map by default and lazy-load the 3D view.",
+   "Label placement must run on resize and with the real site list; ported placer needs tests.",
+   "Relief exaggeration and illustration shading must stay labelled so they are never read as measurements."
+  ]
+ },
+ "notes_for_composer": "after-2d.png is 1152x950 css (2304x1900 px); after-3d.png is 1400x860 css (2800x1720 px). Both show the same instant, 2027-01-01 00:00 UTC, the same ranking numbers and Connecting ridge as the selected site. The 2D image has a PLANNED DESIGN chip top-right; the 3D image has PLANNED DESIGN plus a 'RELIEF X3 / PIN HEIGHT = ILLUSTRATION' chip. Credit 'NASA / LRO / SVS' is printed on both. No extra-phone.png was produced (optional). Sources: units/globe/2d.html, 3d.html, common.js, layout.js, moonview.js. Pin fractions in improvements_2d and improvements_3d refer to these final images."
+}

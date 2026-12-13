@@ -1,0 +1,213 @@
+{
+ "unit": "terrain",
+ "title": "Terrain: why Connecting ridge loses the Sun for 19.7 days (relief map + cross-section + 3D)",
+ "one_line": "The ground around Connecting ridge, coloured by height, lit by the real Sun at a mid-spell instant, with the Sun's line of sight drawn on it and cut into a profile that shows what blocks it.",
+ "before": [
+  "/before/terrain-crop-terrainView.png",
+  "/before/terrain-desktop-fold.png",
+  "/before/terrain-desktop-full.png"
+ ],
+ "problems_in_current": [
+  "The 3D scene is 66-80 % near-black (shadow floor ~6/255 on a 3/255 plate): craters, rims and the data edge dissolve into the background.",
+  "All pins are identical white lollipops with no names; 5 of the 27 sites lie outside the +-125 km square and silently have no pin; coincident sites hide each other.",
+  "No pole mark, latitude rings, compass, scale bar, height colour key or visible title; the HUD says 'LOLA 240 m' but the mesh is 653 m.",
+  "Nothing explains WHY a site sees or loses the Sun: no Sun direction on the ground, no blocking ridge, no cross-section.",
+  "The terrain-analysis numbers (5.45 deg, 7.31 deg, 0.45 m) sit in a table far from the picture with no scale, no plain words and no comparison with the other 26 sites."
+ ],
+ "improvements_2d": [
+  {
+   "n": 1,
+   "title": "Insight headline",
+   "text": "One computed sentence gives the takeaway: Connecting ridge loses the Sun for up to 19.7 days (15 Apr to 4 May 2027) against 137.5 days on a flat Moon; the sub-line says the Sun sits 1.0 to 2.0 deg under the skyline and carries a CALC chip for the 6.9 % lit share.",
+   "pin": {
+    "x": 0.3,
+    "y": 0.03
+   }
+  },
+  {
+   "n": 2,
+   "title": "Relief map with a key for lit and shadow",
+   "text": "Height-tinted relief (grey-brown ramp, never cream) with 500 m / 1,000 m contours. Ground reached by the real Sun at 25 Apr 00:00 UTC (6.9 %) gets a gold tint AND a gold edge line, so lit is not confused with high; the key under the map names sunlit, in shadow, lit and shadow site pins and the latitude rings.",
+   "pin": {
+    "x": 0.27,
+    "y": 0.27
+   }
+  },
+  {
+   "n": 3,
+   "title": "Zoom inset tied to the map",
+   "text": "A dashed frame on the map and two hairlines lead to the x4.3 inset; the gold line is ticked every 5 km and labelled 'toward the Sun, bearing 92.7 deg (= 315.2 deg E on this map)', so the compass bearing and the map longitude are connected. Edge sites (Malapert massif) get half-markers.",
+   "pin": {
+    "x": 0.72,
+    "y": 0.13
+   }
+  },
+  {
+   "n": 4,
+   "title": "DEM sources stated, numbers reconciled",
+   "text": "The gauge header says heights and ranks come from the 240 m LOLA DEM and slope and roughness from the 20 m DEM, and that the live page shows 1,944.8 m (20 m) while this picture shows 1,942 m (240 m); 1,940 to 1,947 m inside the 50 m circle is written next to the height.",
+   "pin": {
+    "x": 0.72,
+    "y": 0.25
+   }
+  },
+  {
+   "n": 5,
+   "title": "Terrain numbers in plain words, 27-site context",
+   "text": "Height, slope, footprint slope, roughness and skyline are each a dot strip of the 27 catalogue sites with a rank sentence and a plain-words translation (5.45 deg = 9.5 m rise per 100 m); body text is 13 px, tick labels 11 px, map labels 12 px.",
+   "pin": {
+    "x": 0.75,
+    "y": 0.43
+   }
+  },
+  {
+   "n": 6,
+   "title": "Footprint to scale with an example limit",
+   "text": "The real 20 m cells inside the 50 m circle (16 cells) are drawn to scale, coloured by their own slope (3.1 to 7.8 deg), next to the outline of ONE 240 m cell (one height value, 2.4x wider, 144 of the 20 m cells). An ASSUMED example input 'max slope 8 deg' shows the verdict: p95 7.31 deg is within by 0.69 deg.",
+   "pin": {
+    "x": 0.7,
+    "y": 0.63
+   }
+  },
+  {
+   "n": 7,
+   "title": "Cross-section with A, B, C defined",
+   "text": "Profile along bearing 92.7 deg with the real ray, the Sun-disc band (+-0.26 deg), the flat horizon and the skyline. A = ridge top 0.2 km, 1,943 m, only 5.2 m above the ray (sets the skyline); B = ray next blocked at 35.0 km (ground 1,388 m, 50 m above the ray, 2.5 km from de Gerlache rim); C = highest crest 37.9 km, 1,798 m. The ladder is written out: Sun -1.57 < far crest C -0.85 < ridge top A -0.34 deg.",
+   "pin": {
+    "x": 0.2,
+    "y": 0.8
+   }
+  },
+  {
+   "n": 8,
+   "title": "Why 19.7 days",
+   "text": "The skyline against the Sun's whole path during the spell: the Sun stays 0.3 to 2.3 deg under the skyline from 15 Apr 05:00 to 4 May 21:00, with the shown instant marked (CALC and MODEL chips).",
+   "pin": {
+    "x": 0.84,
+    "y": 0.8
+   }
+  }
+ ],
+ "improvements_3d": [
+  {
+   "n": 1,
+   "title": "Readable lighting, measured",
+   "text": "Real Sun with cast shadows plus a soft neutral fill and a faint fixed lamp (labelled 'not the Sun'). Terrain pixels measured on a bare render: 10th percentile luminance 37/255 (was 20), median 50 (was 44), share under 20/255 0.1 % (was 13 %). Height ramp is the same grey-brown ramp as the 2D map; background lifted to #0b0f14 so the data edge reads.",
+   "pin": {
+    "x": 0.22,
+    "y": 0.6
+   }
+  },
+  {
+   "n": 2,
+   "title": "The ray, A, B and C",
+   "text": "The gold ray with a clear-air curtain down to the ground ends inside the far rim (dashed). Callouts: A ridge top 0.2 km, 1,943 m, 5.2 m above the ray; B ray next blocked 35.0 km, ground 1,388 m, 50 m above the ray, 2.5 km from de Gerlache rim; C highest crest 37.9 km, 1,798 m, at -0.85 deg above the Sun's -1.57 deg. The how-to states the ladder and that A sets the skyline.",
+   "pin": {
+    "x": 0.33,
+    "y": 0.58
+   }
+  },
+  {
+   "n": 3,
+   "title": "Named pins, ring labels",
+   "text": "Collision-avoided pin names with leaders that avoid other labels; latitude rings are brighter dashed lines (legend row) with 12 px labels kept at least 12 px clear of site labels.",
+   "pin": {
+    "x": 0.58,
+    "y": 0.3
+   }
+  },
+  {
+   "n": 4,
+   "title": "Edge arrows that point the right way",
+   "text": "Sites outside the square get a real arrow on the frame edge they project to (top edge for Malapert crater 1, Nobile rim 2, Amundsen rim; right edge for Amundsen 1 and Idel'son L crater 1), in the same order as the sites, with 'distance from the pole, toward N deg E' on the label.",
+   "pin": {
+    "x": 0.9,
+    "y": 0.16
+   }
+  },
+  {
+   "n": 5,
+   "title": "Planned view controls",
+   "text": "Product-style segmented toolbar (Light: Real Sun / Relief lamp, Height: True / x2 / x3, View: Oblique / Top / To Sun / From site / Reset) with the active state set for each picture and the hint 'Drag = rotate, scroll = zoom'; marked by the Planned design chip.",
+   "pin": {
+    "x": 0.3,
+    "y": 0.12
+   }
+  },
+  {
+   "n": 6,
+   "title": "Legend, locator, compass",
+   "text": "Height colour bar with real min/max, sunlit/shadow share (CALC), pin and ray keys, light note, mesh note (480 m from the 240 m DEM, live app 653 m), scale bar, 'Where is this view?' locator and a compass with no north.",
+   "pin": {
+    "x": 0.9,
+    "y": 0.3
+   }
+  },
+  {
+   "n": 7,
+   "title": "Extra: along the ray (To Sun preset)",
+   "text": "extra-3d-along-ray.png: low oblique camera beside the site looking along the Sun track, height x3, km ticks at 10/20/30 km, the gold curtain over the valley and the far rim rising to meet the ray at B and C.",
+   "pin": {
+    "x": 0.45,
+    "y": 0.52
+   }
+  }
+ ],
+ "data_used": [
+  "data/raw/ldem_75s_240m.img: native LOLA 240 m heights (scene crop 1042x1042, profile along the Sun azimuth, cast-shadow ray march, crater floor)",
+  "timeline-connecting-ridge-year.json: sun.visible fraction/azimuth/elevation/terrain_horizon_elevation_deg/astronomical summary, horizon min/max, earth az/el/line_of_sight",
+  "sun-year.json: direction_moon_me, subsolar longitude (Sun compass, shadow instant)",
+  "sites.json: 27 sites lat/lon (in/out of the +-125 km square, names, distance from the pole)",
+  "compare-all-{0,1,2}.json: surface_height_m, slope_at_site_deg, slope_p95_deg, roughness_rms_m, horizon_min/max_deg for all 27 sites (dot strips and ranks)",
+  "timeline-{shackleton,malapert}-year.json: Sun visibility of the other two demo sites at the same instant",
+  "terrain-connecting-ridge.json: height_m, slope_at_site, footprint slope mean/p95/max, roughness_rms_m, cell_count, radius_m (used to verify the footprint figure: 16 cells, mean 5.42, p95 7.31, max 7.83, roughness 0.45)",
+  "assets/terrain-dem20-connecting-ridge.f32/.json: the real 20 m PGDA window (400x400, copied from the summary DEM asset) for the footprint figure; the same cells reproduce the API footprint exactly",
+  "compare-all-*.json surface_height_m = LDEM_75S_240M (240 m); slope and roughness = 20 m PGDA (stated on the picture)"
+ ],
+ "honesty": [
+  "Relief shading (hillshade, height tint, relief lamp mode) is an illustration, labelled on the pictures; only the gold-tinted lit ground and cast shadows come from the real Sun.",
+  "Cast shadows treat the Sun as a point (centre of the disc, which has radius 0.264 deg) on the 240 m LOLA raster; 6.9 % lit and the per-site lit/shadow colours are computed this way, not API values.",
+  "A rests on one 240 m DEM sample: the code gives a 5.2 m rise (ground 1,942.8 m vs ray 1,937.6 m), not the 2.8 m of the earlier note; a finer DEM could move it. B has a 50 m margin; the 3D x2 picture cannot show 50 m. The skyline -0.34 deg is the API's terrain_horizon_elevation_deg.",
+  "The footprint figure is computed from the real 20 m window and checked against the API (16 cells, mean 5.42, p95 7.31, max 7.83 deg). The example limit 'max slope 8 deg' is ASSUMED: the app ships no limit.",
+  "The 3D mesh is 480 m (every 2nd cell) with height x2 (x3 in the along-ray extra); the ray and curtain use the same factor, so slopes look steeper than reality. Pins are not to scale; the toolbar is a planned design, not a working control.",
+  "The 2D cross-section is exaggerated x4.9 vertically (stated on the chart). Coordinates are DEM tile centres, not landing points. Earth is only a geometric az/el, no radio-link claim."
+ ],
+ "implementation": {
+  "files_to_change": [
+   "apps/web/src/viewport/terrain-scene.tsx",
+   "apps/web/src/features/terrain/terrain.tsx",
+   "apps/web/src/shared/lib/terrain/polar.ts",
+   "apps/web/src/features/terrain/terrain-analysis.tsx (new gauges)",
+   "apps/web/src/app/app.css (HUD, legend)"
+  ],
+  "new_components": [
+   "ReliefMap2D (relief + contours + shadow veil + site labels)",
+   "SunProfile (cross-section toward the Sun)",
+   "SkylineVsSunPath",
+   "SiteDotStrip / MetricGauge (27-site context)",
+   "TerrainLegend (colour bar, light note, scale bar)",
+   "CameraLocator",
+   "PinLabel with collision avoidance + edge arrows",
+   "FootprintToScale (20 m cells, 240 m cell outline, 50 m ring, limit gauge)",
+   "RayFence3D (curtain + A/B/C callouts, km ticks)",
+   "ViewToolbar (segmented Light / Height / View presets)",
+   "EdgeArrows with map direction"
+  ],
+  "new_data_needed": [
+   "Profile along the Sun azimuth and the first/second blocker distances: compute client-side from the served scene grid (653 m, coarse) or, better, a new endpoint /terrain/profile?site&azimuth on the 240 m DEM",
+   "A binary 16-bit height tile for the 480 m (or 240 m) mesh instead of the 384x384 JSON, so the 3D and the cast shadows are no coarser than the product named in the HUD",
+   "The 20 m height window around the site (already in the summary DEM asset) served to the client for the footprint figure"
+  ],
+  "effort": "L",
+  "risks": [
+   "Client-side cast shadows over a 1042x1042 grid cost about 1.5 s in a desktop browser: precompute per frame range or run in a worker/GPU shadow map",
+   "Label collision avoidance must run on camera change in the interactive 3D",
+   "The 2D page is 1,040 px tall at 1,152 px wide: needs a responsive stack for phones"
+  ]
+ },
+ "notes_for_composer": [
+  "2D final is 1152 css px wide and ~1415 tall: taller than the ~1000 guide; crop to header+map+gauges if needed (pins are fractions of the full image).",
+  "Use after-3d.png as the main 3D picture; extra-3d-relief-light.png is the illustration-lighting variant; extra-3d-along-ray.png explains why the ray stops (A/B/C).",
+  "Message: ladder Sun -1.57 < far crest C -0.85 < ridge top A -0.34 deg; A sets the skyline, only 5.2 m above the ray."
+ ]
+}
