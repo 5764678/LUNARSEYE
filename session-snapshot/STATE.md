@@ -55,3 +55,9 @@ A second wake-up is set for 02:00 Thailand time (2026-12-14). Snapshot to GitHub
 ## UPDATE 09:31 UTC — first restart at 09:28 failed (5-hour usage limit reset at 09:30 UTC); relaunched everything at 09:30:30.
 Task ids now: audit w1x5zwhbj | builds globe+terrain w3u56iz13, sky+timeline wfpbedj3i, summary+compare wy4ag14sk, data+brand w4yaywtet | lens colour+type wpma00h6i, info+ease wro8ue2cs, fun+motion wd52ibyoi | NASA page w8eznm6qw.
 Already finished before: audit pages 1-3, compare 2D+3D build+critic, brand build, NASA assets (DONE).
+
+## Update 2026-12-13 ~10:50 UTC (user: stop, continue 02:00 Thailand)
+- DONE: all 8 picture units final (globe/terrain finished, sent). Lens colour/type/info/ease/fun done. NASA build + clean-room verify GREEN (showcase/app, dist built).
+- STOPPED: lens motion workflow wf_10eedf0c-348 (task wd52ibyoi) - resume with resumeFromRunId (cache keeps finished agents).
+- TODO at 02:00 Thai: (1) resume motion lens; (2) NASA QA wave QA1-7 + fixer + friction list (new workflow); (3) compose boards/PLAN.md; (4) lens synthesis page; (5) snapshot push; (6) final message + go-ahead question.
+- Latest GitHub snapshot: 49a4432 (draft PR #7).
