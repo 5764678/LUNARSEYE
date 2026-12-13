@@ -48,7 +48,7 @@ const C = await loadAll();
 console.log("data+illumination ms", Math.round(performance.now() - t0));
 const { grid: g, site, P } = C;
 const Q = new URLSearchParams(location.search), qn = (k, d) => (Q.has(k) ? Number(Q.get(k)) : d);
-const W = 1400, H = 860, EX = qn("ex", 2), STEP = 2, BARE = Q.has("bare");
+const W = 1400, H = 860, EX = qn("ex", 2), STEP = 2, BARE = Q.has("bare"), RELIEF = Q.get("mode") === "relief";   // ?mode=relief: fixed relief lamp (not the Sun), no cast shadows
 const stage = document.getElementById("stage"), ov = document.getElementById("ov");
 const mctx = document.createElement("canvas").getContext("2d");
 const tw = (text, font) => { mctx.font = font; return mctx.measureText(text).width; };
@@ -140,7 +140,10 @@ for (const lat of [-89, -88, -87, -86]) {
 // ================= lights: the REAL Sun (cast shadows) + a soft neutral fill so shadow stays readable =================
 const sunDirLocal = dirToLocal(C.sunNow.dir);
 scene.add(new THREE.HemisphereLight(0xd9d9d9, 0x6a5f54, qn("fill", 1.7)));
-addSun(scene, C.sunNow.dir, { reachKm: 190, intensity: qn("sun", 10), shadowSize: 4096, color: 0xffe2a0 });
+if (RELIEF) {   // illustration light: a lamp 40 deg above the horizon on the Sun's side of the sky, no shadows, so no ground is lost in black
+  const hz = Math.hypot(sunDirLocal[0], sunDirLocal[2]) || 1, ce = Math.cos(40 * RAD), lamp = new THREE.DirectionalLight(0xfff1d6, qn("lamp", 2.8));
+  lamp.position.set((sunDirLocal[0] / hz) * ce * 400, Math.sin(40 * RAD) * 400, (sunDirLocal[2] / hz) * ce * 400); scene.add(lamp);
+} else addSun(scene, C.sunNow.dir, { reachKm: 190, intensity: qn("sun", 10), shadowSize: 4096, color: 0xffe2a0 });
 
 // ================= the Sun ray from the site (real azimuth/elevation), drawn with the same exaggeration as the ground =================
 const eye = [site.x, site.y, C.hDem + 2];
@@ -152,6 +155,23 @@ for (let j = 0; j < P.s.length && P.s[j] <= sEnd; j++) rayPts.push(new THREE.Vec
   tube.renderOrder = 5; scene.add(tube);
   const dl = new THREE.Line(new THREE.BufferGeometry().setFromPoints(rayPts), new THREE.LineDashedMaterial({ color: 0xffd166, transparent: true, opacity: 0.6, dashSize: 0.9, gapSize: 0.7, depthTest: false, toneMapped: false }));
   dl.computeLineDistances(); dl.renderOrder = 6; scene.add(dl);
+}
+
+// translucent curtain under the ray: air between the ground and the ray; it closes up where the ground reaches the ray (A beside the site, B at the far rim)
+{
+  const pos = [], idx = [], jEnd = P.s.findIndex((s2) => s2 > sEnd);
+  const jj = jEnd < 0 ? P.s.length : jEnd;
+  for (let j = 0; j < jj; j++) {
+    const top = C.ray[j], bot = Math.min(P.h[j], top);
+    pos.push(...mapToLocalKm(P.mx[j], P.my[j], top * EX), ...mapToLocalKm(P.mx[j], P.my[j], bot * EX));
+    if (j > 0) { const i = j * 2; idx.push(i - 2, i - 1, i, i, i - 1, i + 1); }
+  }
+  const cg = new THREE.BufferGeometry(); cg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); cg.setIndex(idx);
+  const curtain = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+  curtain.renderOrder = 4; scene.add(curtain);
+  // the ray's footprint on the ground (where the profile in the 2D cross-section was taken)
+  const gt = []; for (let j = 0; j < jj; j++) gt.push(new THREE.Vector3(...mapToLocalKm(P.mx[j], P.my[j], P.h[j] * EX + 45)));
+  const gl = new THREE.Line(new THREE.BufferGeometry().setFromPoints(gt), new THREE.LineBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.85, toneMapped: false })); gl.renderOrder = 4; scene.add(gl);
 }
 
 // ================= camera: side-on to the Sun ray (the ray runs to the LEFT), oblique ~33 deg =================
@@ -182,20 +202,21 @@ console.log("px per km at the site", kmPx.toFixed(2), "scale bar km", SBKM);
 ui.innerHTML = `
 <div id="title" class="abs" style="left:18px;top:12px;width:960px">
   <div class="kicker">${kick}</div>
-  <h1 class="headline" style="font-size:21px;line-height:30px;margin:6px 0 2px;white-space:nowrap"><span class="terrain">Connecting ridge</span> loses <span class="sun">the Sun</span> for up to <span class="big sun">${spellDays.toFixed(1)} days</span> (${spellStart} → ${spellEnd} 2027) <span class="ev ev-calculation" style="margin-left:4px">CALC</span></h1>
-  <div style="font:400 13px/1.4 var(--font-sans);color:var(--muted);white-space:nowrap">Relief height ×${EX} · shown: <b style="color:var(--fg-press)">${fdt(C.instantMs)}</b>, mid-spell · the Sun is <b style="color:var(--fg-press)">${f1(-C.el)}° below the flat horizon</b> · <b style="color:var(--fg-press)">${litPct} %</b> of this ${f0((2 * g.half) / 1000)} km square is in sunlight</div>
+  <h1 class="headline" style="font-size:21px;line-height:30px;margin:6px 0 2px;white-space:nowrap"><span class="terrain">Connecting ridge</span> loses <span class="sun">the Sun</span> for up to <span class="big sun">${spellDays.toFixed(1).replace(".", "<span style=\"margin:0 -.17em\">.</span>")}</span> days (${spellStart} → ${spellEnd} 2027) <span class="ev ev-calculation" style="margin-left:4px">CALC</span></h1>
+  <div style="font:400 13px/1.4 var(--font-sans);color:var(--muted);white-space:nowrap">Relief height ×${EX} · shown: <b style="color:var(--fg-press)">${fdt(C.instantMs)}</b>, mid-spell · the Sun is <b style="color:var(--fg-press)">${f1(-C.el)}° below the flat horizon</b> · ${RELIEF ? `light: <b style="color:var(--fg-press)">relief lamp, not the Sun</b>` : `<b style="color:var(--fg-press)">${litPct} %</b> of this ${f0((2 * g.half) / 1000)} km square is in sunlight`}</div>
 </div>
 <div id="legend" class="card3" style="left:1030px;top:44px;width:356px">
   <div class="hrow"><h4 style="margin:0">Height above the reference sphere</h4><span class="ev ev-derived_product">DERIVED</span></div>
   <svg id="ramp" width="334" height="52" style="display:block;margin:4px 0 0"></svg>
-  <div class="keyrow"><span><span class="sw" style="background:#9a7448"></span>sunlit ${litPct} %</span><span><span class="sw" style="background:#2c2218"></span>in shadow ${(100 - C.litFrac * 100).toFixed(1)} %</span><span class="ev ev-calculation">CALC</span></div>
+  ${RELIEF ? `<div class="keyrow"><span><span class="sw" style="background:linear-gradient(90deg,#3a2c20,#b08968)"></span>shading: fixed lamp, 40° up</span><span class="ev ev-assumption">ILLUSTRATION</span></div>` : `<div class="keyrow"><span><span class="sw" style="background:#9a7448"></span>sunlit ${litPct} %</span><span><span class="sw" style="background:#2c2218"></span>in shadow ${(100 - C.litFrac * 100).toFixed(1)} %</span><span class="ev ev-calculation">CALC</span></div>`}
   <div class="keyrow"><span><span class="dotk" style="background:var(--sun);border:1px solid #020305"></span>site in sunlight (${nLit})</span><span><span class="dotk" style="background:#0b0f14;border:1.7px solid #c3cbd6"></span>site in shadow (${nIn.length - nLit})</span></div>
   <div class="keyrow"><span><svg width="26" height="8" style="vertical-align:0"><line x1="0" y1="4" x2="26" y2="4" stroke="#ffd166" stroke-width="3"/></svg> ray toward the Sun, real azimuth and elevation</span></div>
-  <div style="margin-top:7px;font-size:12.5px;line-height:1.4;color:var(--muted)"><b style="color:var(--fg-press)">Light:</b> the real Sun at ${fdtShort(C.instantMs)} UTC with cast shadows, plus a soft neutral fill so shadow stays readable. Contours every 1 km.<br><b style="color:var(--fg-press)">Mesh</b> 480 m from the 240 m LOLA DEM (live app: 653 m). Pins are not to scale.</div>
+  <div style="margin-top:7px;font-size:12.5px;line-height:1.4;color:var(--muted)">${RELIEF ? `<b style="color:var(--fg-press)">Light:</b> a fixed lamp 40° above the horizon, <b>not the Sun</b>: no cast shadows, so no ground is lost in black. Pin colour and the gold ray still use the real Sun at ${fdtShort(C.instantMs)} UTC. Contours every 1 km.` : `<b style="color:var(--fg-press)">Light:</b> the real Sun at ${fdtShort(C.instantMs)} UTC with cast shadows, plus a soft neutral fill so shadow stays readable. Contours every 1 km.`}<br><b style="color:var(--fg-press)">Mesh</b> 480 m from the 240 m LOLA DEM (live app: 653 m). Pins are not to scale.</div>
   <div style="margin-top:7px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)"><svg id="sbar" width="132" height="16"></svg><span id="sbtxt" class="mono"></span></div>
 </div>
 <div id="howto" class="howto abs" style="left:18px;bottom:16px;width:372px;background:rgb(8 11 15 / .92);font-size:13px;line-height:1.38"><span><b>How to read this</b> Brown = height. The gold ray leaves the pin toward the Sun, which sits <b>${f1(-C.el)}° below</b> the horizon. The ground right beside the pin <b>(A)</b> is already above the ray; farther out the far rim <b>(B)</b> would stop it too.</span></div>
 <div id="chips" class="abs chips" style="left:404px;bottom:16px;width:690px"></div>
+<div id="loccard" class="card3" style="left:1118px;top:504px;width:268px;height:176px;padding:6px"><svg id="loc" width="256" height="164"></svg></div>
 <div id="compcard" class="card3" style="left:1118px;top:690px;width:268px;height:154px;padding:6px"><svg id="comp" width="262" height="142"></svg></div>`;
 {
   const s = d3.select("#ramp"), lg = s.append("defs").append("linearGradient").attr("id", "rg").attr("x1", 0).attr("x2", 1);
@@ -223,6 +244,36 @@ const arrow = (cx, cy, d, len, col, label) => { const x = cx + d[0] * len, y = c
   }
 }
 
+
+// ---- locator: where is this camera? (map orientation: 0°E up, 90°E right) ----
+{
+  const s = d3.select("#loc"), SC = 0.34, cx = 70, cy = 92, X = (k) => cx + k * SC, Y = (k) => cy - k * SC;
+  s.append("defs").append("clipPath").attr("id", "locclip").append("rect").attr("x", 0).attr("y", 22).attr("width", 140).attr("height", 140);
+  s.append("rect").attr("x", 0).attr("y", 22).attr("width", 140).attr("height", 140).attr("rx", 4).attr("fill", "#05070a").attr("stroke", "#1c232d");
+  const gl = s.append("g").attr("clip-path", "url(#locclip)");
+  for (const lat of [-89, -88, -87, -86]) gl.append("circle").attr("cx", cx).attr("cy", cy).attr("r", (2 * R * Math.tan(((90 + lat) * RAD) / 2) / 1000) * SC).attr("fill", "none").attr("stroke", "#2a3441").attr("stroke-dasharray", "2 3");
+  gl.append("rect").attr("x", X(-125)).attr("y", Y(125)).attr("width", 250 * SC).attr("height", 250 * SC).attr("fill", "#0b0f14").attr("fill-opacity", 0.9).attr("stroke", "#8d97a6").attr("stroke-dasharray", "4 3");
+  const ring = [], N = 14;
+  for (let k = 0; k < 4 * N; k++) { const u = (k % N) / N * 2 - 1, e = Math.floor(k / N), nx = e === 0 ? u : e === 1 ? 1 : e === 2 ? -u : -1, ny = e === 0 ? 1 : e === 1 ? -u : e === 2 ? -1 : u;
+    const dir = new THREE.Vector3(nx, ny, 0.5).unproject(camera).sub(camera.position).normalize(); rc.set(camera.position, dir); rc.far = 1e9;
+    const h = rc.intersectObject(mesh, false)[0], q = h ? h.point : camera.position.clone().addScaledVector(dir, 300); ring.push([X(q.z), Y(q.x)]); }
+  gl.append("path").attr("d", d3.line()(ring) + "Z").attr("fill", "#e6eaef").attr("fill-opacity", 0.17).attr("stroke", "#e6eaef").attr("stroke-opacity", 0.8);
+  for (const q of mergeCoincident(nIn)) gl.append("circle").attr("cx", X(q.x / 1000)).attr("cy", Y(q.y / 1000)).attr("r", q.selected ? 0 : 1.7).attr("fill", q.lit ? "#ffd166" : "#68717d");
+  for (const q of nOut) gl.append("circle").attr("cx", X(q.x / 1000)).attr("cy", Y(q.y / 1000)).attr("r", 1.7).attr("fill", "none").attr("stroke", "#68717d");
+  const sx = X(site.x / 1000), sy = Y(site.y / 1000), bx = X(C.B2.mx / 1000), by = Y(C.B2.my / 1000);
+  gl.append("line").attr("x1", sx).attr("y1", sy).attr("x2", bx).attr("y2", by).attr("stroke", "#ffd166").attr("stroke-width", 2);
+  gl.append("circle").attr("cx", sx).attr("cy", sy).attr("r", 4).attr("fill", "#05070a").attr("stroke", "#f4f7fa").attr("stroke-width", 1.8);
+  gl.append("path").attr("d", `M${cx - 4},${cy}H${cx + 4}M${cx},${cy - 4}V${cy + 4}`).attr("stroke", "#e6eaef").attr("stroke-width", 1.3);
+  const cam = [X(camera.position.z), Y(camera.position.x)];
+  gl.append("path").attr("d", `M${cam[0]},${cam[1] - 6}L${cam[0] + 5},${cam[1] + 4}L${cam[0] - 5},${cam[1] + 4}Z`).attr("fill", "#f4f7fa").attr("stroke", "#020305");
+  s.append("text").attr("class", "halo").attr("x", Math.min(cam[0] + 8, 96)).attr("y", Math.min(cam[1] + 4, 157)).attr("font-size", 11).attr("fill", "#c3cbd6").text("camera");
+  s.append("text").attr("class", "mono halo").attr("x", 70).attr("y", 35).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#8d97a6").text("0°E");
+  s.append("text").attr("class", "mono halo").attr("x", 136).attr("y", 128).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text("90°E");
+  s.append("text").attr("x", 2).attr("y", 14).attr("font-size", 13).attr("font-weight", 600).attr("fill", "#e6eaef").text("Where is this view?");
+  let ty = 40; for (const [t, o] of [["Pale wedge:", {}], ["what the camera", {}], ["sees.", {}], ["Square: ±125 km", { gap: 6 }], ["of terrain data.", {}], ["Ring: this site;", { gap: 6 }], ["gold: its Sun", {}], ["ray.", {}]]) {
+    ty += o.gap || 0; s.append("text").attr("x", 148).attr("y", ty).attr("font-size", 11.5).attr("fill", "#8d97a6").text(t); ty += 14.5; }
+}
+
 // ================= overlay: pins, names, leader lines =================
 const rectOf = (id) => { const r = document.getElementById(id).getBoundingClientRect(), s0 = stage.getBoundingClientRect(); return { x0: r.left - s0.left - 5, y0: r.top - s0.top - 4, x1: r.right - s0.left + 5, y1: r.bottom - s0.top + 4 }; };
 const occ = [], parts = [];
@@ -230,13 +281,14 @@ const hit = (a, b) => !(a.x1 < b.x0 || a.x0 > b.x1 || a.y1 < b.y0 || a.y0 > b.y1
 const free = (r) => r.x0 >= 8 && r.y0 >= 8 && r.x1 <= W - 8 && r.y1 <= H - 8 && !occ.some((o) => hit(o, { x0: r.x0 - 3, y0: r.y0 - 2, x1: r.x1 + 3, y1: r.y1 + 2 }));
 const reserve = (x0, y0, x1, y1) => occ.push({ x0, y0, x1, y1 });
 const T_ = (x, y, s, o = {}) => parts.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" ${halo(o.mono ? "mono" : "")} font-size="${o.size || 13}" font-weight="${o.weight || 600}" fill="${o.fill || "#e6eaef"}" text-anchor="${o.anchor || "start"}"${o.style ? ` font-style="${o.style}"` : ""}>${esc(s)}</text>`);
-const UIR = ["title", "legend", "howto", "chips", "compcard", "planned"].map(rectOf);
+const UIR = ["title", "legend", "howto", "chips", "loccard", "compcard", "planned"].map(rectOf);
 const DIRS_H = [0, 180, -35, 215, 35, 145, -65, 245, 65, 115, -90, 90];
-function placeBox(ax, ay, w, h, { dirs = DIRS_H, radii = [12, 26, 44, 66, 94, 130, 175, 230] } = {}) {
+const segClear = (ax, ay, px, py, rect) => { const n = Math.ceil(Math.hypot(px - ax, py - ay) / 4); for (let k = 0; k <= n; k++) { const t = k / n, x = ax + (px - ax) * t, y = ay + (py - ay) * t; if (Math.hypot(x - ax, y - ay) < 14) continue; if (x > rect.x0 - 2 && x < rect.x1 + 2 && y > rect.y0 - 2 && y < rect.y1 + 2) continue; if (occ.some((o) => x > o.x0 && x < o.x1 && y > o.y0 && y < o.y1)) return false; } return true; };
+function placeBox(ax, ay, w, h, { dirs = DIRS_H, radii = [12, 26, 44, 66, 94, 130, 175, 230], leaderFree = false } = {}) {
   for (const r of radii) for (const d of dirs) {
     const a = (d * Math.PI) / 180, ux = Math.cos(a), uy = Math.sin(a), cx = ax + ux * (r + (w / 2) * Math.abs(ux)), cy = ay + uy * (r + (h / 2) * Math.abs(uy));
     const rect = { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 };
-    if (free(rect)) { occ.push(rect); const px = Math.max(rect.x0, Math.min(rect.x1, ax)), py = Math.max(rect.y0, Math.min(rect.y1, ay)); return { rect, r, lx: px, ly: py }; }
+    if (free(rect)) { const px = Math.max(rect.x0, Math.min(rect.x1, ax)), py = Math.max(rect.y0, Math.min(rect.y1, ay)); if (leaderFree && !segClear(ax, ay, px, py, rect)) continue; occ.push(rect); return { rect, r, lx: px, ly: py }; }
   }
   return null;
 }
@@ -305,7 +357,7 @@ for (const c of callouts) parts.push(cross(c.at[0], c.at[1]));
 }
 for (const c of callouts) {
   const w = Math.max(tw(c.l1, '600 13px "IBM Plex Sans"'), tw(c.l2, '400 12px "IBM Plex Sans"')) + 34, h = 36, [x, y] = c.at;
-  const pl = placeBox(x, y, w, h, { dirs: c.dirs, radii: [26, 44, 70, 100, 140, 190] });
+  const pl = placeBox(x, y, w, h, { dirs: c.dirs, radii: [26, 44, 70, 100, 140, 190], leaderFree: true });
   if (!pl) { console.log("callout not placed", c.n); continue; }
   const r = pl.rect;
   parts.push(`<line x1="${x}" y1="${y}" x2="${pl.lx}" y2="${pl.ly}" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="3 3"/>

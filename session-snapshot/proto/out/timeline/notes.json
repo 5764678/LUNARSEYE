@@ -1,0 +1,363 @@
+{
+ "unit": "timeline",
+ "title": "When is the Sun / the Earth available? Sun & Earth calendar (Connecting ridge, 2027)",
+ "one_line": "A 365-day calendar plus a 3D skyline landscape that answer in ten seconds: the Sun is up 73.5 % of 2027, the longest dark spell is 19.7 days (15 Apr to 4 May), Earth is in line of sight 54.2 % of the time and never longer than 15.4 days.",
+ "before": [
+  "/before/overview-crop-lanes.png",
+  "/before/overview-crop-atCursor.png",
+  "/before/overview-crop-timeline.png"
+ ],
+ "problems_in_current": [
+  "The Sun lanes (yellow vs brown squiggles and a filled step area with black gaps) are expert-only: you cannot tell how long the longest dark spell is or when it happens.",
+  "The Earth lanes (blue sinusoid and trapezoids) have no takeaway: nothing says Earth is gone for up to 12.7 days or comes back every 27 days.",
+  "There is no calendar structure (months, hour of day) and the longest bright and dark spells are not marked or dated.",
+  "The 'at cursor' read-out is a wall of values with no plain-language summary, no jump controls and '90 days / 30 days' always mean the first days of January.",
+  "The Earth disc view is an empty dark-brown box with a dashed circle when Earth is below the horizon, which looks like a bug.",
+  "There is no headline sentence and no Sun-and-Earth-together number, although both come straight from the two returned series."
+ ],
+ "improvements_2d": [
+  {
+   "n": 1,
+   "title": "Plain-language headline",
+   "text": "One generated sentence states the takeaway with real numbers (Sun above the skyline about three-quarters of 2027 = 73.5 %, dark spells up to 19.7 days, Earth in view 54.2 %, never more than 15.4 days in a row) plus its CALC chip.",
+   "pin": {
+    "x": 0.967,
+    "y": 0.0622
+   }
+  },
+  {
+   "n": 2,
+   "title": "Four answer tiles",
+   "text": "Sun above skyline 73.5 % (flat Moon 57.3 %, terrain adds 16.2 points), longest dark spell 19.7 d with dates, Earth in line of sight 54.2 %, Sun and Earth together 43.4 % labelled 'from the two series'.",
+   "pin": {
+    "x": 0.0139,
+    "y": 0.1146
+   }
+  },
+  {
+   "n": 3,
+   "title": "Hours-lit-per-day strip with durations",
+   "text": "A strip above the heat grid shows hours lit per day; every bar of 5 days or more carries its length, and the last sunlit window gets an open arrow: 154.5 d from 30 Jul 12:00, still lit at year end.",
+   "pin": {
+    "x": 0.9635,
+    "y": 0.2983
+   }
+  },
+  {
+   "n": 4,
+   "title": "Longest dark spell outlined and dated",
+   "text": "A white outline in the strip and in the grid plus a pill say '19.7 days, 15 Apr 05:00 to 4 May 21:00 UTC'; the other three spells (19.0 to 19.6 d, one every 29.4 d) are labelled too.",
+   "pin": {
+    "x": 0.3484,
+    "y": 0.2725
+   }
+  },
+  {
+   "n": 5,
+   "title": "Flat-Moon comparison",
+   "text": "A dotted-outline bar (no fill, no hatch) sits under the Sun strip and shows what the same year would be without terrain: a 137.5 d dark spell (7 Mar to 23 Jul), so the skyline's effect is visible, not just stated. The cursor line stops short of it so the label stays clear.",
+   "pin": {
+    "x": 0.2383,
+    "y": 0.3276
+   }
+  },
+  {
+   "n": 6,
+   "title": "Earth lane with a three-state key",
+   "text": "Blue = in line of sight, grey outline = below the horizon (4 014 h), brown hatch = blocked by terrain (0 h); the longest gap (12.7 d, 24 Jan to 6 Feb) and longest pass (15.4 d, 11 to 27 Sep) are named on the lane.",
+   "pin": {
+    "x": 0.6267,
+    "y": 0.4387
+   }
+  },
+  {
+   "n": 7,
+   "title": "Both / neither lanes",
+   "text": "Two neutral lanes (no new hue; 'both' is solid light grey with dark durations, 'neither' is an outline) show Sun and Earth together 43.4 % of hours (longest 15.4 d) and neither 15.7 % (longest 12.3 d from 20 Mar), labelled as arithmetic on the two series.",
+   "pin": {
+    "x": 0.0747,
+    "y": 0.6191
+   }
+  },
+  {
+   "n": 8,
+   "title": "Scrub bar and jump chips",
+   "text": "A cursor thumb sits directly under the chart ('drag the thumb or click any bar') with Jump to -1 d / +1 d / Next Sun window / Next dark spell / Next Earth rise, each showing its UTC date, plus a Play button and a speed control (1h/s, 6h/s, 1d/s, 5d/s) drawn static (planned interaction).",
+   "pin": {
+    "x": 0.0243,
+    "y": 0.7009
+   }
+  },
+  {
+   "n": 9,
+   "title": "One compact read-out with side-view discs",
+   "text": "The wall of values becomes one card per body; when a body is below the skyline a small side-view diagram shows the degrees below (Sun 1.8 deg below), not an empty box. Both discs use one common scale (1 deg bar) so Sun and Earth sizes compare honestly.",
+   "pin": {
+    "x": 0.0391,
+    "y": 0.778
+   }
+  },
+  {
+   "n": 10,
+   "title": "How to read this and Honest by design",
+   "text": "A dashed key explains column, row, number, open arrow and outline in two lines; the honesty note says line of sight is geometric, the skyline is the 240 m LOLA horizon, coordinates are tile centres.",
+   "pin": {
+    "x": 0.0243,
+    "y": 0.9312
+   }
+  },
+  {
+   "n": 11,
+   "title": "Window control with a month picker",
+   "text": "Year 2027 / 90 days / 30 days is drawn as the product's segmented control, and a 'Starts' month picker fixes today's confusion that 90 and 30 days always mean the first days of January (planned).",
+   "pin": {
+    "x": 0.5543,
+    "y": 0.0231
+   }
+  }
+ ],
+ "improvements_3d": [
+  {
+   "n": 1,
+   "title": "Headline: an outage is a trench",
+   "text": "The same generated sentence and the same numbers as the 2D calendar, told as a landscape: the Sun's wall has a notch every lunar day, Earth stands as 14 separate blocks.",
+   "pin": {
+    "x": 0.0214,
+    "y": 0.0233
+   }
+  },
+  {
+   "n": 2,
+   "title": "Same four answer tiles",
+   "text": "73.5 % / 19.7 d / 54.2 % / 43.4 %, identical to the 2D tiles.",
+   "pin": {
+    "x": 0.5157,
+    "y": 0.0535
+   }
+  },
+  {
+   "n": 3,
+   "title": "Longest bright spell as an open arrow",
+   "text": "A gold dimension arrow along the Sun wall, with its own card: 154.5 days from 30 Jul 12:00, still lit at year end (open arrow).",
+   "pin": {
+    "x": 0.8344,
+    "y": 0.1831
+   }
+  },
+  {
+   "n": 4,
+   "title": "Longest dark spell as a white glass trench",
+   "text": "The missing stretch of the Sun's wall is filled with white glass in its exact stair-step shape and measured with a dimension line along the front: 19.7 days, 15 Apr 05:00 to 4 May 21:00 UTC. The other trenches (19.2, 19.6, 19.0 and 6.7 d) each carry a pill with a stem and a dot on its own trench centre, at alternating depths, so no tag is ambiguous.",
+   "pin": {
+    "x": 0.2229,
+    "y": 0.1744
+   }
+  },
+  {
+   "n": 5,
+   "title": "Flat-Moon outlined box",
+   "text": "A solid grey 2.5 px outlined box with a faint fill and a hatched strip on the floor in front marks the 137.5 d dark spell (7 Mar to 23 Jul) a flat Moon would give; its card leader ends on a diamond marker at the box's front-left corner (7 Mar), away from the other tags. With terrain 40 % of those hours are lit.",
+   "pin": {
+    "x": 0.0153,
+    "y": 0.7502
+   }
+  },
+  {
+   "n": 6,
+   "title": "Earth walls: gap and longest pass",
+   "text": "A glass trench in the blue wall marks the 12.7 d gap (24 Jan to 6 Feb) and a blue dimension line the 15.4 d pass (11 to 27 Sep); each has its own card with a leader.",
+   "pin": {
+    "x": 0.0329,
+    "y": 0.1744
+   }
+  },
+  {
+   "n": 7,
+   "title": "Grey ribbon: both available",
+   "text": "A neutral light-grey ribbon in front of both walls shows Sun and Earth together 43.4 % of hours (same solid grey as the 2D both lane), with the neither numbers (15.7 %, up to 12.3 d) in its caption; its leader runs clear of the month labels.",
+   "pin": {
+    "x": 0.5997,
+    "y": 0.7336
+   }
+  },
+  {
+   "n": 8,
+   "title": "Cursor frame through both walls",
+   "text": "A white outline frame with a light vertical hatch cuts through both walls at 29 Apr 11:00 UTC, two outlined cells mark the 11:00 hour on the Sun and Earth walls, and a white '11' tick sits on both hour axes, so Sun and Earth are read at the same instant. White is used only for the cursor and the longest-outage glass is a separate, filled shape.",
+   "pin": {
+    "x": 0.3956,
+    "y": 0.5612
+   }
+  },
+  {
+   "n": 9,
+   "title": "Cursor card",
+   "text": "Sun hidden, 1.8 deg below the skyline; Earth 62 % in view: the same read-out as the 2D card in two lines; its leader ends on the top edge of the cursor frame and does not share a line with the dark-spell leader (128 px apart).",
+   "pin": {
+    "x": 0.4464,
+    "y": 0.1744
+   }
+  },
+  {
+   "n": 10,
+   "title": "How to read this",
+   "text": "One bar = one hour of one day, height = visible share of the disc, a gap in the wall is a trench whose length along the front is the number of days. New: 'Depth = UTC hour; near the pole it hardly changes within a day, so each day stands as a slab.' and 'the white frame is the cursor, shared by both walls'.",
+   "pin": {
+    "x": 0.5471,
+    "y": 0.7964
+   }
+  },
+  {
+   "n": 12,
+   "title": "Orbit hint (planned)",
+   "text": "Drag to orbit, scroll to zoom, click a bar to move the cursor, labelled PLANNED; extra-3d-orbit.png shows the same scene after an orbit (az -32, el 27).",
+   "pin": {
+    "x": 0.8343,
+    "y": 0.8317
+   }
+  }
+ ],
+ "data_used": [
+  "timeline-connecting-ridge-year.json: sun.terrain_visible_fraction, sun.astronomical_visible_fraction (flat Moon), sun.azimuth_deg/elevation_deg/terrain_horizon_elevation_deg, sun.terrain.{visible_time_fraction,longest_hidden_s,longest_visible_s,longest_visible_censored}, earth.terrain_visible_fraction, earth.line_of_sight, earth.azimuth_deg/elevation_deg/terrain_horizon_elevation_deg, site, start_utc",
+  "timeline-shackleton-year.json and timeline-malapert-year.json: the same fields (extra-sites.png only)",
+  "all runs (dark spells, bright windows, Earth passes and gaps, both, neither) are computed in code from the 8 761 hourly samples with runsOf/longest"
+ ],
+ "honesty": [
+  "Earth visibility is geometric line of sight only, not a radio link; stated in bold on every picture: the 2D footer, the 3D footer (after-3d.png, extra-3d-orbit.png) and the sites page.",
+  "Skyline = terrain horizon from the 240 m LOLA model; smaller features are not resolved; stated on the 2D, 3D and sites pictures.",
+  "Sun-and-Earth-together and neither are arithmetic on the two returned series and are labelled 'from the two series'.",
+  "Coordinates are DEM tile centres, not landing points.",
+  "Interactions (scrub, jump chips, month picker, click-a-bar, drag to orbit) are PLANNED and are drawn static; the pictures carry a PLANNED DESIGN chip.",
+  "The 3D scene is a data landscape, not a rendering of the Moon; its camera, light and glass are illustration. The cursor instant (29 Apr 11:00 UTC) was picked inside the longest dark spell to show a hidden Sun.",
+  "Elevation-versus-skyline curves are not drawn: they are replaced by the numeric clearance read-out in the cursor card (centre minus skyline, in degrees). An optional clearance sparkline under the Sun grid is planned, not drawn.",
+  "Play and the speed control (1h/s, 6h/s, 1d/s, 5d/s) are drawn static as part of the planned scrub bar; they do not animate in the picture."
+ ],
+ "implementation": {
+  "files_to_change": [
+   "apps/web/src/features/timeline/lanes.tsx",
+   "apps/web/src/features/timeline/timeline-panel.tsx",
+   "apps/web/src/features/timeline/disk-view.tsx",
+   "apps/web/src/features/timeline/summary.tsx",
+   "apps/web/src/app/app.css (calendar, tiles, jump chips)"
+  ],
+  "new_components": [
+   "CalendarHeatGrid (canvas, day x UTC hour, gold and blue ramps)",
+   "SpellStrip (hours lit per day with durations, open arrows)",
+   "SpellOutline and callout pills",
+   "BothNeitherLanes",
+   "ScrubBar with JumpChips, PlayControl, SpeedSegmented (1h/s, 6h/s, 1d/s, 5d/s) and month picker",
+   "CursorReadout with SideViewDisc (one shared degrees-per-pixel scale for Sun and Earth, discScale)",
+   "InsightHeadline generator (fraction to words)",
+   "Timeline3D (three.js InstancedMesh, 2 x 8 760 bars, glass trench, camera presets)",
+   "CursorFrame3D (hatched white outline frame + outlined hour cells, drawn as SVG hull of projected box corners because WebGL lines are 1 px)"
+  ],
+  "new_data_needed": [
+   "none - everything is derived client-side from the existing hourly timeline response; a month picker can slice the year response or reuse the window start parameter"
+  ],
+  "effort": "L",
+  "risks": [
+   "Two InstancedMesh walls of 8 760 bars each are heavy on low-end phones: ship 2D by default and make 3D opt-in with a 2D fallback.",
+   "Hatch and outline encodings must stay colour-blind safe and be checked at 50 % zoom.",
+   "Text widths are measured in code, so fonts must be loaded before layout.",
+   "Both and neither are derived numbers and must always carry the 'from the two series' label.",
+   "At polar sites the hour-of-day axis carries little information (the bands are vertical); the grid must not imply a daily cycle."
+  ]
+ },
+ "notes_for_composer": "Pin numbers are shared between the 2D and 3D pictures where they mean the same thing (1 headline, 2 tiles, 3 longest bright spell, 4 longest dark spell, 5 flat Moon, 6 Earth gap/pass, 7 both-neither, 8 cursor / scrub, 9 cursor read-out, 10 how to read). 2D-only: 11 window control. 3D-only: 12 orbit hint. Pin coordinates are fractions of each PNG and sit on the top-left of the element they number. after-2d.png is 1152 x 1126 css px (2304 x 2252 px), after-3d.png 1400 x 860 css px (2800 x 1720 px). Extras: extra-sites.png (same calendar at Peak near Shackleton and Malapert massif as a small 'a different skyline' example; the hero stays Connecting ridge) and extra-3d-orbit.png (the same 3D scene after an orbit, the cursor frame and the trenches are clearest here). All pictures carry their own PLANNED DESIGN chip. Colour use: gold = Sun, blue = Earth, brown = terrain/blocked, neutral grey = both available and flat Moon; white is only the cursor and the longest outage. What the 3D adds beyond the 2D: height replaces brightness so an outage is physically a missing piece of the wall (a trench) whose length is measured with a dimension line, the Sun's notches (29.4 d) and the Earth's blocks (27.2 d) can be seen drifting past each other with the both-available ribbon in front, and one cursor frame cuts both walls at the same instant. It does not add a new variable: at the poles the hour-of-day (depth) axis hardly changes within a day, so each day stands as a slab; the 3D is a second way to read the same numbers, offered as opt-in.",
+ "extras": [
+  "out/timeline/extra-sites.png",
+  "out/timeline/extra-3d-orbit.png"
+ ],
+ "pins_2d": {
+  "1": {
+   "x": 0.967,
+   "y": 0.0622
+  },
+  "2": {
+   "x": 0.0139,
+   "y": 0.1146
+  },
+  "3": {
+   "x": 0.9635,
+   "y": 0.2983
+  },
+  "4": {
+   "x": 0.3484,
+   "y": 0.2725
+  },
+  "5": {
+   "x": 0.2383,
+   "y": 0.3276
+  },
+  "6": {
+   "x": 0.6267,
+   "y": 0.4387
+  },
+  "7": {
+   "x": 0.0747,
+   "y": 0.6191
+  },
+  "8": {
+   "x": 0.0243,
+   "y": 0.7009
+  },
+  "9": {
+   "x": 0.0391,
+   "y": 0.778
+  },
+  "10": {
+   "x": 0.0243,
+   "y": 0.9312
+  },
+  "11": {
+   "x": 0.5543,
+   "y": 0.0231
+  }
+ },
+ "pins_3d": {
+  "1": {
+   "x": 0.0214,
+   "y": 0.0233
+  },
+  "2": {
+   "x": 0.5157,
+   "y": 0.0535
+  },
+  "3": {
+   "x": 0.8344,
+   "y": 0.1831
+  },
+  "4": {
+   "x": 0.2229,
+   "y": 0.1744
+  },
+  "5": {
+   "x": 0.0153,
+   "y": 0.7502
+  },
+  "6": {
+   "x": 0.0329,
+   "y": 0.1744
+  },
+  "7": {
+   "x": 0.5997,
+   "y": 0.7336
+  },
+  "8": {
+   "x": 0.3956,
+   "y": 0.5612
+  },
+  "9": {
+   "x": 0.4464,
+   "y": 0.1744
+  },
+  "10": {
+   "x": 0.5471,
+   "y": 0.7964
+  },
+  "12": {
+   "x": 0.8343,
+   "y": 0.8317
+  }
+ }
+}

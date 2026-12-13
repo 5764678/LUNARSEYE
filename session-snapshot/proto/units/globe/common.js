@@ -10,7 +10,7 @@ export const INSTANT_MS = Date.parse(INSTANT_ISO);
 /** The selected / hero site on every picture: the app's default site (ADDENDUM A1/C1). */
 export const HERO_KEY = "connecting-ridge", HERO_NAME = "Connecting ridge";
 /** 3D camera: angle between the camera direction (seen from the Moon's centre) and the south polar axis, and the camera longitude. */
-export const CAM = { offAxisDeg: 45, lonDeg: 300 };
+export const CAM = { offAxisDeg: 35, lonDeg: 180 };
 /** Radius (km, map plane) of the magnified centre lens on the 2D map. */
 export const ZOOM_KM = 66;
 

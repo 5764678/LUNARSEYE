@@ -6,7 +6,7 @@ const STORAGE_KEY = 'orbital-theme'
 const listeners = new Set<() => void>()
 let observer: MutationObserver | null = null
 
-export function getTheme(): Theme {
+function getTheme(): Theme {
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
 }
 
@@ -26,7 +26,7 @@ export function subscribeTheme(cb: () => void): () => void {
   }
 }
 
-export function setTheme(theme: Theme, persist = true): void {
+function setTheme(theme: Theme, persist = true): void {
   document.documentElement.setAttribute('data-theme', theme)
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#ffffff' : '#000000')
   if (persist) {

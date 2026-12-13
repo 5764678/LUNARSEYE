@@ -83,11 +83,42 @@ export function skyDial(X, o = {}) {
   const cl = [["N", 0, 1], ["NE", 45, 0], ["E", 90, 1], ["SE", 135, 0], ["S", 180, 1], ["SW", 225, 0], ["W", 270, 1], ["NW", 315, 0]];
   const rl = Rout + (m > 20 ? 12 : 9);
   for (const [t, a, major] of cl) out.push(`<text x="${fx(cx + rl * Math.sin(a * D2R))}" y="${fx(cy - rl * Math.cos(a * D2R) + 4)}" text-anchor="middle" font-family="var(--font-sans)" font-size="${major ? 13 : 11}" font-weight="${major ? 700 : 500}" fill="${major ? C.fg : C.muted}">${t}</text>`);
-  // elevation ring labels on the north spoke
+  // elevation ring labels: the spoke (azimuth) is CHOSEN so that no label touches a trail, a day dot, a cursor ring or a skyline mark (the north spoke is only the default)
+  const marks = [];                                                      // {x, y, r}: r = clearance radius around the mark
+  for (const B of [S, E]) for (let i = ta; i <= tb; i++) { const p = polar(B.az[i], B.el[i]); marks.push({ x: p[0], y: p[1], r: tw / 2 + 2 }); }
+  for (const B of [S, E]) for (let d = 0; ta + 24 * d <= tb; d++) { const i = ta + 24 * d, p = polar(B.az[i], B.el[i]); marks.push({ x: p[0], y: p[1], r: dotR + 2.2 }); }
+  for (const p of [sp, ep]) marks.push({ x: p[0], y: p[1], r: dotR + 5 });
+  for (const p of [hi, lo]) marks.push({ x: p[0], y: p[1], r: 5 });
+  const ringEls = []; for (let e = Math.ceil(elLo / 2) * 2; e <= elHi; e += 2) { if (rho(e) >= 12) ringEls.push(e); }
+  const lblW = 22, lblH = 10;
+  const lblBox = (az, e) => { const p = polar(az, e); return { x0: p[0] + 3, x1: p[0] + 3 + lblW, y0: p[1] - 2.5 - lblH, y1: p[1] - 2.5 }; };
+  const clearance = (bx) => { let best = 1e9; for (const m of marks) { const dx = Math.max(bx.x0 - m.x, 0, m.x - bx.x1), dy = Math.max(bx.y0 - m.y, 0, m.y - bx.y1); best = Math.min(best, Math.hypot(dx, dy) - m.r); } return best; };
+  const clr = (bx) => clearance(bx);
+  const gapBox = (A, B) => Math.max(Math.max(A.x0 - B.x1, B.x0 - A.x1), Math.max(A.y0 - B.y1, B.y0 - A.y1));
+  // the best single spoke (all labels in a row) as the preferred azimuth; each ring may slide to a nearby azimuth if its own box is blocked
+  let bestAz = 0, bestScore = -1e9;
+  for (let a = 0; a < 360; a += 5) {
+    const bxs = ringEls.map((e) => lblBox(a, e));
+    let sepMin = 1e9; for (let i = 0; i < bxs.length; i++) for (let j = i + 1; j < bxs.length; j++) sepMin = Math.min(sepMin, gapBox(bxs[i], bxs[j]));
+    if (sepMin < 2) continue;
+    const sc = Math.min(...bxs.map(clr)) - Math.min(a % 30, 30 - (a % 30)) * 0 - Math.min(a, 360 - a) * 0.004;
+    if (sc > bestScore) { bestScore = sc; bestAz = a; }
+  }
   let rlab = "";
-  for (let e = Math.ceil(elLo / 2) * 2; e <= elHi; e += 2) { if (rho(e) < 12) continue; rlab += `<text x="${fx(cx + 3)}" y="${fx(cy - rho(e) - 2.5)}" class="m11 halo" fill="${e === 0 ? C.fg : C.muted}">${e > 0 ? "+" : e < 0 ? "−" : ""}${Math.abs(e)}°</text>`; }
+  const ringBoxes = [];
+  for (const e of ringEls) {
+    let pick = null;
+    for (const minClr of [3, 1.5]) {
+      const cand = [];
+      for (let da = 0; da <= 180; da += 5) for (const sg of (da ? [1, -1] : [1])) { const a = (bestAz + sg * da + 360) % 360, bx = lblBox(a, e); if (clr(bx) >= minClr && ringBoxes.every((q) => gapBox(bx, q) >= 2)) cand.push({ bx, a, da }); }
+      if (cand.length) { pick = cand[0]; break; }
+    }
+    if (!pick) continue;
+    ringBoxes.push(pick.bx);
+    rlab += `<text x="${fx(pick.bx.x0)}" y="${fx(pick.bx.y1)}" class="m11 halo" fill="${e === 0 ? C.fg : C.muted}">${e > 0 ? "+" : e < 0 ? "−" : ""}${Math.abs(e)}°</text>`;
+  }
   out.push(rlab);
-  if (o.view) out.push(`<text x="${fx(cx + (Rout - 17) * Math.sin(o.view.yaw * D2R))}" y="${fx(cy - (Rout - 17) * Math.cos(o.view.yaw * D2R) + 4)}" text-anchor="middle" class="m11 halo" fill="${C["fg-hot"]}">view</text>`);
+  if (o.view && o.viewLabel !== false) out.push(`<text x="${fx(cx + (Rout - 17) * Math.sin(o.view.yaw * D2R))}" y="${fx(cy - (Rout - 17) * Math.cos(o.view.yaw * D2R) + 4)}" text-anchor="middle" class="m11 halo" fill="${C["fg-hot"]}">view</text>`);
   // direct labels (placer keeps them off each other and off the dots)
   const placed = [];
   if (o.labels) {
@@ -96,16 +127,16 @@ export function skyDial(X, o = {}) {
     const mk = (idn, prio, lines, cands, fill) => items.push({ ...L.mkLabel({ id: idn, prio, lines, cands, fill }), target: null });
     const sunAz = (i) => S.az[i], dayI = (d) => Math.min(tb, ta + 24 * d);
     mk("sun", 1, [{ t: "Sun", cls: "t13", fill: C.sun }, { t: "30 days", cls: "t11" }], [8, 9.5, 12, 6, 3.5, 14].flatMap((d) => radial(sunAz(dayI(d)), S.el[dayI(d)], [14, 22, -16, -24])), C.sun);
-    mk("earth", 2, [{ t: "Earth", cls: "t13", fill: C.earth }, { t: "30 days", cls: "t11" }], [2, 4, 6, 9, 12].flatMap((d) => radial(E.az[dayI(d)], E.el[dayI(d)], [16, 24, -16, -26])), C.earth);
+    mk("earth", 2, [{ t: "Earth", cls: "t13", fill: C.earth }, { t: "30 days", cls: "t11" }], [2, 4, 6, 9, 12, 16, 20].flatMap((d) => radial(E.az[dayI(d)], E.el[dayI(d)], [16, 24, 34, -16, -26, -38, 46]).concat([{ x: polar(E.az[dayI(d)], E.el[dayI(d)])[0], y: polar(E.az[dayI(d)], E.el[dayI(d)])[1] + 34, anchor: 'middle' }, { x: polar(E.az[dayI(d)], E.el[dayI(d)])[0] - 14, y: polar(E.az[dayI(d)], E.el[dayI(d)])[1] + 30, anchor: 'end' }, { x: polar(E.az[dayI(d)], E.el[dayI(d)])[0] + 6, y: polar(E.az[dayI(d)], E.el[dayI(d)])[1] + 48, anchor: 'middle' }])), C.earth);
     mk("skyhi", 3, [{ t: `${L.sgn(X.skyHigh.el, 2)}`, cls: "m11", fill: C.horizon }, { t: `${L.compass16(X.skyHigh.az)} · highest`, cls: "t11" }], radial(X.skyHigh.az, X.skyHigh.el, [18, 28, 38]), C.horizon);
     mk("skylo", 3, [{ t: `${L.sgn(X.skyLow.el, 2)}`, cls: "m11", fill: C.horizon }, { t: `${L.compass16(X.skyLow.az)} · lowest`, cls: "t11" }], radial(X.skyLow.az, X.skyLow.el, [18, 28, 38]), C.horizon);
     // obstacles: dots, centre text, cursor rings, compass letters
     for (const B of [S, E]) for (let d = 0; ta + 24 * d <= tb; d++) { const i = ta + 24 * d, p = polar(B.az[i], B.el[i]); obs.push({ x0: p[0] - dotR - 2, x1: p[0] + dotR + 2, y0: p[1] - dotR - 2, y1: p[1] + dotR + 2 }); }
     for (const [, a] of cl) { const x = cx + rl * Math.sin(a * D2R), y = cy - rl * Math.cos(a * D2R); obs.push({ x0: x - 12, x1: x + 12, y0: y - 9, y1: y + 9 }); }
-    obs.push({ x0: cx - 22, x1: cx + 22, y0: cy - Rout - 2, y1: cy - rin });                   // the ring labels on the north spoke
+    for (const bx of ringBoxes) obs.push({ x0: bx.x0 - 2, x1: bx.x1 + 2, y0: bx.y0 - 2, y1: bx.y1 + 2 });   // the ring labels
     const pl = L.layoutLabels(items, obs, { x0: 2, y0: 2, x1: size - 2, y1: size - 2 });
     for (const p of pl) { placed.push(p); out.push(L.labelSVG(p)); }
   }
   out.push(`</svg>`);
-  return { svg: out.join(""), stretch, polar, rho0, s, Rout, cx, cy, elLo, elHi, placed };
+  return { svg: out.join(""), stretch, polar, rho0, s, Rout, cx, cy, elLo, elHi, placed, ringAz: bestAz, ringScore: bestScore };
 }

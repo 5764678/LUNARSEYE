@@ -8,9 +8,9 @@ import { makeRamp } from "./cal2d.js";
 import { qa } from "./qa.js";
 
 const W = 1400, H = 860;
-const BAR = 30, HZ = 2.6, SLAB_D = 24 * HZ, XN = 365;
+const BAR = 30, HZ = 1.9, SLAB_D = 24 * HZ, XN = 365;
 const zE0 = -62, zE1 = zE0 + SLAB_D;      // Earth slab (far)
-const zS0 = zE1 + 40, zS1 = zS0 + SLAB_D; // Sun slab (near)
+const zS0 = zE1 + 30, zS1 = zS0 + SLAB_D; // Sun slab (near)
 const zB0 = zS1 + 6, zB1 = zB0 + 7;       // BOTH ribbon (nearest the camera, so it is never hidden by a wall)
 
 export async function build3d(o) {
@@ -104,32 +104,16 @@ export async function build3d(o) {
   ghost(eh, zE0, 0.16);
   // longest "both" run: white outline on the ribbon
   { const x0 = dx(bo.startMs), x1 = dx(bo.endMs), g = new THREE.BoxGeometry(x1 - x0, 3.6, zB1 - zB0 + 1.4); const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xffffff })); e.position.set((x0 + x1) / 2, 1.8, (zB0 + zB1) / 2); e.renderOrder = 7; scene.add(e); }
-  // flat-Moon comparison: dashed box over the Sun slab for the longest dark period WITHOUT terrain
-  { const x0 = dx(fr.startMs), x1 = dx(fr.endMs), g = new THREE.BoxGeometry(x1 - x0, BAR + 7, SLAB_D + 2.4), e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineDashedMaterial({ color: css("--fg-press"), dashSize: 3.2, gapSize: 2.6 }));
-    e.computeLineDistances(); e.position.set((x0 + x1) / 2, (BAR + 7) / 2, (zS0 + zS1) / 2); e.renderOrder = 4; scene.add(e); }
-
-  // cursor: a glass panel through both walls and the ribbon + highlighted cells
-  {
-    const pw = zB1 - zE0 + 10, ph = BAR + 9;
-    const plane = new THREE.PlaneGeometry(pw, ph); plane.rotateY(Math.PI / 2);
-    const mesh = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }));
-    mesh.position.set(xCur, ph / 2, (zE0 - 5 + zB1 + 5) / 2); mesh.renderOrder = 6; scene.add(mesh);
-    const e = new THREE.LineSegments(new THREE.EdgesGeometry(plane), new THREE.LineBasicMaterial({ color: 0xffffff })); e.position.copy(mesh.position); e.renderOrder = 6; scene.add(e);
-    for (const [arr, zb] of [[P.sunV, zS0], [P.earV, zE0]]) {
-      const v = arr[cur], hgt = (v > 0 ? Math.max(1.0, v * BAR) : 0.5) + 1.2;
-      const b = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.2, hgt, HZ * 1.15)), new THREE.LineBasicMaterial({ color: 0xffffff }));
-      b.position.set(cd + 0.5, hgt / 2, zb + (ch + 0.5) * HZ); b.renderOrder = 7; scene.add(b);
-    }
-  }
+  // flat-Moon box and the cursor frame are drawn in the SVG overlay (WebGL lines are 1 px wide, too faint at 50 % zoom)
 
   // ---------- camera: fixed angle, scale and centre fitted so the whole landscape sits in a known rectangle ----------
   const camera = new THREE.PerspectiveCamera(28, W / H, 5, 4000);
-  const az = ((o.az ?? -6) * Math.PI) / 180, el = ((o.el ?? 36) * Math.PI) / 180;
+  const az = ((o.az ?? -8) * Math.PI) / 180, el = ((o.el ?? 36) * Math.PI) / 180;
   let R = 700; const tgt = new THREE.Vector3(XN / 2, 6, 28);
   const setCam = () => { camera.position.set(tgt.x + R * Math.sin(az) * Math.cos(el), tgt.y + R * Math.sin(el), tgt.z + R * Math.cos(az) * Math.cos(el)); camera.lookAt(tgt); camera.updateMatrixWorld(); camera.updateProjectionMatrix(); };
   const pr = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera); return { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H }; };
   const corners = []; for (const x of [0, XN + 10]) for (const y of [0, BAR + 7]) for (const z of [zE0 - 5, zB1 + 5]) corners.push([x, y, z]);
-  const want = o.want ?? { x0: 118, x1: 1288, y0: 282, y1: 640 };
+  const want = o.want ?? { x0: 118, x1: 1288, y0: 268, y1: 606 };
   for (let k = 0; k < 12; k++) {
     setCam();
     const ps = corners.map((c) => pr(...c)), bb = { x0: Math.min(...ps.map((p) => p.x)), x1: Math.max(...ps.map((p) => p.x)), y0: Math.min(...ps.map((p) => p.y)), y1: Math.max(...ps.map((p) => p.y)) };
@@ -155,25 +139,28 @@ export async function build3d(o) {
       <div class="tile3"><span class="k">Earth in line of sight</span><b class="v earth-text">${pctS(P.api.earFrac)}</b><span class="s">${P.earVisible.runs.length} passes · gap ${days1(eh.hours)} d</span></div>
       <div class="tile3"><span class="k">Sun + Earth together</span><b class="v">${pctS(P.bothFrac)}</b><span class="s">from the two series</span></div>
     </div>
-    <div class="legend3" data-pin="6" data-pin-at="tl">
+    <div class="legend3">
       <span><i class="sw" style="background:var(--sun)"></i>Sun: taller bar = more disc above skyline</span>
       <span><i class="sw glass"></i>White glass = the longest outage (a trench)</span>
       <span><i class="sw" style="background:var(--earth)"></i>Earth: taller bar = more disc in line of sight</span>
-      <span><i class="sw dash"></i>Dashed box = flat Moon, no terrain</span>
+      <span><i class="sw frame"></i>White outline frame = cursor (${fmtDT(curMs)})</span>
       <span><i class="sw" style="background:var(--fg-press)"></i>Grey ribbon = Sun and Earth both available</span>
-      <span><i class="sw floor"></i>Earth floor: below horizon ${thin(P.los.below_geometric_horizon)} h, blocked ${thin(P.los.terrain_obstructed)} h</span>
+      <span><i class="sw box"></i>Grey outline box = flat Moon, no terrain</span>
+      <span class="wide"><i class="sw floor"></i>Flat floor = nothing visible (Earth: ${thin(P.los.below_geometric_horizon)} h below the horizon, ${thin(P.los.terrain_obstructed)} h blocked by terrain)</span>
     </div>
-    <div class="howto3 howto" data-pin="10" data-pin-at="tl"><span><b>How to read this.</b> One bar = one hour of one day; its height = the visible share of the disc. A gap in the wall is a trench = an outage; its length along the front is the number of days. The white panel is the cursor, shared by both walls.</span></div>
-    <div class="orbit" data-pin="11" data-pin-at="tl"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><ellipse cx="15" cy="16" rx="12" ry="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M23.5 8.5 27 12.5 22 13.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="15" cy="16" r="3" fill="currentColor"/></svg>
-      <span><b>Drag</b> to orbit · <b>scroll</b> to zoom · <b>click</b> a bar to move the cursor <em class="planned-inline">Planned</em></span></div>
-    <div class="foot3">Hours are UTC · skyline = terrain horizon from the 240 m LOLA model · ${nm}: ${Math.abs(tl.site.latitude_deg).toFixed(3)}°S ${tl.site.longitude_deg.toFixed(3)}°E is a DEM tile centre, not a landing point · "together" and "neither" are arithmetic on the two series</div>`;
+    <div class="howto3 howto" data-pin="10" data-pin-at="tl"><span><b>How to read this.</b> One bar = one hour of one day; its height = the visible share of the disc. A gap in the wall is a trench = an outage; its length along the front is the number of days. Depth = UTC hour; near the pole it hardly changes within a day, so each day stands as a slab. The white frame is the cursor, shared by both walls.</span></div>
+    <div class="orbit" data-pin="12" data-pin-at="tl"><div class="row"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><ellipse cx="15" cy="16" rx="12" ry="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M23.5 8.5 27 12.5 22 13.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="15" cy="16" r="3" fill="currentColor"/></svg>
+      <span><b>Drag</b> to orbit<br><b>scroll</b> to zoom</span></div>
+      <span><b>click</b> a bar to move the cursor <em class="planned-inline">Planned</em></span></div>
+    <div class="foot3"><b>Earth visibility is geometric line of sight only, not a radio link</b> · hours are UTC · skyline = terrain horizon from the 240 m LOLA model (smaller features are not resolved)<br>${nm}: ${Math.abs(tl.site.latitude_deg).toFixed(3)}°S ${tl.site.longitude_deg.toFixed(3)}°E is a DEM tile centre, not a landing point · "together" and "neither" are arithmetic on the two series · the scene is a data landscape, not a picture of the Moon</div>`;
 
   const rectOf = (el) => { const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x0: r.left - s.left, y0: r.top - s.top, x1: r.right - s.left, y1: r.bottom - s.top }; };
   const boxes = [], keep = [];
   for (const sel of [".t3head", ".tiles3", ".legend3", ".howto3", ".orbit", ".foot3", ".planned-chip"]) boxes.push(rectOf(ov.querySelector(sel)));
 
   // ---------- overlay: labels ----------
-  const lines = [];
+  const lines = [], under = [], frameSvg = [];
+  const anchors = {};
   const mk = (html, cls = "", pin = null) => { const d = document.createElement("div"); d.className = "lab " + cls; d.innerHTML = html; if (pin) { d.dataset.pin = pin; d.dataset.pinAt = "tl"; } ov.appendChild(d); return d; };
   const fixAt = (el, x, y, anchor = "c") => { const w = el.offsetWidth, h = el.offsetHeight; let x0 = x - w / 2; if (anchor === "l") x0 = x; if (anchor === "r") x0 = x - w; const y0 = y - h / 2; el.style.left = x0.toFixed(1) + "px"; el.style.top = y0.toFixed(1) + "px"; boxes.push({ x0, y0, x1: x0 + w, y1: y0 + h }); return el; };
   const inflate = (b, g) => ({ x0: b.x0 - g, y0: b.y0 - g, x1: b.x1 + g, y1: b.y1 + g });
@@ -182,74 +169,167 @@ export async function build3d(o) {
   const proj = (arr) => { const ps = arr.map((c) => pr(...c)); return { x0: Math.min(...ps.map((p) => p.x)), x1: Math.max(...ps.map((p) => p.x)), y0: Math.min(...ps.map((p) => p.y)), y1: Math.max(...ps.map((p) => p.y)) }; };
   const boxPts = (x0, x1, y0, y1, z0, z1) => { const a = []; for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) a.push([x, y, z]); return a; };
   const unplaced = [];
-  function place(el, ax, ay, pdx, pdy, { leader = true, maxR = 420, color = "#f4f7fa" } = {}) {
+  // does the segment (x0,y0)-(x1,y1) cross rectangle q?  (Liang-Barsky)
+  const segHitsRect = (x0, y0, x1, y1, q) => { let t0 = 0, t1 = 1; const dx = x1 - x0, dy = y1 - y0; for (const [pp, qq] of [[-dx, x0 - q.x0], [dx, q.x1 - x0], [-dy, y0 - q.y0], [dy, q.y1 - y0]]) { if (pp === 0) { if (qq < 0) return false; } else { const r = qq / pp; if (pp < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; } } } return true; };
+  function place(el, ax, ay, pdx, pdy, { leader = true, maxR = 420, color = "#f4f7fa", marker = "dot" } = {}) {
     const w = el.offsetWidth, h = el.offsetHeight;
-    const test = (cx, cy) => {
+    const test = (cx, cy, strict) => {
       const b = { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 };
       if (b.x0 < 8 || b.x1 > W - 8 || b.y0 < 8 || b.y1 > H - 8) return null;
       if (boxes.some((q) => hits(inflate(b, 4), q)) || keep.some((q) => hits(b, q))) return null;
+      if (strict && leader) { const p = near(b, ax, ay); if (Math.hypot(p.x - ax, p.y - ay) > 6 && boxes.some((q) => !(ax > q.x0 && ax < q.x1 && ay > q.y0 && ay < q.y1) && segHitsRect(ax, ay, p.x, p.y, inflate(q, -1)))) return null; }
       return b;
     };
-    let b = test(ax + pdx, ay + pdy);
-    for (let r = 8; !b && r <= maxR; r += 8) for (let k = 0; k < 40 && !b; k++) { const a = (k / 40) * 2 * Math.PI; b = test(ax + pdx + r * Math.cos(a), ay + pdy + r * 0.75 * Math.sin(a)); }
+    let b = null;
+    for (const strict of [true, false]) {
+      b = test(ax + pdx, ay + pdy, strict);
+      for (let r = 8; !b && r <= maxR; r += 8) for (let k = 0; k < 40 && !b; k++) { const a = (k / 40) * 2 * Math.PI; b = test(ax + pdx + r * Math.cos(a), ay + pdy + r * 0.75 * Math.sin(a), strict); }
+      if (b) break;
+    }
     if (!b) { unplaced.push(el.textContent.slice(0, 30)); b = { x0: ax + pdx - w / 2, y0: ay + pdy - h / 2, x1: ax + pdx + w / 2, y1: ay + pdy + h / 2 }; }
     el.style.left = b.x0.toFixed(1) + "px"; el.style.top = b.y0.toFixed(1) + "px"; boxes.push(b);
-    if (leader) { const p = near(b, ax, ay); if (Math.hypot(p.x - ax, p.y - ay) > 6) lines.push(`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" style="stroke:#020305;stroke-width:4"/><line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" style="stroke:${color};stroke-width:1.6"/>`); lines.push(`<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.6" style="fill:${color};stroke:#020305;stroke-width:1.5"/>`); }
+    if (leader) { const p = near(b, ax, ay); if (Math.hypot(p.x - ax, p.y - ay) > 6) lines.push(`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" style="stroke:#020305;stroke-width:4"/><line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" style="stroke:${color};stroke-width:1.6"/>`); lines.push(marker === "diamond" ? `<path d="M${(ax - 6.5).toFixed(1)},${ay.toFixed(1)}L${ax.toFixed(1)},${(ay - 6.5).toFixed(1)}L${(ax + 6.5).toFixed(1)},${ay.toFixed(1)}L${ax.toFixed(1)},${(ay + 6.5).toFixed(1)}Z" style="fill:${color};stroke:#020305;stroke-width:1.8;stroke-linejoin:round"/>` : `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.6" style="fill:${color};stroke:#020305;stroke-width:1.5"/>`); }
     return b;
   }
 
-  // 1) axis furniture (fixed): months at the front, hours at the left, height rulers at the right
-  for (const m of P.months) { const p = pr(m.d0 + 1, 0, zB1 + 10); fixAt(mk(m.label, "tick"), p.x, p.y, "l"); }
-  for (const zb of [zS0, zE0]) {
-    for (const h of [0, 6, 12, 18, 24]) { const p = pr(-6, 0, zb + h * HZ); fixAt(mk(String(h).padStart(2, "0"), "tick"), p.x, p.y, "r"); }
-    const p = pr(-6, 0, zb + 12 * HZ); fixAt(mk("UTC hour", "tick dim2"), p.x - 26, p.y, "r");
+
+  // dimension line along an edge, in screen space, with end ticks (white = outage, blue = Earth, gold = Sun) and a dark halo so it reads on any bar colour
+  function dimLine(x0, x1, y, z, color, arrow = false) {
+    const a = pr(x0, y, z), b = pr(x1, y, z), L = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / L, uy = (b.y - a.y) / L;
+    const tick = (p) => `M${(p.x - 7 * uy).toFixed(1)},${(p.y + 7 * ux).toFixed(1)}L${(p.x + 7 * uy).toFixed(1)},${(p.y - 7 * ux).toFixed(1)}`;
+    let d = `M${a.x.toFixed(1)},${a.y.toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}${tick(a)}`;
+    d += arrow ? `M${(b.x - 11 * ux + 6 * uy).toFixed(1)},${(b.y - 11 * uy - 6 * ux).toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}L${(b.x - 11 * ux - 6 * uy).toFixed(1)},${(b.y - 11 * uy + 6 * ux).toFixed(1)}` : tick(b);
+    lines.push(`<path d="${d}" style="fill:none;stroke:#020305;stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/><path d="${d}" style="fill:none;stroke:${color};stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>`);
+    return { a, b, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
   }
-  for (const ze of [zS1, zE1]) for (const f of [0, 0.5, 1]) { const p = pr(XN + 13, f * BAR, ze); fixAt(mk(f === 1 ? "100 %" : f === 0 ? "0 %" : "50 %", "tick"), p.x, p.y, "l"); }
-  // keep-outs: the two glass blocks and the cursor cells must never be covered by a callout
+
+  // convex hull of projected points (the silhouette of a box) and small SVG helpers
+  const hull = (pts) => { const p = [...pts].sort((u, v) => u.x - v.x || u.y - v.y), cr = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); const lo = [], up = []; for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); } for (const q of [...p].reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); } lo.pop(); up.pop(); return lo.concat(up); };
+  const pstr = (ps) => ps.map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" ");
+  const boxHull = (x0, x1, y0, y1, z0, z1) => hull(boxPts(x0, x1, y0, y1, z0, z1).map((c) => pr(...c)));
+  const outlined = (ps, color, w, fill = "none") => `<polygon points="${pstr(ps)}" style="fill:none;stroke:#020305;stroke-width:${w + 3};stroke-linejoin:round"/><polygon points="${pstr(ps)}" style="fill:${fill};stroke:${color};stroke-width:${w};stroke-linejoin:round"/>`;
+  const seg = (a, b, color, w) => `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" style="stroke:#020305;stroke-width:${w + 3};stroke-linecap:round"/><line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" style="stroke:${color};stroke-width:${w};stroke-linecap:round"/>`;
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const GREY = css("--fg-press"), WH = "#f4f7fa";
+
+  // 1) axis furniture (fixed): months at the front, hours at the left, height rulers at the right
+  const monthBoxes = []; for (const m of P.months) { const start = o.monthAlign === "start", p = pr(start ? m.d0 + 1 : (m.d0 + m.d1) / 2, 0, zB1 + 10); fixAt(mk(m.label, "tick"), p.x, p.y, start ? "l" : "c"); monthBoxes.push(boxes[boxes.length - 1]); }
+  const z11 = (zb) => zb + (ch + 0.5) * HZ;
+  for (const zb of [zS0, zE0]) {
+    const yc = pr(-9, 0, z11(zb)).y;
+    for (const h of (o.hourTicks ?? [0, 24])) { const p = pr(-9, 0, zb + h * HZ); if (Math.abs(p.y - yc) < 17) continue; fixAt(mk(pad2(h), "tick"), p.x, p.y, "r"); }
+    // the cursor hour: a longer white tick with its own pill, so the hour of the cursor can be read on the axis
+    const t0 = pr(-14, 0.2, z11(zb)), t1 = pr(0, 0.2, z11(zb));
+    frameSvg.push(seg(t0, t1, WH, 2.2));
+    const pill = fixAt(mk(pad2(ch), "tick cur"), t0.x - 4, t0.y, "r");
+    fixAt(mk("UTC hour", "tick dim2"), parseFloat(pill.style.left) - 8, t0.y, "r");
+  }
+  for (const ze of [zS1, zE1]) for (const f of [0, 0.5, 1]) { if (f === 0 && ze === zE1) continue; /* the Earth "0 %" would sit on the Sun wall corner; its tick stays */ const p = pr(XN + 13, f * BAR, ze); fixAt(mk(f === 1 ? "100 %" : f === 0 ? "0 %" : "50 %", "tick"), p.x, p.y, "l"); }
+
+  // ---- cursor frame (white OUTLINE with a faint vertical hatch, no grey fill, so it differs from the grey-glass trench) + the two 11:00 cells ----
+  const FW = 0.8, FH = BAR + 9, fz0 = zE0 - 5, fz1 = zB1 + 5;
+  const frameHull = boxHull(xCur - FW, xCur + FW, 0, FH, fz0, fz1);
+  frameSvg.push(`<polygon points="${pstr(frameHull)}" style="fill:url(#curHatch);stroke:#020305;stroke-width:5.4;stroke-linejoin:round"/><polygon points="${pstr(frameHull)}" style="fill:none;stroke:${WH};stroke-width:2.2;stroke-linejoin:round"/>`);
+  const cellBoxes = [];
+  for (const [arr, zb] of [[P.sunV, zS0], [P.earV, zE0]]) {
+    const v = arr[cur], hgt = (v > 0 ? Math.max(1.0, v * BAR) : 0.5) + 1.5;
+    const hh = boxHull(cd - 0.5, cd + 1.5, 0, hgt, zb + ch * HZ - 0.55 * HZ, zb + (ch + 1) * HZ + 0.55 * HZ);
+    frameSvg.push(outlined(hh, WH, 2.2)); cellBoxes.push(hh);
+  }
+  // keep-outs: the two glass blocks, the cursor frame and the cursor cells must never be covered by a callout
   keep.push(proj(boxPts(dx(dk.startMs), dx(dk.endMs), 0, BAR + 2, zS0, zS1)), proj(boxPts(dx(eh.startMs), dx(eh.endMs), 0, BAR + 2, zE0, zE1)));
-  keep.push(proj(boxPts(cd - 1, cd + 2, 0, BAR + 3, zS0 + ch * HZ - 2, zS0 + (ch + 1) * HZ + 2)), proj(boxPts(cd - 1, cd + 2, 0, BAR + 3, zE0 + ch * HZ - 2, zE0 + (ch + 1) * HZ + 2)));
+  for (const hh of cellBoxes) keep.push({ x0: Math.min(...hh.map((q) => q.x)) - 3, x1: Math.max(...hh.map((q) => q.x)) + 3, y0: Math.min(...hh.map((q) => q.y)) - 3, y1: Math.max(...hh.map((q) => q.y)) + 3 });
+
+  // ---- flat-Moon box: solid 2.5 px grey outline, faint grey fill, hatched strip on the floor along the front edge (the span a flat Moon would leave dark) ----
+  const fx0 = dx(fr.startMs), fx1 = dx(fr.endMs), FBH = BAR + 7;
+  {
+    const boxH = boxHull(fx0, fx1, 0, FBH, zS0 - 1.2, zS1 + 1.2);
+    const front = [[fx0, 0], [fx1, 0], [fx1, FBH], [fx0, FBH]].map(([x, y]) => pr(x, y, zS1 + 1.2));
+    const strip = [[fx0, zS1 + 0.8], [fx1, zS1 + 0.8], [fx1, zS1 + 5.2], [fx0, zS1 + 5.2]].map(([x, z]) => pr(x, 0.1, z));
+    under.push(`<polygon points="${pstr(boxH)}" style="fill:color-mix(in srgb, ${GREY} 7%, transparent);stroke:none"/>`,
+      `<polygon points="${pstr(strip)}" style="fill:url(#flatHatch3);stroke:${GREY};stroke-width:1.2"/>`,
+      `<polygon points="${pstr(front)}" style="fill:none;stroke:#020305;stroke-width:4.6;stroke-linejoin:round"/><polygon points="${pstr(front)}" style="fill:none;stroke:${GREY};stroke-width:1.6;stroke-linejoin:round"/>`,
+      outlined(boxH, GREY, 2.5));
+  }
+
+  // trench tags: the other long dark spells (same numbers as the 2D strip). Each has its own dot on its own gap, a short leader, and the pill above it; alternate depths keep neighbours apart.
+  const tagRows = [0.38, 0.84];
+  tags.forEach((r, k) => {
+    const xm = (dx(r.startMs) + dx(r.endMs)) / 2, a = pr(xm, 0.6, zS0 + SLAB_D * tagRows[k % 2]), el = mk(`${days1(r.hours)} d`, "tag"), h = el.offsetHeight;
+    fixAt(el, a.x, a.y - 17 - h / 2);
+    lines.push(seg(a, { x: a.x, y: a.y - 17 }, WH, 1.6), `<circle cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="3.6" style="fill:${WH};stroke:#020305;stroke-width:1.5"/>`);
+  });
 
   // 3) callouts (priority order; each finds the nearest free spot and gets a leader)
-  // trench tags (other long dark spells, same numbers as the 2D strip)
-  tags.forEach((r) => { const p = pr((dx(r.startMs) + dx(r.endMs)) / 2, 0.6, zS0 + SLAB_D * 0.8); place(mk(`${days1(r.hours)} d`, "tag"), p.x, p.y, 0, 0, { leader: false, maxR: 40 }); });
-
   keep.push(proj(boxPts(-2, XN + 14, 0, BAR + 7, zE0 - 4, zB1 + 14)));                 // the landscape itself: callouts live around it, never on it
-  keep.push(proj(boxPts(xCur - 0.7, xCur + 0.7, 0, BAR + 9, zE0 - 5, zB1 + 5)));       // the cursor panel
+  keep.push(proj(boxPts(xCur - 0.7, xCur + 0.7, 0, FH, fz0, fz1)));                    // the cursor frame
   const sunV = sA.vis > 0 ? `${pctS(sA.vis, 0)} in view` : `hidden, ${Math.abs(sA.gap).toFixed(1)}° below the skyline`, earV = eA.vis > 0 ? `${pctS(eA.vis, 0)} in view` : `hidden, ${Math.abs(eA.gap).toFixed(1)}° below the skyline`;
   const sc = css("--sun"), ec = css("--earth");
-  { const xm = (dx(dk.startMs) + dx(dk.endMs)) / 2, p = pr(xm, BAR + 2, zS0 + SLAB_D * 0.35);
-    place(mk(`<div class="hd"><span class="k">Longest dark spell</span><b>${days1(dk.hours)} days</b></div><span class="s">${fmtDT(dk.startMs)} → ${fmtDT(dk.endMs)} UTC</span><span class="s2">the Sun's wall is missing: a trench</span>`, "call big", "4"), p.x, p.y, -20, -140); }
-  { const p = pr(xCur, BAR + 9, zE0 - 5);
-    place(mk(`<div class="hd"><span class="k">Cursor</span><b class="m">${fmtDT(curMs)} UTC</b></div><span class="s"><i class="sun-text">Sun</i> ${sunV}</span><span class="s"><i class="earth-text">Earth</i> ${earV}</span>`, "call cur", "8"), p.x, p.y, 200, -85); }
-  { const xm = (dx(eh.startMs) + dx(eh.endMs)) / 2, p = pr(xm, BAR + 2, zE0 + SLAB_D * 0.5);
-    place(mk(`<div class="hd"><span class="k">Longest gap</span><b>${days1(eh.hours)} d</b></div><span class="s">${fmtDT(eh.startMs)} → ${fmtDT(eh.endMs)} UTC</span>`, "call", "6"), p.x, p.y, 0, -110); }
-  { const x0 = dx(ev.startMs), x1 = dx(ev.endMs), xm = (x0 + x1) / 2, p = pr(xm, BAR + 4, zE0 + SLAB_D * 0.5);
-    place(mk(`<div class="hd"><span class="k earth-text">Longest in view</span><b class="earth-text">${days1(ev.hours)} d</b></div><span class="s">${rng(ev.startMs, ev.endMs)}</span>`, "call", null), p.x, p.y, 0, -105, { color: ec });
-    const a = pr(x0, BAR + 4, zE0 + SLAB_D * 0.5), b = pr(x1, BAR + 4, zE0 + SLAB_D * 0.5);
-    lines.push(`<path d="M${a.x.toFixed(1)},${(a.y + 6).toFixed(1)}V${(a.y - 2).toFixed(1)}H${b.x.toFixed(1)}V${(b.y + 6).toFixed(1)}" style="fill:none;stroke:${ec};stroke-width:2"/>`); }
-  { const x0 = dx(br.startMs), x1 = XN, xm = (x0 + x1) / 2, p = pr(xm, BAR + 4, zS0 + SLAB_D * 0.5);
-    place(mk(`<div class="hd"><span class="k sun-text">Longest bright spell</span><b class="sun-text">${days1(br.hours)} days ▸</b></div><span class="s">from ${fmtDT(br.startMs)} · still lit at year end</span>`, "call", "3"), p.x, p.y, 0, -150, { color: sc });
-    const a = pr(x0, BAR + 4, zS0 + SLAB_D * 0.5), b = pr(x1, BAR + 4, zS0 + SLAB_D * 0.5), ux = (b.x - a.x) / Math.hypot(b.x - a.x, b.y - a.y), uy = (b.y - a.y) / Math.hypot(b.x - a.x, b.y - a.y);
-    lines.push(`<path d="M${a.x.toFixed(1)},${(a.y - 6).toFixed(1)}V${(a.y + 6).toFixed(1)}M${a.x.toFixed(1)},${a.y.toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}M${(b.x - 9 * ux + 5 * uy).toFixed(1)},${(b.y - 9 * uy - 5 * ux).toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}L${(b.x - 9 * ux - 5 * uy).toFixed(1)},${(b.y - 9 * uy + 5 * ux).toFixed(1)}" style="fill:none;stroke:${sc};stroke-width:2"/>`); }
-  { const x0 = dx(fr.startMs), x1 = dx(fr.endMs), p = pr(P.months[5].d0, 0, zS1 + 1.2);
-    // dashed-box outline guide: front-top edge of the box, so the label can sit under the ribbon
-    const a = pr(x0, BAR + 7, zS1 + 1.2), b = pr(x1, BAR + 7, zS1 + 1.2);
-    place(mk(`<div class="hd"><span class="k">Flat Moon, no terrain</span><b class="inl">dark ${flatDarkD} d</b></div><span class="s">${rng(fr.startMs, fr.endMs)} · with terrain, <b class="inl">${pctS(flatLit, 0)}</b> of those hours are lit</span>`, "call flat", "5"), p.x, p.y, -250, 100); }
-  { const xb = (dx(bo.startMs) + dx(bo.endMs)) / 2, p = pr(xb, 2.4, zB1);
-    place(mk(`<b>BOTH AVAILABLE</b> ${pctS(P.bothFrac)} of hours · longest ${days1(bo.hours)} d (${rng(bo.startMs, bo.endMs)})<br><span class="s">from the two series · neither ${pctS(P.neitherFrac)}, up to ${days1(ne.hours)} d (${rng(ne.startMs, ne.endMs)})</span>`, "ribtitle", "7"), p.x, p.y, 120, 62); }
-  { const p = pr(XN + 12, 0, zS0 + SLAB_D * 0.5);
-    place(mk(`<b class="sun-text">SUN</b><span>share of the Sun's disc above the terrain skyline</span>`, "slabtitle"), p.x, p.y, 62, -18, { leader: false, maxR: 120 }); }
-  { const p = pr(XN + 12, 0, zE0 + SLAB_D * 0.5);
-    place(mk(`<b class="earth-text">EARTH</b><span>share of the Earth's disc in line of sight</span>`, "slabtitle"), p.x, p.y, 62, -18, { leader: false, maxR: 120 }); }
-  ov.querySelector(".leaders").innerHTML = lines.join("");
+  const pinsExtra = {};
+
+  // slab titles: at the left end of each slab (beside the hour ticks), so the right column stays free for the bright-spell card
+  const titleAt = (zb, html) => { const p = pr(-6, 0, zb + 12 * HZ), el = mk(html, "slabtitle"), w = el.offsetWidth; return place(el, p.x, p.y, 14 + w / 2 - p.x, -58, { leader: false, maxR: 60 }); };
+  titleAt(zS0, `<b class="sun-text">SUN</b><span>share of the Sun's disc above the terrain skyline</span>`);
+  titleAt(zE0, `<b class="earth-text">EARTH</b><span>share of the Earth's disc in line of sight</span>`);
+
+  // ---- top row of cards (chained left to right at one baseline, so no two cards can overlap): gap | dark spell | cursor | longest in view ----
+  let rowX = 40; const ROW_TOP = 144;
+  const topRow = (el, ax, ay, opt = {}) => { const w = el.offsetWidth, h = el.offsetHeight; const b = place(el, ax, ay, rowX + w / 2 - ax, ROW_TOP + h / 2 - ay, opt); rowX = b.x1 + 8; return b; };
+  const card_gap = () => {
+  // 6 - Earth: longest gap (white glass)
+  { const x0 = dx(eh.startMs), x1 = dx(eh.endMs), xm = (x0 + x1) / 2, p = pr(xm, BAR + 2, zE0 + SLAB_D * 0.5);
+    topRow(mk(`<div class="hd"><span class="k">Longest gap</span><b>${days1(eh.hours)} d</b></div><span class="s">${fmtDT(eh.startMs)} → ${fmtDT(eh.endMs)} UTC</span>`, "call", "6"), p.x, p.y);
+    dimLine(x0, x1, BAR + 2, zE1 + 1.5, WH); }
+  };
+  const card_dark = () => {
+  // 4 - longest dark spell: anchor on the LEFT part of the white glass block (never on the cursor), dimension line along the front-top edge = the number of days
+  { const x0 = dx(dk.startMs), x1 = dx(dk.endMs), p = pr(x0 + 0.16 * (x1 - x0), BAR + 2, zS0 + SLAB_D * 0.3);
+    anchors.dark = p;
+    topRow(mk(`<div class="hd"><span class="k">Longest dark spell</span><b>${days1(dk.hours)} days</b></div><span class="s">${fmtDT(dk.startMs)} → ${fmtDT(dk.endMs)} UTC</span>`, "call big", "4"), p.x, p.y);
+    dimLine(x0, x1, BAR + 2, zS1 + 1.5, WH); }
+  };
+  const card_cursor = () => {
+  // 9 - cursor card: its own anchor dot on the TOP edge of the cursor frame, far from the dark-spell anchor
+  { const p = pr(xCur, FH, fz0 + 0.06 * (fz1 - fz0));
+    anchors.cursor = p;
+    topRow(mk(`<div class="hd"><span class="k">Cursor</span><b class="m">${fmtDT(curMs)} UTC</b></div><span class="s"><i class="sun-text">Sun</i> ${sunV}</span><span class="s"><i class="earth-text">Earth</i> ${earV}</span>`, "call cur", "9"), p.x, p.y);
+    const pf = pr(xCur, FH, fz1 - 0.02 * (fz1 - fz0));
+    pinsExtra["8"] = { x: +((pf.x + 14) / W).toFixed(4), y: +((pf.y - 14) / H).toFixed(4) }; }
+  };
+  const card_view = () => {
+  // longest in view (blue bracket)
+  { const x0 = dx(ev.startMs), x1 = dx(ev.endMs), xm = (x0 + x1) / 2, p = pr(xm, BAR + 2, zE1 + 1.5);
+    topRow(mk(`<div class="hd"><span class="k earth-text">Longest in view</span><b class="earth-text">${days1(ev.hours)} d</b></div><span class="s">${rng(ev.startMs, ev.endMs)}</span>`, "call", null), p.x, p.y, { color: ec });
+    dimLine(x0, x1, BAR + 2, zE1 + 1.5, ec); }
+  };
+  for (const k of (o.rowOrder ?? ["gap", "dark", "cursor", "view"])) ({ gap: card_gap, dark: card_dark, cursor: card_cursor, view: card_view })[k]();
+  // 3 - longest bright spell: open arrow along the Sun wall; the card sits in the right column under the SUN title
+  { const x0 = dx(br.startMs), d = dimLine(x0, XN, BAR + 9, zS1 + 1.5, sc, true);
+    const el = mk(`<div class="hd"><span class="k sun-text">Longest bright spell</span></div><b class="sun-text">${days1(br.hours)} days ▸</b><span class="s">from ${fmtDT(br.startMs)} · still lit at year end (open arrow)</span>`, "call narrow", "3");
+    const w = el.offsetWidth, h = el.offsetHeight, cx = o.brightCx ?? (W - 12 - w / 2), cy = d.b.y - 44 - h / 2;
+    place(el, d.b.x, d.b.y, cx - d.b.x, cy - d.b.y, { color: sc, maxR: 220 }); }
+  // 5 - flat Moon: the leader ends on the FRONT-LEFT CORNER of the grey box (7 Mar) with a diamond marker that no trench tag shares
+  { const p = pr(fx0, 0.1, zS1 + 3);
+    anchors.flat = p;
+    place(mk(`<div class="hd"><span class="k">Flat Moon, no terrain</span><b class="inl">dark ${flatDarkD} d</b></div><span class="s">${rng(fr.startMs, fr.endMs)} · with terrain, <b class="inl">${pctS(flatLit, 0)}</b> of those hours are lit</span>`, "call flat", "5"), p.x, p.y, -250, 100, { marker: "diamond", color: GREY }); }
+  // 7 - both available (ribbon): anchor on the longest run at an x where a straight drop clears every month label; if none exists (orbited view) anchor at the run's right end and put the card to the lower right, so the leader slips between two month labels
+  { let xb = (dx(bo.startMs) + dx(bo.endMs)) / 2, p = pr(xb, 2.4, zB1), clear = false;
+    for (let f = 0.5; f <= 0.99; f += 0.02) { const xx = dx(bo.startMs) + f * (dx(bo.endMs) - dx(bo.startMs)), pp = pr(xx, 2.4, zB1); if (!monthBoxes.some((q) => pp.x > q.x0 - 5 && pp.x < q.x1 + 5)) { xb = xx; p = pp; clear = true; break; } }
+    if (!clear) { xb = dx(bo.endMs) - 0.2; p = pr(xb, 2.4, zB1); }
+    const el = mk(`<b>BOTH AVAILABLE</b> ${pctS(P.bothFrac)} of hours · longest ${days1(bo.hours)} d (${rng(bo.startMs, bo.endMs)})<br><span class="s">from the two series · neither ${pctS(P.neitherFrac)}, up to ${days1(ne.hours)} d (${rng(ne.startMs, ne.endMs)})</span>`, "ribtitle", "7");
+    place(el, p.x, p.y, clear ? 120 : 30 + el.offsetWidth / 2, clear ? 62 : 34 + el.offsetHeight / 2); }
+  const DEFS = `<defs><pattern id="curHatch" width="4" height="4" patternUnits="userSpaceOnUse"><line x1="2" y1="0" x2="2" y2="4" style="stroke:#f4f7fa;stroke-opacity:.5;stroke-width:1"/></pattern>
+    <pattern id="flatHatch3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:#020305;fill-opacity:.55"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:${GREY};stroke-width:1.8"/></pattern></defs>`;
+  ov.querySelector(".leaders").innerHTML = DEFS + under.join("") + frameSvg.join("") + lines.join("");
+  console.log("ANCHORS " + JSON.stringify(Object.fromEntries(Object.entries(anchors).map(([k, v]) => [k, [Math.round(v.x), Math.round(v.y)]]))) + " darkVsCursorPx=" + Math.round(Math.hypot(anchors.dark.x - anchors.cursor.x, anchors.dark.y - anchors.cursor.y)));
   // ---------- numbers, pins, QA ----------
-  console.log("NUM " + JSON.stringify({ site: nm, cursor: fmtDT(curMs), cam: { az: o.az ?? -6, el: o.el ?? 36, R: Math.round(R) }, sun: pctS(P.api.sunFrac), flat: pctS(P.api.sunFlatFrac), earth: pctS(P.api.earFrac), both: pctS(P.bothFrac), neither: pctS(P.neitherFrac),
+  console.log("NUM " + JSON.stringify({ site: nm, cursor: fmtDT(curMs), cam: { az: o.az ?? -8, el: o.el ?? 36, R: Math.round(R) }, sun: pctS(P.api.sunFrac), flat: pctS(P.api.sunFlatFrac), earth: pctS(P.api.earFrac), both: pctS(P.bothFrac), neither: pctS(P.neitherFrac),
     dark: [days1(dk.hours), fmtDT(dk.startMs), fmtDT(dk.endMs)], tags: tags.map((r) => [days1(r.hours), fmtD(r.startMs)]), rep: rep.map((r) => days1(r.hours)), repPeriod: repPeriod.toFixed(1), bright: [days1(br.hours), fmtDT(br.startMs), br.touchesEnd],
     gap: [days1(eh.hours), fmtDT(eh.startMs), fmtDT(eh.endMs)], inview: [days1(ev.hours), fmtD(ev.startMs), fmtD(ev.endMs)], both_longest: [days1(bo.hours), fmtD(bo.startMs), fmtD(bo.endMs)], neither_longest: [days1(ne.hours), fmtD(ne.startMs), fmtD(ne.endMs)],
     flat_dark: [flatDarkD, fmtDT(fr.startMs), fmtDT(fr.endMs)], flatLit: pctS(flatLit), passes: P.earVisible.runs.length, los: P.los, sunHrs, delta: delta.toFixed(1), unplaced }));
   console.log("UNPLACED " + JSON.stringify(unplaced));
   const pins = {}; for (const e of ov.querySelectorAll("[data-pin]")) { const r = rectOf(e); pins[e.dataset.pin] = { x: +((r.x0 + 6) / W).toFixed(4), y: +((r.y0 + 6) / H).toFixed(4) }; }
-  console.log("PINS " + JSON.stringify(pins));
+  Object.assign(pins, pinsExtra); console.log("PINS " + JSON.stringify(pins));
   qa(stage, { pad: 1.2, label: "3d" });
   renderStill(renderer, scene, camera);
 }

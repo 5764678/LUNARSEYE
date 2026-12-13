@@ -106,8 +106,8 @@ export function Header() {
             <ellipse cx="16" cy="16" rx="12.5" ry="4.8" transform="rotate(-24 16 16)" stroke="var(--c-cobalt)" />
             <circle cx="26.6" cy="11" r="2.2" fill="var(--c-amber)" stroke="none" />
           </svg>
-          <span className="text-[0.9375rem] font-semibold tracking-tight text-fg">
-            Orbital<span className="font-normal text-fg-2"> / Telemetry</span>
+          <span className="whitespace-nowrap text-[0.9375rem] font-semibold tracking-tight text-fg">
+            Orbital<span className="hidden font-normal text-fg-2 min-[360px]:inline"> / Telemetry</span>
           </span>
         </a>
         <div className="flex items-center gap-0.5 sm:gap-2">

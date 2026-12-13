@@ -9,27 +9,31 @@
 <link rel="stylesheet" href="/shared/mock.css">
 <style>
   html, body { height: auto; min-height: 0; margin: 0; background: var(--bg); }
-  #stage { width: 1152px; height: 1012px; }
+  #stage { width: 1152px; height: 1330px; }
   .abs { position: absolute; }
-  .panel { position: absolute; background: var(--plate); border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
-  .panel canvas { position: absolute; left: 0; top: 0; display: block; }
-  .panel > svg { position: absolute; left: 0; top: 0; }
-  .card2 { position: absolute; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
-  .hudp { position: absolute; display: block; background: rgb(8 11 15 / .9); border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 10px; font: 400 13px/1.3 var(--font-sans); color: var(--fg); }
+  .col { position: absolute; display: flex; flex-direction: column; gap: 6px; }
+  .box { position: relative; background: var(--plate); border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; box-sizing: border-box; }
+  .view { position: relative; }
+  .view canvas, .view > svg { position: absolute; left: 0; top: 0; display: block; }
+  .card2 { position: relative; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; box-sizing: border-box; }
+  .hudp { position: absolute; display: block; background: rgb(8 11 15 / .9); border: 1px solid var(--line-strong); border-radius: 6px; padding: 5px 10px; font: 400 13px/1.3 var(--font-sans); color: var(--fg); }
   .halo { paint-order: stroke; stroke: rgba(2,3,5,.94); stroke-width: 3.4px; stroke-linejoin: round; }
   .t13 { font: 600 13px/1.2 var(--font-sans); } .t12 { font: 400 12px/1.35 var(--font-sans); }
-  .hrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .ch { display: flex; align-items: center; gap: 8px; padding: 9px 12px 0; white-space: nowrap; }
   .ch h3 { margin: 0; font: 600 14px/1.2 var(--font-sans); color: var(--fg); }
-  .ch .sub { font: 400 12px/1.2 var(--font-sans); color: var(--muted); }
-  .grow { display: grid; grid-template-columns: 162px 196px 1fr; gap: 6px; align-items: center; padding: 0 12px; height: 55px; border-top: 1px solid var(--line); }
-  .grow .gl { font: 600 13px/1.2 var(--font-sans); color: var(--fg); } .grow .gl small { display: block; font: 400 12px/1.25 var(--font-sans); color: var(--muted); margin-top: 1px; }
-  .grow .gv { text-align: right; white-space: nowrap; } .grow .gv b { font: 600 24px/1 var(--font-mono); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .grow .gv b small { font: 400 13px/1 var(--font-mono); color: var(--muted); margin-left: 2px; letter-spacing: 0; }
-  .grow .gv span { display: block; font: 400 12px/1.2 var(--font-sans); color: var(--muted); margin-top: 3px; }
-  .keyrow { display: flex; gap: 12px; align-items: center; font: 400 12.5px/1.2 var(--font-sans); color: var(--fg); white-space: nowrap; }
-  .sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 1px solid var(--control-line); vertical-align: -2px; margin-right: 5px; }
-  .dotk { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -2px; margin-right: 5px; box-sizing: border-box; }
+  .ch .sub { font: 400 13px/1.25 var(--font-sans); color: var(--muted); }
+  .grow { display: grid; grid-template-columns: 198px 156px 1fr; gap: 6px; align-items: center; padding: 0 12px; min-height: 66px; border-top: 1px solid var(--line); }
+  .grow .gl { font: 600 13px/1.2 var(--font-sans); color: var(--fg); padding: 5px 0; } .grow .gl small { display: block; font: 400 13px/1.25 var(--font-sans); color: var(--muted); margin-top: 1px; }
+  .grow .gv { text-align: right; padding: 4px 0; } .grow .gv b { font: 600 24px/1 var(--font-mono); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .grow .gv b small { font: 400 13px/1 var(--font-mono); color: var(--muted); margin-left: 2px; letter-spacing: 0; }
+  .grow .gv span { display: block; text-wrap: balance; font: 400 13px/1.2 var(--font-sans); color: var(--muted); margin-top: 3px; }
+  .keyrow { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font: 400 13px/1.3 var(--font-sans); color: var(--fg); }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--control-line); vertical-align: -3px; margin-right: 6px; box-sizing: border-box; }
+  .dotk { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; box-sizing: border-box; }
   .big { font: 600 28px/1 var(--font-mono); letter-spacing: -0.02em; }
+  .ltr { display: inline-block; flex: none; width: 19px; height: 19px; border-radius: 50%; background: #f4f7fa; color: #05070a; font: 700 12px/19px var(--font-mono); text-align: center; box-shadow: 0 0 0 1.5px #020305; margin-top: 0; }
+  .krow { display: flex; gap: 8px; align-items: flex-start; font: 400 13px/1.3 var(--font-sans); color: var(--fg); }
+  .krow b { font-weight: 600; } .krow .m { font-family: var(--font-mono); font-size: 12.5px; }
+  .mono12 { font: 400 12px/1.2 var(--font-mono); }
   svg text { font-family: var(--font-sans); } svg .mono { font-family: var(--font-mono); }
 </style>
 <script>window.addEventListener("error", () => { window.__READY__ = true; });</script>
@@ -46,13 +50,14 @@
   </div>
 </div>
 <script type="module">
-import { loadAll, f0, f1, f2, sgn1, fm, fdate, fdt, fdtShort, mergeCoincident } from "./common.js";
+import { loadAll, loadDem20, heightRamp, f0, f1, f2, sgn1, fm, fdate, fdt, fdtShort, mergeCoincident } from "./common.js";
 import { RAMPS } from "/shared/terrain.js";
 import { fmtLat, fmtLon, R } from "/shared/geo.js";
-import { rayHeight } from "./tlib.js";
+import { rayHeight, SP, C0 } from "./tlib.js";
 
-await Promise.all(['400 13px "IBM Plex Sans"', '500 13px "IBM Plex Sans"', '600 13px "IBM Plex Sans"', 'italic 600 13px "IBM Plex Sans"', '400 11px "IBM Plex Mono"', '600 11px "IBM Plex Mono"', '600 12px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
+await Promise.all(['400 13px "IBM Plex Sans"', '500 13px "IBM Plex Sans"', '600 13px "IBM Plex Sans"', 'italic 600 13px "IBM Plex Sans"', '400 11px "IBM Plex Mono"', '400 12px "IBM Plex Mono"', '600 12px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
 const C = await loadAll();
+const D20 = await loadDem20();
 const { grid: g, ill, tl, tj, site, P, me } = C;
 const DSF = 2, RAD = Math.PI / 180;
 const stage = d3.select("#stage");
@@ -60,39 +65,42 @@ const SUN = "var(--sun)", HOR = "var(--horizon)";
 const mctx = document.createElement("canvas").getContext("2d");
 const tw = (text, font) => { mctx.font = font; return mctx.measureText(text).width; };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const NS = (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
 
 // ================= numbers used in the words (all computed) =================
 const spellDays = C.spellHours / 24, flatDays = C.flatHiddenS / 86400;
 const spellStart = fdate(C.spell.startMs), spellEnd = fdate(C.spell.endMs), SI = C.spellInfo;
-const litPct = (C.litFrac * 100).toFixed(1);
+const litPct = (C.litFrac * 100).toFixed(1), shPct = (100 - C.litFrac * 100).toFixed(1);
 const nIn = C.sites.filter((s) => s.inScene), nOut = C.sites.filter((s) => !s.inScene), nLit = nIn.filter((s) => s.lit).length;
 const sunToward = C.sunNow.subLon;
+const dDisc = C.rSun;                                   // Sun's angular radius, deg (from the timeline)
+const crestEl = C.ladder.crest, ridgeEl = C.ladder.ridgeTop;
 console.log("spell h", C.spellHours, "days", spellDays.toFixed(2), "API", (C.apiHiddenS / 86400).toFixed(2), "flat", flatDays.toFixed(2), "range", fdt(C.spell.startMs), "->", fdt(C.spell.endMs));
-console.log("instant", fdt(C.instantMs), "az", C.az.toFixed(2), "el", C.el.toFixed(3), "skyline", C.hEl.toFixed(3), "gap", C.gap.toFixed(2), "lit", litPct, "sites in/out/lit", nIn.length, nOut.length, nLit, "elPole", C.elPole.toFixed(2), "subLon", sunToward.toFixed(1));
-console.log("spell: sun el", SI.eMin.toFixed(2), SI.eMax.toFixed(2), "skyline@sun", SI.kMin.toFixed(2), SI.kMax.toFixed(2), "gap", SI.gMin.toFixed(2), SI.gMax.toFixed(2), "flat-lit hours in spell", SI.flatLitInSpell, "az", SI.azStart.toFixed(1), "->", SI.azEnd.toFixed(1));
-console.log("B1", C.B1 && [(C.B1.s / 1000).toFixed(2), C.B1.h.toFixed(0)], "B2", C.B2 && [(C.B2.s / 1000).toFixed(2), C.B2.h.toFixed(0)], "RIM", C.RIM && [(C.RIM.s / 1000).toFixed(2), C.RIM.h.toFixed(0)], "SKY", [(C.SKY.s / 1000).toFixed(2), C.SKY.h.toFixed(0), C.SKY.eps.toFixed(3)]);
-console.log("ctx", Object.fromEntries(Object.entries(C.ctx).map(([k, m]) => [k, { mine: m.mine, below: m.below, med: m.med, min: m.min, max: m.max }])), "tj", tj.height_m, tj.slope_at_site.slope_deg, tj.footprint.slope_p95_deg, tj.footprint.roughness_rms_m, "earth", C.earth);
+console.log("instant", fdt(C.instantMs), "az", C.az.toFixed(2), "el", C.el.toFixed(3), "skyline", C.hEl.toFixed(3), "gap", C.gap.toFixed(2), "lit", litPct, "sites in/out/lit", nIn.length, nOut.length, nLit, "elPole", C.elPole.toFixed(2), "subLon", sunToward.toFixed(1), "disc r", dDisc.toFixed(3));
+console.log("A", C.B1 && [(C.B1.s / 1000).toFixed(2), C.B1.h.toFixed(1), "ray", C.B1.ray.toFixed(1), "rise", C.riseA.toFixed(2), "eps", C.B1.eps.toFixed(3)], "B", C.B2 && [(C.B2.s / 1000).toFixed(2), C.B2.h.toFixed(1), "ray", C.B2.ray.toFixed(1), "margin", C.marginB.toFixed(1), "eps", C.B2.eps.toFixed(3)], "C", C.RIM && [(C.RIM.s / 1000).toFixed(2), C.RIM.h.toFixed(0), "eps", C.RIM.eps.toFixed(3)], "beside B", C.beside && [C.beside.name, C.beside.d.toFixed(0)], "hDem", C.hDem.toFixed(2));
 
+const hdrHeight = C.hDem;
 document.getElementById("kick").textContent = `TERRAIN · ${site.name.toUpperCase()} · ${fmtLat(site.lat)} ${fmtLon(site.lon)}`;
-document.getElementById("hl").innerHTML = `<span class="terrain">Connecting ridge</span> loses <span class="sun">the Sun</span> for up to <span class="big sun">${spellDays.toFixed(1)} days</span> (${spellStart} → ${spellEnd} 2027) <span class="ev ev-calculation" style="margin-left:4px">CALC</span>`;
-document.getElementById("sub1").innerHTML = `A flat Moon would leave this site dark for <b>${flatDays.toFixed(1)} days</b> in a row; the ridge’s height cuts that to ${spellDays.toFixed(1)}. All through the spell the Sun sits ${f1(SI.eMax).replace("−", "−")}° to ${f1(SI.eMin)}°, <span style="color:var(--horizon)">under the skyline</span>.`;
-document.getElementById("sub2").innerHTML = `Colour = height. Shown: <b style="color:var(--fg-press)">${fdt(C.instantMs)}</b>, mid-spell · the Sun is <b style="color:var(--fg-press)">${f1(-C.el)}° below the flat horizon</b> and <b style="color:var(--fg-press)">${f1(C.gap)}° under the skyline</b> · <b style="color:var(--fg-press)">${litPct} %</b> of this ±${f0(g.half / 1000)} km square is in sunlight`;
+document.getElementById("hl").innerHTML = `<span class="terrain">Connecting ridge</span> loses <span class="sun">the Sun</span> for up to <span class="big sun">${spellDays.toFixed(1).replace(".", "<span style=\"margin:0 -.17em\">.</span>")}</span> days (${spellStart} → ${spellEnd} 2027) <span class="ev ev-calculation" style="margin-left:4px">CALC</span>`;
+document.getElementById("sub1").innerHTML = `A flat Moon would leave this site dark for <b>${flatDays.toFixed(1)} days</b> in a row; the ridge’s height cuts that to ${spellDays.toFixed(1)}. All through the spell the Sun sits ${f1(SI.eMax)}° to ${f1(SI.eMin)}°, <span style="color:var(--horizon)">under the skyline</span>.`;
+document.getElementById("sub2").innerHTML = `Colour = height · shown: <b style="color:var(--fg-press)">${fdt(C.instantMs)}</b>, mid-spell · Sun <b style="color:var(--fg-press)">${f1(-C.el)}° below the flat horizon</b>, <b style="color:var(--fg-press)">${f1(C.gap)}° under the skyline</b> · <b style="color:var(--fg-press)">${litPct} %</b> of this ±${f0(g.half / 1000)} km square is sunlit <span class="ev ev-calculation" style="margin-left:3px">CALC</span>`;
 
 // ================= geometry helpers =================
 class View {
-  constructor({ left, top, w, h, cx, cy, wM }) { Object.assign(this, { left, top, w, h, cx, cy, wM, pxm: w / wM, hM: (h * wM) / w }); }
+  constructor({ w, h, cx, cy, wM }) { Object.assign(this, { w, h, cx, cy, wM, pxm: w / wM, hM: (h * wM) / w }); }
   px(mx, my) { return [(mx - this.cx) * this.pxm + this.w / 2, this.h / 2 - (my - this.cy) * this.pxm]; }
 }
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const H0 = g.hMin, H1 = g.hMax, T0 = 0.13;
-const tOf = (h) => T0 + (1 - T0) * ((h - H0) / (H1 - H0));
+const H0 = g.hMin, H1 = g.hMax;
+const tOf = (h) => (h - H0) / (H1 - H0);
 const hsArr = g.hillshade({ azDeg: sunToward, altDeg: 38, exag: 3 });       // illustration: synthetic light from the Sun's side
+// S = 1 in shadow, 0 sunlit now. Height = umber -> grey-brown; sunlit ground = warm gold lift (never part of the height ramp); shadow = neutral dark veil
 function compose(t, hs, S) {
-  const c = RAMPS.umber(t), k = 0.52 + 0.78 * hs;
+  const c = heightRamp(t), k = 0.55 + 0.75 * hs;
   let r = c[0] * k, gg = c[1] * k, b = c[2] * k;
-  const a = 0.5 * S; r = r * (1 - a) + 3 * a; gg = gg * (1 - a) + 5 * a; b = b * (1 - a) + 8 * a;      // neutral dark veil = shadow
-  const l = 1 - S; r += 12 * l; gg += 7 * l; b -= 2 * l;                                                   // faint gold lift = sunlit
-  return [r, gg, b];
+  const a = 0.46 * S; r = r * (1 - a) + 3 * a; gg = gg * (1 - a) + 5 * a; b = b * (1 - a) + 8 * a;
+  const l = 1 - S, m = 0.30 * l; r = (r * (1 - m) + 255 * m) * (1 + 0.08 * l); gg = (gg * (1 - m) + 209 * m) * (1 + 0.04 * l); b = b * (1 - m) + 96 * m;
+  return [Math.min(255, r), Math.min(255, gg), Math.min(255, b)];
 }
 function paintRelief(canvas, view) {
   const W = Math.round(view.w * DSF), Hh = Math.round(view.h * DSF);
@@ -117,15 +125,22 @@ function paintRelief(canvas, view) {
   }
   ctx.putImageData(img, 0, 0);
 }
+const toMap = (ring) => ring.map(([x, y]) => g.xy(y - 0.5, x - 0.5));
 const levels = d3.range(-5000, 7001, 500);
-const contourSets = d3.contours().size([g.n, g.n]).thresholds(levels)(Array.from(g.h)).map((mp) => ({ level: mp.value, rings: mp.coordinates.flatMap((poly) => poly).map((ring) => ring.map(([x, y]) => g.xy(y - 0.5, x - 0.5))) }));
+const contourSets = d3.contours().size([g.n, g.n]).thresholds(levels)(Array.from(g.h)).map((mp) => ({ level: mp.value, rings: mp.coordinates.flatMap((poly) => poly).map(toMap) }));
+const litRings = d3.contours().size([g.n, g.n]).thresholds([0])(Array.from(ill.margin))[0].coordinates.flatMap((poly) => poly).map(toMap);   // edge of the sunlit ground (margin = 0)
 function ringPoints(ring, view, minStep = 1.2) {
   const pts = []; let lx = -1e9, ly = -1e9, any = false;
   for (const [mx, my] of ring) { const [x, y] = view.px(mx, my); if (Math.abs(x - lx) + Math.abs(y - ly) >= minStep) { pts.push([x, y]); lx = x; ly = y; } if (x > -30 && y > -30 && x < view.w + 30 && y < view.h + 30) any = true; }
   return any && pts.length > 3 ? pts : null;
 }
 const pathD = (pts) => "M" + pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L") + "Z";
-const drawContours = (svg, view, minStep) => { const cg = svg.append("g").attr("fill", "none").attr("stroke-linejoin", "round"); for (const set of contourSets) { const idx = set.level % 1000 === 0, d = set.rings.map((r) => ringPoints(r, view, minStep)).filter(Boolean).map(pathD).join(""); if (d) cg.append("path").attr("d", d).attr("stroke", "#efe2cc").attr("stroke-opacity", idx ? 0.4 : 0.16).attr("stroke-width", idx ? 0.9 : 0.5); } };
+const drawContours = (svg, view, minStep) => {
+  const cg = svg.append("g").attr("fill", "none").attr("stroke-linejoin", "round");
+  for (const set of contourSets) { const idx = set.level % 1000 === 0, d = set.rings.map((r) => ringPoints(r, view, minStep)).filter(Boolean).map(pathD).join(""); if (d) cg.append("path").attr("d", d).attr("stroke", "#efe2cc").attr("stroke-opacity", idx ? 0.4 : 0.16).attr("stroke-width", idx ? 0.9 : 0.5); }
+  const d = litRings.map((r) => ringPoints(r, view, minStep)).filter(Boolean).map(pathD).join("");
+  if (d) cg.append("path").attr("d", d).attr("stroke", "#ffd166").attr("stroke-opacity", 0.8).attr("stroke-width", 0.9);   // gold edge = where the real Sun reaches the ground
+};
 
 // label placement (rings of candidate positions around an anchor, with a leader line when far)
 const hit = (a, b) => !(a.x1 < b.x0 || a.x0 > b.x1 || a.y1 < b.y0 || a.y0 > b.y1);
@@ -148,9 +163,9 @@ const lineGen = d3.line();
 const cross = (svg, x, y, s = 4.8) => { const d = `M${x - s},${y - s}L${x + s},${y + s}M${x + s},${y - s}L${x - s},${y + s}`; svg.append("path").attr("d", d).attr("stroke", "#020305").attr("stroke-width", 5).attr("stroke-linecap", "round"); svg.append("path").attr("d", d).attr("stroke", "#ffd166").attr("stroke-width", 2.3).attr("stroke-linecap", "round"); };
 const letter = (svg, x, y, t) => { svg.append("circle").attr("cx", x).attr("cy", y).attr("r", 8.5).attr("fill", "#f4f7fa").attr("stroke", "#020305").attr("stroke-width", 2); svg.append("text").attr("class", "mono").attr("x", x).attr("y", y + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 700).attr("fill", "#05070a").text(t); };
 function drawGraticule(svg, view, { rings, spokes }) {
-  const [cx, cy] = view.px(0, 0), gg = svg.append("g").attr("fill", "none").attr("stroke", "#e6eaef").attr("stroke-opacity", 0.17).attr("stroke-width", 0.8);
-  for (const lat of rings) gg.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 2 * R * Math.tan(((90 + lat) * Math.PI) / 360) * view.pxm).attr("stroke-dasharray", "2 4");
-  for (const lon of spokes) { const a = lon * RAD, L = view.w * 1.4; gg.append("line").attr("x1", cx).attr("y1", cy).attr("x2", cx + L * Math.sin(a)).attr("y2", cy - L * Math.cos(a)).attr("stroke-dasharray", "2 5"); }
+  const [cx, cy] = view.px(0, 0), gg = svg.append("g").attr("fill", "none");
+  for (const lat of rings) gg.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 2 * R * Math.tan(((90 + lat) * Math.PI) / 360) * view.pxm).attr("stroke", "#e6eaef").attr("stroke-opacity", 0.46).attr("stroke-width", 1).attr("stroke-dasharray", "5 4");
+  for (const lon of spokes) { const a = lon * RAD, L = view.w * 1.4; gg.append("line").attr("x1", cx).attr("y1", cy).attr("x2", cx + L * Math.sin(a)).attr("y2", cy - L * Math.cos(a)).attr("stroke", "#e6eaef").attr("stroke-opacity", 0.16).attr("stroke-width", 0.8).attr("stroke-dasharray", "2 5"); }
 }
 function poleMark(svg, view, place, size = 7) {
   const [x, y] = view.px(0, 0), d = `M${x - size},${y}H${x + size}M${x},${y - size}V${y + size}`;
@@ -159,114 +174,154 @@ function poleMark(svg, view, place, size = 7) {
   const pl = place.box(x, y, tw("South pole", '600 12px "IBM Plex Mono"') + 4, 14, { radii: [8, 16, 28] });
   if (pl) svg.append("text").attr("class", "mono halo").attr("x", pl.rect.x0 + 2).attr("y", pl.rect.y0 + 12).attr("font-size", 12).attr("font-weight", 600).attr("fill", "#e6eaef").text("South pole");
 }
-function drawSite(svg, view, place, s) {
+function drawSite(svg, view, place, s, edgeOk = false) {
   const [x, y] = view.px(s.x, s.y), r = s.selected ? 7 : s.isDemo ? 6 : 4.2, gS = svg.append("g");
+  const bold = s.isDemo, font = bold ? '600 13px "IBM Plex Sans"' : '400 12px "IBM Plex Sans"', h = bold ? 15 : 14;
+  if (edgeOk && (y < 12 || y > view.h - 12 || x < 12 || x > view.w - 12)) {          // marker sits on the picture edge: half-marker, up arrow and the distance (nothing is clipped)
+    const ay = Math.max(13, Math.min(view.h - 13, y)), ax = Math.max(13, Math.min(view.w - 13, x));
+    gS.append("path").attr("d", `M${ax},${ay - 7}L${ax + 6},${ay + 4}L${ax - 6},${ay + 4}Z`).attr("fill", s.lit ? SUN : "#0b0f14").attr("stroke", s.lit ? "#020305" : "#c3cbd6").attr("stroke-width", 1.6);
+    const t = `${s.label} · ${f0(s.rho / 1000)} km`, w = tw(t, font) + 3, pl = place.box(ax, ay, w, h, { dirs: [0, 180, 90, 60, 120], radii: [12, 18, 26] });
+    if (pl) svg.append("text").attr("class", "halo").attr("x", pl.rect.x0 + 2).attr("y", pl.rect.y0 + 13).attr("font-size", bold ? 13 : 12).attr("font-weight", bold ? 600 : 400).attr("fill", "#f4f7fa").text(t);
+    return;
+  }
   gS.append("circle").attr("cx", x).attr("cy", y).attr("r", r + 2.4).attr("fill", "#020305");
   if (s.selected) gS.append("circle").attr("cx", x).attr("cy", y).attr("r", r + 5).attr("fill", "none").attr("stroke", "#f4f7fa").attr("stroke-width", 2);
   gS.append("circle").attr("cx", x).attr("cy", y).attr("r", r).attr("fill", s.lit ? SUN : "#0b0f14").attr("stroke", s.lit ? "#020305" : "#c3cbd6").attr("stroke-width", s.lit ? 1 : 1.7);
-  const label = s.label, bold = s.isDemo, font = bold ? '600 13px "IBM Plex Sans"' : '400 12px "IBM Plex Sans"', w = tw(label, font) + 3, h = bold ? 15 : 14;
+  const label = s.label, w = tw(label, font) + 3;
   const pl = place.box(x, y, w, h, { radii: [r + 5, r + 16, r + 30, r + 48, r + 70] });
   if (!pl) { console.log("no label for", label); return; }
   if (pl.r > r + 20) svg.append("line").attr("x1", x).attr("y1", y).attr("x2", pl.lx).attr("y2", pl.ly).attr("stroke", "#8d97a6").attr("stroke-width", 1);
-  svg.append("text").attr("class", "halo").attr("x", pl.rect.x0 + 2).attr("y", pl.rect.y0 + (bold ? 13 : 12)).attr("font-size", bold ? 13 : 12).attr("font-weight", bold ? 600 : 400).attr("fill", bold ? "#f4f7fa" : "#c3cbd6").text(label);
+  svg.append("text").attr("class", "halo").attr("x", pl.rect.x0 + 2).attr("y", pl.rect.y0 + (bold ? 13 : 12)).attr("font-size", bold ? 13 : 12).attr("font-weight", bold ? 600 : 400).attr("fill", bold ? "#f4f7fa" : "#dfe4ea").text(label);
 }
-const rampGradient = (id, svg) => { const defs = svg.append("defs"), lg = defs.append("linearGradient").attr("id", id).attr("x1", 0).attr("x2", 1); for (let i = 0; i <= 14; i++) { const h = H0 + (i / 14) * (H1 - H0), c = RAMPS.umber(tOf(h)).map(Math.round); lg.append("stop").attr("offset", i / 14).attr("stop-color", `rgb(${c})`); } };
+const rampGradient = (id, svg) => { const defs = svg.append("defs"), lg = defs.append("linearGradient").attr("id", id).attr("x1", 0).attr("x2", 1); for (let i = 0; i <= 14; i++) { const h = H0 + (i / 14) * (H1 - H0), c = heightRamp(tOf(h)).map(Math.round); lg.append("stop").attr("offset", i / 14).attr("stop-color", `rgb(${c})`); } };
 const scaleBar = (svg, x0, y0, km, pxm, labels) => {
   const wpx = km * 1000 * pxm;
   svg.append("rect").attr("x", x0).attr("y", y0).attr("width", wpx / 2).attr("height", 5).attr("fill", "#020305").attr("stroke", "#e6eaef").attr("stroke-width", 0.8);
   svg.append("rect").attr("x", x0 + wpx / 2).attr("y", y0).attr("width", wpx / 2).attr("height", 5).attr("fill", "#e6eaef").attr("stroke", "#e6eaef").attr("stroke-width", 0.8);
-  [["0", x0], [labels[0], x0 + wpx / 2], [labels[1], x0 + wpx]].forEach(([t, x]) => svg.append("text").attr("class", "mono").attr("x", x).attr("y", y0 - 4).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#c3cbd6").text(t));
+  [["0", x0], [labels[0], x0 + wpx / 2], [labels[1], x0 + wpx]].forEach(([t, x]) => svg.append("text").attr("class", "mono").attr("x", x).attr("y", y0 - 4).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#dfe4ea").text(t));
   return wpx;
 };
+const ev = (cls, txt, st = "") => `<span class="ev ${cls}" style="${st}">${txt}</span>`;
+const litRgb = `rgb(${compose(0.5, 0.55, 0).map(Math.round)})`, shRgb = `rgb(${compose(0.5, 0.55, 1).map(Math.round)})`;
 
-// ================= layout =================
-const MAP = { left: 16, top: 98, w: 596, h: 590, foot: 52 };
-const ZOOM = { left: 624, top: 98, w: 512, h: 268 };
-const GA = { left: 624, top: 376, w: 512, h: 364 };
-const XS = { left: 16, top: 750, w: 744, h: 258 };
-const SK = { left: 772, top: 750, w: 364, h: 258 };
+// ================= layout: two flow columns (map | zoom + gauges + footprint), then the cross-section row =================
+const MW = 594, MH = 590, ZW = 510, ZH = 206;
+const left = stage.append("div").attr("class", "col").style("left", "16px").style("top", "98px").style("width", "596px");
+const right = stage.append("div").attr("class", "col").style("left", "624px").style("top", "98px").style("width", "512px");
 
-// ================= MAP (+-125 km square, native 240 m grid) =================
-const mapView = new View({ ...MAP, cx: 0, cy: 0, wM: 2 * g.half });
-const mapP = stage.append("div").attr("class", "panel").style("left", MAP.left + "px").style("top", MAP.top + "px").style("width", MAP.w + "px").style("height", MAP.h + MAP.foot + "px");
-paintRelief(mapP.append("canvas").node(), mapView);
-const mapSvg = mapP.append("svg").attr("width", MAP.w).attr("height", MAP.h + MAP.foot);
+// ----- MAP (+-125 km square, native 240 m grid) -----
+const mapBox = left.append("div").attr("class", "box");
+const mapDiv = mapBox.append("div").attr("class", "view").style("width", MW + "px").style("height", MH + "px");
+const mapView = new View({ w: MW, h: MH, cx: 0, cy: 0, wM: 2 * g.half });
+const zoomView = new View({ w: ZW, h: ZH, cx: -13000, cy: -5000, wM: 50000 });
+paintRelief(mapDiv.append("canvas").node(), mapView);
+const mapSvg = mapDiv.append("svg").attr("width", MW).attr("height", MH);
 const mplace = makePlacer(mapView);
-const HOWTO = { x: 8, y: 8, w: 292, h: 62 }, OUTB = { x: 0, y: MAP.h - 40, w: MAP.w, h: 40 };
-mplace.reserve(HOWTO.x, HOWTO.y, HOWTO.x + HOWTO.w, HOWTO.y + HOWTO.h); mplace.reserve(OUTB.x, OUTB.y, OUTB.x + OUTB.w, OUTB.y + OUTB.h);
+const SB_KM = 50, sbW = SB_KM * 1000 * mapView.pxm;
+const [pcx] = mapView.px(0, 0);
+// furniture that must not be overprinted: edge compass labels, scale bar + 0 deg E arrow (bottom-left), the illustration chip (bottom-right)
+mplace.reserve(pcx - 82, 2, pcx - 36, 20); mplace.reserve(MW / 2 - 28, MH - 20, MW / 2 + 28, MH - 2);
+mplace.reserve(MW - 44, MH / 2 - 12, MW - 2, MH / 2 + 12); mplace.reserve(2, MH / 2 - 12, 46, MH / 2 + 12);
+mplace.reserve(4, MH - 52, sbW + 70, MH - 2); mplace.reserve(MW - 214, MH - 32, MW - 2, MH - 2);
 drawGraticule(mapSvg, mapView, { rings: [-89, -88, -87, -86], spokes: d3.range(0, 360, 45) });
 drawContours(mapSvg, mapView, 1.2);
-// the Sun line from the site: solid to the far-rim contact (B), thin
+// frame of the zoom inset on this map
+const zfx0 = mapView.px(zoomView.cx - zoomView.wM / 2, zoomView.cy + zoomView.hM / 2), zfx1 = mapView.px(zoomView.cx + zoomView.wM / 2, zoomView.cy - zoomView.hM / 2);
+mapSvg.append("rect").attr("x", zfx0[0]).attr("y", zfx0[1]).attr("width", zfx1[0] - zfx0[0]).attr("height", zfx1[1] - zfx0[1]).attr("fill", "none").attr("stroke", "#020305").attr("stroke-width", 3.2).attr("stroke-opacity", 0.7);
+mapSvg.append("rect").attr("x", zfx0[0]).attr("y", zfx0[1]).attr("width", zfx1[0] - zfx0[0]).attr("height", zfx1[1] - zfx0[1]).attr("fill", "none").attr("stroke", "#f4f7fa").attr("stroke-width", 1.2).attr("stroke-dasharray", "5 3");
+mplace.reserve(zfx0[0] - 2, zfx0[1] - 2, zfx1[0] + 2, zfx0[1] + 18);
+// the Sun line from the site to B (the ray's next contact), thin
+let bMapLetter = null;
 {
   const pts = [mapView.px(site.x, site.y)]; const sB = C.B2 ? C.B2.s : 30000;
   for (let j = 0; j < P.s.length && P.s[j] <= sB; j++) pts.push(mapView.px(P.mx[j], P.my[j]));
   mapSvg.append("path").attr("d", lineGen(pts)).attr("fill", "none").attr("stroke", "#020305").attr("stroke-width", 4.6).attr("stroke-linecap", "round");
   mapSvg.append("path").attr("d", lineGen(pts)).attr("fill", "none").attr("stroke", "#ffd166").attr("stroke-width", 2).attr("stroke-linecap", "round");
-  if (C.B2) { const [bx, by] = mapView.px(C.B2.mx, C.B2.my); cross(mapSvg, bx, by, 4.5); mplace.reserve(bx - 7, by - 7, bx + 7, by + 7); letter(mapSvg, bx + 14, by - 11, "B"); mplace.reserve(bx + 4, by - 21, bx + 24, by - 1); }
+  if (C.B2) { const [bx, by] = mapView.px(C.B2.mx, C.B2.my); cross(mapSvg, bx, by, 4.5); mplace.reserve(bx - 7, by - 7, bx + 7, by + 7); bMapLetter = [bx, by]; }
 }
 const mSites = mergeCoincident(nIn);
 for (const s of mSites) { const [x, y] = mapView.px(s.x, s.y); mplace.reserve(x - 8, y - 8, x + 8, y + 8); }
-for (const s of mSites.filter((s) => s.isDemo)) drawSite(mapSvg, mapView, mplace, s);
+if (bMapLetter) { const pl = mplace.box(bMapLetter[0], bMapLetter[1], 19, 19, { dirs: [-45, -135, 45, 135, 0, 180, -90, 90], radii: [14, 20, 28] }); if (pl) letter(mapSvg, (pl.rect.x0 + pl.rect.x1) / 2, (pl.rect.y0 + pl.rect.y1) / 2, "B"); }
+const isEdge = (s) => { const [x, y] = mapView.px(s.x, s.y); return y < 12 || y > MH - 12 || x < 12 || x > MW - 12; };
+for (const s of mSites.filter((s) => s.isDemo || isEdge(s)).sort((a, b) => isEdge(b) - isEdge(a))) drawSite(mapSvg, mapView, mplace, s, true);
 poleMark(mapSvg, mapView, mplace);
-for (const s of mSites.filter((s) => !s.isDemo)) drawSite(mapSvg, mapView, mplace, s);
-// graticule labels: one free spot per ring, upright, halo
-for (const lat of [-89, -88, -87, -86]) {
-  const rho = 2 * R * Math.tan(((90 + lat) * Math.PI) / 360) * mapView.pxm, [cx, cy] = mapView.px(0, 0), txt = `${Math.abs(lat)}°S`, w = tw(txt, '400 12px "IBM Plex Mono"') + 4;
-  for (const b of [200, 160, 20, 340, 110, 250, 70, 290, 135, 225, 45, 315]) { const x = cx + rho * Math.sin(b * RAD), y = cy - rho * Math.cos(b * RAD), r = { x0: x - w / 2, y0: y - 8, x1: x + w / 2, y1: y + 8 }; if (mplace.free(r)) { mplace.occ.push(r); mapSvg.append("text").attr("class", "mono halo").attr("x", x).attr("y", y + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#c3cbd6").text(txt); break; } }
-}
-// a few index-contour labels (every 2 km of height), upright, one per level
-for (const set of contourSets) {
-  if (set.level % 2000 !== 0) continue;
-  const text = (set.level < 0 ? "−" : set.level > 0 ? "+" : "") + Math.abs(set.level).toLocaleString("en-US"), w = tw(text, '400 12px "IBM Plex Mono"') + 4;
-  const rings = set.rings.map((r) => ringPoints(r, mapView, 3)).filter(Boolean).sort((a, b) => b.length - a.length).slice(0, 4);
-  let done = false;
-  for (const pts of rings) { for (let i = 4; i < pts.length - 4 && !done; i += 5) { const [x, y] = pts[i], r = { x0: x - w / 2, y0: y - 8, x1: x + w / 2, y1: y + 8 }; if (mplace.free(r)) { mplace.occ.push(r); mapSvg.append("text").attr("class", "mono halo").attr("x", x).attr("y", y + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#efe2cc").text(text); done = true; } } if (done) break; }
-}
-for (const lon of [0, 90, 180, 270]) mapSvg.append("text").attr("class", "mono halo").attr("x", lon === 90 ? MAP.w - 6 : lon === 270 ? 6 : mapView.px(0, 0)[0]).attr("y", lon === 0 ? 14 : lon === 180 ? MAP.h - 44 : mapView.px(0, 0)[1] + 4).attr("text-anchor", lon === 90 ? "end" : lon === 270 ? "start" : "middle").attr("font-size", 12).attr("fill", "#8d97a6").text(`${lon}°E`);
-// how to read (top-left corner, over open terrain) and the sites outside the square (bottom strip)
-mapP.append("div").attr("class", "howto abs").attr("style", `left:${HOWTO.x}px;top:${HOWTO.y}px;width:${HOWTO.w}px;background:rgb(8 11 15 / .92);font-size:12.5px;line-height:1.35;padding:6px 9px`).html(`<span><b>How to read this</b> Brown = height; dark veil = ground the real Sun cannot reach now. Thin lines: 500 m contours, bold 1,000 m. Gold line = toward the Sun.</span>`);
-mapP.append("div").attr("class", "abs").attr("style", `left:0;top:${OUTB.y}px;width:${MAP.w}px;height:${OUTB.h}px;background:rgb(8 11 15 / .9);border-top:1px solid var(--line-strong);padding:4px 10px;font:400 12px/1.35 var(--font-sans);color:var(--fg);box-sizing:border-box`).html(`<b>${nOut.length} more of the ${C.sites.length} sites lie outside this ±${f0(g.half / 1000)} km square</b> (distance from the pole): ${nOut.map((s) => `${esc(s.name)} <span class="mono dim" style="font-size:11px">${f0(s.rho / 1000)} km</span>`).join(" · ")}`);
-mapP.append("span").attr("class", "illus-chip").attr("style", `top:auto;right:8px;bottom:${MAP.foot + 46}px`).text("Relief shading = illustration");
-// footer: height ramp, Sun compass, lit/shadow + site keys, scale bar
+for (const s of mSites.filter((s) => !s.isDemo && !isEdge(s))) drawSite(mapSvg, mapView, mplace, s, true);
+{ const zt = `zoom ×${(zoomView.pxm / mapView.pxm).toFixed(1)} →`, zw = tw(zt, '600 12px "IBM Plex Sans"') + 4; let pl = null;
+  for (const [ax, ay] of [[zfx1[0], zfx1[1]], [zfx0[0], zfx1[1]], [zfx1[0], zfx0[1]], [zfx0[0], zfx0[1]]]) { pl = mplace.box(ax, ay, zw, 14, { dirs: [90, 45, 135, 0, 180, -45, -135, -90], radii: [3, 8, 14, 22] }); if (pl) break; }
+  if (pl) mapSvg.append("text").attr("class", "halo").attr("x", pl.rect.x0 + 2).attr("y", pl.rect.y0 + 12).attr("font-size", 12).attr("font-weight", 600).attr("fill", "#f4f7fa").text(zt); else console.log("zoom label not placed"); }
+// graticule labels: all four on ONE bearing (like a ruler) when possible, upright, halo-backed, kept 12 px clear of every site label
 {
-  const fs = mapSvg.append("g").attr("transform", `translate(0,${MAP.h})`);
-  fs.append("rect").attr("x", 0).attr("y", 0).attr("width", MAP.w).attr("height", MAP.foot).attr("fill", "#0b0f14"); fs.append("line").attr("x1", 0).attr("x2", MAP.w).attr("y1", 0).attr("y2", 0).attr("stroke", "#2a3441");
-  rampGradient("rgm", fs); fs.append("rect").attr("x", 10).attr("y", 8).attr("width", 252).attr("height", 9).attr("rx", 2).attr("fill", "url(#rgm)").attr("stroke", "#667180").attr("stroke-width", 0.8);
-  const xs = d3.scaleLinear().domain([H0, H1]).range([10, 262]);
-  for (const v of [-4000, -2000, 0, 2000, 4000, 6000]) { fs.append("line").attr("x1", xs(v)).attr("x2", xs(v)).attr("y1", 17).attr("y2", 21).attr("stroke", "#8d97a6"); fs.append("text").attr("class", "mono").attr("x", xs(v)).attr("y", 32).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#c3cbd6").text((v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toLocaleString("en-US")); }
-  fs.append("text").attr("x", 10).attr("y", 46).attr("font-size", 11.5).attr("fill", "#8d97a6").text("metres above the reference sphere (lowest ").append("tspan").attr("class", "mono").text(`${f0(H0)}, highest +${f0(H1)}`);
-  // Sun compass (map direction of the Sun at the pole)
-  const a = sunToward * RAD, cx = 300, cy = 24, L = 13, hx = cx + L * Math.sin(a), hy = cy - L * Math.cos(a), pa = Math.atan2(hy - cy, hx - cx);
-  fs.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 17).attr("fill", "#05070a").attr("stroke", "#2a3441");
-  fs.append("line").attr("x1", cx - 0.5 * L * Math.sin(a)).attr("y1", cy + 0.5 * L * Math.cos(a)).attr("x2", hx).attr("y2", hy).attr("stroke", "#ffd166").attr("stroke-width", 2.4);
-  fs.append("path").attr("d", `M${hx},${hy}L${hx - 7 * Math.cos(pa - 0.45)},${hy - 7 * Math.sin(pa - 0.45)}L${hx - 7 * Math.cos(pa + 0.45)},${hy - 7 * Math.sin(pa + 0.45)}Z`).attr("fill", "#ffd166");
-  fs.append("text").attr("x", 326).attr("y", 20).attr("font-size", 12.5).attr("font-weight", 600).attr("fill", "#ffd166").text("Sun");
-  fs.append("text").attr("class", "mono").attr("x", 352).attr("y", 20).attr("font-size", 12).attr("fill", "#e6eaef").text(`toward ${f1(sunToward)}°E`);
-  fs.append("text").attr("class", "mono").attr("x", 326).attr("y", 37).attr("font-size", 12).attr("fill", "#8d97a6").text(`${f1(C.elPole)}° at the pole`);
-  // scale bar + 0 deg E arrow
-  const wpx = scaleBar(fs, 478, 24, 50, mapView.pxm, ["25", "50 km"]);
-  fs.append("path").attr("d", `M${478 + wpx + 34},38V16M${478 + wpx + 34},13l-4,8h8z`).attr("stroke", "#e6eaef").attr("fill", "#e6eaef").attr("stroke-width", 1.4);
-  fs.append("text").attr("class", "mono").attr("x", 478 + wpx + 34).attr("y", 49).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#c3cbd6").text("0°E");
-  mapP.append("div").attr("class", "abs").attr("style", `left:10px;top:${MAP.h + 1}px;display:none`);
+  const [cx, cy] = mapView.px(0, 0), rhoOf = (lat) => 2 * R * Math.tan(((90 + lat) * Math.PI) / 360) * mapView.pxm;
+  const cand = (lat, b) => { const txt = `${Math.abs(lat)}°S`, w = tw(txt, '400 12px "IBM Plex Mono"') + 4, x = cx + rhoOf(lat) * Math.sin(b * RAD), y = cy - rhoOf(lat) * Math.cos(b * RAD); return { txt, x, y, r: { x0: x - w / 2, y0: y - 8, x1: x + w / 2, y1: y + 8 } }; };
+  const fat = (r, m = 12) => ({ x0: r.x0 - m, y0: r.y0 - m, x1: r.x1 + m, y1: r.y1 + m });
+  const bears = [200, 160, 20, 340, 110, 250, 70, 290, 135, 225, 45, 315, 180, 0, 185, 215, 150, 30, 355, 15];
+  let best = null; for (const b of bears) { const n = [-89, -88, -87, -86].filter((lat) => mplace.free(fat(cand(lat, b).r))).length; if (!best || n > best.n) best = { b, n }; if (n === 4) break; }
+  for (const lat of [-89, -88, -87, -86]) {
+    const order = [best.b, ...bears.filter((b) => b !== best.b)];
+    for (const b of order) { const q = cand(lat, b); if (mplace.free(fat(q.r))) { mplace.occ.push(q.r); mapSvg.append("text").attr("class", "mono halo").attr("x", q.x).attr("y", q.y + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#e6eaef").text(q.txt); break; } }
+  }
 }
-// keys (HTML row over the footer's right-hand free space)
-mapP.append("div").attr("class", "abs keyrow").attr("style", `left:326px;top:${MAP.h + 38}px;gap:9px;font-size:11.5px;display:none`);
-mapP.append("div").attr("class", "abs").attr("style", `left:10px;bottom:2px;display:none`);
+// index-contour labels: one per 2 km level, only where the line runs nearly level (so the upright text sits ON the line), halo breaks the line behind it
+for (const set of contourSets) {
+  if (set.level % 2000 !== 0 || set.level === 0) continue;
+  const text = (set.level < 0 ? "−" : "+") + Math.abs(set.level).toLocaleString("en-US") + " m", w = tw(text, '400 12px "IBM Plex Mono"') + 4;
+  const rings = set.rings.map((r) => ringPoints(r, mapView, 3)).filter(Boolean).sort((a, b) => b.length - a.length).slice(0, 6);
+  let done = false;
+  for (const pts of rings) { for (let i = 6; i < pts.length - 6 && !done; i += 2) { const [x, y] = pts[i], a = pts[i - 5], b = pts[i + 5]; if (Math.abs(b[1] - a[1]) > 0.18 * Math.abs(b[0] - a[0])) continue; const r = { x0: x - w / 2, y0: y - 8, x1: x + w / 2, y1: y + 8 }; if (mplace.free(r)) { mplace.occ.push(r); mapSvg.append("text").attr("class", "mono halo").attr("x", x).attr("y", y + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#e6eaef").text(text); done = true; } } if (done) break; }
+}
+for (const lon of [0, 90, 180, 270]) mapSvg.append("text").attr("class", "mono halo").attr("x", lon === 90 ? MW - 6 : lon === 270 ? 6 : lon === 0 ? pcx - 40 : pcx).attr("y", lon === 0 ? 14 : lon === 180 ? MH - 7 : mapView.px(0, 0)[1] + 4).attr("text-anchor", lon === 90 || lon === 0 ? "end" : lon === 270 ? "start" : "middle").attr("font-size", 12).attr("fill", "#dfe4ea").text(`${lon}°E`);
+// scale bar + 0 deg E arrow, bottom-left of the map (halo-backed, over open ground)
+{
+  const g2 = mapSvg.append("g"), x0 = 12, y0 = MH - 20;
+  g2.append("rect").attr("x", x0 - 6).attr("y", y0 - 20).attr("width", sbW + 66).attr("height", 34).attr("rx", 5).attr("fill", "rgb(8 11 15 / .78)");
+  scaleBar(g2, x0, y0, SB_KM, mapView.pxm, ["25", "50 km"]);
+  const ax = x0 + sbW + 36;
+  g2.append("path").attr("d", `M${ax},${y0 + 8}V${y0 - 12}M${ax},${y0 - 15}l-4,8h8z`).attr("stroke", "#e6eaef").attr("fill", "#e6eaef").attr("stroke-width", 1.4);
+  g2.append("text").attr("class", "mono").attr("x", ax + 7).attr("y", y0 + 6).attr("font-size", 12).attr("fill", "#dfe4ea").text("0°E");
+}
+mapDiv.append("span").attr("class", "illus-chip").attr("style", "top:auto;right:8px;bottom:8px").text("Relief shading = illustration");
 
-// ================= ZOOM (50 km wide around the site) =================
-const zoomView = new View({ ...ZOOM, cx: -13000, cy: -5000, wM: 50000 });
-const zP = stage.append("div").attr("class", "panel").style("left", ZOOM.left + "px").style("top", ZOOM.top + "px").style("width", ZOOM.w + "px").style("height", ZOOM.h + "px");
-paintRelief(zP.append("canvas").node(), zoomView);
-const zSvg = zP.append("svg").attr("width", ZOOM.w).attr("height", ZOOM.h);
+// ----- legend under the map (HTML, 13 px) -----
+const leg = mapBox.append("div").attr("style", "border-top:1px solid var(--line-strong);background:#0b0f14;padding:8px 12px 7px;font:400 13px/1.35 var(--font-sans);color:var(--fg)");
+leg.html(`
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+  <div style="flex:none"><svg id="rampsvg" width="372" height="40" style="display:block"></svg><div style="color:var(--muted);margin-top:1px;white-space:nowrap">height above the sphere, m <span class="mono" style="font-size:12px">(${f0(H0)} to +${f0(H1)})</span> ${ev("ev-derived_product", "DERIVED")}</div></div>
+  <div style="display:flex;gap:8px;align-items:center;white-space:nowrap"><svg id="sunc" width="40" height="40"></svg><div><b style="color:var(--sun)">Sun</b> <span class="mono" style="font-size:12px">toward ${f1(sunToward)}°E</span><div class="mono dim" style="font-size:12px">${f1(C.elPole)}° at the pole</div></div></div>
+</div>
+<div class="keyrow" style="margin-top:7px"><span><span class="sw" style="background:${litRgb};border-color:var(--sun)"></span>sunlit now <b class="mono" style="font-weight:600;font-size:12.5px">${litPct} %</b> <span class="dim">(gold edge)</span></span><span><span class="sw" style="background:${shRgb}"></span>in shadow <b class="mono" style="font-weight:600;font-size:12.5px">${shPct} %</b></span>${ev("ev-calculation", "CALC")}</div>
+<div class="keyrow" style="margin-top:3px"><span><span class="dotk" style="background:var(--sun);border:1px solid #020305"></span>site in sunlight (${nLit})</span><span><span class="dotk" style="background:#0b0f14;border:1.7px solid #c3cbd6"></span>site in shadow (${nIn.length - nLit})</span><span><svg width="26" height="8" style="vertical-align:0"><line x1="0" y1="4" x2="26" y2="4" stroke="#e6eaef" stroke-opacity=".7" stroke-dasharray="5 4"/></svg> latitude ring</span></div>
+<div style="color:var(--muted);margin-top:4px">Computed here from the <b style="color:var(--fg);font-weight:500">LOLA DEM 240 m</b>: contours, shadows and the ${litPct} %. Sun treated as a point (centre of its disc).</div>`);
+{
+  const s = d3.select("#rampsvg"); rampGradient("rgm", s);
+  s.append("rect").attr("x", 2).attr("y", 2).attr("width", 366).attr("height", 10).attr("rx", 2).attr("fill", "url(#rgm)").attr("stroke", "#667180").attr("stroke-width", 0.8);
+  const xs = d3.scaleLinear().domain([H0, H1]).range([2, 368]);
+  for (const v of [-4000, -2000, 0, 2000, 4000, 6000]) { s.append("line").attr("x1", xs(v)).attr("x2", xs(v)).attr("y1", 12).attr("y2", 17).attr("stroke", "#8d97a6"); s.append("text").attr("class", "mono").attr("x", xs(v)).attr("y", 31).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#dfe4ea").text((v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toLocaleString("en-US")); }
+  const sc = d3.select("#sunc"), a = sunToward * RAD, cx = 20, cy = 20, L = 14, hx = cx + L * Math.sin(a), hy = cy - L * Math.cos(a), pa = Math.atan2(hy - cy, hx - cx);
+  sc.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 18).attr("fill", "#05070a").attr("stroke", "#2a3441");
+  sc.append("line").attr("x1", cx - 0.5 * L * Math.sin(a)).attr("y1", cy + 0.5 * L * Math.cos(a)).attr("x2", hx).attr("y2", hy).attr("stroke", "#ffd166").attr("stroke-width", 2.4);
+  sc.append("path").attr("d", `M${hx},${hy}L${hx - 7 * Math.cos(pa - 0.45)},${hy - 7 * Math.sin(pa - 0.45)}L${hx - 7 * Math.cos(pa + 0.45)},${hy - 7 * Math.sin(pa + 0.45)}Z`).attr("fill", "#ffd166");
+}
+// the sites outside the square: its own band (nothing is hidden)
+mapBox.append("div").attr("style", "border-top:1px solid var(--line-strong);background:#0b0f14;padding:6px 12px 7px;font:400 13px/1.4 var(--font-sans);color:var(--fg)").html(`<b>${nOut.length} more of the ${C.sites.length} sites lie outside this ±${f0(g.half / 1000)} km square</b> (distance from the pole): ${nOut.map((s) => `${esc(s.name)} <span class="mono" style="font-size:12px;color:var(--fg)">${f0(s.rho / 1000)} km</span>`).join(" · ")}`);
+// how to read
+left.append("div").attr("class", "howto").attr("style", "box-sizing:border-box;background:var(--panel);font-size:13px;line-height:1.38;padding:7px 10px;color:var(--muted)").html(`<span><b>How to read this</b> Brown = height; gold-edged ground = reached by the real Sun now, the rest is in shadow. Lines every 500 m (bold every 1,000 m); dashed rings = latitude. Degrees E are map longitudes; bearings 0–360° are compass directions from the site. The dashed box is the zoom; the gold line is the profile drawn in the cross-section below.</span>`);
+
+// ----- ZOOM (50 km wide around the site) -----
+const zBox = right.append("div").attr("class", "box");
+const zDiv = zBox.append("div").attr("class", "view").style("width", ZW + "px").style("height", ZH + "px");
+paintRelief(zDiv.append("canvas").node(), zoomView);
+const zSvg = zDiv.append("svg").attr("width", ZW).attr("height", ZH);
 const zplace = makePlacer(zoomView);
-zplace.reserve(0, 0, 330, 30); zplace.reserve(ZOOM.w - 190, ZOOM.h - 44, ZOOM.w, ZOOM.h);
+const zChipT = `Zoom ×${(zoomView.pxm / mapView.pxm).toFixed(1)} · ${f0(zoomView.wM / 1000)} km wide`, zChipW = tw(zChipT, '600 13px "IBM Plex Sans"') + 22;
+zplace.reserve(0, ZH - 36, zChipW + 14, ZH); zplace.reserve(ZW - 164, ZH - 46, ZW, ZH);
 drawGraticule(zSvg, zoomView, { rings: [-89], spokes: [] });
 drawContours(zSvg, zoomView, 1.6);
 { // crater floor: lowest ground within 9 km of the pole
   let best = null; for (let r = 0; r < g.n; r++) for (let c = 0; c < g.n; c++) { const [x, y] = g.xy(r, c); if (Math.hypot(x, y) < 9000 && (!best || g.h[r * g.n + c] < best.h)) best = { h: g.h[r * g.n + c], x, y }; }
-  C.floor = best; const [x, y] = zoomView.px(best.x, best.y); zplace.reserve(x - 3, y - 3, x + 3, y + 3);
-  const t = `Shackleton crater · floor ${fm(best.h)}`, w = tw(t, 'italic 600 12px "IBM Plex Sans"') + 4, pl = zplace.box(x, y, w, 14, { dirs: [90, -90, 0, 180], radii: [10, 24] });
-  if (pl) zSvg.append("text").attr("class", "halo").attr("x", pl.rect.x0 + 2).attr("y", pl.rect.y0 + 12).attr("font-size", 12).attr("font-style", "italic").attr("font-weight", 600).attr("fill", "#e6eaef").text(t);
+  C.floor = best; const [x, y] = zoomView.px(best.x, best.y); zplace.reserve(x - 6, y - 6, x + 6, y + 6);
+  zSvg.append("circle").attr("cx", x).attr("cy", y).attr("r", 5).attr("fill", "#020305").attr("fill-opacity", 0.7); zSvg.append("circle").attr("cx", x).attr("cy", y).attr("r", 3.4).attr("fill", "none").attr("stroke", "#e6eaef").attr("stroke-width", 1.6);
+  const t = `Shackleton crater floor ${fm(best.h)}`, w = tw(t, 'italic 600 12px "IBM Plex Sans"') + 4, pl = zplace.box(x, y, w, 14, { dirs: [90, -90, 180, 0, 135, 45], radii: [10, 20, 34, 52] });
+  if (pl) { if (pl.r > 12) zSvg.append("line").attr("x1", x).attr("y1", y).attr("x2", pl.lx).attr("y2", pl.ly).attr("stroke", "#8d97a6"); zSvg.append("text").attr("class", "halo").attr("x", pl.rect.x0 + 2).attr("y", pl.rect.y0 + 12).attr("font-size", 12).attr("font-style", "italic").attr("font-weight", 600).attr("fill", "#e6eaef").text(t); }
 }
 { // the Sun line with km ticks
   const pts = [zoomView.px(site.x, site.y)]; const sB = C.B2 ? C.B2.s : 30000;
@@ -274,148 +329,245 @@ drawContours(zSvg, zoomView, 1.6);
   zSvg.append("path").attr("d", lineGen(pts)).attr("fill", "none").attr("stroke", "#020305").attr("stroke-width", 5).attr("stroke-linecap", "round");
   zSvg.append("path").attr("d", lineGen(pts)).attr("fill", "none").attr("stroke", "#ffd166").attr("stroke-width", 2.2).attr("stroke-linecap", "round");
   for (const km of [5, 10, 15, 20, 25]) {
-    const j = Math.round((km * 1000) / 240) - 1, [x, y] = zoomView.px(P.mx[j], P.my[j]); if (x < 6 || y < 6 || x > ZOOM.w - 6 || y > ZOOM.h - 6) continue;
+    const j = Math.round((km * 1000) / 240) - 1, [x, y] = zoomView.px(P.mx[j], P.my[j]); if (x < 6 || y < 26 || x > ZW - 6 || y > ZH - 6) continue;
     const [xn, yn] = zoomView.px(P.mx[j + 1], P.my[j + 1]), a = Math.atan2(yn - y, xn - x), nx = -Math.sin(a), ny = Math.cos(a), sg = nx < 0 ? -1 : 1;
     zSvg.append("line").attr("x1", x - nx * 4).attr("y1", y - ny * 4).attr("x2", x + nx * 4).attr("y2", y + ny * 4).attr("stroke", "#020305").attr("stroke-width", 3.6);
     zSvg.append("line").attr("x1", x - nx * 4).attr("y1", y - ny * 4).attr("x2", x + nx * 4).attr("y2", y + ny * 4).attr("stroke", "#ffd166").attr("stroke-width", 1.4);
-    const lx = x + sg * nx * 13, ly = y + sg * ny * 13; zSvg.append("text").attr("class", "mono halo").attr("x", lx).attr("y", ly + 4).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#ffd166").text(km + " km"); zplace.reserve(lx - 22, ly - 8, lx + 22, ly + 8);
+    const lx = x + sg * nx * 13, ly = y + sg * ny * 13; zSvg.append("text").attr("class", "mono halo").attr("x", lx).attr("y", ly + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#ffd166").text(km + " km"); zplace.reserve(lx - 22, ly - 8, lx + 22, ly + 8);
   }
-  // where the line leaves the picture: note toward B
+  // where the line leaves the picture: bearing note (compass bearing at the site vs map degrees E) and the way on to B
   let ex = null; for (let j = 0; j < P.s.length; j++) { const [x, y] = zoomView.px(P.mx[j], P.my[j]); if (x < 14 || y < 14) { ex = [Math.max(x, 14), Math.max(y, 14)]; break; } }
-  if (ex && C.B2) { const t = `line goes on to B, far rim, ${f1(C.B2.s / 1000)} km`, w = tw(t, '400 12px "IBM Plex Sans"') + 4; zSvg.append("text").attr("class", "halo").attr("x", ZOOM.w - 8).attr("y", 14).attr("text-anchor", "end").attr("font-size", 12).attr("fill", "#ffd166").text(t); zplace.reserve(ZOOM.w - w - 12, 2, ZOOM.w - 4, 20); }
+  C.zoomExit = ex;
 }
 { const [x, y] = zoomView.px(site.x, site.y); cross(zSvg, x + 14, y - 11, 4.2); }
+{ const [x, y] = zoomView.px(site.x, site.y); zplace.reserve(x + 3, y - 22, x + 26, y + 1); }
 poleMark(zSvg, zoomView, zplace, 6);
-const zIn = mergeCoincident(nIn).filter((s) => { const [x, y] = zoomView.px(s.x, s.y); return x > 8 && y > 8 && x < ZOOM.w - 8 && y < ZOOM.h - 8; });
+const zIn = mergeCoincident(nIn).filter((s) => { const [x, y] = zoomView.px(s.x, s.y); return x > 8 && y > 8 && x < ZW - 8 && y < ZH - 8; });
 for (const s of zIn) { const [x, y] = zoomView.px(s.x, s.y); zplace.reserve(x - 8, y - 8, x + 8, y + 8); }
 for (const s of zIn.filter((s) => s.isDemo)) drawSite(zSvg, zoomView, zplace, s);
 for (const s of zIn.filter((s) => !s.isDemo)) drawSite(zSvg, zoomView, zplace, s);
 { const [x, y] = zoomView.px(site.x, site.y); letter(zSvg, x + 14, y - 11, "A"); }
-zP.append("div").attr("class", "hudp").attr("style", "left:8px;top:8px;padding:4px 9px;white-space:nowrap").html(`<b class="t13">Zoom ×${(zoomView.pxm / mapView.pxm).toFixed(1)}</b> <span class="t12 dim">· the ridge, the pole and the crater beside it</span>`);
-{ const g2 = zSvg.append("g"), x0 = ZOOM.w - 150, y0 = ZOOM.h - 14; g2.append("rect").attr("x", x0 - 12).attr("y", y0 - 28).attr("width", 150).attr("height", 40).attr("rx", 6).attr("fill", "rgb(8 11 15 / .9)").attr("stroke", "#2a3441"); scaleBar(g2, x0, y0 - 4, 10, zoomView.pxm, ["5", "10 km"]); }
+{ // gold-line note: first free band to the right of the line's exit point, clear of tick labels
+  const ex = C.zoomExit;
+  if (ex && C.B2) {
+    const L3 = [`toward the Sun · bearing ${f1(C.az)}°`, `(= ${f1(sunToward)}°E on this map)`, `B at ${f1(C.B2.s / 1000)} km`], w = Math.max(...L3.map((t) => tw(t, '600 12px "IBM Plex Sans"'))) + 6;
+    let x0 = ex[0] + 14, moved = true, guard = 0;
+    while (moved && guard++ < 20) { moved = false; for (const o of zplace.occ) if (o.y0 < 54 && o.y1 > 3 && o.x1 > x0 - 2 && o.x0 < x0 + w) { x0 = o.x1 + 5; moved = true; } }
+    if (x0 + w < ZW - 6) { zplace.reserve(x0 - 2, 3, x0 + w, 52); L3.forEach((t, i) => zSvg.append("text").attr("class", "halo").attr("x", x0).attr("y", 15 + i * 15).attr("font-size", 12).attr("font-weight", 600).attr("fill", "#ffd166").text(t)); } else console.log("inset note not placed", x0, w);
+  }
+}
 
-// ================= GAUGES + 27-SITE DOT STRIPS =================
-const gcard = stage.append("div").attr("class", "card2").style("left", GA.left + "px").style("top", GA.top + "px").style("width", GA.w + "px").style("height", GA.h + "px");
-const fp = tj.footprint, st = me.st;
-gcard.html(`<div class="ch"><h3>Terrain at ${site.name}</h3><span class="ev ev-calculation">CALC</span><span style="flex:1"></span><span class="mono dim" style="font-size:11px">${fmtLat(site.lat)} · ${fmtLon(site.lon)}</span></div>
-<div class="ch" style="padding-top:3px;padding-bottom:7px"><span class="sub">${fp.cell_count} cells of a ${tj.dem.resolution_m.toFixed(0)} m DEM in a ${fp.radius_m.toFixed(0)} m footprint · dots = all ${C.sites.length} catalogue sites</span></div><div id="grows"></div>`);
+zDiv.append("div").attr("class", "hudp").attr("style", "left:8px;bottom:8px;white-space:nowrap").html(`<b class="t13">Zoom ×${(zoomView.pxm / mapView.pxm).toFixed(1)}</b> <span class="dim">· ${f0(zoomView.wM / 1000)} km wide</span>`);
+{ const g2 = zSvg.append("g"), x0 = ZW - 148, y0 = ZH - 14; g2.append("rect").attr("x", x0 - 12).attr("y", y0 - 28).attr("width", 150).attr("height", 40).attr("rx", 6).attr("fill", "rgb(8 11 15 / .9)").attr("stroke", "#2a3441"); scaleBar(g2, x0, y0 - 4, 10, zoomView.pxm, ["5", "10 km"]); }
+
+// ----- GAUGES + 27-SITE DOT STRIPS -----
+const gcard = right.append("div").attr("class", "card2");
+const fp = tj.footprint, st = me.st, LIMIT = 8;                 // LIMIT: an EXAMPLE typed value (ASSUMED), not a recommendation
+gcard.html(`<div class="ch"><h3>Terrain at ${site.name}</h3>${ev("ev-calculation", "CALC")}<span style="flex:1"></span><span class="mono dim" style="font-size:12px">${fmtLat(site.lat)} · ${fmtLon(site.lon)}</span></div>
+<div class="ch" style="padding-top:3px"><span class="sub">dots = all ${C.sites.length} sites · white pin = this site · dashed tick = median</span></div>
+<div class="ch" style="padding-top:2px;padding-bottom:7px;white-space:normal"><span class="sub">Height and ranks: <b style="color:var(--fg);font-weight:500">LDEM 240 m</b> · slope and roughness: <b style="color:var(--fg);font-weight:500">20 m DEM</b> · the live page shows ${f1(tj.height_m).replace(/(\d)(\d{3})\./, "$1,$2.")} m (20 m)</span></div><div id="grows"></div>`);
 const growsSel = d3.select("#grows");
-function strip(svg, m, { dom, ticks, fmt, clampNote }) {
-  const x0 = 6, x1 = 190, ty = 20, sx = d3.scaleLinear().domain(dom).range([x0, x1]).clamp(true);
-  svg.append("line").attr("x1", x0).attr("x2", x1).attr("y1", ty + 17).attr("y2", ty + 17).attr("stroke", "#2a3441");
-  for (const t of ticks) { svg.append("line").attr("x1", sx(t)).attr("x2", sx(t)).attr("y1", ty + 17).attr("y2", ty + 21).attr("stroke", "#667180"); svg.append("text").attr("class", "mono").attr("x", sx(t)).attr("y", ty + 33).attr("text-anchor", t === ticks[0] ? "start" : t === ticks[ticks.length - 1] ? "end" : "middle").attr("font-size", 11).attr("fill", "#8d97a6").text(fmt(t)); }
+const SW = 156, SH = 66, TY = 30;
+function strip(svg, m, { dom, ticks, fmt }) {
+  const x0 = 6, x1 = SW - 6, ty = TY, sx = d3.scaleLinear().domain(dom).range([x0, x1]).clamp(true);
+  svg.append("line").attr("x1", x0).attr("x2", x1).attr("y1", ty + 14).attr("y2", ty + 14).attr("stroke", "#2a3441");
+  for (const t of ticks) { svg.append("line").attr("x1", sx(t)).attr("x2", sx(t)).attr("y1", ty + 14).attr("y2", ty + 18).attr("stroke", "#667180"); svg.append("text").attr("class", "mono").attr("x", sx(t)).attr("y", ty + 31).attr("text-anchor", t === ticks[0] ? "start" : t === ticks[ticks.length - 1] ? "end" : "middle").attr("font-size", 11).attr("fill", "#aab3c0").text(fmt(t)); }
   const placed = [], pts = m.all.filter((d) => d.id !== me.id).map((d) => ({ x: sx(d.v) })).sort((a, b) => a.x - b.x);
-  for (const p of pts) { for (const k of [0, -1, 1, -2, 2, -3, 3, -4, 4]) { const y = ty + 8 + k * 5.4; if (placed.every((q) => Math.hypot(q.x - p.x, q.y - y) >= 5.6)) { p.y = y; placed.push(p); break; } } if (p.y === undefined) { p.y = ty + 8; } svg.append("circle").attr("cx", p.x).attr("cy", p.y).attr("r", 2.7).attr("fill", "#7d8794").attr("fill-opacity", 0.9); }
-  svg.append("line").attr("x1", sx(m.med)).attr("x2", sx(m.med)).attr("y1", ty - 6).attr("y2", ty + 17).attr("stroke", "#e6eaef").attr("stroke-width", 1).attr("stroke-dasharray", "2 2");
-  const mx = sx(m.mine); svg.append("line").attr("x1", mx).attr("x2", mx).attr("y1", ty - 9).attr("y2", ty + 17).attr("stroke", "#f4f7fa").attr("stroke-width", 1.6);
-  svg.append("circle").attr("cx", mx).attr("cy", ty - 9).attr("r", 4.8).attr("fill", "#f4f7fa").attr("stroke", "#020305").attr("stroke-width", 1.6);
+  for (const p of pts) { for (const k of [0, -1, 1, -2, 2, -3, 3, -4, 4]) { const y = ty + 5 + k * 5.4; if (placed.every((q) => Math.hypot(q.x - p.x, q.y - y) >= 5.6)) { p.y = y; placed.push(p); break; } } if (p.y === undefined) { p.y = ty + 5; } svg.append("circle").attr("cx", p.x).attr("cy", p.y).attr("r", 2.7).attr("fill", "#7d8794").attr("fill-opacity", 0.9); }
+  svg.append("line").attr("x1", sx(m.med)).attr("x2", sx(m.med)).attr("y1", ty - 9).attr("y2", ty + 14).attr("stroke", "#e6eaef").attr("stroke-width", 1).attr("stroke-dasharray", "2 2");
+  const mx = sx(m.mine); svg.append("line").attr("x1", mx).attr("x2", mx).attr("y1", ty - 12).attr("y2", ty + 14).attr("stroke", "#f4f7fa").attr("stroke-width", 1.6);
+  svg.append("circle").attr("cx", mx).attr("cy", ty - 12).attr("r", 4.8).attr("fill", "#f4f7fa").attr("stroke", "#020305").attr("stroke-width", 1.6);
 }
 const cmpTxt = (m, more, less) => (m.below === 0 ? `${less} than all ${m.others}` : m.below === m.others ? `${more} than all ${m.others}` : m.below * 2 >= m.others ? `${more} than ${m.below} of ${m.others}` : `${less} than ${m.others - m.below} of ${m.others}`);
 const rise = (deg) => (Math.tan(deg * RAD) * 100).toFixed(1);
+const fmtInt = (v) => Math.round(v).toLocaleString("en-US");
 const rows = [
-  { label: "How high", sub: "above the reference sphere", value: f0(st.surface_height_m), unit: "m", rank: cmpTxt(C.ctx.height, "higher", "lower") + " sites", draw: (svg) => strip(svg, C.ctx.height, { dom: [C.ctx.height.min, C.ctx.height.max], ticks: [C.ctx.height.min, 0, C.ctx.height.max], fmt: (t) => (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(Math.round(t)).toLocaleString("en-US") }) },
+  { label: "How high", sub: `above the reference sphere · ${fmtInt(fp.height_min_m)}–${fmtInt(fp.height_max_m)} m inside the ${fp.radius_m.toFixed(0)} m circle`, value: f0(st.surface_height_m), unit: "m", rank: cmpTxt(C.ctx.height, "higher", "lower") + " sites", draw: (svg) => strip(svg, C.ctx.height, { dom: [C.ctx.height.min, C.ctx.height.max], ticks: [C.ctx.height.min, 0, C.ctx.height.max], fmt: (t) => (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(Math.round(t)).toLocaleString("en-US") }) },
   { label: "Slope at the site", sub: `ground tilt · ${tj.slope_at_site.slope_deg.toFixed(2)}° = ${rise(tj.slope_at_site.slope_deg)} m rise per 100 m`, value: f2(tj.slope_at_site.slope_deg), unit: "°", rank: cmpTxt(C.ctx.slope, "steeper", "gentler") + " sites", draw: (svg) => strip(svg, C.ctx.slope, { dom: [0, 15], ticks: [0, 5, 10, 15], fmt: (t) => t + "°" }) },
-  { label: "Slope around it", sub: `${fp.radius_m.toFixed(0)} m circle: mean ${f2(fp.slope_mean_deg)}° · 95 % of cells ≤ ${f2(fp.slope_p95_deg)}°`, value: f2(fp.slope_max_deg), unit: "° max", rank: "p95 " + cmpTxt(C.ctx.p95, "steeper", "gentler") + " sites", draw: (svg) => {
-      const x0 = 6, x1 = 190, ty = 20, sx = d3.scaleLinear().domain([0, 15]).range([x0, x1]);
+  { label: "Slope around it", sub: `${fp.radius_m.toFixed(0)} m circle, ${fp.cell_count} cells · mean ${f2(fp.slope_mean_deg)}° · 95 % ≤ ${f2(fp.slope_p95_deg)}°`, value: f2(fp.slope_max_deg), unit: "° max", rank: "p95 " + cmpTxt(C.ctx.p95, "steeper", "gentler") + " sites", draw: (svg) => {
+      const x0 = 6, x1 = SW - 6, ty = TY, sx = d3.scaleLinear().domain([0, 15]).range([x0, x1]);
       svg.append("rect").attr("x", x0).attr("y", ty - 4).attr("width", x1 - x0).attr("height", 9).attr("rx", 4).attr("fill", "#1c232d").attr("stroke", "#2a3441");
       svg.append("rect").attr("x", sx(fp.slope_mean_deg)).attr("y", ty - 4).attr("width", sx(fp.slope_max_deg) - sx(fp.slope_mean_deg)).attr("height", 9).attr("fill", "#68717d");
-      [[fp.slope_mean_deg, "mean"], [fp.slope_p95_deg, "p95"], [fp.slope_max_deg, "max"]].forEach(([v]) => svg.append("line").attr("x1", sx(v)).attr("x2", sx(v)).attr("y1", ty - 9).attr("y2", ty + 10).attr("stroke", "#f4f7fa").attr("stroke-width", 2));
-      svg.append("text").attr("class", "mono").attr("x", sx(fp.slope_mean_deg) - 4).attr("y", ty - 12).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#c3cbd6").text("mean");
-      svg.append("text").attr("class", "mono").attr("x", sx(fp.slope_max_deg) + 4).attr("y", ty - 12).attr("font-size", 11).attr("fill", "#c3cbd6").text("p95 · max");
-      for (const t of [0, 5, 10, 15]) { svg.append("line").attr("x1", sx(t)).attr("x2", sx(t)).attr("y1", ty + 10).attr("y2", ty + 14).attr("stroke", "#667180"); svg.append("text").attr("class", "mono").attr("x", sx(t)).attr("y", ty + 27).attr("text-anchor", t === 0 ? "start" : t === 15 ? "end" : "middle").attr("font-size", 11).attr("fill", "#8d97a6").text(t + "°"); }
+      [fp.slope_mean_deg, fp.slope_p95_deg, fp.slope_max_deg].forEach((v) => svg.append("line").attr("x1", sx(v)).attr("x2", sx(v)).attr("y1", ty - 9).attr("y2", ty + 10).attr("stroke", "#f4f7fa").attr("stroke-width", 2));
+      svg.append("text").attr("class", "mono").attr("x", sx(fp.slope_mean_deg) - 4).attr("y", ty - 14).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#dfe4ea").text("mean");
+      svg.append("text").attr("class", "mono").attr("x", sx(fp.slope_max_deg) + 4).attr("y", ty - 14).attr("font-size", 11).attr("fill", "#dfe4ea").text("p95 · max");
+      for (const t of [0, 5, 10, 15]) { svg.append("line").attr("x1", sx(t)).attr("x2", sx(t)).attr("y1", ty + 10).attr("y2", ty + 14).attr("stroke", "#667180"); svg.append("text").attr("class", "mono").attr("x", sx(t)).attr("y", ty + 27).attr("text-anchor", t === 0 ? "start" : t === 15 ? "end" : "middle").attr("font-size", 11).attr("fill", "#aab3c0").text(t + "°"); }
     } },
   { label: "Roughness", sub: `bumpiness left after removing tilt, over ${fp.roughness_baseline_m.toFixed(0)} m`, value: f2(fp.roughness_rms_m), unit: "m", rank: cmpTxt(C.ctx.rough, "rougher", "smoother") + " sites", draw: (svg) => strip(svg, C.ctx.rough, { dom: [0, 1.25], ticks: [0, 0.5, 1], fmt: (t) => t + " m" }) },
-  { label: "Skyline toward the Sun", sub: `all round: ${f1(tl.horizon.minEl)}° to ${sgn1(tl.horizon.maxEl)}°`, value: f2(C.hEl), unit: "°", rank: `Sun ${f2(C.el)}°: ${f1(C.gap)}° lower`, rankColor: "var(--sun)", draw: (svg) => {
-      const x0 = 6, x1 = 190, ty = 20, sx = d3.scaleLinear().domain([-4, 2]).range([x0, x1]);
+  { label: "Skyline toward the Sun", sub: `240 m DEM · all round: ${f1(tl.horizon.minEl)}° to ${sgn1(tl.horizon.maxEl)}°`, value: f2(C.hEl), unit: "°", rank: `Sun ${f2(C.el)}°: ${f1(C.gap)}° lower`, rankColor: "var(--sun)", draw: (svg) => {
+      const x0 = 6, x1 = SW - 6, ty = TY, sx = d3.scaleLinear().domain([-4, 2]).range([x0, x1]);
       svg.append("rect").attr("x", x0).attr("y", ty - 4).attr("width", x1 - x0).attr("height", 9).attr("rx", 4).attr("fill", "#1c232d").attr("stroke", "#2a3441");
       svg.append("rect").attr("x", sx(tl.horizon.minEl)).attr("y", ty - 4).attr("width", sx(tl.horizon.maxEl) - sx(tl.horizon.minEl)).attr("height", 9).attr("fill", "#8a6a4f");
       svg.append("line").attr("x1", sx(0)).attr("x2", sx(0)).attr("y1", ty - 9).attr("y2", ty + 10).attr("stroke", "#e6eaef").attr("stroke-width", 1.2).attr("stroke-dasharray", "2 2");
       svg.append("path").attr("d", `M${sx(C.hEl)},${ty - 5}l-5,-9h10z`).attr("fill", "#f4f7fa").attr("stroke", "#020305");
       svg.append("circle").attr("cx", sx(C.el)).attr("cy", ty).attr("r", 5.5).attr("fill", "#ffd166").attr("stroke", "#020305").attr("stroke-width", 1.4);
-      for (const t of [-4, -2, 0, 2]) { svg.append("line").attr("x1", sx(t)).attr("x2", sx(t)).attr("y1", ty + 10).attr("y2", ty + 14).attr("stroke", "#667180"); svg.append("text").attr("class", "mono").attr("x", sx(t)).attr("y", ty + 27).attr("text-anchor", t === -4 ? "start" : "middle").attr("font-size", 11).attr("fill", t === 0 ? "#e6eaef" : "#8d97a6").text((t < 0 ? "−" : t > 0 ? "+" : "") + Math.abs(t) + "°"); }
+      svg.append("text").attr("x", sx(C.el)).attr("y", ty - 12).attr("text-anchor", "middle").attr("font-size", 13).attr("font-weight", 600).attr("fill", "#ffd166").text("Sun");
+      svg.append("text").attr("x", sx(C.hEl) + 9).attr("y", ty - 9).attr("font-size", 13).attr("font-weight", 600).attr("fill", "#d4b89b").text("skyline");
+      for (const t of [-4, -2, 0, 2]) { svg.append("line").attr("x1", sx(t)).attr("x2", sx(t)).attr("y1", ty + 10).attr("y2", ty + 14).attr("stroke", "#667180"); svg.append("text").attr("class", "mono").attr("x", sx(t)).attr("y", ty + 27).attr("text-anchor", t === -4 ? "start" : t === 2 ? "end" : "middle").attr("font-size", 11).attr("fill", t === 0 ? "#e6eaef" : "#aab3c0").text((t < 0 ? "−" : t > 0 ? "+" : "") + Math.abs(t) + "°"); }
     } },
 ];
 rows.forEach((r) => {
   const row = growsSel.append("div").attr("class", "grow");
   row.append("div").attr("class", "gl").html(`${r.label}<small>${r.sub}</small>`);
-  const svg = row.append("svg").attr("width", 196).attr("height", 52); r.draw(svg);
+  const svg = row.append("svg").attr("width", SW).attr("height", SH); r.draw(svg);
   row.append("div").attr("class", "gv").html(`<b>${r.value}<small>${r.unit}</small></b><span${r.rankColor ? ` style="color:${r.rankColor}"` : ""}>${r.rank}</span>`);
 });
-gcard.append("div").attr("class", "abs t12 dim").attr("style", "left:12px;bottom:5px;right:12px;line-height:1.35;border-top:1px solid var(--line);padding-top:4px").html(`<span class="ev ev-assumption" style="margin-right:5px;block-size:19px">ASSUMED</span>eye height 2 m · no “safe” limit is drawn: the app ships none<br>Strip key: ring + line = this site · dashed tick = median of ${C.sites.length} · slope dots beyond 15° sit at the edge`);
+gcard.append("div").attr("style", "border-top:1px solid var(--line);padding:5px 12px 9px;font:400 13px/1.35 var(--font-sans);color:var(--muted)").html(`${ev("ev-assumption", "ASSUMED", "margin-right:6px")}eye height 2 m · the app ships no “safe” limit (example below)${C.ctx.slope.all.some((d) => d.v > 15) ? " · slope dots beyond 15° sit at the strip’s edge" : ""}`);
 
-// ================= CROSS-SECTION toward the Sun =================
-const xcard = stage.append("div").attr("class", "card2").style("left", XS.left + "px").style("top", XS.top + "px").style("width", XS.w + "px").style("height", XS.h + "px");
-xcard.html(`<div class="ch"><h3>Cross-section toward the Sun</h3><span class="ev ev-calculation">CALC</span><span class="sub">along the gold line · azimuth ${f1(C.az)}° · ground every 240 m, 240 m DEM · Moon’s curvature included</span></div>`);
+// ----- FOOTPRINT, TO SCALE (+ an example limit) -----
+const fcard = right.append("div").attr("class", "card2");
+fcard.html(`<div class="ch"><h3>Footprint, to scale</h3>${ev("ev-calculation", "CALC")}<span class="sub">cells of the 20 m DEM · ${fp.cell_count} inside the ${fp.radius_m.toFixed(0)} m circle</span></div><div id="fpbody" style="display:flex;gap:12px;padding:7px 12px 10px"></div>`);
+const fb = d3.select("#fpbody");
+const cellsIn = [];                                    // 20 m cells around the site, with their real heights
+for (let r = 0; r < D20.N; r++) for (let c = 0; c < D20.N; c++) { const dx = (c + 0.5 - D20.col) * D20.S, dy = -(r + 0.5 - D20.row) * D20.S; if (Math.abs(dx) < 120 && Math.abs(dy) < 120) cellsIn.push({ r, c, dx, dy, inside: Math.hypot(dx, dy) <= fp.radius_m, h: D20.H(r, c) }); }
+const inside = cellsIn.filter((q) => q.inside); inside.forEach((q) => (q.s = D20.slope(q.r, q.c)));   // the cells whose centres lie inside the 50 m circle (16), Horn slope per cell
+const sl = inside.map((q) => q.s).sort((a, b) => a - b), hs16 = inside.map((q) => q.h);
+const chk = { n: inside.length, mean: d3.mean(sl), p95: d3.quantile(sl, 0.95), max: sl[sl.length - 1], hmin: d3.min(hs16), hmax: d3.max(hs16), hmean: d3.mean(hs16) };
+console.log("footprint check (from the 20 m window) vs API:", JSON.stringify(chk), "API", fp.cell_count, fp.slope_mean_deg, fp.slope_p95_deg, fp.slope_max_deg, fp.height_min_m, fp.height_max_m, fp.height_mean_m);
+// the native 240 m cell that holds the site: cell edges of the 240 m raster lie at multiples of 240 m in the map plane (pole between cells)
+const colN = Math.round(site.x / SP + C0), rowN = Math.round(C0 - site.y / SP), cellX = (colN - C0) * SP, cellY = (C0 - rowN) * SP;
+const cx0m = cellX - SP / 2 - site.x, cx1m = cellX + SP / 2 - site.x, cy0m = cellY - SP / 2 - site.y, cy1m = cellY + SP / 2 - site.y;   // metres from the site
+const bx0 = Math.min(cx0m, -fp.radius_m), bx1 = Math.max(cx1m, fp.radius_m), by0 = Math.min(cy0m, -fp.radius_m), by1 = Math.max(cy1m, fp.radius_m);
+const FS = 150 / Math.max(bx1 - bx0, by1 - by0), FWd = Math.ceil((bx1 - bx0) * FS) + 12, FHd = Math.ceil((by1 - by0) * FS) + 12;
+console.log("240 m cell around the site (m from the site):", [cx0m, cx1m, cy0m, cy1m].map((v) => v.toFixed(0)), "scale px/m", FS.toFixed(3));
+{
+  const svg = fb.append("svg").attr("width", FWd).attr("height", FHd).attr("style", "flex:none;background:#05070a;border:1px solid #1c232d;border-radius:4px");
+  const X = (dx) => 6 + (dx - bx0) * FS, Y = (dy) => 6 + (by1 - dy) * FS;     // dx east/right, dy north/up (map orientation)
+  const sx = d3.scaleLinear().domain([0, 10]).range([0, 1]);
+  svg.append("rect").attr("x", X(cx0m)).attr("y", Y(cy1m)).attr("width", SP * FS).attr("height", SP * FS).attr("fill", "#10161d");
+  for (const q of cellsIn.filter((q) => Math.abs(q.dx) <= 80 && Math.abs(q.dy) <= 80)) {
+    const x = X(q.dx - 10), y = Y(q.dy + 10), w = 20 * FS; if (x < 1 || y < 1 || x + w > FWd - 1 || y + w > FHd - 1) continue;
+    if (q.inside) { const c = RAMPS.grey(Math.min(1, sx(q.s)) * 0.85 + 0.1).map(Math.round); svg.append("rect").attr("x", x).attr("y", y).attr("width", w).attr("height", w).attr("fill", `rgb(${c})`).attr("stroke", "#05070a").attr("stroke-width", 0.8); }
+    else svg.append("rect").attr("x", x).attr("y", y).attr("width", w).attr("height", w).attr("fill", "#161c25").attr("stroke", "#05070a").attr("stroke-width", 0.8);
+  }
+  svg.append("rect").attr("x", X(cx0m)).attr("y", Y(cy1m)).attr("width", SP * FS).attr("height", SP * FS).attr("fill", "none").attr("stroke", "#e6eaef").attr("stroke-width", 1.2).attr("stroke-dasharray", "5 3");
+  svg.append("text").attr("class", "halo").attr("x", X(cx0m) + 5).attr("y", Y(cy1m) + 15).attr("font-size", 12).attr("fill", "#e6eaef").text("one 240 m map cell");
+  svg.append("text").attr("class", "halo").attr("x", X(cx0m) + 5).attr("y", Y(cy1m) + 29).attr("font-size", 12).attr("fill", "#aab3c0").text("(one height value)");
+  svg.append("circle").attr("cx", X(0)).attr("cy", Y(0)).attr("r", fp.radius_m * FS).attr("fill", "none").attr("stroke", "#f4f7fa").attr("stroke-width", 1.5);
+  svg.append("path").attr("d", `M${X(0) - 4},${Y(0)}H${X(0) + 4}M${X(0)},${Y(0) - 4}V${Y(0) + 4}`).attr("stroke", "#020305").attr("stroke-width", 3.4); svg.append("path").attr("d", `M${X(0) - 4},${Y(0)}H${X(0) + 4}M${X(0)},${Y(0) - 4}V${Y(0) + 4}`).attr("stroke", "#ffd166").attr("stroke-width", 1.4);
+  svg.append("text").attr("class", "halo mono").attr("x", X(fp.radius_m) + 5).attr("y", Y(0) + 17).attr("font-size", 12).attr("fill", "#f4f7fa").text(`r = ${fp.radius_m.toFixed(0)} m`);
+}
+{
+  const col = fb.append("div").attr("style", "flex:1;min-width:0;font:400 13px/1.35 var(--font-sans);color:var(--fg)");
+  col.html(`<div>The footprint is <b>${(2 * fp.radius_m).toFixed(0)} m</b> across; one <b>240 m</b> map cell is ${(240 / (2 * fp.radius_m)).toFixed(1)}× wider and holds ${Math.pow(240 / D20.S, 2).toFixed(0)} of the ${D20.S.toFixed(0)} m cells.</div>
+  <div style="margin-top:3px">slope per cell <span class="mono" style="font-size:12.5px">${sl[0].toFixed(1)}°–${sl[sl.length - 1].toFixed(1)}°</span> <span class="dim">(grey: steeper = lighter)</span></div>
+  <div style="margin-top:6px;border-top:1px solid var(--line);padding-top:6px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${ev("ev-assumption", "ASSUMED")}<b style="font-weight:600">If you type “max slope ${LIMIT}°”</b></div><div class="dim" style="margin-top:2px">example input, not a recommendation</div><svg id="limsvg" width="318" height="50" style="display:block;margin-top:1px"></svg><div id="limtxt"></div></div>`);
+  const s = d3.select("#limsvg"), x0 = 4, x1 = 314, sx = d3.scaleLinear().domain([0, 10]).range([x0, x1]), ty = 24;
+  s.append("rect").attr("x", x0).attr("y", ty - 5).attr("width", x1 - x0).attr("height", 10).attr("rx", 5).attr("fill", "#1c232d").attr("stroke", "#2a3441");
+  s.append("rect").attr("x", sx(fp.slope_mean_deg)).attr("y", ty - 5).attr("width", sx(fp.slope_max_deg) - sx(fp.slope_mean_deg)).attr("height", 10).attr("fill", "#68717d");
+  [fp.slope_mean_deg, fp.slope_p95_deg, fp.slope_max_deg].forEach((v) => s.append("line").attr("x1", sx(v)).attr("x2", sx(v)).attr("y1", ty - 9).attr("y2", ty + 9).attr("stroke", "#f4f7fa").attr("stroke-width", 2));
+  s.append("text").attr("class", "mono").attr("x", sx(fp.slope_mean_deg) - 4).attr("y", ty - 11).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#dfe4ea").text(`mean ${f2(fp.slope_mean_deg)}°`);
+  s.append("text").attr("class", "mono").attr("x", sx(fp.slope_p95_deg)).attr("y", ty + 22).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#dfe4ea").text(`p95 ${f2(fp.slope_p95_deg)}°`);
+  s.append("text").attr("class", "mono").attr("x", sx(fp.slope_max_deg) + 3).attr("y", ty + 22).attr("font-size", 11).attr("fill", "#dfe4ea").text(`max ${f2(fp.slope_max_deg)}°`);
+  s.append("line").attr("x1", sx(LIMIT)).attr("x2", sx(LIMIT)).attr("y1", ty - 14).attr("y2", ty + 12).attr("stroke", "#ff9a52").attr("stroke-width", 2).attr("stroke-dasharray", "4 3");
+  s.append("text").attr("class", "mono").attr("x", sx(LIMIT) + 4).attr("y", ty - 11).attr("font-size", 11).attr("fill", "#ff9a52").text(`your ${LIMIT}°`);
+  d3.select("#limtxt").html(`<span style="color:var(--ok)">p95 ${f2(fp.slope_p95_deg)}° vs your ${LIMIT}°: within by ${f2(LIMIT - fp.slope_p95_deg)}°</span>`);
+}
+
+// ================= second row: cross-section + the Sun's path vs the skyline =================
+await new Promise((r) => requestAnimationFrame(() => r()));
+const bottom = Math.max(...[left, right].map((c) => c.node().getBoundingClientRect().bottom)) - stage.node().getBoundingClientRect().top;
+const ROW2 = Math.ceil(bottom) + 10;
+const XS = { left: 16, top: ROW2, w: 744, h: 360 };
+const SK = { left: 772, top: ROW2, w: 364, h: 360 };
+stage.style("height", ROW2 + XS.h + 12 + "px");
+
+// hairlines tying the dashed frame on the map to the zoom inset
+{
+  const st0 = stage.node().getBoundingClientRect(), mr = mapDiv.node().getBoundingClientRect(), zr = zDiv.node().getBoundingClientRect();
+  const lk = stage.append("svg").attr("class", "abs").attr("width", 1152).attr("height", ROW2).style("left", 0).style("top", 0).style("pointer-events", "none");
+  for (const [fy, zy] of [[zfx0[1], zr.top - st0.top], [zfx1[1], zr.bottom - st0.top]]) lk.append("line").attr("x1", mr.left - st0.left + zfx1[0]).attr("y1", mr.top - st0.top + fy).attr("x2", zr.left - st0.left).attr("y2", zy).attr("stroke", "#f4f7fa").attr("stroke-opacity", 0.7).attr("stroke-width", 1.2).attr("stroke-dasharray", "3 3");
+}
+
+// ----- CROSS-SECTION toward the Sun -----
+const xcard = stage.append("div").attr("class", "card2").style("position", "absolute").style("left", XS.left + "px").style("top", XS.top + "px").style("width", XS.w + "px").style("height", XS.h + "px");
+xcard.html(`<div class="ch"><h3>Cross-section toward the Sun</h3>${ev("ev-calculation", "CALC")}<span style="font:500 13px/1.3 var(--font-sans);color:var(--fg);margin-left:6px">angles from the site: <b style="color:var(--sun)">Sun ${NS(C.el)}°</b> &lt; far crest <b style="color:#d4b89b">C ${NS(crestEl)}°</b> &lt; ridge top <b style="color:#d4b89b">A ${NS(ridgeEl)}°</b></span></div>`);
 const xsvg = xcard.append("svg").attr("class", "abs").attr("width", XS.w).attr("height", XS.h).style("left", 0).style("top", 0);
 const lab = (svg, txt, px, py, o = {}) => svg.append("text").attr("class", "halo").attr("x", px).attr("y", py).attr("text-anchor", o.anchor || "start").attr("font-size", o.size || 13).attr("font-weight", o.weight || 600).attr("font-style", o.style || null).attr("fill", o.fill || "#e6eaef").text(txt);
+let xsBottom = 0;
 {
-  const L = 58, Rr = 160, T = 54, B = 40, pw = XS.w - L - Rr, ph = XS.h - T - B, X1 = 45;
+  const L = 58, Rr = 178, T = 66, B = 40, pw = XS.w - L - Rr, ph = 150, X1 = 45;
   const jEnd = P.s.findIndex((s) => s > X1 * 1000), hs = [C.hDem, ...P.h.slice(0, jEnd)], ss = [0, ...P.s.slice(0, jEnd)];
   const flatTop = rayHeight(P.rO, 0, X1 * 1000), yLo = 0, yHi = Math.ceil((flatTop + 120) / 300) * 300;
   const x = d3.scaleLinear().domain([0, X1]).range([L, L + pw]), y = d3.scaleLinear().domain([yLo, yHi]).range([T + ph, T]);
   const exag = (ph / (yHi - yLo)) / (pw / (X1 * 1000));
   xsvg.append("defs").append("clipPath").attr("id", "xclip").append("rect").attr("x", L).attr("y", T - 2).attr("width", pw).attr("height", ph + 2);
   const gx = xsvg.append("g");
-  for (const v of d3.range(0, yHi + 1, 500)) { gx.append("line").attr("x1", L).attr("x2", L + pw).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", "#161c25"); gx.append("text").attr("class", "mono").attr("x", L - 8).attr("y", y(v) + 4).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text((v > 0 ? "+" : "") + v.toLocaleString("en-US")); }
-  for (const v of d3.range(0, X1 + 1, 5)) { gx.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", T + ph).attr("y2", T + ph + 4).attr("stroke", "#667180"); gx.append("text").attr("class", "mono").attr("x", x(v)).attr("y", T + ph + 17).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#8d97a6").text(v); }
-  gx.append("text").attr("class", "mono").attr("x", L - 8).attr("y", T - 8).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text("m");
-  gx.append("text").attr("x", L + pw / 2).attr("y", T + ph + 34).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#8d97a6").text(`distance from ${site.name} along azimuth ${f1(C.az)}° (km) · vertical scale ×${exag.toFixed(1)}`);
+  for (const v of d3.range(0, yHi + 1, 500)) { gx.append("line").attr("x1", L).attr("x2", L + pw).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", "#161c25"); gx.append("text").attr("class", "mono").attr("x", L - 8).attr("y", y(v) + 4).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#aab3c0").text((v > 0 ? "+" : "") + v.toLocaleString("en-US")); }
+  for (const v of d3.range(0, X1 + 1, 5)) { gx.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", T + ph).attr("y2", T + ph + 4).attr("stroke", "#667180"); gx.append("text").attr("class", "mono").attr("x", x(v)).attr("y", T + ph + 17).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#aab3c0").text(v); }
+  gx.append("text").attr("class", "mono").attr("x", L - 8).attr("y", T - 8).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#aab3c0").text("m");
+  gx.append("text").attr("x", L + pw / 2).attr("y", T + ph + 34).attr("text-anchor", "middle").attr("font-size", 13).attr("fill", "#aab3c0").text(`distance along bearing ${f1(C.az)}° (km) · LOLA DEM 240 m, ground every 240 m · vertical scale ×${exag.toFixed(1)}`);
   const cl = xsvg.append("g").attr("clip-path", "url(#xclip)");
   const sGrid = d3.range(0, X1 * 1000 + 1, 240), rp = (el) => sGrid.map((s) => [x(s / 1000), y(rayHeight(P.rO, el, s))]);
   const gpts = ss.map((s, i) => [x(s / 1000), y(hs[i])]);
   cl.append("path").attr("d", `M${x(0)},${y(yLo)}L` + gpts.map((p) => p.join(",")).join("L") + `L${x(ss[ss.length - 1] / 1000)},${y(yLo)}Z`).attr("fill", "#2b2622");
-  cl.append("path").attr("d", d3.line()(rp(C.el + C.rSun)) + "L" + rp(C.el - C.rSun).reverse().map((p) => p.join(",")).join("L") + "Z").attr("fill", SUN).attr("fill-opacity", 0.26);
+  cl.append("path").attr("d", d3.line()(rp(C.el + dDisc)) + "L" + rp(C.el - dDisc).reverse().map((p) => p.join(",")).join("L") + "Z").attr("fill", SUN).attr("fill-opacity", 0.26);
   cl.append("path").attr("d", d3.line()(gpts)).attr("fill", "none").attr("stroke", HOR).attr("stroke-width", 1.9).attr("stroke-linejoin", "round");
   cl.append("path").attr("d", d3.line()(rp(0))).attr("fill", "none").attr("stroke", "#c3cbd6").attr("stroke-width", 1.3).attr("stroke-dasharray", "2 4");
   cl.append("path").attr("d", d3.line()(rp(C.hEl))).attr("fill", "none").attr("stroke", HOR).attr("stroke-width", 1.6).attr("stroke-dasharray", "6 4");
+  cl.append("path").attr("d", d3.line()(rp(crestEl))).attr("fill", "none").attr("stroke", "#d4b89b").attr("stroke-opacity", 0.8).attr("stroke-width", 1.1).attr("stroke-dasharray", "1.5 3");
   const sB = C.B2 ? C.B2.s : 1e9;
   cl.append("path").attr("d", d3.line()(sGrid.filter((s) => s <= sB).map((s) => [x(s / 1000), y(rayHeight(P.rO, C.el, s))]))).attr("fill", "none").attr("stroke", "#020305").attr("stroke-width", 4.6);
   cl.append("path").attr("d", d3.line()(rp(C.el))).attr("fill", "none").attr("stroke", SUN).attr("stroke-width", 2.2);
-  // observer
+  // observer pin + label
   const sx0 = x(0), sy0 = y(C.hDem);
   xsvg.append("line").attr("x1", sx0).attr("x2", sx0).attr("y1", sy0).attr("y2", sy0 - 14).attr("stroke", "#020305").attr("stroke-width", 4.6); xsvg.append("line").attr("x1", sx0).attr("x2", sx0).attr("y1", sy0).attr("y2", sy0 - 14).attr("stroke", "#f4f7fa").attr("stroke-width", 2);
   xsvg.append("circle").attr("cx", sx0).attr("cy", sy0 - 14).attr("r", 4.6).attr("fill", "#f4f7fa").attr("stroke", "#020305").attr("stroke-width", 2);
-  const laneY = T - 14;
-  lab(xsvg, `${site.name} · ${f0(C.hDem)} m`, sx0 + 8, laneY, { size: 13, fill: "#f4f7fa" });
-  // A: first contact (the ground beside the site)
-  if (C.B1) {
-    const bx = x(C.B1.s / 1000), by = y(C.ray[C.B1.j]);
-    cross(xsvg, bx + 5, by + 4, 4);
-    const tA = "A · ground 0.2 km away is already above the ray", wA = tw(tA, '600 13px "IBM Plex Sans"');
-    const lx = sx0 + 8 + tw(`${site.name} · ${f0(C.hDem)} m`, '600 13px "IBM Plex Sans"') + 22;
-    xsvg.append("path").attr("d", `M${bx + 5},${by + 4}V${laneY + 8}H${lx - 4}`).attr("fill", "none").attr("stroke", "#ffd166").attr("stroke-width", 1.1).attr("stroke-dasharray", "3 3");
-    lab(xsvg, tA.replace("0.2", f1(C.B1.s / 1000)), lx, laneY, { size: 13, fill: "#ffd166" });
-  }
-  // B: second contact at the far rim, label in the right margin
+  lab(xsvg, `${site.name} · ${f0(C.hDem)} m`, sx0 + 4, T - 10, { size: 13, fill: "#f4f7fa" });
+  xsvg.append("path").attr("d", `M${sx0},${sy0 - 19}V${T - 6}`).attr("stroke", "#8d97a6").attr("stroke-width", 1).attr("fill", "none");
+  // A: the ridge top beside the site (first ground sample above the ray)
+  if (C.B1) { const bx = x(C.B1.s / 1000), by = y(C.ray[C.B1.j]); cross(xsvg, bx + 4, by + 4, 4); xsvg.append("path").attr("d", `M${bx + 4},${by}V${by - 14}`).attr("stroke", "#ffd166").attr("stroke-width", 1).attr("stroke-dasharray", "2 2").attr("fill", "none"); letter(xsvg, bx + 20, by - 22, "A"); xsvg.append("path").attr("d", `M${bx + 4},${by - 14}L${bx + 14},${by - 20}`).attr("stroke", "#ffd166").attr("stroke-width", 1).attr("fill", "none"); }
+  // B: the ray's next contact, on the ray; C: the highest crest behind it
   if (C.B2) {
-    const bx = x(C.B2.s / 1000), by = y(C.ray[C.B2.j]), cx = x(C.RIM.s / 1000), cy = y(C.RIM.h);
-    cross(xsvg, bx, by, 4); xsvg.append("path").attr("d", `M${cx},${cy - 6}L${cx + 6},${cy + 5}L${cx - 6},${cy + 5}Z`).attr("fill", "#b08968").attr("stroke", "#020305").attr("stroke-width", 1.6);
-    letter(xsvg, cx + 17, cy - 13, "B"); lab(xsvg, `far rim ${f1(C.RIM.s / 1000)} km · ${f0(C.RIM.h)} m`, cx + 30, cy - 8, { size: 13 });
-    xsvg.append("text").attr("class", "halo").attr("x", cx + 30).attr("y", cy + 8).attr("font-size", 12).attr("fill", "#c3cbd6").text("would stop the ray too");
+    const bx = x(C.B2.s / 1000), by = y(C.ray[C.B2.j]);
+    cross(xsvg, bx, by, 4.2); xsvg.append("path").attr("d", `M${bx},${by - 5}V${by - 19}`).attr("stroke", "#ffd166").attr("stroke-width", 1).attr("stroke-dasharray", "2 2").attr("fill", "none"); letter(xsvg, bx - 3, by - 28, "B");
+    const cx = x(C.RIM.s / 1000), cy = y(C.RIM.h);
+    xsvg.append("path").attr("d", `M${cx},${cy - 6}L${cx + 6},${cy + 5}L${cx - 6},${cy + 5}Z`).attr("fill", "#b08968").attr("stroke", "#020305").attr("stroke-width", 1.6);
+    letter(xsvg, cx + 17, cy - 11, "C");
   }
-  // gap bracket + direct line labels in the right margin
+  // gap bracket + direct line labels in the right margin (one per angle: ladder order, nudged apart)
   const endS = X1 * 1000, yE = (el) => y(rayHeight(P.rO, el, endS)), gxk = 17000, g0 = y(rayHeight(P.rO, C.hEl, gxk)), g1 = y(rayHeight(P.rO, C.el, gxk)), gxp = x(gxk / 1000);
   xsvg.append("path").attr("d", `M${gxp - 4},${g0}H${gxp}V${g1}H${gxp - 4}`).attr("fill", "none").attr("stroke", "#e6eaef").attr("stroke-width", 1.5);
   lab(xsvg, `${f1(C.gap)}° gap`, gxp + 7, (g0 + g1) / 2 + 4.5, { size: 13, fill: "#f4f7fa" });
-  lab(xsvg, `flat horizon 0°`, L + pw + 8, yE(0) + 4, { size: 12.5, fill: "#c3cbd6", weight: 400 });
-  lab(xsvg, `skyline ${f2(C.hEl)}°`, L + pw + 8, Math.max(yE(C.hEl) + 4, yE(0) + 19), { size: 12.5, fill: "#d4b89b" });
-  lab(xsvg, `Sun ${f2(C.el)}°`, L + pw + 8, yE(C.el) + 4, { size: 13, fill: "#ffd166" });
-  xsvg.append("text").attr("class", "halo").attr("x", L + pw + 8).attr("y", yE(C.el) + 19).attr("font-size", 12).attr("fill", "#c3cbd6").text("below the skyline");
+  const mx = L + pw + 8, labs = [
+    { y: yE(0), t: "flat horizon 0°", fill: "#c3cbd6", w: 400 },
+    { y: yE(C.hEl), t: `skyline ${NS(C.hEl)}°`, fill: "#d4b89b", letter: "A" },
+    { y: yE(crestEl), t: `far crest ${NS(crestEl)}°`, fill: "#d4b89b", letter: "C" },
+  ];
+  let ly = -1e9; for (const l of labs) { l.yy = Math.max(l.y + 4, ly + 17); ly = l.yy; }
+  for (const l of labs) { xsvg.append("path").attr("d", `M${L + pw},${l.y}L${mx - 3},${l.yy - 4}`).attr("stroke", l.fill).attr("stroke-opacity", 0.6).attr("stroke-width", 0.8).attr("fill", "none"); lab(xsvg, l.t, mx + (l.letter ? 22 : 0), l.yy, { size: 13, fill: l.fill, weight: l.w || 600 }); if (l.letter) letter(xsvg, mx + 9, l.yy - 4.5, l.letter); }
+  const sy = Math.max(yE(C.el) + 4, ly + 19);
+  xsvg.append("path").attr("d", `M${L + pw},${yE(C.el)}L${mx - 3},${sy - 4}`).attr("stroke", "#ffd166").attr("stroke-opacity", 0.6).attr("stroke-width", 0.8).attr("fill", "none");
+  lab(xsvg, `Sun ${NS(C.el)}°`, mx, sy, { size: 13, fill: "#ffd166" });
+  xsvg.append("text").attr("class", "halo").attr("x", mx).attr("y", sy + 16).attr("font-size", 13).attr("fill", "#e6eaef").text(`(${f1(C.gap)}° under the skyline)`);
+  xsvg.append("text").attr("class", "halo").attr("x", mx).attr("y", sy + 32).attr("font-size", 12).attr("fill", "#c3cbd6").text(`shaded: Sun disc ±${dDisc.toFixed(2)}°`);
   lab(xsvg, "ground", L + 8, y(120), { size: 12, weight: 400, fill: "#d4b89b" });
+  xsBottom = T + ph + 44;
+}
+// the key under the chart: the same letters and numbers as the 3D picture
+{
+  const nb = C.beside ? `<span class="dim"> · lands ${f1(C.beside.d / 1000)} km from ${esc(C.beside.name)}</span>` : "";
+  const rowsK = [
+    ["A", `<b>Ridge top beside the site</b> · ${f1(C.B1.s / 1000)} km · <span class="m">${f0(C.B1.h)} m</span> · sets the skyline, only <b>${f1(C.riseA)} m</b> above the ray`],
+    ["B", `<b>Ray next blocked</b> · ${f1(C.B2.s / 1000)} km · ground <span class="m">${f0(C.B2.h)} m</span>, <b>${f0(C.marginB)} m</b> above the ray${nb}`],
+    ["C", `<b>Highest crest</b> · ${f1(C.RIM.s / 1000)} km · <span class="m">${f0(C.RIM.h)} m</span>`],
+  ];
+  xcard.append("div").attr("class", "abs").attr("style", `left:12px;right:12px;top:${xsBottom}px;display:flex;flex-direction:column;gap:3px`).html(rowsK.map(([l, t]) => `<div class="krow"><span class="ltr">${l}</span><span>${t}</span></div>`).join("")
+    + `<div class="krow dim" style="margin-top:1px;color:var(--muted)"><span style="width:19px;flex:none"></span><span>A rests on one 240 m sample, so a finer DEM could move it; B has a ${f0(C.marginB)} m margin.</span></div>`);
 }
 
-// ================= SKYLINE VS THE SUN'S PATH =================
-const skcard = stage.append("div").attr("class", "card2").style("left", SK.left + "px").style("top", SK.top + "px").style("width", SK.w + "px").style("height", SK.h + "px");
-skcard.html(`<div class="ch"><h3>Why ${spellDays.toFixed(1)} days: the Sun stays under the skyline</h3></div><div class="ch" style="padding-top:5px"><span class="ev ev-calculation">CALC</span><span class="sub">skyline</span><span class="ev ev-model">MODEL</span><span class="sub">Sun path ${spellStart} → ${spellEnd}</span></div>
+// ----- SKYLINE VS THE SUN'S PATH -----
+const skcard = stage.append("div").attr("class", "card2").style("position", "absolute").style("left", SK.left + "px").style("top", SK.top + "px").style("width", SK.w + "px").style("height", SK.h + "px");
+skcard.html(`<div class="ch"><h3>Why ${spellDays.toFixed(1)} days: the Sun stays under the skyline</h3></div><div class="ch" style="padding-top:5px">${ev("ev-calculation", "CALC")}<span class="sub">skyline</span>${ev("ev-model", "MODEL")}<span class="sub">Sun path ${spellStart} → ${spellEnd}</span></div>
 <div class="ch" style="padding-top:4px"><span class="sub">Sun ${f1(SI.eMax)}° to ${f1(SI.eMin)}° · skyline ${f1(SI.gMin)}° to ${f1(SI.gMax)}° above it</span></div>`);
 const ssvg = skcard.append("svg").attr("class", "abs").attr("width", SK.w).attr("height", SK.h).style("left", 0).style("top", 0);
 {
-  const L = 40, Rr = 12, T = 82, B = 40, pw = SK.w - L - Rr, ph = SK.h - T - B, a0 = -40, a1 = 230, wrap = (az) => (az > a1 ? az - 360 : az);
+  const L = 40, Rr = 12, T = 92, B = 50, pw = SK.w - L - Rr, ph = SK.h - T - B, a0 = -40, a1 = 230, wrap = (az) => (az > a1 ? az - 360 : az);
   const y = d3.scaleLinear().domain([-4, 2]).range([T + ph, T]), xa = d3.scaleLinear().domain([a0, a1]).range([L, L + pw]);
   ssvg.append("defs").append("clipPath").attr("id", "skclip").append("rect").attr("x", L).attr("y", T).attr("width", pw).attr("height", ph);
-  for (const v of [-4, -2, 0, 2]) { ssvg.append("line").attr("x1", L).attr("x2", L + pw).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", v === 0 ? "#667180" : "#161c25").attr("stroke-dasharray", v === 0 ? "3 4" : null); ssvg.append("text").attr("class", "mono").attr("x", L - 6).attr("y", y(v) + 4).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text((v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v) + "°"); }
-  for (const v of [0, 90, 180]) { ssvg.append("line").attr("x1", xa(v)).attr("x2", xa(v)).attr("y1", T + ph).attr("y2", T + ph + 4).attr("stroke", "#667180"); ssvg.append("text").attr("class", "mono").attr("x", xa(v)).attr("y", T + ph + 17).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#8d97a6").text(v + "°"); }
-  ssvg.append("text").attr("x", L + pw / 2).attr("y", T + ph + 34).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#8d97a6").text("compass direction (0° = north, 180° = toward the pole)");
+  for (const v of [-4, -2, 0, 2]) { ssvg.append("line").attr("x1", L).attr("x2", L + pw).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", v === 0 ? "#667180" : "#161c25").attr("stroke-dasharray", v === 0 ? "3 4" : null); ssvg.append("text").attr("class", "mono").attr("x", L - 6).attr("y", y(v) + 4).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#aab3c0").text((v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v) + "°"); }
+  for (const v of [0, 90, 180]) { ssvg.append("line").attr("x1", xa(v)).attr("x2", xa(v)).attr("y1", T + ph).attr("y2", T + ph + 4).attr("stroke", "#667180"); ssvg.append("text").attr("class", "mono").attr("x", xa(v)).attr("y", T + ph + 17).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#aab3c0").text(v + "°"); }
+  ssvg.append("text").attr("x", L + pw / 2).attr("y", T + ph + 35).attr("text-anchor", "middle").attr("font-size", 13).attr("fill", "#aab3c0").text("compass bearing (0° north, 180° toward the pole)");
   const cl = ssvg.append("g").attr("clip-path", "url(#skclip)"), H = tl.horizon;
   const hz = []; for (let i = 0; i < H.az.length; i++) { const w = wrap(H.az[i]); if (w >= a0 - 1 && w <= a1 + 1) hz.push([w, H.el[i]]); } hz.sort((p, q) => p[0] - q[0]);
   const hzp = hz.map((p) => [xa(p[0]), y(p[1])]);
@@ -427,19 +579,32 @@ const ssvg = skcard.append("svg").attr("class", "abs").attr("width", SK.w).attr(
   cl.append("path").attr("d", d3.line()(trk.map((p) => [p[0], p[1]]))).attr("fill", "none").attr("stroke", "#020305").attr("stroke-width", 4.6);
   cl.append("path").attr("d", d3.line()(trk.map((p) => [p[0], p[1]]))).attr("fill", "none").attr("stroke", SUN).attr("stroke-width", 1.4).attr("stroke-opacity", 0.6).attr("stroke-dasharray", "3 3");
   cl.append("path").attr("d", d3.line()(inSp.map((p) => [p[0], p[1]]))).attr("fill", "none").attr("stroke", SUN).attr("stroke-width", 2.8);
-  const wantDay = new Set([20, 30]);
-  for (const p of inSp) { const d = new Date(tl.t[p[2]]); if (d.getUTCHours() === 0 && wantDay.has(d.getUTCDate()) && d.getUTCMonth() === 3) { cl.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 3).attr("fill", SUN); ssvg.append("text").attr("class", "mono halo").attr("x", p[0]).attr("y", p[1] + 17).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#ffd166").text(`${d.getUTCDate()} Apr`); } }
   const nx = xa(wrap(C.az)), ny = y(C.el), hy = y(C.hEl);
-  ssvg.append("path").attr("d", `M${nx + 6},${hy}H${nx + 10}V${ny}H${nx + 6}`).attr("fill", "none").attr("stroke", "#e6eaef").attr("stroke-width", 1.4);
-  ssvg.append("circle").attr("cx", nx).attr("cy", ny).attr("r", 5.4).attr("fill", SUN).attr("stroke", "#f4f7fa").attr("stroke-width", 2);
-  lab(ssvg, `${f1(C.gap)}° under`, nx + 15, (hy + ny) / 2 + 4.5, { size: 13, fill: "#f4f7fa" });
-  lab(ssvg, `${fdtShort(C.instantMs)} (shown)`, nx, ny + 21, { size: 11.5, weight: 600, fill: "#f4f7fa", anchor: "middle" });
   const p0 = inSp[0], p1 = inSp[inSp.length - 1];
-  lab(ssvg, "start " + fdtShort(C.spell.startMs), p0[0] - 2, p0[1] - 13, { size: 11.5, fill: "#ffd166", anchor: "end", weight: 600 });
-  lab(ssvg, "end " + fdtShort(C.spell.endMs), p1[0] + 2, p1[1] - 13, { size: 11.5, fill: "#ffd166", anchor: "start", weight: 600 });
-  lab(ssvg, "sky", L + pw - 6, y(1.6), { anchor: "end", size: 12, weight: 400, fill: "#c3cbd6" });
-  lab(ssvg, "ground (below the skyline)", L + 6, y(-3.65), { size: 12, weight: 400, fill: "#d4b89b" });
-  lab(ssvg, "flat horizon", L + pw - 6, y(0) - 5, { anchor: "end", size: 11, weight: 400, fill: "#8d97a6" });
+  const SKP = makePlacer({ w: SK.w, h: SK.h });
+  SKP.reserve(0, 0, SK.w, T - 3); SKP.reserve(0, T + ph + 3, SK.w, SK.h); SKP.reserve(0, 0, L - 3, SK.h);
+  for (const q of trk) if (q[0] > L - 5 && q[0] < L + pw + 5) SKP.reserve(q[0] - 4, q[1] - 2.5, q[0] + 4, q[1] + 2.5);
+  for (let i = 0; i < hzp.length; i += 2) SKP.reserve(hzp[i][0] - 3, hzp[i][1] - 2.5, hzp[i][0] + 3, hzp[i][1] + 2.5);
+  const stat = (txt, x0, yb, anchor, o = {}) => { const w = tw(txt, `${o.weight || 400} ${o.size || 13}px "IBM Plex Sans"`) + 4; const xl = anchor === "end" ? x0 - w : x0; SKP.occ.push({ x0: xl - 2, y0: yb - 14, x1: xl + w + 2, y1: yb + 4 }); lab(ssvg, txt, x0, yb, { anchor, size: o.size || 13, weight: o.weight || 400, fill: o.fill }); };
+  stat("sky", L + pw - 6, y(1.6), "end", { fill: "#c3cbd6" });
+  stat("flat horizon 0°", L + pw - 6, y(0) - 5, "end", { size: 12, fill: "#aab3c0" });
+  stat("ground", L + 6, y(-3.62), "start", { fill: "#d4b89b" });
+  const put = (txt, ax, ay, o = {}) => {
+    const sz = o.size || 13, font = `${o.weight || 600} ${sz}px "IBM Plex Sans"`, w = tw(txt, font) + 4, h = sz + 3;
+    const pl = SKP.box(ax, ay, w, h, { dirs: o.dirs, radii: [7, 14, 24, 38, 56, 80] });
+    if (!pl) { console.log("sun-path: no room for", txt); return; }
+    if (pl.r > 14) ssvg.append("line").attr("x1", ax).attr("y1", ay).attr("x2", pl.lx).attr("y2", pl.ly).attr("stroke", o.leader || "#8d97a6").attr("stroke-width", 1);
+    lab(ssvg, txt, pl.rect.x0 + 2, pl.rect.y0 + h - 3.5, { size: sz, weight: o.weight || 600, fill: o.fill || "#e6eaef" });
+  };
+  ssvg.append("path").attr("d", `M${nx + 6},${hy}H${nx + 10}V${ny}H${nx + 6}`).attr("fill", "none").attr("stroke", "#e6eaef").attr("stroke-width", 1.4);
+  for (const q of [p0, p1]) ssvg.append("circle").attr("cx", q[0]).attr("cy", q[1]).attr("r", 3.6).attr("fill", SUN).attr("stroke", "#020305").attr("stroke-width", 1.4);
+  ssvg.append("circle").attr("cx", nx).attr("cy", ny).attr("r", 5.4).attr("fill", SUN).attr("stroke", "#f4f7fa").attr("stroke-width", 2);
+  SKP.reserve(nx - 8, ny - 8, nx + 14, ny + 8); SKP.reserve(p0[0] - 6, p0[1] - 6, p0[0] + 6, p0[1] + 6); SKP.reserve(p1[0] - 6, p1[1] - 6, p1[0] + 6, p1[1] + 6);
+  put("start " + fdtShort(C.spell.startMs), p0[0], p0[1], { fill: "#ffd166", dirs: [90, 135, 45, 180, -90] });
+  lab(ssvg, "end " + fdtShort(C.spell.endMs), p1[0] - 4, p1[1] + 22, { size: 13, fill: "#ffd166", anchor: "start" });
+  ssvg.append("line").attr("x1", nx).attr("x2", nx).attr("y1", ny + 7).attr("y2", ny + 17).attr("stroke", "#8d97a6");
+  lab(ssvg, `shown: ${fdtShort(C.instantMs)}`, nx + 14, ny + 31, { size: 13, fill: "#f4f7fa", anchor: "end" });
+  put(`${f1(C.gap)}° under`, nx + 10, (hy + ny) / 2, { size: 13, fill: "#f4f7fa", dirs: [0, -45, -90, 180, -135] });
 }
 
 window.__READY__ = true;

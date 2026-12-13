@@ -192,5 +192,5 @@ export function holds(D) {
   const R = D.rec.robustness, flipSet = new Set(R.flips.map((f) => f.change));
   const tests = D.robustLabels.map((t) => ({ ...t, flips: flipSet.has(t.change), word: t.to === "high" ? "critical" : t.to === "low" ? "nice to have" : t.to }));
   const shaky = [D.a0, D.a1, D.a2].map((a) => a.summary.recommendation).find((r) => r.robustness.flips.length > 0) ?? null;
-  return { held: R.held, tested: R.tested, statement: R.statement, tests, shaky: shaky ? { site: D.byId.get(shaky.site_id), held: shaky.robustness.held, tested: shaky.robustness.tested } : null };
+  return { held: R.held, tested: R.tested, statement: R.statement, tests, shaky: shaky ? { site: D.byId.get(shaky.site_id), held: shaky.robustness.held, tested: shaky.robustness.tested, flips: shaky.robustness.flips } : null };
 }

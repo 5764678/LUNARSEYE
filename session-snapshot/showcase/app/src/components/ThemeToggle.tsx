@@ -17,12 +17,12 @@ export function ThemeToggle({ labelled = false }: { labelled?: boolean }) {
     >
       <span
         aria-hidden="true"
-        className="relative block h-9 w-[4.25rem] rounded-full border border-hairline bg-surface-2 transition-colors duration-500"
+        className="relative block h-9 w-[4.25rem] rounded-full border border-hairline bg-surface-2"
       >
         <Moon className="absolute left-[0.7rem] top-1/2 h-4 w-4 -translate-y-1/2 text-fg-2" strokeWidth={1.75} />
         <Sun className="absolute right-[0.7rem] top-1/2 h-4 w-4 -translate-y-1/2 text-fg-2" strokeWidth={1.75} />
         <span
-          className="absolute left-[3px] top-[3px] flex h-7 w-7 items-center justify-center rounded-full bg-fg text-bg shadow-sm transition-[transform,background-color,color] duration-500 ease-apple"
+          className="absolute left-[3px] top-[3px] flex h-7 w-7 items-center justify-center rounded-full bg-fg text-bg shadow-sm transition-[transform,color] duration-500 ease-apple"
           style={{ transform: light ? 'translateX(2rem)' : 'translateX(0)' }}
         >
           <Icon className="h-4 w-4" strokeWidth={2} />

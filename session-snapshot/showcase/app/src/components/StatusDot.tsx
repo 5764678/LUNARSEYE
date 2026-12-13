@@ -28,12 +28,15 @@ export function StatusDot() {
       >
         <span
           aria-hidden="true"
-          className={`block h-2.5 w-2.5 rounded-full transition-colors duration-500 ${DOT[summary.level]} ${summary.level === 'live' ? 'pulse-opacity' : ''}`}
+          className={`block h-2.5 w-2.5 rounded-full ${DOT[summary.level]} ${summary.level === 'live' ? 'pulse-opacity' : ''}`}
         />
         <span className="micro hidden w-[5.75rem] text-left sm:inline-block" aria-hidden="true">
           {summary.label}
         </span>
       </button>
+      <span className="sr-only" role="status">
+        Data status: {summary.label}
+      </span>
       <Popover open={open} onClose={close} anchorRef={ref} id={id}>
         <span className="micro mb-2 block">Data status: {summary.label}</span>
         <ul className="m-0 grid list-none gap-1.5 p-0">

@@ -236,6 +236,10 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
   let time = 0
   let frames = 0
   let mobile = false
+  let shortLandscape = false
+  let hushLeft: CanvasGradient | null = null
+  let hushBottom: CanvasGradient | null = null
+  let hushHero: CanvasGradient | null = null
   let nParticles = MAX_PARTICLES
 
   // ---- smoothed inputs
@@ -730,8 +734,8 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
     const v8 = V[8]!
     const speedV = Math.abs(vN)
     const driftZ = 0.1 + 1.5 * speedV
-    const streakX = -flow * 0.34
-    const streakY = -vN * 0.42
+    const streakX = -flow * 0.17
+    const streakY = -vN * 0.3
     for (let i = 0; i < nParticles; i++) {
       let x = ppx[i]!
       let y = ppy[i]!
@@ -790,8 +794,8 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
     }
   }
 
-  const BUCKET_W = [0.8, 1.15, 1.7]
-  const BUCKET_A = [0.3, 0.52, 0.85]
+  const BUCKET_W = [0.8, 1.1, 1.5]
+  const BUCKET_A = [0.26, 0.42, 0.7]
   function drawParticles(first: number, lastBucket: number): void {
     ctx.strokeStyle = cssParticle
     ctx.lineCap = 'round'
@@ -866,14 +870,17 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
     const pitch = pitchBase + vN * 0.05 + camPY * 0.05
     const yawCam = camPX * 0.09
 
-    basePx = mobile ? Math.min(W * 0.3, H * 0.21) : Math.min(W, H) * 0.3
+    basePx = mobile ? Math.min(W * 0.3, H * 0.21) : Math.min(W, H) * (shortLandscape ? 0.27 : 0.3)
     const R = basePx * zoom
     K = R * FOCAL
-    const cyHero = H * (mobile ? 0.6 : 0.62) + basePx * ZOOM_KEYS[0]!
-    const cxScrub = mobile ? W * 0.5 : W * 0.6
-    const cyScrub = mobile ? H * 0.33 : H * 0.46
-    const cyMission = mobile ? H * 0.4 : H * 0.43
-    camCx = lerp(lerp(W * 0.5, cxScrub, heroT), W * 0.5, mE) + panMission * R * mE
+    // short portrait phones have less room under the sub-heading, so the opening globe sits lower
+    const heroLift = mobile ? 0.6 + 0.16 * clamp((760 - H) / 160) : 0.62
+    const cyHero = H * heroLift + basePx * ZOOM_KEYS[0]!
+    const cxScrub = mobile ? W * 0.5 : W * (shortLandscape ? 0.74 : 0.62)
+    const cyScrub = mobile ? H * 0.32 : H * (shortLandscape ? 0.5 : 0.4)
+    const cyMission = mobile ? H * 0.27 : H * (shortLandscape ? 0.46 : 0.32)
+    const cxMission = shortLandscape ? W * 0.76 : W * 0.5
+    camCx = lerp(lerp(W * 0.5, cxScrub, heroT), cxMission, mE) + panMission * R * mE
     camCy = lerp(lerp(cyHero, cyScrub, heroT), cyMission, mE)
 
     // stage weights (shared windows with the DOM callouts)
@@ -1203,6 +1210,29 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
     // near particles last, so they pass in front of everything
     drawParticles(2, 2)
 
+    // keep the copy legible: soften whatever is drawn behind the stage callouts and the mission text
+    const stageText = Math.min(1, sw0 + sw1 + sw2)
+    const heroText = 1 - smoothstep(0, 0.55, h)
+    if ((stageText > 0.02 || mE > 0.02 || heroText > 0.02) && hushLeft && hushBottom && hushHero) {
+      ctx.globalCompositeOperation = 'destination-out'
+      if (heroText > 0.02) {
+        ctx.globalAlpha = 0.6 * heroText
+        ctx.fillStyle = hushHero
+        ctx.fillRect(0, 0, W, H)
+      }
+      if (stageText > 0.02) {
+        ctx.globalAlpha = 0.62 * stageText
+        ctx.fillStyle = mobile ? hushBottom : hushLeft
+        ctx.fillRect(0, 0, W, H)
+      }
+      if (mE > 0.02) {
+        ctx.globalAlpha = 0.55 * mE
+        ctx.fillStyle = hushBottom
+        ctx.fillRect(0, 0, W, H)
+      }
+      ctx.globalCompositeOperation = 'source-over'
+    }
+
     ctx.globalAlpha = 1
     if (!reduced) spin += dt * (0.1 + 0.55 * Math.abs(vN))
   }
@@ -1240,6 +1270,15 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
     trackRaf(-1)
   }
 
+  /** Radial falloff used to quiet the canvas behind copy (erased with destination-out, so only alpha matters). */
+  function hush(cx: number, cy: number, r: number): CanvasGradient {
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
+    g.addColorStop(0, 'rgba(0,0,0,1)')
+    g.addColorStop(0.55, 'rgba(0,0,0,0.55)')
+    g.addColorStop(1, 'rgba(0,0,0,0)')
+    return g
+  }
+
   // ---------------------------------------------------------------- sizing (DPR capped at 2: a 3x canvas
   // quadruples fill cost for hairlines that read identically at 2x)
   function resize(): void {
@@ -1254,7 +1293,11 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
     canvas.width = Math.round(W * dpr)
     canvas.height = Math.round(H * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    mobile = W < 768
+    mobile = W < 820 || H > W
+    shortLandscape = !mobile && H < 520
+    hushLeft = hush(W * 0.14, H, Math.min(W * 0.44, H * 0.8))
+    hushBottom = hush(W * 0.5, H, Math.max(W * 0.5, H * 0.45))
+    hushHero = hush(W * 0.5, H * 0.5, Math.max(W * 0.42, H * 0.34))
     nParticles = mobile ? 260 : MAX_PARTICLES
     render(0) // repaint in the same task: no blank flash on resize
   }

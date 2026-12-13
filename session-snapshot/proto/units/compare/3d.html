@@ -24,12 +24,13 @@
   .pill.dimp { border-color: var(--line); color: var(--fg-press); background: rgb(2 3 5 / .8); font-size: 12.5px; padding: 2px 7px; }
   .seg { display: inline-flex; align-items: center; gap: 6px; background: rgb(2 3 5 / .9); border: 1px solid var(--line-strong); border-radius: 5px; padding: 1px 7px 1px 5px; font: 600 13px/1.3 var(--font-mono); color: var(--fg-hot); }
   .seg .gl { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--control-line); display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: var(--fg-press); margin-right: 1px; }
+  .seg.win { border-color: #f4f7fa; }
   .seg i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex: none; }
   .seg .nm { font: 500 12.5px/1.3 var(--font-sans); color: var(--fg-press); }
-  .ncard { display: flex; align-items: center; gap: 9px; background: rgb(5 7 10 / .94); border: 1px solid var(--control-line); border-radius: 8px; padding: 5px 11px 5px 8px; font: 600 15px/1.2 var(--font-sans); color: var(--fg-hot); }
+  .ncard { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; background: rgb(5 7 10 / .94); border: 1px solid var(--control-line); border-radius: 8px; padding: 5px 11px 5px 8px; font: 600 15px/1.2 var(--font-sans); color: var(--fg-hot); }
   .ncard.win { border-color: var(--fg-press); box-shadow: 0 0 0 1px rgb(244 247 250 / .25); }
   .ncard .r1 { display: flex; align-items: center; gap: 8px; font: 600 15px/1.2 var(--font-sans); color: var(--fg-hot); }
-  .ncard .r2 { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
+  .ncard .r2 { display: flex; align-items: baseline; gap: 6px; margin: 0 0 0 30px; font: 400 13px/1.25 var(--font-sans); color: var(--fg-press); }
   .ncard .sc { font: 600 24px/1 var(--font-mono); color: var(--fg-hot); font-variant-numeric: tabular-nums; margin-left: 4px; }
   .ncard .of { font: 400 13px/1 var(--font-sans); color: var(--muted); }
   .ncard .sub { font: 400 12.5px/1.2 var(--font-mono); color: var(--muted); margin-left: 4px; }
@@ -116,9 +117,25 @@ const evChip = (k) => `<span class="ev ${evKind[k][0]}">${evKind[k][1]}</span>`;
 const scoreEv = D.rec.evidence.kind, calcEv = D.trio.rows[0].cells.sun_illuminated_fraction.evidence.kind;
 
 // ───────────────────────── scene constants ─────────────────────────
-const CROP_KM = 205, RING_KM = 200, EXAG = 2, S = 1.1 /* km of pillar per mission-fit point */, GAP = 0.34, STEP = 2;
-const PSI = 28 * Math.PI / 180, EL = 20 * Math.PI / 180, PPK = 2.55 /* css px per km, horizontal on screen */, CX = 650, CY = 500 /* screen px of the pole */;
+const CROP_KM = 205, RING_KM = 200, EXAG = 2, S = 1.5 /* km of pillar per mission-fit point */, GAP = 0.34, STEP = 2;
+const EL = 14 * Math.PI / 180, PPK = 2.55 /* css px per km, horizontal on screen */, CX = 650, CY = 522 /* screen px of the pole */;
 const grid = await loadWide({ cropKm: CROP_KM });
+// CAMERA AZIMUTH, chosen from the data: with an oblique view, a pillar that stands farther back appears higher on screen. So search the view direction in which
+// the winner's pillar top is also the highest top on the screen (ties: fewest rank inversions among the top 8 sites, then the widest margin).
+const PSI = (() => {
+  const P = D.pooled.map((p) => { const g = sitePosition(grid, p, EXAG); return { pts: p.pts, X: g[0], Z: g[2] }; }), top8 = [...P].sort((a, b) => b.pts - a.pts).slice(0, 8);
+  const winP = P.reduce((a, b) => (b.pts > a.pts ? b : a));
+  let best = null;
+  for (let deg = 0; deg < 360; deg += 2) {
+    const a = deg * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), U = (q) => S * q.pts * Math.cos(EL) + (q.X * c + q.Z * sn) * Math.sin(EL);
+    const above = P.filter((q) => q !== winP && U(q) >= U(winP)).length, margin = U(winP) - Math.max(...P.filter((q) => q !== winP).map(U));
+    let inv = 0; for (const x of top8) for (const y of top8) if (x.pts > y.pts + 1e-9 && U(x) < U(y)) inv++;
+    const cost = 1e4 * above + 10 * inv - margin;
+    if (!best || cost < best.cost) best = { deg, cost, above, inv, margin };
+  }
+  console.log(`AZIMUTH ${best.deg} deg: sites drawn above the winner on screen = ${best.above}; top-8 inversions = ${best.inv}; winner margin = ${(best.margin * PPK).toFixed(0)} px`);
+  return best.deg * Math.PI / 180;
+})();
 const hs = grid.hillshade({ azDeg: 315 + 28, altDeg: 30, exag: 2.4 });   // synthetic light from the upper-left of the picture (ILLUSTRATION)
 const lin = (v) => 255 * Math.pow(Math.max(0, Math.min(255, v)) / 255, 2.2);   // vertex colours are linear in three.js; the ramps are sRGB
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -227,13 +244,6 @@ trio.filter((t) => t.id !== win.id).forEach((t) => {
   for (const yy of [h1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(P.rad, 0.28, 8, 64), new THREE.MeshBasicMaterial({ color: 0xf4f7fa, transparent: true, opacity: 0.95 })); r.rotation.x = Math.PI / 2; r.position.set(P.base[0], DY + yy, P.base[2]); scene.add(r); }
   GHOST.push({ t, P, short: win.pts - t.pts });
 });
-// the other 24 catalogue sites get the same ghost, fainter, so every pillar visibly stops short of the winner's ring
-[...pillars.values()].filter((P) => !P.bright && P.p.pts < win.pts).forEach((P) => {
-  const h0 = P.p.pts * S, h1 = win.pts * S;
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(P.rad, P.rad, h1 - h0, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xe6eaef, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }));
-  m.position.set(P.base[0], DY + (h0 + h1) / 2, P.base[2]); m.renderOrder = 4; scene.add(m);
-  const r = new THREE.Mesh(new THREE.TorusGeometry(P.rad, 0.2, 6, 40), new THREE.MeshBasicMaterial({ color: 0xe6eaef, transparent: true, opacity: 0.6 })); r.rotation.x = Math.PI / 2; r.position.set(P.base[0], DY + h1, P.base[2]); scene.add(r);
-});
 { // the "reach" ring: where the runner-up's score reaches on the winner's pillar
   const w = pillars.get(win.id), y = runner.pts * S;
   const ring = new THREE.Mesh(new THREE.TorusGeometry(w.rad + 0.6, 0.24, 8, 72), new THREE.MeshBasicMaterial({ color: 0xffffff }));
@@ -256,7 +266,7 @@ trio.filter((t) => t.id !== win.id).forEach((t) => {
   document.getElementById("key").innerHTML = `<h3>How to read this picture</h3>
     <p class="txt" style="margin:0 0 5px">Each pillar stands on a real site, all on one flat base (thin stem = the ground point). <b>Height = mission-fit points (0–100)</b>, stacked from one block per need:</p>
     <div style="display:flex;gap:14px;flex-wrap:nowrap;margin:0 0 5px">${NEEDS.map(sw).join("")}</div>
-    <p class="txt" style="margin:0">Block number = that need's score out of 100; block height = score ÷ 3 points (each need is ${(NEEDS[0].weight * 100).toFixed(0)} % of the total). <span class="gl2">−</span> = what the winner gives up. Ghost column + ring = the winner's height. Bright = 3 compared sites, dim = other 24.</p>`;
+    <p class="txt" style="margin:0">Block number = need score /100; block height = score ÷ 3 points (${(NEEDS[0].weight * 100).toFixed(0)} % per need). <span class="gl2">−</span> = what the winner gives up. Ring = the winner's height (on the winner: the runner-up's); the top score is also the highest pillar.</p>`;
   const h = holds(D);
   const cols = NEEDS.map((n) => `<div class="hcol"><div class="hn"><i style="background:${HUE[n.need]}"></i>${esc(n.label)}</div><div class="pips">${h.tests.filter((t) => t.need === n.need).map((t) => `<span class="pip${t.flips ? " flip" : ""}"><span class="ck">${t.flips ? "!" : "✓"}</span>${t.word}</span>`).join("")}</div></div>`).join("");
   document.getElementById("holds").innerHTML = `<h3>Does the pick hold?<span class="push">${evChip(scoreEv)}</span></h3>
@@ -277,8 +287,11 @@ function mk(html, cls, id = "") { const d = document.createElement("div"); d.cla
 function put(el, c) { el.style.left = `${c.x}px`; el.style.top = `${c.y}px`; el.style.transform = `translate(${-(c.ax ?? 0) * 100}%, ${-(c.ay ?? 0) * 100}%)`; return rectOf(el); }
 const DIRS = { up: [0, -1], upleft: [-0.72, -0.72], upright: [0.72, -0.72], left: [-1, 0], right: [1, 0], downleft: [-0.72, 0.72], downright: [0.72, 0.72], down: [0, 1] };
 const cands = (tx, ty, order, dists = [14, 30, 54, 84, 120, 170]) => dists.flatMap((d) => order.map((k) => { const [ux, uy] = DIRS[k]; return { x: tx + ux * d, y: ty + uy * d, ax: ux < -0.3 ? 1 : ux > 0.3 ? 0 : 0.5, ay: uy < -0.3 ? 1 : uy > 0.3 ? 0 : 0.5 }; }));
-function place(el, list) {
-  for (const c of list) { const r = put(el, c); if (r.l < 6 || r.r > W - 6 || r.t < 6 || r.b > H - 6) continue; if (blockers.some((b) => hit(r, b))) continue; blockers.push(r); return { c, r }; }
+const segCrossesText = (x1, y1, x2, y2, self) => texts.some((e) => { if (e === self) return false; const q = rectOf(e); for (let k = 1; k < 24; k++) { const x = x1 + (x2 - x1) * k / 24, y = y1 + (y2 - y1) * k / 24; if (x > q.l + 1 && x < q.r - 1 && y > q.t + 1 && y < q.b - 1) return true; } return false; });
+function place(el, list, target = null) {
+  for (const c of list) { const r = put(el, c); if (r.l < 6 || r.r > W - 6 || r.t < 6 || r.b > H - 6) continue; if (blockers.some((b) => hit(r, b))) continue;
+    if (target) { const [ex, ey] = edgePoint(r, target[0], target[1]); if (segCrossesText(target[0], target[1], ex, ey, el)) continue; }
+    blockers.push(r); return { c, r }; }
   const r = put(el, list[0]); blockers.push(r); console.log("FALLBACK " + el.textContent.slice(0, 30)); return { c: list[0], r };
 }
 const svgLine = (x1, y1, x2, y2, { color = "var(--fg-press)", w = 1.3, op = 0.8, dash = "" } = {}) => ovg.insertAdjacentHTML("beforeend", `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${color};stroke-width:${w};stroke-opacity:${op};${dash ? `stroke-dasharray:${dash};` : ""}stroke-linecap:round"/>`);
@@ -289,29 +302,51 @@ const leader = (res, tx, ty, o = {}) => { const [ex, ey] = edgePoint(res.r, tx, 
 // the bright pillars' own footprints on screen are blockers
 trio.forEach((t) => { const P = pillars.get(t.id), top = toScreen([P.base[0], P.base[1] + P.p.pts * S, P.base[2]]), cap = toScreen([P.base[0], P.base[1] + win.pts * S, P.base[2]]), bot = toScreen(P.base), w = P.rad * PPK + 3; P.top = top; P.bot = bot; P.cap = cap; blockers.push({ l: top[0] - w, r: top[0] + w, t: cap[1] - 3, b: bot[1] + 5 }); });
 
-// compass + graticule ticks (tiny, fixed; skipped where the panels would hide them)
-[["0°E", 0], ["90°E", 90], ["270°E", 270]].forEach(([t, deg]) => { const a = deg * Math.PI / 180; const [x, y] = toScreen(ground((RING_KM + 15) * 1000 * Math.sin(a), (RING_KM + 15) * 1000 * Math.cos(a))); const e = mk(t, "tick b"); const r = put(e, { x, y, ax: 0.5, ay: 0.5 }); if (r.b > 656) { e.remove(); texts.pop(); } else blockers.push(r); });
-RINGS.forEach((r) => { const a = 118 * Math.PI / 180; const [x, y] = toScreen(ground(r.km * 1000 * Math.sin(a), r.km * 1000 * Math.cos(a))); const e = mk(`${-r.la}°S`, "tick"); blockers.push(put(e, { x, y, ax: 0.5, ay: 0.5 })); });
-
-// block numbers: the need scores of the 2D ladder, next to each bright pillar (need names only on the winner's: direct labels)
-const needName = Object.fromEntries(NEEDS.map((n) => [n.need, n.label])), gv = givesUp(D);
-trio.forEach((t) => {
-  const P = pillars.get(t.id), p = P.p, radPx = P.rad * PPK; let cum = 0;
+// compass + graticule ticks (tiny, fixed; each goes to the first free spot that the panels do not hide)
+const dropText = (e) => { e.remove(); texts.splice(texts.indexOf(e), 1); };
+const okSpot = (r) => !(r.l < 8 || r.r > W - 8 || r.t < 196 || r.b > 652 || blockers.some((b) => hit(r, b, 2)));
+[["0°E", 0], ["90°E", 90], ["180°E", 180], ["270°E", 270]].forEach(([t, deg]) => {
+  const a = deg * Math.PI / 180; let done = false;
+  for (const f of [1.075, 0.95, 0.82, 0.7, 0.58]) {
+    const [x, y] = toScreen(ground(RING_KM * f * 1000 * Math.sin(a), RING_KM * f * 1000 * Math.cos(a))), e = mk(t, "tick b"), r = put(e, { x, y, ax: 0.5, ay: 0.5 });
+    if (okSpot(r)) { blockers.push(r); done = true; break; } dropText(e);
+  }
+  if (!done) console.log("TICK-DROPPED " + t);
+});
+// block numbers: the need scores of the 2D ladder, next to each bright pillar's blocks (colour = need, as in the key). Each pillar keeps its labels on ONE side, joined to its blocks by a short leader.
+const gv = givesUp(D);
+const SIDE = new Map(trio.map((t) => [t.id, t.rankInSet === 2 ? "right" : "left"]));
+[...trio].sort((x, y) => (x.id === win.id ? -1 : y.id === win.id ? 1 : x.rankInSet - y.rankInSet)).forEach((t) => {
+  const P = pillars.get(t.id), p = P.p, radPx = P.rad * PPK, pref = SIDE.get(t.id), other = pref === "left" ? "right" : "left"; let cum = 0;
   NEEDS.forEach((n) => {
     const pts = p.needPts[n.need], mid = toScreen([P.base[0], P.base[1] + (cum + pts / 2) * S, P.base[2]]); cum += pts;
-    const nm = t.id === win.id ? `<span class="nm">${esc(needName[n.need])}</span>` : "";
     const giv = t.id === win.id && gv.some((c) => c.need === n.need) ? `<span class="gl" title="gives up">−</span>` : "";
-    const left = t.rankInSet === 3;   // Malapert's numbers go on its left so the "+13.2" label has room
-    const e = mk(`${giv}<i style="background:${HUE[n.need]}"></i>${nm}${f1(p.needScores[n.need] * 100)}`, "seg"); blockers.push(put(e, left ? { x: mid[0] - radPx - 10, y: mid[1], ax: 1, ay: 0.5 } : { x: mid[0] + radPx + 10, y: mid[1], ax: 0, ay: 0.5 }));
+    const e = mk(`${giv}<i style="background:${HUE[n.need]}"></i>${f1(p.needScores[n.need] * 100)}`, `seg${t.id === win.id ? " win" : ""}`);
+    const ds = [radPx + 12, radPx + 30, radPx + 52, radPx + 80];
+    const res = place(e, [...cands(mid[0], mid[1], [pref], ds), ...cands(mid[0], mid[1], [other], ds)]);
+    const side = res.c.ax === 0 ? 1 : -1, sx = mid[0] + side * (radPx + 1.5), ex = side === 1 ? res.r.l : res.r.r;
+    svgLine(sx, mid[1], ex, (res.r.t + res.r.b) / 2, { op: 0.9, w: 1.2, color: t.id === win.id ? "#f4f7fa" : "var(--fg-press)" });
+    ovg.insertAdjacentHTML("beforeend", `<circle cx="${sx.toFixed(1)}" cy="${mid[1].toFixed(1)}" r="2" style="fill:#f4f7fa"/>`);
   });
 });
+// dim sites that out-score the runner-up (they are not in this comparison)
+uniq.filter((p) => !p.rankInSet && p.pts > runner.pts).sort((a, b) => b.pts - a.pts).forEach((p) => {
+  const P = pillars.get(p.id), [tx, ty] = toScreen([P.base[0], P.base[1] + p.pts * S, P.base[2]]);
+  const e = mk(`<span class="mono" style="color:var(--fg-hot)">#${p.rank27}</span> ${esc(p.name)} <span class="mono">${f1(p.pts)}</span>`, "pill dimp");
+  blockers.push({ l: tx - 8, r: tx + 8, t: ty - 8, b: ty + 8 });
+  const res = place(e, cands(tx, ty - 2, ["up", "upright", "upleft", "right", "left"], [8, 22, 46, 80, 120]), [tx, ty - 1]);
+  leader(res, tx, ty - 1, { w: 1, op: 0.7 });
+  ovg.insertAdjacentHTML("beforeend", `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="3.2" style="fill:#05070a;stroke:#f4f7fa;stroke-width:1.2"/>`);
+});
+
 // the name cards (rank badge, name, score) - preferred directions differ per card so they fan out
-const ORDER = { 1: ["upright", "up", "right", "upleft"], 2: ["downleft", "left", "upleft", "down"], 3: ["upleft", "left", "up", "upright"] };
+const ORDER = { 1: ["up", "upright", "upleft", "right"], 2: ["right", "upright", "downright", "up"], 3: ["upleft", "left", "up", "upright"] };
 const ALL = ["up", "upright", "upleft", "right", "left", "downright", "downleft", "down"];
 trio.forEach((t) => {
   const P = pillars.get(t.id), p = P.p, [tx, ty] = P.top;
-  const e = mk(`${rkHtml(t.rankInSet, t.id === win.id)}<span>${esc(p.name)}</span><span class="sc">${f1(p.pts)}</span>`, `ncard${t.id === win.id ? " win" : ""}`);
-  const res = place(e, cands(tx, ty, [...ORDER[t.rankInSet], ...ALL], [18, 34, 60, 90, 130, 180]));
+  const gh = GHOST.find((g) => g.t.id === t.id);
+  const e = mk(`<div class="r1">${rkHtml(t.rankInSet, t.id === win.id)}<span>${esc(p.name)}</span><span class="sc">${f1(p.pts)}</span></div>${gh ? `<div class="r2"><span class="mono" style="color:var(--fg-hot);font-weight:600">${MINUS}${f1(gh.short)}</span><span>short of the white ring</span></div>` : ""}`, `ncard${t.id === win.id ? " win" : ""}`);
+  const res = place(e, cands(tx, ty, [...ORDER[t.rankInSet], ...ALL], [18, 34, 60, 90, 130, 180]), [tx, ty - 2]);
   leader(res, tx, ty - 2, { w: 1.5, op: 0.9 });
 });
 // the gap between #1 and #2, drawn on the winner's pillar
@@ -323,35 +358,29 @@ trio.forEach((t) => {
   const res = place(e, cands(x - 3, ym, ["left", "upleft", "downleft", "up", "down"], [8, 22, 44, 70]));
   svgLine(x, ym, res.r.r, (res.r.t + res.r.b) / 2, { op: 0.8, w: 1 });
 }
-// dim sites that out-score the runner-up (they are not in this comparison)
-uniq.filter((p) => !p.rankInSet && p.pts > runner.pts).sort((a, b) => b.pts - a.pts).forEach((p) => {
-  const P = pillars.get(p.id), [tx, ty] = toScreen([P.base[0], P.base[1] + p.pts * S, P.base[2]]);
-  const e = mk(`<span class="mono" style="color:var(--fg-hot)">#${p.rank27}</span> ${esc(p.name)} <span class="mono">${f1(p.pts)}</span>`, "pill dimp");
-  const res = place(e, cands(tx, ty - 2, ["up", "upright", "upleft", "right", "left"], [8, 22, 46, 80, 120]));
-  leader(res, tx, ty - 1, { w: 1, op: 0.7 });
-  ovg.insertAdjacentHTML("beforeend", `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="3.2" style="fill:#05070a;stroke:#f4f7fa;stroke-width:1.2"/>`);
-});
-
-// "short by" labels on the ghost caps
-GHOST.forEach(({ t, P, short }) => {
-  const e = mk(`<span class="mono" style="color:var(--fg-hot)">${MINUS}${f1(short)}</span> below the winner's height`, "pill lvl");
-  const res = place(e, cands(P.cap[0], P.cap[1], ["up", "upright", "upleft", "right", "left"], [10, 24, 44, 70]));
-  leader(res, P.cap[0], P.cap[1], { w: 1, op: 0.8 });
-});
 // ───────────────────────── scale bar (the free-floating 0-100 ruler is gone: ghost columns and a common base replace it) ─────────────────────────
 {
   const sb = 50 * PPK, sy = 640, ruler = [];
   ruler.push(`<g transform="translate(24,${sy})"><line x1="0" x2="${sb}" y1="0" y2="0" style="stroke:var(--fg-hot);stroke-width:2"/><line x1="0" x2="0" y1="-4" y2="4" style="stroke:var(--fg-hot)"/><line x1="${sb}" x2="${sb}" y1="-4" y2="4" style="stroke:var(--fg-hot)"/><text x="${sb + 8}" y="4" class="mono" style="font-size:12px;fill:var(--fg-press)">50 km across the picture</text></g>`);
   ovg.insertAdjacentHTML("beforeend", ruler.join(""));
 }
+RINGS.forEach((r) => {
+  let done = false;
+  for (const deg of [118, 100, 140, 80, 160, 60, 200, 230, 260, 300, 330, 20, 40]) {
+    const a = deg * Math.PI / 180, [x, y] = toScreen(ground(r.km * 1000 * Math.sin(a), r.km * 1000 * Math.cos(a))), e = mk(`${-r.la}°S`, "tick"), rc = put(e, { x, y, ax: 0.5, ay: 0.5 });
+    if (okSpot(rc)) { blockers.push(rc); done = true; break; } dropText(e);
+  }
+  if (!done) console.log("TICK-DROPPED " + r.la);
+});
+
 // value tag on the top of every other pillar (so nothing has to be read off an axis)
 let vtDropped = 0;
 uniq.filter((p) => !p.rankInSet && !(p.pts > runner.pts)).forEach((p) => {
   const P = pillars.get(p.id), [tx, ty] = toScreen([P.base[0], P.base[1] + p.pts * S, P.base[2]]);
   const e = mk(f1(p.pts), "vt");
-  const list = cands(tx, ty - 1, ["up", "right", "left", "upright", "upleft", "downright", "downleft"], [7, 13, 22, 34, 50]);
+  const list = cands(tx, ty - 1, ["up", "right", "left", "upright", "upleft", "downright", "downleft"], [7, 13, 22, 34, 50, 68]);
   let ok = false;
-  for (const c of list) { const r = put(e, c); if (r.l < 6 || r.r > W - 6 || r.t < 6 || r.b > H - 6 || blockers.some((b) => hit(r, b, 1))) continue; blockers.push(r); ok = true; break; }
+  for (const c of list) { const r = put(e, c); if (r.l < 6 || r.r > W - 6 || r.t < 6 || r.b > H - 6 || blockers.some((b) => hit(r, b, 1))) continue; blockers.push(r); ok = true; if (Math.hypot(c.x - tx, c.y - ty) > 24) leader({ r }, tx, ty, { w: 1, op: 0.55 }); break; }
   if (!ok) { vtDropped++; console.log("VT-DROPPED " + p.name + " " + f1(p.pts)); e.remove(); texts.pop(); }
 });
 console.log("VT-DROPPED-COUNT " + vtDropped);
@@ -374,7 +403,7 @@ const PINS = [
   { n: 9, x: +((CX + 150) / W).toFixed(4), y: +((CY + 120) / H).toFixed(4) },
   { n: 10, x: +(toScreen(pillars.get(uniq.find((p) => p.rank27 === 2).id).base)[0] / W).toFixed(4), y: +(toScreen(pillars.get(uniq.find((p) => p.rank27 === 2).id).base)[1] / H - 0.06).toFixed(4) },
   { n: 11, ...fr(document.getElementById("foot3"), 0.02, 0.5) },
-  { n: 12, ...fr(document.querySelector(".pill.lvl"), 0.5, 0.5) },
+  { n: 12, x: +(GHOST[0].P.cap[0] / W).toFixed(4), y: +(GHOST[0].P.cap[1] / H).toFixed(4) },
 ];
 console.log("PINS " + JSON.stringify(PINS));
 if (new URLSearchParams(location.search).get("pins") === "1") PINS.forEach((p) => { const e = document.createElement("div"); e.className = "pin"; e.textContent = p.n; e.style.left = `${p.x * W}px`; e.style.top = `${p.y * H}px`; document.getElementById("stage").appendChild(e); });

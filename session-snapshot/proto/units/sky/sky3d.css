@@ -1,0 +1,55 @@
+/* units/sky/sky3d.css — HUD furniture over the three.js "inside the sky" view. Product tokens only. */
+html, body { margin: 0; background: var(--plate); }
+#stage.s3 { position: relative; width: 1400px; height: 860px; padding: 0; background: var(--plate); overflow: hidden; }
+#stage.s3 canvas { position: absolute; left: 0; top: 0; }
+#stage.s3 #ov { position: absolute; left: 0; top: 0; pointer-events: none; }
+#stage.s3 #ov text { font-family: var(--font-sans); }
+.s3 .s3h { position: absolute; z-index: 10; }
+.s3 .headband { left: 0; top: 0; width: 1400px; padding: 12px 20px 26px; box-sizing: border-box;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--plate) 96%, transparent) 0%, color-mix(in srgb, var(--plate) 90%, transparent) 62%, transparent 100%); }
+.s3 .sk-head { padding-right: 150px; }
+.s3 .sk-headline { font-size: 19px; max-width: 1380px; white-space: nowrap; }
+.s3 .sk-sub { max-width: 1240px; }
+.s3 .s3c { background: color-mix(in srgb, var(--panel) 93%, transparent); border: 1px solid var(--line-strong); border-radius: 8px; padding: 9px 12px; box-sizing: border-box; }
+.s3 .s3c h3 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 600 13.5px/1.2 var(--font-sans); color: var(--fg); }
+.s3 .s3c h3 .kick { margin-left: auto; font: 600 12px/1 var(--font-mono); letter-spacing: .02em; text-transform: uppercase; color: var(--muted); }
+.s3 .rd { width: 100%; border-collapse: collapse; font: 500 13px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; }
+.s3 .rd th { font: 600 12px/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 0 0 3px 6px; font-weight: 600; }
+.s3 .rd th:first-child, .s3 .rd td:first-child { text-align: left; padding-left: 0; }
+.s3 .rd td { text-align: right; padding: 2px 0 2px 6px; color: var(--fg); }
+.s3 .rd td b { font-weight: 700; }
+.s3 .shares { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 6px; }
+.s3 .shares .n { font: 600 28px/1.05 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.s3 .shares .n small { font: 500 14px/1 var(--font-sans); margin-left: 2px; letter-spacing: 0; }
+.s3 .shares .l { font: 400 13px/1.25 var(--font-sans); color: var(--muted); }
+.s3 .shares .l b { color: var(--fg); font-weight: 600; }
+.s3 .howto { font-size: 13px; line-height: 1.42; padding: 9px 12px; background: color-mix(in srgb, var(--panel) 93%, transparent); }
+.s3 .howto ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.s3 .howto li { display: flex; align-items: center; gap: 8px; color: var(--fg); font-size: 13px; line-height: 1.3; }
+.s3 .howto li svg { flex: none; background: none; }
+.s3 .dialcap { display: flex; align-items: center; gap: 8px; font: 600 13px/1.2 var(--font-sans); margin-bottom: 4px; }
+.s3 .dialcap .kick { margin-left: auto; font: 600 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.s3 .dialfoot { font: 400 13px/1.35 var(--font-sans); color: var(--muted); margin-top: 3px; }
+.s3 .dialfoot b { color: var(--fg); font-weight: 600; }
+.s3 .illus-inline { display: inline-block; margin: 0 6px 0 0; padding: 3px 6px; border-radius: 3px; font: 600 10.5px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; border: 1px dashed var(--caution); color: var(--caution); vertical-align: 1px; }
+.s3 .illus { position: absolute; top: 40px; right: 8px; z-index: 41; padding: 5px 8px; border-radius: 4px; font: 600 10.5px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; background: var(--hud); border: 1px dashed var(--caution); color: var(--caution); pointer-events: none; }
+.s3 .s3foot { left: 16px; bottom: 42px; width: 356px; font: 400 13px/1.4 var(--font-sans); color: var(--muted); }
+.s3 .s3foot b { color: var(--fg); font-weight: 600; }
+
+.s3 .shares4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.s3 .shares4 .n { font: 600 24px/1.05 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.04em; white-space: nowrap; }
+.s3 .shares4 .n small { font: 500 13px/1 var(--font-sans); margin-left: 1px; letter-spacing: 0; }
+.s3 .shares4 .l { font: 400 13px/1.25 var(--font-sans); color: var(--muted); }
+.s3 .shares4 .l b { color: var(--fg); font-weight: 600; }
+.s3 .s3c .sk-share .leg { gap: 1px 10px; font-size: 13px; }
+.s3 .s3c .sk-share .sharehead { font: 600 13px/1.2 var(--font-sans); }
+
+.s3 .shares4 .sh { grid-column: 1 / -1; font: 600 13px/1 var(--font-sans); color: var(--muted); margin-bottom: 5px; }
+.s3 .shares4 { margin-top: 8px; padding-top: 7px; }
+.s3 .shares4 .n { font-size: 22px; }
+.s3 .rd td { padding-top: 1px; padding-bottom: 1px; }
+.s3 .s3c h3 { margin-bottom: 4px; }
+.s3 .s3c .sk-share { margin-top: 5px !important; }
+
+svg .halo { stroke-width: 4.4px; } svg .halo-g { stroke-width: 4.4px; }
+.s3 .howto ul.two { grid-template-columns: 1fr 1fr; gap: 5px 8px; }

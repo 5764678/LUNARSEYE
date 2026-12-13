@@ -1,0 +1,232 @@
+{
+ "unit": "summary",
+ "title": "At-a-glance side panel: Connecting ridge selected-site summary and terrain analysis",
+ "one_line": "A verdict sentence, four ranked hero metrics, Terrain-vs-Flat dumbbells, a skyline chart and a terrain-context kit replace the dense text tables, and a round relief model shows where the site sits in the real terrain.",
+ "before": [
+  "/before/overview-crop-side.png",
+  "/before/overview-desktop-fold.png",
+  "/before/terrain-desktop-full.png"
+ ],
+ "problems_in_current": [
+  "Dense two-column text tables: every number has the same weight and the eye has nowhere to start (overview side card).",
+  "'Terrain' and 'Flat' are never defined, and terrain giving MORE sun (73.5 % vs 57.3 %, 19.7 d vs 137.5 d of darkness) looks like an error.",
+  "No plain-language verdict and no comparison with the other 26 sites, so 73.5 % cannot be judged.",
+  "Longest sunlit run shows a bare '>=' with a cryptic note about bounds and no explanation of the year-end cut.",
+  "Terrain analysis (slope, roughness, height) is a table of bare numbers with no picture, no scale and no meaning in plain words.",
+  "The horizon is a two-row table (-3.36 to +1.29 deg) instead of a skyline you can see."
+ ],
+ "improvements_2d": [
+  {
+   "n": 1,
+   "title": "Plain-language verdict",
+   "text": "One generated sentence names Connecting ridge's rank among the 27 sites for sunlight, Earth view and gentleness, with the rule for the words printed in the footer.",
+   "pin": {
+    "x": 0.05,
+    "y": 0.027
+   }
+  },
+  {
+   "n": 2,
+   "title": "Hero gauges with the flat-Moon tick",
+   "text": "73.5 % sunlit and 54.2 % Earth-in-view are big mono numbers in ring gauges, each with a white tick for the flat-Moon value (57.3 % / 49.8 %), the change chip (+16.2 pts / +4.4 pts) and a rank pill (3rd / 6th of 27).",
+   "pin": {
+    "x": 0.06,
+    "y": 0.102
+   }
+  },
+  {
+   "n": 3,
+   "title": "Year barcode with the longest spells outlined",
+   "text": "Two one-line barcodes of every hour of 2027 show the longest dark spell (19.7 d, 15 Apr to 4 May) and the longest Earth outage (12.7 d, 24 Jan to 6 Feb) boxed and dated.",
+   "pin": {
+    "x": 0.067,
+    "y": 0.162
+   }
+  },
+  {
+   "n": 4,
+   "title": "Dot strip: this site against the other 26",
+   "text": "Every hero metric has a 27-dot strip with this site as the white-ringed dot and the median dashed, so '73.5 %' is no longer a number without context.",
+   "pin": {
+    "x": 0.067,
+    "y": 0.131
+   }
+  },
+  {
+   "n": 5,
+   "title": "Terrain vs Flat Moon defined and drawn as dumbbells",
+   "text": "The live panel's ten Terrain/Flat numbers keep their values but each row gets a hollow-tick-to-dot dumbbell, a change chip (+16.2 pts, -117.8 d) and a rank, with a flipping sentence that explains why terrain helps here.",
+   "pin": {
+    "x": 0.067,
+    "y": 0.361
+   }
+  },
+  {
+   "n": 6,
+   "title": "The sky from the site",
+   "text": "A 360 degree skyline chart with one dot per day for the Sun and the Earth shows the skyline (-3.36 to +1.29 deg), the sky a flat Moon would hide (hatched) and the cursor instant, replacing the horizon table.",
+   "pin": {
+    "x": 0.125,
+    "y": 0.535
+   }
+  },
+  {
+   "n": 7,
+   "title": "Terrain context kit with the footprint map",
+   "text": "Slope 5.5 deg = 9.5 m per 100 m, mean/p95/max ticks, bumpiness drawn against its 100 m ruler and height against all 27 sites, next to a map of the 16 cells of 20 m inside the 50 m ring.",
+   "pin": {
+    "x": 0.063,
+    "y": 0.7
+   }
+  },
+  {
+   "n": 8,
+   "title": "Dark spells and the next 30 days",
+   "text": "All dark spells longer than a day are listed with bars, and the next 30 days show the Sun and Earth visible windows with the cut ends marked.",
+   "pin": {
+    "x": 0.05,
+    "y": 0.86
+   }
+  },
+  {
+   "n": 9,
+   "title": "Rank rule, honesty and evidence legend",
+   "text": "The footer prints the rank rule (descriptive, no overall score), the geometric-line-of-sight warning, the DEM-tile-centre warning and the evidence chip meanings.",
+   "pin": {
+    "x": 0.05,
+    "y": 0.938
+   }
+  },
+  {
+   "n": 10,
+   "title": "Sun and Earth together",
+   "text": "One 100 % bar, computed from the two hourly series, splits the year into both (43.4 %), Sun only (30.1 %), Earth only (10.8 %) and neither (15.7 %).",
+   "pin": {
+    "x": 0.067,
+    "y": 0.245
+   }
+  }
+ ],
+ "improvements_3d": [
+  {
+   "n": 11,
+   "title": "The site as a round relief model of the real 20 m terrain",
+   "text": "A 6 km round cut of the real 20 m LOLA height map, true scale, coloured by slope in greys with brown height contours every 50 m, lit and shadowed by the real Sun of the cursor instant.",
+   "pin": {
+    "x": 0.6,
+    "y": 0.42
+   }
+  },
+  {
+   "n": 2,
+   "title": "Real Sun direction at the cursor instant",
+   "text": "A gold ray and marker give the Sun's real azimuth and elevation (40.6 deg, +1.4 deg) with the skyline there (+0.6 deg) and the verdict 'in view'; the light and shadows on the model use the same direction.",
+   "pin": {
+    "x": 0.3,
+    "y": 0.355
+   }
+  },
+  {
+   "n": 12,
+   "title": "Earth ray that dips below the horizon",
+   "text": "A dashed blue ray shows the Earth 6.7 deg below the horizon at the same instant, with the skyline there (-0.8 deg) and the verdict 'hidden'.",
+   "pin": {
+    "x": 0.52,
+    "y": 0.27
+   }
+  },
+  {
+   "n": 6,
+   "title": "The skyline as a thin ring with compass letters",
+   "text": "The real 1,440-direction skyline is drawn as a brown ring around the model with N/E/S/W marks and labels for the highest (+1.29 deg, NNE) and lowest (-3.36 deg, NW) ground.",
+   "pin": {
+    "x": 0.145,
+    "y": 0.44
+   }
+  },
+  {
+   "n": 5,
+   "title": "Flat-Moon horizon (dashed) and the hatched band",
+   "text": "A dashed ring marks 0 deg; where the brown ring dips under it (77 % of directions) the band is hatched: sky a flat Moon would hide but this terrain shows.",
+   "pin": {
+    "x": 0.66,
+    "y": 0.6
+   }
+  },
+  {
+   "n": 7,
+   "title": "Close-up of the 50 m footprint",
+   "text": "A x25 close-up shows the 50 m ring on the ground with the 16 DEM cells of 20 m that the slope and bumpiness figures use, and a 100 m scale bar.",
+   "pin": {
+    "x": 0.875,
+    "y": 0.215
+   }
+  },
+  {
+   "n": 4,
+   "title": "Rank badges against the other 26 sites",
+   "text": "Slope (17th of 27), bumpiness (18th of 27) and height (6th highest of 27) each get a number, a plain sentence and the same 27-dot strip as the 2D panel.",
+   "pin": {
+    "x": 0.03,
+    "y": 0.745
+   }
+  },
+  {
+   "n": 9,
+   "title": "Labelled illustration and data sources",
+   "text": "The ring's radius is marked ILLUSTRATION (its heights are the real angles) and a source line names the 20 m and 240 m DEMs and the DEM-tile-centre caveat.",
+   "pin": {
+    "x": 0.03,
+    "y": 0.3
+   }
+  }
+ ],
+ "data_used": [
+  "timeline-connecting-ridge-year.json: sun/earth azimuth_deg, elevation_deg, terrain_visible_fraction (8,761 hourly samples), horizon.azimuth_deg/elevation_deg (1,440 directions), terrain/astronomical summaries (mean_visible_disk_fraction, visible_time_fraction, longest_hidden_s, longest_visible_s, visible_windows), line_of_sight",
+  "timeline-connecting-ridge-30d.json: visible_windows for the next-30-days list",
+  "timeline-shackleton-year.json, timeline-malapert-year.json: skyline of the two other demo sites",
+  "compare-all-0/1/2.json: sun_illuminated_fraction, sun_mean_visible_disk_fraction, sun_longest_hidden_s, earth_visible_fraction, earth_longest_outage_s, slope_at_site_deg, roughness_rms_m, surface_height_m for all 27 sites (dot strips, ranks, medians)",
+  "terrain-connecting-ridge.json: slope_at_site, footprint (radius_m, cell_count, slope_mean/p95/max, roughness_rms_m, height_*), height_m",
+  "scene-384.json: share of the 250 km square lower than the site (sentence 'higher than 95 % of the ground')",
+  "sites.json: name, latitude, longitude, region; sun-year.json: cross-check of the Sun's azimuth/elevation at the cursor",
+  "assets/summary-dem20-connecting-ridge.f32 (+ .json): 400 x 400 window of 20 m LOLA heights (PGDA LDEM_80S_20MPP_ADJ.TIF, fetched by HTTP byte range with _work/fetch_dem20.py), used for the footprint map and the 3D relief model"
+ ],
+ "honesty": [
+  "3D relief: heights are the real 20 m LOLA DEM (not upsampled, true scale, no vertical exaggeration); the shading is the real Sun of 1 Jan 2027 00:00 UTC cast only by this 6 km disc, so shadows from terrain outside it are missing.",
+  "3D skyline ring: the radius (3.36 km = 2.98 km disc + 0.38 km) is a drawing choice and is labelled ILLUSTRATION; its heights are the real skyline angles (tan of the angle times the radius). Sun and Earth markers use their real azimuth and elevation on the same ring.",
+  "The 20 m DEM window is NOT in the app's saved API data: it was downloaded once from PGDA. The live app already uses the same product for slope and roughness, so a new component would read it from the existing API, not from this file.",
+  "Footprint figures (5.5 deg, 0.45 m, mean 5.4 / p95 7.3 / max 7.8 deg) come from the 20 m DEM; the skyline and the 1,942 m height from the 240 m one (the 20 m DEM says 1,945 m); both are printed on the pictures.",
+  "Ranks are descriptive, rule printed (ties share a rank, 1st = most sunlight / gentlest / highest); there is no overall quality score. The 3D slope ramp saturates at 20 deg (the 2D footprint map at 10 deg) and says so.",
+  "Earth visibility is geometric line of sight only, not a radio link; coordinates are DEM tile centres, not landing points. 'Sun and Earth together / neither' is computed from the two hourly series and labelled so."
+ ],
+ "implementation": {
+  "files_to_change": [
+   "apps/web/src/features/timeline/summary.tsx",
+   "apps/web/src/features/terrain/terrain.tsx",
+   "apps/web/src/features/sites/site-list.tsx",
+   "apps/web/src/app/app.css"
+  ],
+  "new_components": [
+   "SummaryVerdict (rank-word rule + sentence)",
+   "HeroGauge (ring gauge + flat-Moon tick + change chip)",
+   "SiteDotStrip (27 dots, median, selected ring)",
+   "YearBarcode (hourly canvas, longest run outline)",
+   "TerrainFlatDumbbell row",
+   "SkylineSkyChart (360 deg skyline + daily Sun/Earth dots)",
+   "FootprintMap (20 m cells, 50 m ring)",
+   "Optional: SiteReliefModel (three.js, 6 km round DEM cut, real-Sun light)"
+  ],
+  "new_data_needed": [
+   "none for the 2D panel (everything comes from the timeline, compare and terrain responses already fetched)",
+   "3D relief model: a 6 km window of the 20 m DEM per site (about 0.64 MB float32 or 0.16 MB int16) from the existing terrain service"
+  ],
+  "effort": "L",
+  "risks": [
+   "The panel is long (about 3,900 px at 520 px wide): fold the lower cards behind expanders on desktop, keep the first screen to verdict + hero gauges.",
+   "Rank words must stay descriptive; the footer rule must ship with the sentence.",
+   "Canvas barcodes and dot strips need a text alternative for screen readers.",
+   "The 3D model needs WebGL and a 20 m DEM fetch; keep it behind a 'Show relief model' toggle."
+  ]
+ },
+ "notes_for_composer": "after-2d.png is 1040x7780 (520 css px at dsf 2); after-3d.png is 2000x1400 (1000x700 css at dsf 2); extra-phone.png is 780x11166 (390 css px). Pin coordinates are fractions of each image. 3D pin numbers reuse the 2D pin numbers where they show the same thing (2 Sun, 4 rank strips, 5 terrain vs flat, 6 skyline, 7 footprint, 9 honesty); 11 and 12 are new to the 3D picture. The 3D shows the same site, instant (1 Jan 2027 00:00 UTC cursor), ranks and numbers as the 2D. The 2D is long by design (progressive disclosure): crop to the first ~1250 css px for a hero view and show the rest scaled down. A PLANNED DESIGN chip is drawn in the top-right corner of both pictures."
+}

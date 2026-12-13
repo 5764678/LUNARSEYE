@@ -22,7 +22,7 @@ const REASONS: Record<string, string> = {
   unreachable: 'the position feed is unreachable',
 }
 
-export function reasonText(reason: string | undefined): string {
+function reasonText(reason: string | undefined): string {
   if (!reason) return 'unavailable'
   if (reason.startsWith('http-')) return `the service answered ${reason.slice(5)}`
   return REASONS[reason] ?? 'unavailable'

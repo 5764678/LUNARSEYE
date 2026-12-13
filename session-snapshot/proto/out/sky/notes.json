@@ -1,0 +1,274 @@
+{
+  "unit": "sky",
+  "title": "Sky from the site: when the ridge hides the Sun, and what the Earth does",
+  "one_line": "Stand on Connecting ridge and see the real 360-degree skyline, the Sun's 30-day track and the Earth's loop, with the longest dark spell (19.7 days) and the exact visible share of each disc at the cursor, all computed from the hourly 2027 timeline.",
+  "before": [
+    "/before/illumination-crop-skyChart.png",
+    "/before/illumination-desktop-fold.png",
+    "/before/illumination-desktop-full.png"
+  ],
+  "problems_in_current": [
+    "The sky chart shows only a squeezed +/-8 degree azimuth strip, so nothing reads as a sky: you cannot tell where north is or how far round the compass the Sun travels.",
+    "The Sun is a hatched band and the Earth a vertical blue band, so there is no sense of a moving disc, no days, and no direction of travel.",
+    "The legend sits below the chart and nothing is labelled directly; the skyline silhouette is unlabelled, so a reader does not know that the brown shape is the real ground edge.",
+    "There is no 'when' axis: you cannot see when the Sun is hidden for weeks, and 'partly hidden' is never explained.",
+    "The Sun and Earth discs are not shown at true size next to the ridge, and there is no takeaway headline that says what the picture means.",
+    "The vertical exaggeration is not stated anywhere, so the +/-2 degree Sun swing looks like a big climb."
+  ],
+  "improvements_2d": [
+    {
+      "n": 1,
+      "title": "Computed takeaway headline",
+      "text": "The headline is written from the data: the Sun never climbs above 2.05 degrees and the terrain skyline hides it for up to 19.7 days in a row (15 Apr to 4 May 2027). Hero site is Connecting ridge, with the cursor inside that dark spell. Every key number is large and coloured by what it measures.",
+      "pin": {
+        "x": 0.5,
+        "y": 0.101
+      }
+    },
+    {
+      "n": 2,
+      "title": "Full 360 degree panorama with a compass axis",
+      "text": "The strip becomes a full-circle panorama (N, NE, E ... NW) with the real skyline as a filled brown ground shape, so the dark spell can be read as the Sun sinking behind it.",
+      "pin": {
+        "x": 0.5,
+        "y": 0.3
+      }
+    },
+    {
+      "n": 3,
+      "title": "Printed vertical stretch",
+      "text": "Heights are drawn x7 (computed from the plot scale, not typed) and 'elevation, stretched x7' runs up the axis and again in the how-to, so the small Sun swing is readable and nobody mistakes it for true scale. A dashed 0 degree line is labelled 'level horizon (a flat Moon)'.",
+      "pin": {
+        "x": 0.036,
+        "y": 0.285
+      }
+    },
+    {
+      "n": 4,
+      "title": "Skyline extremes labelled",
+      "text": "The highest (+1.29 deg at az 17 deg) and the lowest (-3.36 deg at az 306 deg) points of the real skyline carry value labels with a dot on the skyline, so the brown shape is anchored to numbers.",
+      "pin": {
+        "x": 0.649,
+        "y": 0.358
+      }
+    },
+    {
+      "n": 5,
+      "title": "Sun track with day dots, dates and direction",
+      "text": "One dot per day, dates placed by the collision-free label placer (no label touches a dot, a line, the dashed Earth box or the plot edge; labels with no free spot are dropped, not overprinted), chevrons for the direction of travel. Hidden days are dashed and hatched, whole discs solid gold. The label says 'bright trail 13 Apr to 13 May'.",
+      "pin": {
+        "x": 0.853,
+        "y": 0.189
+      }
+    },
+    {
+      "n": 6,
+      "title": "Earth's own loop, with both ranges named",
+      "text": "The Earth stays in a narrow band (az 130 to 145 deg) and loops up and down. The label states both ranges so they cannot be confused: 'this loop: +5.9 deg (6 May) to -7.3 deg (22 Apr)' for the 30 days drawn, and 'dashed box: all 2027, +6.2 to -7.5 deg' for the year. It is blue and hatched when cut by the ridge.",
+      "pin": {
+        "x": 0.158,
+        "y": 0.195
+      }
+    },
+    {
+      "n": 7,
+      "title": "Key-event callout and dark-spell bracket",
+      "text": "A callout at the cursor states 'Sun behind the ridge: 0 % visible'. A bracket under the panorama spans the 239 degrees of azimuth the Sun crosses while hidden (15 Apr 05:00 to 4 May 21:00 UTC).",
+      "pin": {
+        "x": 0.72,
+        "y": 0.222
+      }
+    },
+    {
+      "n": 8,
+      "title": "Other passes as faint ribbons, pass list by height",
+      "text": "The other 11 passes of the year are faint gold lines. The list at the right edge gives the month each pass starts, ordered by height (not by date) with the pass of the cursor in bold white; the how-to explains this. Bright = the 30 days around the cursor (the dashed box on the year strip), faint = the other 11 passes.",
+      "pin": {
+        "x": 0.941,
+        "y": 0.301
+      }
+    },
+    {
+      "n": 9,
+      "title": "How-to box outside the plot",
+      "text": "A 'How to read this' box with the legend lives under the plot, never over it, so nothing in the plot is overprinted at the right edge. It explains the stretch, the right-to-left time direction, the bold pass and the bright/faint rule.",
+      "pin": {
+        "x": 0.051,
+        "y": 0.499
+      }
+    },
+    {
+      "n": 10,
+      "title": "Readout table at the cursor",
+      "text": "A small table (azimuth, elevation, skyline height, visible share) for the Sun and the Earth at the cursor, with a one-line plain-words caption: 'skyline = the ground's edge in that compass direction; a body below it is hidden, a body across it is partly hidden'.",
+      "pin": {
+        "x": 0.782,
+        "y": 0.499
+      }
+    },
+    {
+      "n": 11,
+      "title": "2027 time strip",
+      "text": "A year strip puts the 13 sunlit windows, the longest dark spell and the Earth's longest outage (12.7 days, 24 Jan to 6 Feb) on one 'when' axis. The dashed box is labelled 'plot window 13 Apr to 13 May' so it is clear which 30 days the panorama shows.",
+      "pin": {
+        "x": 0.606,
+        "y": 0.623
+      }
+    },
+    {
+      "n": 12,
+      "title": "True-size disc panels",
+      "text": "Two panels draw the Sun (0.53 deg) and the Earth (1.97 deg) at true size against the ridge: the Sun is fully hidden 0.57 deg under the skyline; the Earth is 56 % visible with the hidden 44 % hatched. Text is 13 px or more.",
+      "pin": {
+        "x": 0.111,
+        "y": 0.797
+      }
+    },
+    {
+      "n": 13,
+      "title": "Share bars and three-way line-of-sight split",
+      "text": "Bars show whole / partly hidden / hidden shares of 2027 for the Sun, and whole / cut by ridge / blocked by terrain / below horizon for the Earth, so 'partly hidden' is explained with a number. The Sun note says the longest sunlit window lasts at least 154.5 days (it is still going when the data ends).",
+      "pin": {
+        "x": 0.738,
+        "y": 0.891
+      }
+    }
+  ],
+  "improvements_3d": [
+    {
+      "n": 1,
+      "title": "Stand on the site: the real skyline as a horizon ring",
+      "text": "First-person three.js view from the ridge (eye 2 m), looking south with a 104 degree field of view and the camera pitched a little down so the whole Earth loop clears the header. The brown ground is the real 1440-sample horizon mask from the 240 m DEM, not an invention.",
+      "pin": {
+        "x": 0.45,
+        "y": 0.45
+      }
+    },
+    {
+      "n": 2,
+      "title": "Sun track as an arc with day dots",
+      "text": "The Sun's 30-day track is a gold arc with one dot per day and dates; solid when the whole disc is above the ridge, dashed and hatched when hidden. It runs right to left, 12.2 degrees of azimuth a day. The label says 'trail 13 Apr to 13 May'.",
+      "pin": {
+        "x": 0.836,
+        "y": 0.147
+      }
+    },
+    {
+      "n": 3,
+      "title": "Earth's loop as its own arc, fully in view",
+      "text": "The Earth's 30-day loop is a blue arc with day dots, swinging +5.9 deg (6 May) to -7.3 deg (22 Apr); the top of the loop now sits well below the header, and the Earth at the cursor is 56 % visible with the ridge-cut part hatched.",
+      "pin": {
+        "x": 0.338,
+        "y": 0.194
+      }
+    },
+    {
+      "n": 4,
+      "title": "Discs at the cursor, exactly x3 and labelled so",
+      "text": "Sun and Earth are drawn at the cursor with the visible part solid and the hidden part hatched (dashed outline if fully hidden). Every disc is exactly 3 times its true angular size (the same factor as the height stretch), so the ridge cuts it in the true proportion; the labels say 'drawn x3', and a dashed ring inside the Earth shows its true size. Day dots are fixed 6 px markers.",
+      "pin": {
+        "x": 0.754,
+        "y": 0.508
+      }
+    },
+    {
+      "n": 5,
+      "title": "Key event callout with the Sun's numbers",
+      "text": "'Sun behind the ridge: 0 % visible', hidden since 15 Apr 05:00 UTC, plus 'disc 0.53 deg wide, drawn x3, ridge line 0.57 deg above its top' in the same box (the separate Sun label is gone). Spell start and end (4 May 21:00 UTC) are named next to the track.",
+      "pin": {
+        "x": 0.662,
+        "y": 0.4
+      }
+    },
+    {
+      "n": 6,
+      "title": "Ruler, scale and highest point",
+      "text": "An azimuth ruler along the bottom, a +/-2 degree elevation scale with the 0 degree level horizon, and a dashed line for the highest the Sun ever gets in 2027 (+2.05 deg, 26 Oct). The scale is stated in the foot note: 'true degrees drawn x3 taller, discs x3 larger'.",
+      "pin": {
+        "x": 0.5,
+        "y": 0.981
+      }
+    },
+    {
+      "n": 7,
+      "title": "Skyline named on the picture",
+      "text": "A white label 'Skyline = edge of the ground, real mask, 240 m LOLA DEM, rays to 200 km' points at the brown rim, so nobody has to guess what the brown shape is.",
+      "pin": {
+        "x": 0.075,
+        "y": 0.589
+      }
+    },
+    {
+      "n": 8,
+      "title": "Sky dial and a readable how-to",
+      "text": "A larger sky dial (north up) shows where you are looking with a view wedge; its elevation ring labels now step around the rings so they never sit on a dot or on the skyline marks. The how-to has a two-column legend and states that other pictures use other stretches (2D x7, phone x5): angles differ, the numbers do not.",
+      "pin": {
+        "x": 0.88,
+        "y": 0.758
+      }
+    },
+    {
+      "n": 9,
+      "title": "Readout and share bars",
+      "text": "The HUD readout repeats the cursor numbers (azimuth, elevation, skyline, visible) and shares of 2027 (Sun up 73.5 %, Earth up 54.2 %, both 43.4 %, neither 15.7 %), so the 3D and 2D agree to the digit; all text is 13 px or more.",
+      "pin": {
+        "x": 0.417,
+        "y": 0.758
+      }
+    },
+    {
+      "n": 10,
+      "title": "Whole sky from outside (extra view)",
+      "text": "An extra dome view (extra-dome.png) shows the whole horizon ring at once: the Sun's lap, the thin dashed 239 degree arc of it that is hidden (with 'hidden from 15 Apr 05:00' and 'back 4 May 21:00' at its ends), the Earth's loop and your first-person field of view. It shows that the Sun circles the whole horizon every 29.5 days but never climbs above 2.05 degrees.",
+      "pin": {
+        "x": 0.628,
+        "y": 0.382
+      },
+      "image": "extra-dome.png"
+    },
+    {
+      "n": 11,
+      "title": "Phone version (IL-9)",
+      "text": "A 390 px layout (extra-phone.png) with the sky dial first (stretched x5, computed), then the how-to, the cursor readout and the Sun / Earth cards with true-size disc panels; the headline now says 2.05 degrees like the other pictures.",
+      "pin": {
+        "x": 0.5,
+        "y": 0.26
+      },
+      "image": "extra-phone.png"
+    }
+  ],
+  "data_used": [
+    "data/timeline-connecting-ridge-year.json (8761 hourly samples, 2027): horizon.azimuth_deg / elevation_deg; sun and earth azimuth_deg, elevation_deg, angular_radius_deg, terrain_visible_fraction, astronomical_visible_fraction, terrain_horizon_elevation_deg, line_of_sight",
+    "data/timeline-connecting-ridge-90d and 30d: summaries and windows via loadSky()",
+    "Hero cursor: 2027-04-15T18:00Z at Connecting ridge (89.463 S, 222.510 E)"
+  ],
+  "honesty": [
+    "Earth visibility is geometric line of sight only, not a radio link.",
+    "Coordinates are DEM tile centres, not landing points.",
+    "The vertical stretch is printed on each picture (x7 in the 2D, x3 in the 3D and the dome, x5 in the phone dial, all computed); the 3D how-to also says the other pictures use other stretches. In the 3D the discs are exactly x3 larger than life (same factor as the height stretch) and a dashed ring shows the Earth's true size; the true-size panels in the 2D and phone are the reference.",
+    "The dome shading and the wall extrusion are schematic and marked ILLUSTRATION.",
+    "Every position, date, percentage, duration and stretch factor is computed from the real timeline in code; nothing result-like is hard-coded.",
+    "The skyline is the 240 m LOLA DEM mask: 1440 azimuths, rays to 200 km, eye height 2 m.",
+    "Sun and Earth positions come from JPL DE440 ephemerides as stated in the 2D footer.",
+    "Rendered with software WebGL in the harness; on a real GPU the shading will look the same or smoother."
+  ],
+  "implementation": {
+    "files_to_change": [
+      "apps/web/src/features/illumination/sky-chart.tsx",
+      "apps/web/src/features/illumination/illumination.tsx",
+      "apps/web/src/features/timeline/disk-view.tsx"
+    ],
+    "new_components": [
+      "SkyPanorama (360 degree skyline + tracks)",
+      "SkyDial (polar compass view)",
+      "DiscCloseup (true-size disc vs ridge)",
+      "ShareBar (whole / partly hidden / hidden)",
+      "SkyDome3D and SkyFirstPerson3D (three.js)",
+      "LabelPlacer (collision-free label layout)"
+    ],
+    "new_data_needed": "None: everything is computed from the existing timeline and horizon arrays.",
+    "effort": "M for the 2D panorama, dial and disc panels; L for the 3D views.",
+    "risks": "Label placement on narrow screens (labels that find no free spot are dropped on purpose), three.js performance on low-end GPUs, keeping the stretch factors and the printed notes in sync, discs drawn larger than life in 3D being mistaken for true size (mitigated by 'drawn x3' labels and the dashed true-size ring)."
+  },
+  "notes_for_composer": "Hero is Connecting ridge with the cursor on 15 Apr 2027 18:00 UTC, inside the longest dark spell (472 h, 19.7 days). Sun maximum is +2.05 degrees (write it with two decimals everywhere). Stretches: 2D x7, 3D and dome x3, phone dial x5; each picture prints its own factor, so never compare angles across pictures, compare the numbers. In the 3D the discs are exactly x3 larger than life; use the 2D or phone disc panels for true size (Sun 0.53 deg, Earth 1.97 deg). extra-dome.png (whole sky from outside, imp. 10 in the 3D list) and extra-phone.png (390 px layout, imp. 11) carry an 'image' field in their pins. Earth percentages are geometric line of sight, not a radio link. Pins are fractions of image width and height."
+}

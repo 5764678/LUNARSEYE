@@ -33,13 +33,23 @@ const hit = (A, B, g = 1) => A.x0 < B.x1 + g && A.x1 > B.x0 - g && A.y0 < B.y1 +
 const OFFS = (() => { const a = []; for (let dx = -70; dx <= 70; dx += 3) for (let dy = -70; dy <= 70; dy += 3) a.push([dx, dy, Math.hypot(dx, dy)]); return a.sort((p, q) => p[2] - q[2]); })();
 
 /** The disc view as an inline SVG string. size = CSS px of the square. */
-export function discFigure(tl, key, i, { size = 148, uid = key } = {}) {
+/** One window height (degrees) for BOTH discs, so the Sun and the Earth are drawn at the same degrees-per-pixel (the Earth is really about 3.6 x wider than the Sun). */
+export function discScale(tl, i, Sc = 4) {
+  let S = Sc;
+  for (const key of ["sun", "earth"]) {
+    const a = bodyAt(tl, key, i), hz = a.hEl ?? Math.min(0, a.el);
+    S = Math.max(S, (Math.max(a.el + a.r, hz + 0.25 * Sc) - Math.min(a.el - a.r, hz - 0.25 * Sc)) * 1.18);
+  }
+  return S;
+}
+
+export function discFigure(tl, key, i, { size = 148, uid = key, S: Sfix = null } = {}) {
   const a = bodyAt(tl, key, i);
   const hue = key === "sun" ? "var(--sun)" : "var(--earth)";
-  const S0 = key === "sun" ? 3 : 6;
+  const S0 = Sfix ?? (key === "sun" ? 3 : 6);
   const hz = a.hEl ?? Math.min(0, a.el);
   const top = Math.max(a.el + a.r, hz + 0.25 * S0), bot = Math.min(a.el - a.r, hz - 0.25 * S0);
-  const S = Math.max(S0, (top - bot) * 1.18), yc = (top + bot) / 2, k = size / S;
+  const S = Sfix ?? Math.max(S0, (top - bot) * 1.18), yc = (top + bot) / 2, k = size / S;
   const X = (azv) => size / 2 + (azv - a.az) * k, Y = (elv) => size / 2 - (elv - yc) * k;
   const pts = [];
   for (let s = 0; s <= 60; s++) { const dz = -S / 2 + (S * s) / 60; pts.push([X(a.az + dz), Y(maskEl(tl, a.az + dz))]); }
@@ -49,7 +59,8 @@ export function discFigure(tl, key, i, { size = 148, uid = key } = {}) {
   const cx = size / 2, cy = Y(a.el), rp = a.r * k;
   const step = S <= 3.5 ? 0.5 : S <= 8.5 ? 1 : 2, lo = yc - S / 2, hi = yc + S / 2;
   const FONT = '500 11px "IBM Plex Mono"';
-  const taken = [{ x0: cx - rp - 3, y0: cy - rp - 3, x1: cx + rp + 3, y1: cy + rp + 3 }]; // keep labels off the disc
+  const taken = []; // rectangles labels must avoid (the disc itself is tested as a circle below)
+  const onDisc = (R) => { const nx = Math.max(R.x0, Math.min(cx, R.x1)), ny = Math.max(R.y0, Math.min(cy, R.y1)); return Math.hypot(nx - cx, ny - cy) < rp + 3; };
   let ticks = "", zeroY = null;
   for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) {
     const y = Y(v);
@@ -82,7 +93,7 @@ export function discFigure(tl, key, i, { size = 148, uid = key } = {}) {
       if (d > maxR) break;
       const x0 = wantX + dx, y0 = wantY + dy, R = { x0, y0, x1: x0 + w, y1: y0 + h };
       if (R.x0 < 4 || R.x1 > size - 4 || R.y0 < 4 || R.y1 > size - 4) continue;
-      if (taken.some((T) => hit(R, T))) continue;
+      if (taken.some((T) => hit(R, T)) || onDisc(R)) continue;
       taken.push(R);
       return [x0, y0 + h - 2];
     }
@@ -90,8 +101,8 @@ export function discFigure(tl, key, i, { size = 148, uid = key } = {}) {
   };
   let labels = "";
   if (zeroY !== null) {
-    for (const txt of ["0° flat horizon", "flat 0°"]) {
-      const w = measure(txt, FONT), p = place(w, 13, 4, zeroY - 15, 30);
+    for (const [txt, reach] of [["0° flat horizon", 14], ["flat 0°", 34]]) {
+      const w = measure(txt, FONT), p = place(w, 13, 4, zeroY - 15, reach);
       if (p) { labels += `<text x="${f1(p[0])}" y="${f1(p[1])}" class="mono tk">${txt}</text>`; break; }
     }
   }

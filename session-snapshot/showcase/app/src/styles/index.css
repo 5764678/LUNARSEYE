@@ -29,6 +29,106 @@
   size-adjust: 107.4%;
 }
 
+/* Every colour token except --c-bg is a registered <color> custom property that :root transitions over 500 ms, so
+   each var() consumer (text, borders, fills, gradients, SVG) fades in lockstep when the theme flips. --c-bg is the
+   one token left out on purpose: its consumers (body and the opaque sheets) carry `transition-colors duration-500`
+   themselves, which avoids stacking two transitions on the page background. */
+@property --c-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000000;
+}
+@property --c-surface {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0e0e11;
+}
+@property --c-surface-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.07);
+}
+@property --c-pop {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1c1c1e;
+}
+@property --c-pill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #3a3a3c;
+}
+@property --c-glass {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(28, 28, 30, 0.72);
+}
+@property --c-fg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f5f5f7;
+}
+@property --c-fg-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #86868b;
+}
+@property --c-hairline {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.09);
+}
+@property --c-link {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2997ff;
+}
+@property --c-amber-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff9f0a;
+}
+@property --c-live {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #30d158;
+}
+@property --c-partial {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff9f0a;
+}
+@property --c-idle {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #86868b;
+}
+@property --c-focus {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2997ff;
+}
+@property --glow-cobalt {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(0, 113, 227, 0.22);
+}
+@property --glow-amber {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 159, 10, 0.14);
+}
+@property --daylight {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0);
+}
+@property --lift {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.04);
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -53,6 +153,7 @@
     --c-surface: #0e0e11;
     --c-surface-2: rgba(255, 255, 255, 0.07);
     --c-pop: #1c1c1e;
+    --c-pill: #3a3a3c;
     --c-glass: rgba(28, 28, 30, 0.72);
     --c-glass-solid: rgba(28, 28, 30, 0.97);
     --c-fg: #f5f5f7;
@@ -69,9 +170,11 @@
     --c-scrim: rgba(0, 0, 0, 0.55);
     --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.07);
     --shadow-pop: 0 18px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-pill: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     --glow-cobalt: rgba(0, 113, 227, 0.22);
     --glow-amber: rgba(255, 159, 10, 0.14);
     --daylight: rgba(255, 255, 255, 0);
+    --lift: rgba(255, 255, 255, 0.04);
 
     /* canvas palette: rgb triplets and alphas, read once per theme change */
     --cv-stroke: 245 245 247;
@@ -96,6 +199,7 @@
     --c-surface: #f5f5f7;
     --c-surface-2: rgba(0, 0, 0, 0.05);
     --c-pop: #ffffff;
+    --c-pill: #ffffff;
     --c-glass: rgba(255, 255, 255, 0.78);
     --c-glass-solid: rgba(255, 255, 255, 0.97);
     --c-fg: #1d1d1f;
@@ -112,9 +216,11 @@
     --c-scrim: rgba(255, 255, 255, 0.6);
     --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     --shadow-pop: 0 18px 50px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    --shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.04);
     --glow-cobalt: rgba(0, 113, 227, 0.1);
     --glow-amber: rgba(255, 159, 10, 0.1);
-    --daylight: rgba(245, 245, 247, 0.9);
+    --daylight: rgba(236, 236, 241, 0.95);
+    --lift: rgba(255, 255, 255, 0.9);
 
     --cv-stroke: 29 29 31;
     --cv-accent: 0 113 227;
@@ -131,7 +237,14 @@
     --cv-disc-a1: 0.07;
   }
 
+  :root {
+    transition-property: --c-surface, --c-surface-2, --c-pop, --c-pill, --c-glass, --c-fg, --c-fg-2, --c-hairline, --c-link, --c-amber-text, --c-live, --c-partial, --c-idle, --c-focus, --glow-cobalt, --glow-amber, --daylight, --lift;
+    transition-duration: 0.5s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
   html {
+    position: relative;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -179,6 +292,7 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
       scroll-behavior: auto !important;
     }
   }
@@ -212,10 +326,6 @@
     line-height: 1.04;
     text-wrap: balance;
   }
-  .display-xl {
-    font-size: clamp(2.75rem, 9vw, 8rem);
-    line-height: 1.02;
-  }
   .display-lg {
     font-size: clamp(2.25rem, 6vw, 5rem);
   }
@@ -247,6 +357,84 @@
     text-wrap: pretty;
   }
 
+  .scene-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
+  }
+  .glow-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .glow-cobalt {
+    background: radial-gradient(70% 58% at 16% 104%, var(--glow-cobalt), transparent 72%);
+  }
+  .glow-amber {
+    background: radial-gradient(56% 48% at 88% 106%, var(--glow-amber), transparent 72%);
+  }
+  .glow-duo {
+    background:
+      radial-gradient(70% 58% at 16% 104%, var(--glow-cobalt), transparent 72%),
+      radial-gradient(56% 48% at 88% 106%, var(--glow-amber), transparent 72%);
+  }
+  .glow-daylight {
+    background:
+      radial-gradient(90% 60% at 50% -8%, var(--lift), transparent 70%),
+      linear-gradient(180deg, transparent 46%, var(--daylight) 100%);
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    background: var(--c-fg);
+    color: var(--c-bg);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .display-hero {
+    font-size: clamp(2.75rem, min(9vw, 15svh), 8rem);
+    line-height: 1.02;
+  }
+
+  .mission-panel {
+    visibility: hidden;
+    transition: visibility 0s linear 0.6s;
+  }
+  .mission-panel[data-active='true'] {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  @media (max-width: 767px) and (max-height: 700px) {
+    .mission-tagline {
+      display: none;
+    }
+  }
+
   .vh-hero {
     min-height: 100vh;
     min-height: 100svh;
@@ -274,7 +462,6 @@
     border-bottom: 1px solid var(--c-hairline);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     backdrop-filter: saturate(180%) blur(20px);
-    @apply transition-colors duration-500;
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .site-header {
@@ -289,10 +476,7 @@
     border: 1px solid var(--c-hairline);
     background-color: var(--c-surface);
     box-shadow: var(--shadow-card);
-    transition:
-      background-color 0.5s,
-      border-color 0.5s,
-      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   @media (hover: hover) and (pointer: fine) {
     .bento-card:hover {
@@ -359,7 +543,7 @@
     animation: pulse-opacity 2.2s ease-in-out infinite;
   }
 
-  /* Stage callouts: one column on phones, side by side on short landscape screens */
+  /* Stage callouts: one tight column bottom-left; short landscape screens keep it narrow and drop the paragraph */
   .callout {
     display: grid;
     gap: 0.75rem;
@@ -367,20 +551,38 @@
   }
   @media (max-height: 520px) and (min-width: 640px) {
     .callout {
-      max-width: 52rem;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      column-gap: 2rem;
-      align-items: end;
+      max-width: 21rem !important;
+      gap: 0.5rem !important;
     }
     .callout-title {
-      font-size: 1.5rem;
+      font-size: 1.375rem !important;
     }
     .callout-big {
-      font-size: 2.25rem;
+      font-size: 2rem !important;
     }
     .callout-body {
-      font-size: 0.9375rem;
-      line-height: 1.4;
+      display: none !important;
+    }
+    .hero-sub {
+      display: none !important;
+    }
+    .mission-inner {
+      max-width: 52% !important;
+    }
+    .mission-specs {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      margin-top: 1rem !important;
+      gap: 0.75rem 1.5rem !important;
+    }
+    .mission-name {
+      font-size: 1.75rem !important;
+    }
+    .mission-tabs {
+      margin-left: 0 !important;
+      margin-top: 1rem !important;
+    }
+    .mission-section {
+      padding-top: calc(var(--header-h) + 0.5rem) !important;
     }
   }
   @media (max-height: 520px) and (max-width: 639px) {

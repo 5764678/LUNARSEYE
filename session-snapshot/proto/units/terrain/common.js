@@ -3,7 +3,7 @@
 // the site statistics from terrain-<site>.json and the compare rows, the longest dark spell from the timeline.
 // Everything is keyed by SITE_KEY, so another site can be shown by changing one constant.
 import { loadSites, loadTimeline, loadSun, getJSON, runsOf, longest, loadSiteStats } from "/shared/data.js";
-import { NativeDem, illuminate, profile, rayHeight, siteFrame, mapDirOfAz, clearanceAt } from "./tlib.js";
+import { NativeDem, illuminate, profile, rayHeight, siteFrame, mapDirOfAz, clearanceAt, SP, C0 } from "./tlib.js";
 
 export const SITE_KEY = "connecting-ridge";                    // hero site (the live app's default selection)
 export const KEYS = { shackleton: "Peak near Shackleton", malapert: "Malapert massif", "connecting-ridge": "Connecting ridge" };
@@ -88,9 +88,17 @@ export async function loadAll({ illum = true } = {}) {
   const ctx = { height: metric("surface_height_m"), slope: metric("slope_at_site_deg"), p95: metric("slope_p95_deg"), rough: metric("roughness_rms_m"), hmin: metric("horizon_min_deg"), hmax: metric("horizon_max_deg") };
   let below = 0; for (const v of grid.h) if (v < tj.height_m) below++;
 
+  // ---- the three named points on the Sun line, all from profile()/rayHeight() (same letters and numbers on every picture) ----
+  //  A = ridge top beside the site: first ground sample above the ray (it also sets the skyline);  B = where the ray is next blocked (beyond 1.5 km);  C = highest crest behind B.
+  const riseA = B1 ? B1.h - B1.ray : null, marginB = B2 ? B2.h - B2.ray : null;
+  const ladder = { sun: el, crest: RIM ? RIM.eps : null, ridgeTop: B1 ? B1.eps : null, skyline: hEl };
+  let beside = null;                                              // catalogue site next to B (so "lands beside ..." is data, not prose)
+  if (B2) { let bd = 4000; for (const s of siteList) { const d = Math.hypot(s.x - B2.mx, s.y - B2.my); if (d < bd && !s.selected) { bd = d; beside = { name: s.name, d }; } } }
+  const nearSite = (mx, my, within = 4000) => { let best = null; for (const s of siteList) { const d = Math.hypot(s.x - mx, s.y - my); if (d < within && (!best || d < best.d)) best = { site: s, d }; } return best; };
+
   return {
     dem, grid, ill, litFrac, sites: siteList, me, sunApi, sunNow, tl, tls, tj, stats, ctx, idx, instantMs, site, hDem, frame: siteFrame(site.lat, site.lon),
-    az, el, rSun, hEl, gap: hEl - el, P, ray, B1, B2, RIM, SKY, mdir, spell, spellHours, spellInfo, apiHiddenS, flatHiddenS, flatVisFrac, terrVisFrac, elPole,
+    az, el, rSun, hEl, gap: hEl - el, P, ray, B1, B2, RIM, SKY, mdir, riseA, marginB, ladder, beside, nearSite, spell, spellHours, spellInfo, apiHiddenS, flatHiddenS, flatVisFrac, terrVisFrac, elPole,
     heightPercentile: below / grid.h.length,
     earth: { az: tl.earth.az[idx], el: tl.earth.el[idx], r: tl.earth.r[idx], los: tl.earth.los ? tl.earth.los[idx] : null, visFrac: tl.earth.summary.terrain.visible_time_fraction, longestOutageS: tl.earth.summary.terrain.longest_hidden_s },
   };
@@ -115,4 +123,27 @@ export function mergeCoincident(list) {
     if (o) { o.count++; o.names.push(s.name); } else out.push({ ...s, count: 1, names: [s.name] });
   }
   return out.map((s) => ({ ...s, label: s.count > 1 ? `${shortName(s.names[0]).replace(/ \(ext\.\)/, "")} · ${s.count} sites` : shortName(s.name) }));
+}
+
+// ---------- height colour ramp, shared by the 2D map, the 3D mesh and every colour bar ----------
+// umber -> grey-brown (never cream): the top of the ramp must not look like "sunlit". Lit ground is gold (sunlight), height is brown.
+const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const STOPS = [[0, "#4a3b2e"], [0.5, "#7d6650"], [1, "#b3a18c"]].map(([t, c]) => [t, hexRgb(c)]);
+/** t in 0..1 -> [r,g,b] 0..255 */
+export function heightRamp(t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 1; i < STOPS.length; i++) if (t <= STOPS[i][0]) { const [t0, c0] = STOPS[i - 1], [t1, c1] = STOPS[i], u = (t - t0) / (t1 - t0); return c0.map((v, k) => v + (c1[k] - v) * u); }
+  return STOPS[STOPS.length - 1][1].slice();
+}
+/** the 20 m PGDA window around Connecting ridge (the product behind slope and roughness): 400 x 400 float32, copied to assets/terrain-dem20-*. */
+export async function loadDem20() {
+  const [meta, buf] = await Promise.all([fetch("/assets/terrain-dem20-connecting-ridge.json").then((r) => r.json()), fetch("/assets/terrain-dem20-connecting-ridge.f32").then((r) => r.arrayBuffer())]);
+  const a = new Float32Array(buf), N = meta.n, S = meta.spacing_m, col = meta.col - meta.col0, row = meta.row - meta.row0;   // site position in window cell units (cell k covers [k, k+1))
+  const H = (r, c) => a[r * N + c];
+  const slope = (r, c) => {                                                    // Horn 3x3, baseline 2 cells = 40 m (as in the API's method text)
+    const dx = (H(r - 1, c + 1) + 2 * H(r, c + 1) + H(r + 1, c + 1) - H(r - 1, c - 1) - 2 * H(r, c - 1) - H(r + 1, c - 1)) / (8 * S);
+    const dy = (H(r + 1, c - 1) + 2 * H(r + 1, c) + H(r + 1, c + 1) - H(r - 1, c - 1) - 2 * H(r - 1, c) - H(r - 1, c + 1)) / (8 * S);
+    return Math.atan(Math.hypot(dx, dy)) * 180 / Math.PI;
+  };
+  return { meta, N, S, col, row, H, slope };
 }

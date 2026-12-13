@@ -54,3 +54,12 @@ export function drawMoon(cv, { size, dsf = 2, basis, sunDir, tex, ambient = 0.1 
   const cssR = Rpx / dsf, mid = size / 2;
   return { px, Rpx, cssR, toXY: (p) => { const q = projectToDisc(basis, p); return [mid + q.x * cssR, mid - q.y * cssR, q.front]; } };
 }
+
+/** Same viewpoint as cameraBasis, but with SOUTH up on screen (the 3D picture's whole-Moon inset and the 2D thumbnail both use it, so they agree). */
+export function cameraBasisSouthUp(offAxisDeg, lonDeg) {
+  const c = latLonToVec(-(90 - offAxisDeg), lonDeg);
+  const z = [0, 0, 1], k = dot3(z, c);
+  const u = norm3([-(z[0] - k * c[0]), -(z[1] - k * c[1]), -(z[2] - k * c[2])]);
+  const r = norm3(cross3([-c[0], -c[1], -c[2]], u));
+  return { c, u, r };
+}

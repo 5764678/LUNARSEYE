@@ -33,18 +33,19 @@ export function Num({ value, decimals = 0, format, className = '', minCh, durati
     [fmt],
   )
 
-  // first paint happens before the browser draws, so there is never an empty or shifting box
+  // first paint happens before the browser draws, so the box is never empty or shifting. Until the counter has
+  // been revealed it simply shows its real value (so nothing off-screen is ever a placeholder zero).
   useLayoutEffect(() => {
-    paint(shown.current)
-  }, [paint])
+    paint(revealed.current ? shown.current : value)
+  }, [paint, value])
 
   useEffect(() => {
-    if (reduced) {
-      paint(value)
+    if (reduced || !inView) {
+      if (!revealed.current) paint(value)
       return
     }
-    if (!inView) return
-    const controls = animate(shown.current, value, {
+    const from = revealed.current ? shown.current : 0
+    const controls = animate(from, value, {
       duration: revealed.current ? 0.9 : duration,
       ease: [0.2, 0.8, 0.2, 1],
       onUpdate: paint,

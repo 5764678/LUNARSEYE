@@ -1,10 +1,5 @@
 import { DEG, TAU, clamp } from './math'
 
-/** One-way light time in seconds for a distance in kilometres (c = 299,792.458 km/s). */
-export function lightTimeSeconds(km: number): number {
-  return km / 299792.458
-}
-
 /** Whole Martian solar days elapsed since landing (landing day is Sol 0, as NASA numbers the mission). */
 export function marsSol(nowMs: number, landingMs: number, solLengthS: number): number {
   return Math.max(0, Math.floor((nowMs - landingMs) / 1000 / solLengthS))

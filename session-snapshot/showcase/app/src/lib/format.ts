@@ -44,7 +44,7 @@ export function fmtIsoDate(iso: string): string {
   return dateFormat.format(new Date(Date.UTC(y, m - 1, d)))
 }
 
-export function pad2(n: number): string {
+function pad2(n: number): string {
   return n < 10 ? `0${n}` : `${n}`
 }
 

@@ -40,14 +40,14 @@ export function segHitsRect(x0, y0, x1, y1, b0) {
  * opts: { dots:[{id?,x,y,r}], rects:[{x0,y0,x1,y1}] (fixed boxes, NOT yet inflated), bounds:{x0,y0,x1,y1}, inside(box)->bool, gap, radii }
  * returns one record per item: {x0,y0,x1,y1, nx,ny (leader end), gap (gap that was achieved), relaxed, failed}
  */
-export function placeLabels(items, { dots = [], rects = [], bounds = null, inside = null, gap = 6, radii = null, step = 15, hardSegs = [], softSegs = [] } = {}) {
+export function placeLabels(items, { dots = [], rects = [], bounds = null, inside = null, gap = 6, radii = null, step = 15, hardSegs = [], softSegs = [], boxSegs = [], maxLeader = null, leaderSegs = [] } = {}) {
   const RAD_LIST = radii ?? [8, 14, 22, 32, 44, 58, 74, 92, 112, 136, 164, 196, 232, 272, 320, 372, 430];
   const placed = [], leaders = [], out = [];
   for (const it of items) {
     const own = it.dotId ?? null, angs = it.angles ?? Array.from({ length: Math.round(360 / step) }, (_, i) => i * step);
     let best = null, usedGap = gap;
     for (const g of [gap, Math.max(3, gap / 2), 0]) {
-      for (const rad of RAD_LIST) for (const angDeg of angs) {
+      for (const rad of (it.radii ?? RAD_LIST)) for (const angDeg of angs) {
         const a = (angDeg * Math.PI) / 180, dx = Math.cos(a), dy = Math.sin(a);
         const px = it.ax + dx * rad, py = it.ay + dy * rad;
         const x0 = dx > 0.35 ? px : dx < -0.35 ? px - it.w : px - it.w / 2;
@@ -58,15 +58,18 @@ export function placeLabels(items, { dots = [], rects = [], bounds = null, insid
         const gb = inflate(box, g);
         if (rects.some((r) => rectsHit(gb, r))) continue;
         if (placed.some((p) => rectsHit(gb, p))) continue;
+        { const sb = inflate(box, Math.min(g, 3)); if (boxSegs.some((q) => segHitsRect(q[0], q[1], q[2], q[3], sb))) continue; }
         { const sb = inflate(box, Math.min(g, 3)); if (hardSegs.some((q) => segHitsRect(q[0], q[1], q[2], q[3], sb)) || softSegs.some((q) => q !== it.ownSeg && segHitsRect(q[0], q[1], q[2], q[3], sb))) continue; }
         let ok = true;
-        for (const d of dots) { const need = d.id === own && own !== null ? d.r + 4 : d.r + g; if (circleRectDist(d, box) < need) { ok = false; break; } }
+        for (const d of dots) { const mine = (d.id === own && own !== null) || (d.grp !== undefined && d.grp === it.grp); const need = mine ? d.r + 4 : d.r + g; if (circleRectDist(d, box) < need) { ok = false; break; } }
         if (!ok) continue;
         const [nx, ny] = nearestOnRect(box, it.ax, it.ay);
         const L = [it.ax, it.ay, nx, ny];
         if (!it.noLeader) {
-          for (const d of dots) if (!(d.id === own && own !== null) && segCircleDist(L[0], L[1], L[2], L[3], d) < (d.rl ?? d.r) + 2) { ok = false; break; }
+          for (const d of dots) if (!(d.id === own && own !== null) && !(d.grp !== undefined && d.grp === it.grp) && segCircleDist(L[0], L[1], L[2], L[3], d) < (d.rl ?? d.r) + 2) { ok = false; break; }
           if (!ok) continue;
+          if ((it.maxLeader ?? maxLeader) !== null && Math.hypot(nx - it.ax, ny - it.ay) > (it.maxLeader ?? maxLeader)) continue;
+          if (!it.crossStems && leaderSegs.some((q) => q !== it.ownSeg && segsCross(L, q))) continue;
           if (leaders.some((l) => segsCross(L, l))) continue;
           if (hardSegs.some((q) => segsCross(L, q))) continue;
           if (placed.some((p) => segHitsRect(L[0], L[1], L[2], L[3], p))) continue;
@@ -90,12 +93,13 @@ export function auditLayout(items, placed, { dots = [], rects = [], gap = 6 } = 
   let minBoxBox = Infinity, minBoxDot = Infinity, minBoxRect = Infinity, crossings = 0, leaderThroughDot = 0, leaderThroughBox = 0;
   const Ls = placed.map((p, i) => [items[i].ax, items[i].ay, p.nx, p.ny]);
   placed.forEach((p, i) => {
+    const nl = items[i].noLeader;
     placed.forEach((q, j) => { if (j > i) minBoxBox = Math.min(minBoxBox, rectGap(p, q)); });
     for (const r of rects) minBoxRect = Math.min(minBoxRect, rectGap(p, r));
-    for (const d of dots) { if (d.id !== undefined && d.id === items[i].dotId) continue; minBoxDot = Math.min(minBoxDot, circleRectDist(d, p) - d.r); }
-    placed.forEach((q, j) => { if (j !== i && segHitsRect(...Ls[i], q)) leaderThroughBox++; });
-    for (const d of dots) if (!(d.id !== undefined && d.id === items[i].dotId) && segCircleDist(...Ls[i], d) < (d.rl ?? d.r) + 1.5) leaderThroughDot++;
-    for (let j = i + 1; j < placed.length; j++) if (segsCross(Ls[i], Ls[j])) crossings++;
+    for (const d of dots) { if (d.id !== undefined && d.id === items[i].dotId) continue; if (d.grp !== undefined && d.grp === items[i].grp) { minBoxDot = Math.min(minBoxDot, circleRectDist(d, p) - d.r + 2); continue; } minBoxDot = Math.min(minBoxDot, circleRectDist(d, p) - d.r); }
+    if (!nl) placed.forEach((q, j) => { if (j !== i && segHitsRect(...Ls[i], q)) leaderThroughBox++; });
+    if (!nl) for (const d of dots) if (!(d.id !== undefined && d.id === items[i].dotId) && !(d.grp !== undefined && d.grp === items[i].grp) && segCircleDist(...Ls[i], d) < (d.rl ?? d.r) + 1.5) leaderThroughDot++;
+    if (!nl) for (let j = i + 1; j < placed.length; j++) if (!items[j].noLeader && segsCross(Ls[i], Ls[j])) crossings++;
   });
   return { n: placed.length, failed: placed.filter((p) => p.failed).length, relaxed: placed.filter((p) => p.relaxed).length, minBoxBox, minBoxDot, minBoxRect, leaderCrossings: crossings, leaderThroughDot, leaderThroughBox, gapRule: gap };
 }

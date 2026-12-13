@@ -37,8 +37,8 @@ export const MISSIONS: readonly Mission[] = [
     name: 'International Space Station',
     tagline: 'A crewed laboratory that circles Earth about every 93 minutes.',
     specs: [
-      { label: 'Altitude', value: fmtNum(iss.nominal_altitude_km), unit: 'km' },
-      { label: 'Velocity', value: fmtNum(iss.nominal_velocity_km_s, 2), unit: 'km/s' },
+      { label: 'Nominal altitude', value: fmtNum(iss.nominal_altitude_km), unit: 'km' },
+      { label: 'Nominal velocity', value: fmtNum(iss.nominal_velocity_km_s, 2), unit: 'km/s' },
       { label: 'Inclination', value: fmtNum(iss.inclination_deg, 2), unit: '°' },
       { label: 'Orbit period', value: fmtNum(iss.period_min, 1), unit: 'min' },
     ],
@@ -51,7 +51,7 @@ export const MISSIONS: readonly Mission[] = [
     tagline: 'Exploring Jezero Crater, an ancient river delta, since February 2021.',
     specs: [
       { label: 'Landed', value: fmtIsoDate(perseverance.landing_utc.slice(0, 10)) },
-      { label: 'Site', value: perseverance.landing_site },
+      { label: 'Site', value: perseverance.landing_site.split(',')[0] ?? perseverance.landing_site },
       { label: 'Sol length', value: solLength(perseverance.sol_length_s), term: 'Sol' },
       {
         label: 'Position',
@@ -67,13 +67,10 @@ export const MISSIONS: readonly Mission[] = [
     tagline: 'An infrared observatory held in a halo orbit around a Lagrange point.',
     specs: [
       { label: 'Distance from Earth', value: `${fmtNum(jwst.distance_from_earth_km / 1e6, 1)} million`, unit: 'km', term: 'L2' },
-      { label: 'Halo orbit', value: `~${fmtNum(jwst.orbit_period_days)}`, unit: 'days' },
+      { label: 'Halo orbit', value: `~${fmtNum(Math.round(jwst.orbit_period_days / 30.4))}`, unit: 'months' },
       { label: 'Primary mirror', value: fmtNum(jwst.mirror_m, 1), unit: 'm' },
-      { label: 'Operating temp', value: `<${fmtNum(jwst.operating_temp_k + 10)}`, unit: 'K' },
+      { label: 'Operating temp', value: `<${fmtNum(jwst.operating_temp_k)}`, unit: 'K' },
     ],
   },
 ]
 
-export function missionIndex(id: MissionId): number {
-  return MISSIONS.findIndex((m) => m.id === id)
-}

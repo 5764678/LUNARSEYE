@@ -19,14 +19,15 @@
   .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
   /* header */
-  .head { display: grid; grid-template-columns: 1fr 380px; gap: 18px; align-items: end; padding: 2px 2px 0; }
+  .head { display: grid; grid-template-columns: 1fr 352px; gap: 18px; align-items: start; padding: 2px 2px 0; }
+  .head > div:first-child { padding-top: 18px; }
   .head .kicker { margin-bottom: 6px; font-size: 12px; }
   .headline-xl { font: 600 22px/1.28 var(--font-sans); letter-spacing: -0.005em; margin: 0; max-width: 940px; }
   .headline-xl b { font-weight: 600; color: var(--fg-hot); }
   .headline-xl .sun { color: var(--sun); } .headline-xl .terr { color: var(--horizon); }
   .mission-row { display: flex; flex-wrap: wrap; gap: 6px 7px; align-items: center; margin-top: 9px; font-size: 13px; color: var(--muted); }
   .nw { white-space: nowrap; }
-  .mchip { display: inline-flex; gap: 6px; align-items: center; padding: 2px 9px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--fg-press); background: var(--panel); white-space: nowrap; }
+  .mchip { display: inline-flex; gap: 6px; align-items: center; padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--fg-press); background: var(--panel); white-space: nowrap; }
   .mchip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
   .mchip .mono { font-size: 13px; color: var(--muted); }
   .score-card { border: 1px solid var(--control-line); border-radius: 8px; background: var(--panel-raised); padding: 9px 16px 10px; margin-top: 24px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
@@ -55,6 +56,8 @@
   .pip.held { border-color: color-mix(in srgb, var(--ok) 70%, var(--line-strong)); }
   .pip.flip { border-color: var(--caution); border-style: dashed; color: var(--caution); }
   .pip .ck { font: 700 13px/1 var(--font-mono); } .pip.held .ck { color: var(--ok); } .pip.flip .ck { color: var(--caution); }
+  .contrast { margin-top: 8px; padding: 6px 9px; border: 1px dashed color-mix(in srgb, var(--caution) 60%, var(--line-strong)); border-radius: 6px; font-size: 13px; line-height: 1.38; color: var(--muted); }
+  .contrast .mono { color: var(--caution); }
   .foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; border-top: 1px solid var(--line-strong); padding: 8px 4px 0; font-size: 13px; line-height: 1.42; color: var(--muted); }
   .foot .ev { margin-right: 4px; }
 </style>
@@ -111,13 +114,13 @@ const badge = (x, y, r, n, ring = false) => { x = +x; y = +y; const fs = Math.ma
   const winLeadsLit = D.leaders.get("sun_illuminated_fraction").site_ids.includes(win.id);
   const headline = `<b>${esc(win.name)}</b> wins: it is in sunlight <span class="sun nw">${pctS(val(win, "sun_illuminated_fraction"))}</span> of ${yr0}${winLeadsDark ? ` with the shortest dark spell (<span class="sun nw">${days(val(win, "sun_longest_hidden_s"))}</span>)` : ""}. `
     + `${esc(smooth.name)} has the smoothest ground (<span class="terr nw">${val(smooth, "roughness_rms_m").toFixed(2)} m</span>) but goes dark for up to <span class="sun nw">${days(val(darkest, "sun_longest_hidden_s"))}</span>.`;
-  const chips = NEEDS.map((n) => `<span class="mchip"><i style="background:${HUE[needHue(n.need)]}"></i>${esc(n.label)} <span class="mono">${PRIORITY_LABEL[n.priority]} · ${(n.weight * 100).toFixed(0)} %</span></span>`).join("");
+  const chips = NEEDS.map((n) => `<span class="mchip"><i style="background:${HUE[needHue(n.need)]}"></i>${esc(n.label)} <span class="mono">${PRIORITY_LABEL[n.priority]} ${(n.weight * 100).toFixed(0)} %</span></span>`).join("");
   const lim = Object.values(rec.mission.limits).every((v) => v === null) ? "no hard limits" : "hard limits set";
   document.getElementById("head").innerHTML = `
     <div>
       <div class="kicker">Compare sites · result for the mission you described</div>
       <h1 class="headline-xl">${headline}</h1>
-      <div class="mission-row">${chips}<span class="mchip">${lim}</span><span class="mchip">window ${yr0}, hourly</span></div>
+      <div class="mission-row">${chips}<span class="mchip">${lim}</span><span class="mchip">${yr0}, hourly</span></div>
     </div>
     <div class="score-card">
       <div class="eyebrow">Recommended site for this mission</div>
@@ -198,7 +201,7 @@ function ladder() {
   g += `<text x="${RX0 - 6}" y="${ay + 13}" text-anchor="end" class="m dim" style="font-size:12px">${yr0}</text>`;
   g += `<text x="0" y="${ay + 36}" class="dim" style="font-size:13px">Year strips: 1 cell = 1 UTC day, brighter = more of that day in view. White box = the longest run.</text>`;
   g += `<text x="0" y="${ay + 54}" class="dim" style="font-size:13px"><tspan style="fill:var(--sun)">SUN</tspan> = sunlight above the terrain horizon · <tspan style="fill:var(--earth)">EARTH</tspan> = Earth in direct line of sight (geometric only, not a radio link).</text>`;
-  const howto = `<foreignObject x="0" y="0" width="${X0 - 14}" height="${HH - 4}"><div xmlns="http://www.w3.org/1999/xhtml" class="howto" style="height:100%;box-sizing:border-box;font-size:12.5px;line-height:1.28;padding:4px 8px"><span><b>How to read:</b> a bar is 100 points; colour = earned, empty = missed. Figure under a name = its share of the 100 points.</span></div></foreignObject>`;
+  const howto = `<foreignObject x="0" y="0" width="${X0 - 14}" height="${HH - 4}"><div xmlns="http://www.w3.org/1999/xhtml" class="howto" style="height:100%;box-sizing:border-box;font-size:13px;line-height:1.26;padding:3px 8px"><span><b>How to read:</b> a bar = 100 points; colour = earned, empty = missed. % under a name = its share of the 100.</span></div></foreignObject>`;
   return `<div class="card-h"><h2>Mission fit (0–100), ranked</h2><span class="sub">what every point is made of: 8 weighted measures</span><span class="push">${evChip(scoreEvKind)}<span class="chip-note">weights and scales are assumptions</span></span></div>
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${howto}${g}</svg>`;
 }
@@ -214,15 +217,15 @@ function why() {
   steps.forEach((t) => { const a = cum; cum += t.d; levels.push([a, cum]); lo = Math.min(lo, a, cum); hi = Math.max(hi, a, cum); });
   const a0 = Math.floor(Math.min(lo, A.pts) - 1.2), a1 = Math.ceil(Math.max(hi, A.pts) + 1.2);
   const X = (v) => CX0 + ((v - a0) / (a1 - a0)) * (CX1 - CX0);
-  const top0 = 46, nR = steps.length, H = top0 + RH * nR + 34;
+  const top0 = 50, nR = steps.length, H = top0 + RH * nR + 34;
   let g = "";
-  g += `<text x="${LAB + VAL - 8}" y="12" text-anchor="end" class="dim" style="font-size:13px">values, #1 vs #2</text><text x="${LAB + VAL + DEL - 2}" y="12" text-anchor="end" class="dim m" style="font-size:12px">points</text>`;
+  g += `<text x="${LAB + VAL - 8}" y="${top0 - 5}" text-anchor="end" class="dim" style="font-size:13px">values: ${esc(A.name)} vs ${esc(B.name)}</text><text x="${LAB + VAL + DEL - 2}" y="${top0 - 5}" text-anchor="end" class="dim m" style="font-size:12px">points</text>`;
   for (let v = Math.ceil(a0 / 2) * 2; v <= a1; v += 2) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${top0 - 4}" y2="${top0 + RH * nR}" style="stroke:var(--line)"/><text x="${X(v)}" y="${top0 + RH * nR + 14}" text-anchor="middle" class="m dim" style="font-size:12px">${v}</text>`;
   g += `<text x="${CX1}" y="${top0 + RH * nR + 30}" text-anchor="end" class="dim" style="font-size:12px">mission-fit points · axis starts at ${a0} (zoomed), not at 0</text>`;
-  g += `<line x1="${X(B.pts)}" x2="${X(B.pts)}" y1="${top0 - 14}" y2="${top0 + RH * nR}" style="stroke:var(--fg-press);stroke-dasharray:3 3"/>`;
-  g += `<line x1="${X(A.pts)}" x2="${X(A.pts)}" y1="${top0 - 14}" y2="${top0 + RH * nR}" style="stroke:var(--fg-hot);stroke-width:1.5"/>`;
-  g += `<text x="${X(B.pts) - 6}" y="${top0 - 19}" text-anchor="end" class="fp" style="font-size:13px">${esc(B.name)} <tspan class="m b6">${f1(B.pts)}</tspan></text>`;
-  g += `<text x="${X(A.pts) - 6}" y="${top0 - 19}" text-anchor="end" class="b6" style="font-size:13px;fill:var(--fg-hot)">${esc(A.name)} <tspan class="m">${f1(A.pts)}</tspan></text>`;
+  g += `<line x1="${X(B.pts)}" x2="${X(B.pts)}" y1="${top0 - 24}" y2="${top0 + RH * nR}" style="stroke:var(--fg-press);stroke-dasharray:3 3"/>`;
+  g += `<line x1="${X(A.pts)}" x2="${X(A.pts)}" y1="${top0 - 24}" y2="${top0 + RH * nR}" style="stroke:var(--fg-hot);stroke-width:1.5"/>`;
+  g += `<text x="${X(B.pts) - 6}" y="${top0 - 27}" text-anchor="end" class="fp" style="font-size:13px">${esc(B.name)} <tspan class="m b6">${f1(B.pts)}</tspan></text>`;
+  g += `<text x="${X(A.pts) - 6}" y="${top0 - 27}" text-anchor="end" class="b6" style="font-size:13px;fill:var(--fg-hot)">${esc(A.name)} <tspan class="m">${f1(A.pts)}</tspan></text>`;
   steps.forEach((t, i) => {
     const y = top0 + i * RH, hue = HUE[needHue(t.s.need)], copy = MEASURE_COPY[t.s.key], unit = col(t.s.key).unit;
     const ta = formatCell(t.s.key, A.cells[t.s.key], unit).text, tb = formatCell(t.s.key, B.cells[t.s.key], unit).text;
@@ -282,8 +285,8 @@ function matrix() {
         if (m.key === "surface_height_m") { const nrm = clamp01((p.values[m.key] - m.min) / (m.max - m.min)); g += `<rect x="${x}" y="${ry + RH - 4.8}" width="${Math.max(2, CW * nrm)}" height="2.8" rx="1.4" style="fill:var(--horizon)"/>`; }
         const txt = f.censored ? f.text.replace("≥ ", "") : f.text;
         g += `<text x="${x + 7}" y="${ry + RH / 2 + 4.7}" class="m" style="font-size:13px;font-weight:${lead ? 600 : 400}">${f.censored ? `<tspan style="fill:var(--caution)">≥ </tspan>` : ""}${esc(txt)}</text>`;
-        if (lead) g += `<path d="M${x + CW - 13},${ry + RH / 2 - 4.5} l5.5,9 h-11 z" style="fill:var(--fg-hot)"/>`;
-        if (worst) g += `<path d="M${x + CW - 13},${ry + RH / 2 + 4.5} l5.5,-9 h-11 z" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round" transform="rotate(180 ${x + CW - 13} ${ry + RH / 2})"/>`;
+        if (lead) g += `<path d="M${x + CW - 10},${ry + RH / 2 - 4.5} l5.5,9 h-11 z" style="fill:var(--fg-hot)"/>`;
+        if (worst) g += `<path d="M${x + CW - 10},${ry + RH / 2 + 4.5} l5.5,-9 h-11 z" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round"/>`;
       });
       const T0 = STR0 + 60, T1 = STR1 - 68, cy = ry + RH / 2 + 5.5, trackY = ry + RH / 2 + 5.5, flip = m.better === "lower";
       const posOf = (v) => { const f = (v - m.min) / (m.max - m.min); return T0 + (flip ? 1 - f : f) * (T1 - T0); };
@@ -296,7 +299,10 @@ function matrix() {
       // rank badges sit just above the track; nearby ones are spread sideways (>= one badge diameter) and tied to their true value by a thin leader
       const pts = trio.map((p) => ({ p, x: posOf(p.values[m.key]), bx: 0 })).sort((a, b) => a.x - b.x), MIN = 2 * BR + 1.5;
       pts.forEach((o) => { o.bx = o.x; });
-      for (let it = 0; it < 40; it++) for (let k = 0; k + 1 < pts.length; k++) { const gap = pts[k + 1].bx - pts[k].bx; if (gap < MIN) { const d = (MIN - gap) / 2 + 0.01; pts[k].bx -= d; pts[k + 1].bx += d; } }
+      for (let it = 0; it < 60; it++) {
+        for (let k = 0; k + 1 < pts.length; k++) { const gap = pts[k + 1].bx - pts[k].bx; if (gap < MIN) { const d = (MIN - gap) / 2 + 0.01; pts[k].bx -= d; pts[k + 1].bx += d; } }
+        pts.forEach((o) => { o.bx = Math.max(T0 - 2, Math.min(T1 + 2, o.bx)); });   // never spill onto the end-value labels
+      }
       pts.forEach((o) => { const by = ry + RH / 2 - 5.5; g += `<line x1="${o.x.toFixed(1)}" y1="${trackY}" x2="${o.bx.toFixed(1)}" y2="${(by + BR).toFixed(1)}" style="stroke:var(--fg-hot);stroke-width:1;stroke-opacity:.8"/><circle cx="${o.x.toFixed(1)}" cy="${trackY}" r="2" style="fill:var(--fg-hot)"/>`; });
       pts.forEach((o) => { g += badge(o.bx.toFixed(1), (ry + RH / 2 - 5.5).toFixed(1), BR, o.p.rankInSet); });
     });
@@ -317,7 +323,10 @@ function robust() {
   const h = holds(D);
   const pip = (t) => `<div class="pip ${t.flips ? "flip" : "held"}"><span class="ck">${t.flips ? "!" : "✓"}</span>${t.word}</div>`;
   const cols = NEEDS.map((n) => `<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:13px;display:flex;gap:5px;align-items:center;color:var(--fg-press);white-space:nowrap"><i style="width:9px;height:9px;border-radius:2px;background:${HUE[needHue(n.need)]};display:inline-block;flex:none"></i>${esc(n.label)}</div>${h.tests.filter((t) => t.need === n.need).map(pip).join("")}</div>`).join("");
-  const shakyHtml = h.shaky ? `<div style="margin-top:7px;font-size:13px;line-height:1.38;color:var(--muted)"><span class="mono" style="color:var(--caution)">For contrast</span> · in another batch of 9 sites the pick (${esc(h.shaky.site.name)}) holds in only <span class="mono" style="color:var(--caution)">${h.shaky.held} of ${h.shaky.tested}</span> tests; the <span class="mono" style="color:var(--caution)">!</span> marks the changes that flip it.</div>` : "";
+  const lc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  const flipWhen = h.shaky ? h.shaky.flips.map((f) => esc(lc(f.change))) : [];
+  const flipFav = h.shaky ? [...new Set(h.shaky.flips.map((f) => f.name))] : [];
+  const shakyHtml = h.shaky ? `<div class="contrast"><span class="mono">For contrast</span> · in another 9-site batch the pick (${esc(h.shaky.site.name)}) holds in only <span class="mono">${h.shaky.held} of ${h.shaky.tested}</span> tests: it flips when ${flipWhen.join(" or ")}${flipFav.length ? `, favouring ${esc(flipFav.join(" and "))}` : ""}.</div>` : "";
   return `<div class="card-h"><h2>Does the pick hold?</h2><span class="sub">each priority moved one step</span><span class="push">${evChip(scoreEvKind)}</span></div>
     <div style="display:flex;gap:12px;align-items:center;margin:2px 0 9px"><span class="mono" style="font-size:32px;font-weight:600;color:var(--ok);line-height:1;white-space:nowrap">${h.held}/${h.tested}</span><span style="font-size:13.5px;line-height:1.38;color:var(--fg-press)">${esc(h.statement)}</span></div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${cols}</div>${shakyHtml}
@@ -343,7 +352,7 @@ function list27() {
   });
   return `<div class="card-h"><h2>All 27 sites on the same scale</h2><span class="sub">rank · site · score split by need</span></div>
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>
-    <div class="chip-note" style="margin-top:4px;line-height:1.38">Fixed reference scales let the three batches of 9 sites be ranked together. Dark discs 1–3 = the compared sites.</div>`;
+    <div class="chip-note" style="margin-top:4px;line-height:1.38">Same fixed scales for all 27 sites. Discs 1–3 = compared sites.</div>`;
 }
 document.getElementById("list27").innerHTML = list27();
 
@@ -368,7 +377,7 @@ function shadeCanvas(rKm, px) {
 }
 const MAPLOG = [];
 function polarMap() {
-  const W = 456, H = 352, RK = 200, cx = 228, cy = 164, rpx = 138, k = rpx / RK;
+  const W = 456, H = 340, RK = 200, cx = 228, cy = 160, rpx = 136, k = rpx / RK;
   const px = (p) => [cx + (p.x / 1000) * k, cy - (p.y / 1000) * k];
   const ringKm = (latDeg) => 2 * 1737.4 * Math.tan(((90 + latDeg) * Math.PI / 180) / 2);
   const arcKm = (p) => (90 + p.lat) * Math.PI / 180 * 1737.4;
@@ -376,10 +385,17 @@ function polarMap() {
   const rectText = (txt, font, size, x, y, anchor, lines = 1) => { const w = txt.reduce ? Math.max(...txt.map((t) => textW(t.s, t.f))) : textW(txt, font); const l = anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x; return { l: l - 2, r: l + w + 2, t: y - size * 0.86, b: y + size * 0.3 + (lines - 1) * (size + 2) }; };
   let g = `<image href="${shadeCanvas(RK, rpx)}" x="${cx - rpx}" y="${cy - rpx}" width="${2 * rpx}" height="${2 * rpx}" style="opacity:.8"/>`;
   g += `<circle cx="${cx}" cy="${cy}" r="${rpx}" style="fill:none;stroke:var(--line-strong)"/>`;
+  // site dots and compared-site badges are known up front, so the ring labels can dodge them
+  D.pooled.forEach((p) => { const [x, y] = px(p), q = p.rankInSet ? 14 : 6; placed.push({ l: x - q, r: x + q, t: y - q, b: y + q }); });
   [-88, -86, -84].forEach((la) => {
-    const r = ringKm(la) * k, tx = cx + r * 0.7071 + 3, ty = cy - r * 0.7071 - 1;
-    g += `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--fg-press);stroke-opacity:.3;stroke-dasharray:2 3"/><text x="${tx}" y="${ty}" class="m halo" style="font-size:12px;fill:var(--fg-press)">${-la}°S</text>`;
-    placed.push(rectText(`${-la}°S`, MONO(12), 12, tx, ty, "start"));
+    const r = ringKm(la) * k; let pos = null;
+    for (const deg of [45, 55, 35, 65, 25, 75, 15, 85, 135, 225, 315, 120, 240, 300, 150, 210, 330]) {
+      const a = deg * Math.PI / 180, tx = cx + r * Math.sin(a) + 3, ty = cy - r * Math.cos(a) - 1, rc = rectText(`${-la}°S`, MONO(12), 12, tx, ty, "start");
+      if (rc.r > W || rc.l < 0 || hitR(rc)) continue; pos = { tx, ty, rc }; break;
+    }
+    if (!pos) { MAPLOG.push("no free spot for ring " + la); const tx = cx + r * 0.7071 + 3, ty = cy - r * 0.7071 - 1; pos = { tx, ty, rc: rectText(`${-la}°S`, MONO(12), 12, tx, ty, "start") }; }
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--fg-press);stroke-opacity:.3;stroke-dasharray:2 3"/><text x="${pos.tx}" y="${pos.ty}" class="m halo" style="font-size:12px;fill:var(--fg-press)">${-la}°S</text>`;
+    placed.push(pos.rc);
   });
   [["0°E", 0, -1], ["90°E", 1, 0], ["180°E", 0, 1], ["270°E", -1, 0]].forEach(([lab, dx, dy]) => {
     g += `<line x1="${cx}" y1="${cy}" x2="${cx + dx * rpx}" y2="${cy + dy * rpx}" style="stroke:var(--fg-press);stroke-opacity:.22"/>`;
@@ -477,6 +493,7 @@ const PINS = [
 ];
 console.log("PINS " + JSON.stringify(PINS.map((p) => ({ n: p.n, x: +p.x.toFixed(4), y: +p.y.toFixed(4) }))));
 console.log("STAGE " + Math.round(sr.width) + "x" + Math.round(sr.height));
+console.log("COLS " + [...stage.querySelectorAll(".cols > .col")].map((c) => Math.round(c.getBoundingClientRect().height)).join(" / "));
 if (new URLSearchParams(location.search).get("pins") === "1") PINS.forEach((p) => { const e = document.createElement("div"); e.className = "pin"; e.textContent = p.n; e.style.left = `${p.x * sr.width}px`; e.style.top = `${p.y * sr.height}px`; stage.appendChild(e); });
 window.__READY__ = true;
 </script>

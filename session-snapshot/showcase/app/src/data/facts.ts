@@ -41,6 +41,7 @@ export interface Facts {
     lat_deg: number
     lon_deg_e: number
     sol_length_s: number
+    sol0_start_utc: string
     sol_convention_note: string
     temperature_reference: { mean_c: number; low_c: number; high_c: number; label: string; source: Source }
     instruments: InstrumentFact[]
@@ -110,6 +111,3 @@ export function glossaryEntry(term: string): GlossaryEntry {
   }
 }
 
-export function stageFact(id: 1 | 2 | 3): StageFact | undefined {
-  return FACTS.stages.find((s) => s.id === id)
-}

@@ -93,7 +93,15 @@ function asApodData(v: unknown): ApodData | null {
 async function loadApod(signal: AbortSignal): Promise<FetchResult<ApodData> | null> {
   const cached = readCache('apod', TTL_APOD)
   const cachedData = cached ? asApodData(cached.data) : null
-  if (cached && cachedData) return { status: 'cached', data: cachedData, fetchedAt: cached.at }
+  if (cached && cachedData?.imageUrl) {
+    // a cached entry is only trusted once its image still decodes (it is normally a disk-cache hit)
+    try {
+      await withTimeout(decodeImage(cachedData.imageUrl, signal), 10000)
+      return signal.aborted ? null : { status: 'cached', data: cachedData, fetchedAt: cached.at }
+    } catch {
+      if (signal.aborted) return null
+    }
+  }
   const failed = readFailure('apod', TTL_FAILURE)
   if (failed) return fallbackApod(failed)
 
@@ -287,9 +295,6 @@ async function fetchIss(signal: AbortSignal): Promise<IssData | null> {
 
 // ------------------------------------------------------------------ the hook
 function initialApod(): FetchResult<ApodData> {
-  const cached = readCache('apod', TTL_APOD)
-  const data = cached ? asApodData(cached.data) : null
-  if (cached && data) return { status: 'cached', data, fetchedAt: cached.at }
   return fallbackApod(readFailure('apod', TTL_FAILURE) ?? 'pending')
 }
 

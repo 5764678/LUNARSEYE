@@ -70,6 +70,11 @@ export function buildPano(X, o = {}) {
   const obst = [];
   for (let i = ta; i <= tb; i += 2) { obst.push(box(x(S.az[i]), y(S.el[i]), 7 + (S.vis[i] > 0 ? 0 : ribbonW / 2 - 4)), box(x(E.az[i]), y(E.el[i]), 8)); }
 
+  // the dashed Earth-range box: its four borders are obstacles too (a label must not touch the dashed line)
+  for (const bb of [{ x0: eBox.x0 - 4, x1: eBox.x1 + 4, y0: eBox.y0 - 4, y1: eBox.y0 + 4 }, { x0: eBox.x0 - 4, x1: eBox.x1 + 4, y0: eBox.y1 - 4, y1: eBox.y1 + 4 }, { x0: eBox.x0 - 4, x1: eBox.x0 + 4, y0: eBox.y0, y1: eBox.y1 }, { x0: eBox.x1 - 4, x1: eBox.x1 + 4, y0: eBox.y0, y1: eBox.y1 }]) obst.push(bb);
+  // ---- text must not sit on the skyline line or on the dashed level-horizon line: both are obstacles for the label placer
+  for (let k = 0; k < H.az.length; k += 8) obst.push({ x0: x(H.az[k]) - 4, x1: x(H.az[k]) + 4, y0: y(H.el[k]) - 2, y1: y(H.el[k]) + 2 });
+  obst.push({ x0: pad.l, x1: xR, y0: y(0) - 2, y1: y(0) + 2 });
   // ---- daily dots (00:00 UTC) with the visible fraction as the filled part
   const dayIdx = []; for (let i = ta; i <= tb; i++) if (tl.t[i] % DAY === 0) dayIdx.push(i);
   let dots = "";
@@ -122,11 +127,11 @@ export function buildPano(X, o = {}) {
   let cSub = `${fmtDTU(tl.t[ci])}`;
   if (spellNow) cSub = `${fmtDT(tl.t[ci])} UTC · hidden since ${fmtDT(tl.t[spellNow.a])}`;
   else if (partial && X.sunNextHidden > 0) cSub = `${fmtDT(tl.t[ci])} UTC · fully hidden in ${L.fmtDur((tl.t[X.sunNextHidden] - tl.t[ci]) / 3600000)}`;
-  const callout = mkLabel({ id: "callout", prio: 0, lines: [{ t: cTitle, cls: "t13", fill: sunC }, { t: cSub, cls: "m11", fill: C["fg-press"] }] });
+  const callout = mkLabel({ id: "callout", prio: 0, lines: [{ t: cTitle, cls: "t13", fill: sunC }, { t: cSub, cls: "m12", fill: C["fg-press"] }] });
   callout.w += 22; callout.h += 12; callout.asc += 6;
   const cTop = y(X.sunMaxEl) - 6;
   callout.cands = [];
-  for (const dy of [0, 26]) for (const x0 of [sx - callout.w / 2, sx - callout.w + 70, sx - 70, sx - callout.w / 2 + 90, sx - callout.w / 2 - 90]) callout.cands.push({ x: x0, y: cTop - 4 - dy - callout.h + callout.asc, anchor: "start" });
+  for (const dy of [0, 26]) for (const x0 of [sx + 24, sx - callout.w / 2 + 60, sx - callout.w / 2, sx - callout.w + 70, sx - 70, sx - callout.w / 2 + 90, sx - callout.w / 2 - 90]) callout.cands.push({ x: x0, y: cTop - 4 - dy - callout.h + callout.asc, anchor: "start" });
   const [cPl] = layoutLabels([callout], obst, bounds);
   const cb = cPl.box, [clx, cly] = nearestOnBox(cb, sx, sy);
   const leaderLine = { x1: clx, y1: cly, x2: sx, y2: sy - 11.5 };
@@ -137,35 +142,35 @@ export function buildPano(X, o = {}) {
   const add = (it) => { items.push(it); return it; };
   // (1) bracket label: under the left part of the bracket (left of the Earth column), else right of it
   {
-    const lbl = add(mkLabel({ id: "bracket", prio: 1, fill: sunC, halo: "halo-g", lines: [{ t: `Hidden behind the ridge for ${L.fmtDur(nSpell)}`, cls: "t13" }, { t: `${fmtDT(tl.t[ds.a])} → ${fmtDT(tl.t[ds.b] + tl.stepMs)} UTC${p2 ? " · passes north" : ""}`, cls: "m11", fill: C["fg-press"] }] }));
+    const lbl = add(mkLabel({ id: "bracket", prio: 1, fill: sunC, halo: "halo-g", lines: [{ t: `Hidden behind the ridge for ${L.fmtDur(nSpell)}`, cls: "t13" }, { t: `${fmtDT(tl.t[ds.a])} → ${fmtDT(tl.t[ds.b] + tl.stepMs)} UTC${p2 ? " · passes north" : ""}`, cls: "m12", fill: C["fg-press"] }] }));
     lbl.cands = [{ x: pad.l + 8, y: yb + 19, anchor: "start" }, { x: x(p1.aMax) - 8, y: yb + 19, anchor: "end" }, { x: eBox.x1 + 14, y: yb + 19, anchor: "start" }];
   }
   // (3) skyline extremes with leaders
   const hi_ = X.skyHigh, lo_ = X.skyLow;
-  const hiL = add(mkLabel({ id: "skyhigh", prio: 3, fill: C.horizon, lines: [{ t: `Highest skyline point ${sgn(hi_.el, 2)}`, cls: "t12" }, { t: `az ${hi_.az.toFixed(0)}° · ${compass16(hi_.az)}`, cls: "m11" }], anchor: [x(hi_.az), y(hi_.el)] }));
-  hiL.cands = [{ x: x(hi_.az) + 8, y: y(hi_.el) - 24, anchor: "start" }, { x: x(hi_.az) + 8, y: y(hi_.el) - 46, anchor: "start" }];
-  const loL = add(mkLabel({ id: "skylow", prio: 3, fill: C.horizon, halo: "halo-g", lines: [{ t: `Lowest skyline point ${sgn(lo_.el, 2)}`, cls: "t12" }, { t: `az ${lo_.az.toFixed(0)}° · ${compass16(lo_.az)}`, cls: "m11" }], anchor: [x(lo_.az), y(lo_.el)] }));
+  const hiL = add(mkLabel({ id: "skyhigh", prio: 3, fill: C.horizon, lines: [{ t: `Highest skyline point ${sgn(hi_.el, 2)}`, cls: "t13" }, { t: `az ${hi_.az.toFixed(0)}° · ${compass16(hi_.az)}`, cls: "m12" }], anchor: [x(hi_.az), y(hi_.el)] }));
+  hiL.cands = [{ x: x(hi_.az) + 8, y: y(X.sunMaxEl) - 26, anchor: "start" }, { x: x(hi_.az) + 40, y: y(X.sunMaxEl) - 26, anchor: "start" }, { x: x(hi_.az) + 8, y: y(hi_.el) - 24, anchor: "start" }, { x: x(hi_.az) + 8, y: y(hi_.el) - 30, anchor: "start" }];
+  const loL = add(mkLabel({ id: "skylow", prio: 3, fill: C.horizon, halo: "halo-g", lines: [{ t: `Lowest skyline point ${sgn(lo_.el, 2)}`, cls: "t13" }, { t: `az ${lo_.az.toFixed(0)}° · ${compass16(lo_.az)}`, cls: "m12" }], anchor: [x(lo_.az), y(lo_.el)] }));
   loL.cands = [{ x: x(lo_.az) - 8, y: y(lo_.el) + 36, anchor: "end" }, { x: x(lo_.az) - 8, y: y(lo_.el) + 58, anchor: "end" }, { x: x(lo_.az) + 8, y: y(lo_.el) + 36, anchor: "start" }];
   // (4) the two bodies, named on their trails
   const rate = Math.abs(X.sunAzRateDegPerDay).toFixed(1);
-  const sunLab = add(mkLabel({ id: "sunlabel", prio: 4, fill: sunC, lines: [{ t: `Sun · bright trail ${fmtD(tl.t[ta])} → ${fmtD(tl.t[tb])}`, cls: "t13" }, { t: `one dot per day · right → left, ${rate}° a day`, cls: "m11" }] }));
+  const sunLab = add(mkLabel({ id: "sunlabel", prio: 4, fill: sunC, lines: [{ t: `Sun · bright trail ${fmtD(tl.t[ta])} → ${fmtD(tl.t[tb])}`, cls: "t13" }, { t: `one dot per day · right → left, ${rate}° a day`, cls: "m12" }] }));
   sunLab.cands = [{ x: xR - 8, y: pad.t + 17, anchor: "end" }, { x: xR - 8, y: pad.t + 40, anchor: "end" }, { x: xR - 8, y: pad.t + 63, anchor: "end" }];
   const eTopI = X.earthTrailTop, eBotI = X.earthTrailBot;
-  const eLab = add(mkLabel({ id: "earthlabel", prio: 4, fill: earC, lines: [{ t: "Earth · its own 30-day loop", cls: "t13" }, { t: `swings ${sgn(E.el[eTopI])} … ${sgn(E.el[eBotI])} · dashed box = 2027 range`, cls: "m11" }] }));
+  const eLab = add(mkLabel({ id: "earthlabel", prio: 4, fill: earC, lines: [{ t: "Earth · its own 30-day loop", cls: "t13" }, { t: `this loop: ${sgn(E.el[eTopI])} (${fmtD(tl.t[eTopI])}) … ${sgn(E.el[eBotI])} (${fmtD(tl.t[eBotI])})`, cls: "m12" }, { t: `dashed box: all 2027, ${sgn(X.earthMaxEl)} … ${sgn(X.earthMinEl)}`, cls: "m12", fill: C.muted }] }));
   eLab.cands = [{ x: eBox.x0 - 8, y: pad.t + 17, anchor: "end" }, { x: eBox.x1 + 10, y: pad.t + 17, anchor: "start" }, { x: eBox.x0 - 8, y: pad.t + 40, anchor: "end" }];
-  const eExt = (i, id, dy) => { const l = add(mkLabel({ id, prio: 6, fill: earC, halo: "halo-g", lines: [{ t: `${fmtD(tl.t[i])} · ${sgn(E.el[i])}`, cls: "m11" }] })); l.cands = [{ x: x(E.az[i]) + 12, y: y(E.el[i]) + dy, anchor: "start" }, { x: x(E.az[i]) + 36, y: y(E.el[i]) + dy, anchor: "start" }, { x: x(E.az[i]) - 12, y: y(E.el[i]) + dy, anchor: "end" }]; return l; };
+  const eExt = (i, id, dy) => { const l = add(mkLabel({ id, prio: 6, fill: earC, halo: "halo-g", lines: [{ t: `${fmtD(tl.t[i])} · ${sgn(E.el[i])}`, cls: "m12" }] })); l.cands = [{ x: x(E.az[i]) + 12, y: y(E.el[i]) + dy, anchor: "start" }, { x: x(E.az[i]) + 36, y: y(E.el[i]) + dy, anchor: "start" }, { x: x(E.az[i]) - 12, y: y(E.el[i]) + dy, anchor: "end" }]; return l; };
   eExt(eTopI, "etop", 4); eExt(eBotI, "ebot", 4);
-  const eNow = add(mkLabel({ id: "earthnow", prio: 2, fill: earC, halo: "halo", lines: [{ t: eN.vis > 0 ? `Earth now: ${(eN.vis * 100).toFixed(0)} % visible` : "Earth now: hidden", cls: "t12" }, { t: eN.vis > 0 ? `${((1 - eN.vis) * 100).toFixed(0)} % cut off by the ridge` : `${absdeg(eN.el)} below the horizon`, cls: "m11" }] }));
-  eNow.cands = [{ x: ex + 30, y: ey - 52, anchor: "start" }, { x: ex + 30, y: ey - 30, anchor: "start" }, { x: ex - 30, y: ey - 52, anchor: "end" }, { x: ex - 30, y: ey - 30, anchor: "end" }]; eNow.leader = { to: [ex, ey], r: 11, color: earC };
+  const eNow = add(mkLabel({ id: "earthnow", prio: 2, fill: earC, halo: "halo", lines: [{ t: eN.vis > 0 ? `Earth now: ${(eN.vis * 100).toFixed(0)} % visible` : "Earth now: hidden", cls: "t13" }, { t: eN.vis > 0 ? `${((1 - eN.vis) * 100).toFixed(0)} % cut off by the ridge` : `${absdeg(eN.el)} below the horizon`, cls: "m12" }] }));
+  eNow.cands = [{ x: eBox.x0 - 10, y: ey - 22, anchor: "end" }, { x: eBox.x0 - 10, y: ey - 44, anchor: "end" }, { x: eBox.x1 + 12, y: ey - 22, anchor: "start" }, { x: eBox.x1 + 12, y: ey - 52, anchor: "start" }, { x: eBox.x0 - 10, y: ey - 66, anchor: "end" }, { x: eBox.x1 + 12, y: ey - 76, anchor: "start" }, { x: eBox.x0 - 10, y: ey + 4, anchor: "end" }]; eNow.leader = { to: [ex, ey], r: 11, color: earC };
   // (5) flat-horizon label
-  const zl = add(mkLabel({ id: "zero", prio: 5, fill: C["fg-press"], lines: [{ t: "0° · level horizon (a flat Moon)", cls: "t11" }] }));
-  zl.cands = [xR - 8, 700, 300, 560, 150].map((cx, k) => ({ x: cx, y: y(0) - 5, anchor: k === 0 ? "end" : "middle" }));
+  const zl = add(mkLabel({ id: "zero", prio: 5, fill: C["fg-press"], lines: [{ t: "0° · level horizon (a flat Moon)", cls: "t12" }] }));
+  zl.cands = [xR - 8, ...Array.from({ length: 22 }, (_, k) => 980 - k * 42)].map((cx, k) => ({ x: cx, y: y(0) - 9, anchor: k === 0 ? "end" : "middle" }));
   // (6) date labels on the Sun trail (the 1st and every 5th day of a month): below the trail (clean ground / skyline), else above
   for (const i of dayIdx) {
     const dom = new Date(tl.t[i]).getUTCDate(); if (!(dom === 1 || dom % 5 === 0)) continue;
     const px = x(S.az[i]), py = y(S.el[i]), hidd_ = !(S.vis[i] > 0), off = hidd_ ? ribbonW / 2 + 17 : 23;
-    const l = add(mkLabel({ id: "d" + dom, prio: 7 + Math.abs(i - ci) / 2400, fill: sunC, halo: "halo-g", lines: [{ t: fmtD(tl.t[i]), cls: "m11" }], tickTo: [px, py] }));
-    l.cands = [{ x: px, y: py + off, anchor: "middle" }, { x: px, y: py - off + 4, anchor: "middle" }, { x: px, y: py + off + 15, anchor: "middle" }];
+    const l = add(mkLabel({ id: "d" + dom, prio: 7 + Math.abs(i - ci) / 2400, fill: sunC, halo: "halo-g", lines: [{ t: fmtD(tl.t[i]), cls: "m13" }], tickTo: [px, py] }));
+    l.cands = [{ x: px, y: py + off, anchor: "middle" }, { x: px, y: py - off + 4, anchor: "middle" }, { x: px, y: py + off + 15, anchor: "middle" }, { x: px, y: py - off - 11, anchor: "middle" }, { x: px, y: py + off + 30, anchor: "middle" }, { x: px, y: py - off - 26, anchor: "middle" }, { x: px, y: py + off + 46, anchor: "middle" }];
   }
   // (7) the other notable peaks of the skyline (local maxima), low priority
   {
@@ -175,7 +180,7 @@ export function buildPano(X, o = {}) {
     let kept = 0;
     for (const p of peaks) {
       if (Math.min(Math.abs(p.az - hi_.az), 360 - Math.abs(p.az - hi_.az)) < 25) continue;
-      const l = add(mkLabel({ id: "peak" + p.az, prio: 8, fill: C.horizon, lines: [{ t: `${sgn(p.el, 2)} · ${p.az.toFixed(0)}° ${compass16(p.az)}`, cls: "m11" }], anchor: [x(p.az), y(p.el)] }));
+      const l = add(mkLabel({ id: "peak" + p.az, prio: 8, fill: C.horizon, lines: [{ t: `${sgn(p.el, 2)} · ${p.az.toFixed(0)}° ${compass16(p.az)}`, cls: "m12" }], anchor: [x(p.az), y(p.el)] }));
       l.cands = [{ x: x(p.az), y: y(p.el) - 11, anchor: "middle" }, { x: x(p.az), y: y(p.el) + 22, anchor: "middle" }];
       if (++kept >= 2) break;
     }
@@ -194,7 +199,7 @@ export function buildPano(X, o = {}) {
       lab += labelSVG(pl, { halo: it.halo ?? "halo" });
       if (it.anchor) { const [lx, ly] = nearestOnBox({ x0: b.x0 - 2, x1: b.x1 + 2, y0: b.y0 - 1, y1: b.y1 + 2 }, it.anchor[0], it.anchor[1]); leaders += `<line x1="${fx(lx)}" y1="${fx(ly)}" x2="${fx(it.anchor[0])}" y2="${fx(it.anchor[1])}" stroke="${C.horizon}" stroke-width="1.2"/><circle cx="${fx(it.anchor[0])}" cy="${fx(it.anchor[1])}" r="3.2" fill="${C.horizon}" stroke="${C.plate}"/>`; }
       if (it.leader) { const [lx, ly] = nearestOnBox(b, it.leader.to[0], it.leader.to[1]); const vx = it.leader.to[0] - lx, vy = it.leader.to[1] - ly, d = Math.hypot(vx, vy) || 1; leaders += `<line x1="${fx(lx)}" y1="${fx(ly)}" x2="${fx(it.leader.to[0] - vx / d * it.leader.r)}" y2="${fx(it.leader.to[1] - vy / d * it.leader.r)}" stroke="${it.leader.color}" stroke-width="1.2"/>`; }
-      if (it.tickTo && Math.abs(c.y - it.tickTo[1]) > 19 + (b.y1 - b.y0) * 0 + ribbonW / 2) { const [lx, ly] = nearestOnBox(b, it.tickTo[0], it.tickTo[1]); leaders += `<line x1="${fx(lx)}" y1="${fx(ly)}" x2="${fx(it.tickTo[0])}" y2="${fx(it.tickTo[1])}" stroke="${C.sun}" stroke-width="1" opacity="0.7"/>`; }
+      if (it.tickTo && Math.hypot(...nearestOnBox(b, it.tickTo[0], it.tickTo[1]).map((v, k) => v - it.tickTo[k])) > 14) { const [lx, ly] = nearestOnBox(b, it.tickTo[0], it.tickTo[1]); leaders += `<line x1="${fx(lx)}" y1="${fx(ly)}" x2="${fx(it.tickTo[0])}" y2="${fx(it.tickTo[1])}" stroke="${C.sun}" stroke-width="1" opacity="0.7"/>`; }
     }
   }
   out.push(`<g id="leaders">${leaders}</g><g id="labels">${lab}</g>`);
@@ -208,9 +213,10 @@ export function buildPano(X, o = {}) {
     for (let k = 0; k < ly.length; k++) ly[k] = Math.max(ly[k], k ? ly[k - 1] + gap : top);
     for (let k = ly.length - 1; k >= 0; k--) ly[k] = Math.min(ly[k], k < ly.length - 1 ? ly[k + 1] - gap : bot);
     let pm = `<text x="${xR + 9}" y="${fx(ly[0] - 27)}" class="t11" fill="${C.muted}">Sun pass</text><text x="${xR + 9}" y="${fx(ly[0] - 15)}" class="t11" fill="${C.muted}">starts</text>`;
+    const nowK = starts.findIndex((s) => s.cur);
     starts.forEach((s, k) => {
       pm += `<path d="M${fx(xR)},${fx(s.y0)}L${fx(xR + 6)},${fx(s.y0)}L${fx(xR + 9)},${fx(ly[k] - 3.5)}" fill="none" stroke="${C.sun}" stroke-width="1" opacity="${s.cur ? 1 : 0.6}"/>`;
-      pm += `<text x="${xR + 12}" y="${fx(ly[k])}" class="m11" fill="${C.sun}" font-weight="${s.cur ? 700 : 500}" opacity="${s.cur ? 1 : 0.85}">${s.t}</text>`;
+      pm += `<text x="${xR + 12}" y="${fx(ly[k])}" class="m11" fill="${s.cur ? C["fg-hot"] : C.sun}" font-weight="${s.cur ? 700 : 500}" opacity="${s.cur ? 1 : 0.8}">${s.t}</text>`;
     });
     out.push(`<g id="passlabels">${pm}</g>`);
   }
@@ -256,6 +262,8 @@ export function buildStrip(X, o = {}) {
   for (const r of X.sunDark) if (r.n >= 48) out.push(`<rect x="${fx(x(tl.t[r.a]))}" y="${rowY.sun + 1}" width="${fx(Math.max(1.5, x(tl.t[r.b] + tl.stepMs) - x(tl.t[r.a])))}" height="${rowH - 2}" fill="url(#${hidS})"/>`);
   for (const r of X.earthDark) if (r.n >= 48) out.push(`<rect x="${fx(x(tl.t[r.a]))}" y="${rowY.earth + 1}" width="${fx(Math.max(1.5, x(tl.t[r.b] + tl.stepMs) - x(tl.t[r.a])))}" height="${rowH - 2}" fill="url(#${hidE})"/>`);
   out.push(`<rect id="trailbox" x="${fx(x(tl.t[ta]))}" y="${rowY.sun - 5}" width="${fx(x(tl.t[tb]) - x(tl.t[ta]))}" height="${rowY.earth + rowH - rowY.sun + 10}" fill="none" stroke="${C["fg-hot"]}" stroke-width="1.2" stroke-dasharray="4 3"/>`);
+  { const bx = x(tl.t[ta]), bw = x(tl.t[tb]) - bx; const txt = `plot window ${fmtD(tl.t[ta])} → ${fmtD(tl.t[tb])}`; const wTxt = L.measure(txt, L.FONT.t12);
+    out.push(`<text x="${fx(bx - 6)}" y="${rowY.sun + rowH + 12}" text-anchor="end" class="t12 halo" fill="${C["fg-hot"]}">${txt}</text>`); }
   out.push(`<line x1="${fx(x(tl.t[ci]))}" x2="${fx(x(tl.t[ci]))}" y1="${rowY.sun - 9}" y2="${rowY.earth + rowH + 7}" stroke="${C["fg-hot"]}" stroke-width="2"/>`);
   out.push(`<path d="M${fx(x(tl.t[ci]) - 5)},${rowY.sun - 15}h10l-5,6z" fill="${C["fg-hot"]}"/>`);
   const ds = X.longestSunDark, de = X.longestEarthDark;
@@ -276,10 +284,10 @@ export function buildStrip(X, o = {}) {
     for (let d = Math.ceil(t0 / DAY) * DAY; d <= t1; d += 5 * DAY) ticks += `<line x1="${fx(x(d))}" x2="${fx(x(d))}" y1="${axY}" y2="${axY + 5}" stroke="${C["control-line"]}"/><text x="${fx(x(d) + 3)}" y="${HT - 3}" class="t11">${fmtD(d)}</text>`;
   }
   out.push(ticks);
-  out.push(`<text x="${fx(Math.max(0, x(tl.t[tb]) + 10))}" y="${rowY.sun - 9}" class="t12 halo" fill="${C.sun}"><tspan font-weight="600">Longest dark spell ${L.fmtDur(ds.n)}</tspan><tspan class="m11" dx="6">${fmtD(tl.t[ds.a])} → ${fmtD(tl.t[ds.b] + tl.stepMs)}</tspan></text>`);
-  out.push(`<text x="${fx(Math.min(SW - 300, ex1 + 10))}" y="${rowY.earth + rowH + 19}" class="t12 halo" fill="${C.earth}"><tspan font-weight="600">Longest Earth outage ${L.fmtDur(de.n)}</tspan><tspan class="m11" dx="6">${fmtD(tl.t[de.a])} → ${fmtD(tl.t[de.b] + tl.stepMs)}</tspan></text>`);
-  out.push(`<text x="${fx(x(tl.t[ci]) - 9)}" y="${rowY.sun - 9}" text-anchor="end" class="m11 halo" fill="${C["fg-hot"]}">cursor</text>`);
-  out.push(`<text x="${SW - 2}" y="${rowY.earth - 6}" text-anchor="end" class="t11 halo" fill="${C.muted}">brightness = share of the disc visible · hatched = hidden ≥ 2 days</text>`);
+  out.push(`<text x="${fx(Math.max(0, x(tl.t[tb]) + 10))}" y="${rowY.sun - 9}" class="t13 halo" fill="${C.sun}"><tspan font-weight="600">Longest dark spell ${L.fmtDur(ds.n)}</tspan><tspan class="m12" dx="6">${fmtD(tl.t[ds.a])} → ${fmtD(tl.t[ds.b] + tl.stepMs)}</tspan></text>`);
+  out.push(`<text x="${fx(Math.min(SW - 300, ex1 + 10))}" y="${rowY.earth + rowH + 19}" class="t13 halo" fill="${C.earth}"><tspan font-weight="600">Longest Earth outage ${L.fmtDur(de.n)}</tspan><tspan class="m12" dx="6">${fmtD(tl.t[de.a])} → ${fmtD(tl.t[de.b] + tl.stepMs)}</tspan></text>`);
+  out.push(`<text x="${fx(x(tl.t[ci]) - 9)}" y="${rowY.sun - 9}" text-anchor="end" class="m12 halo" fill="${C["fg-hot"]}">cursor</text>`);
+  out.push(`<text x="${SW - 2}" y="${rowY.earth - 6}" text-anchor="end" class="t12 halo" fill="${C.muted}">brightness = share of the disc visible · hatched = hidden ≥ 2 days</text>`);
   out.push(`</svg>`);
   return { svg: out.join(""), x, SW, HT, rowY, rowH };
 }
@@ -330,7 +338,7 @@ export function discView(X, kind, o = {}) {
       const i = ci + dh; if (i < X.i0 || i > X.i1) continue;
       const gx = X_(S.az[i]), gy = Y_(S.el[i]), gr = S.r[i] * k;
       ghosts += `<circle cx="${fx(gx)}" cy="${fx(gy)}" r="${fx(gr)}" fill="${mix(color, 38)}" clip-path="url(#${id}s)"/><circle cx="${fx(gx)}" cy="${fx(gy)}" r="${fx(gr)}" fill="url(#${id}hf)" clip-path="url(#${id}g)"/><circle cx="${fx(gx)}" cy="${fx(gy)}" r="${fx(gr)}" fill="none" stroke="${color}" stroke-width="1" stroke-dasharray="2 2" opacity="0.75"/>`;
-      ghosts += `<text x="${fx(Math.max(16, Math.min(size - 16, gx)))}" y="${fx(gy + gr + 15)}" text-anchor="middle" class="m11 halo-g" fill="${C["fg-press"]}">${dh > 0 ? "+" : "−"}${Math.abs(dh)} h</text>`;
+      ghosts += `<text x="${fx(Math.max(16, Math.min(size - 16, gx)))}" y="${fx(gy + gr + 15)}" text-anchor="middle" class="m11 halo-g" fill="${C["fg-press"]}">${dh > 0 ? "+" : "−"}${Math.abs(dh)}h</text>`;
     }
     ghosts += `<g stroke="${C["fg-press"]}" stroke-width="1.4" fill="none"><path d="M${size - 52},16h-44m8,-5l-8,5l8,5"/></g><text x="${size - 8}" y="20" text-anchor="end" class="m11" fill="${C["fg-press"]}">later</text>`;
   } else {
@@ -402,7 +410,7 @@ export async function render2d(opts = {}) {
   const earthWhere = X.earthAzSpan > 90 ? "all around the sky" : `in the ${compass8((X.earthAzMin + X.earthAzMax) / 2)} (az ${X.earthAzMin.toFixed(0)}°–${X.earthAzMax.toFixed(0)}°)`;
   const N = (v, cls = "") => `<span class="n ${cls}">${v}</span>`;
   const ptsGain = (X.sunSum.visible_time_fraction - X.sunFlat.visible_time_fraction) * 100;
-  const headline = `From ${name} the Sun hugs the horizon: it never climbs above ${N(absdeg(X.sunMaxEl), "sun")} and the terrain skyline hides it for up to ${N((hours / 24).toFixed(1), "ground")} days in a row <span class="dim" style="font-weight:500">(${fmtD(dsStart)} → ${fmtD(dsEnd)})</span>${CALC}`;
+  const headline = `From ${name} the Sun hugs the horizon: it never climbs above ${N(absdeg(X.sunMaxEl, 2), "sun")} and the terrain skyline hides it for up to ${N((hours / 24).toFixed(1), "ground")} days in a row <span class="dim" style="font-weight:500">(${fmtD(dsStart)} → ${fmtD(dsEnd)})</span>${CALC}`;
   const sub = `The Sun is above the skyline ${N(sunPct, "sun")} of ${winTxt} — ${ptsGain >= 0 ? `more than the ${flatPct} a flat, hill-free Moon would give, because ${N((100 * (1 - X.skyAbove0Frac)).toFixed(0) + " %", "ground")} of this ${noun}'s skyline lies below the level horizon` : `less than the ${flatPct} a flat, hill-free Moon would give`}. The Earth is in view ${N(earthPct, "earth")}, ${X.earthAzSpan > 90 ? "wandering" : "hanging low"} ${earthWhere}, from ${N(absdeg(X.earthMinEl))} ${X.earthMinEl < 0 ? "below" : "above"} to ${N(absdeg(X.earthMaxEl))} above the level horizon; its longest outage is ${N((X.longestEarthDark.n / 24).toFixed(1), "earth")} days.`;
 
   const sN = X.sunNow, eN = X.earthNow;
@@ -438,7 +446,7 @@ export async function render2d(opts = {}) {
   const sunView = discView(X, "sun", { size: 164 });
   const earthView = discView(X, "earth", { size: 164, untilIdx, fullIdx: earthFull, hideIdx: earthHide });
   const lvs = X.sunSum.longest_visible_s / 86400;
-  const sunNote = `<p class="note">${X.sunSum.visible_windows.length} sunlit windows in ${winTxt}; the longest runs ${X.sunSum.longest_visible_censored ? "at least " : ""}<b>${lvs.toFixed(1)} days</b>${X.sunSum.longest_visible_censored ? " (it continues past the end of the window)" : ""}.</p>`;
+  const sunNote = `<p class="note">${X.sunSum.visible_windows.length} sunlit windows in ${winTxt}; the longest lasts ${X.sunSum.longest_visible_censored ? "at least " : ""}<b>${lvs.toFixed(1)} days</b>${X.sunSum.longest_visible_censored ? " (it is still going when the data ends)" : ""}.</p>`;
   const sunShare = shareBar([{ f: X.sunSum.fully_visible_time_fraction, label: "whole disc", bg: C.sun }, { f: X.sunSum.visible_time_fraction - X.sunSum.fully_visible_time_fraction, label: "partly hidden", bg: `repeating-linear-gradient(135deg, ${C.sun} 0 3px, ${C.plate} 3px 6px)` }, { f: 1 - X.sunSum.visible_time_fraction, label: "hidden", bg: C["line-strong"] }], `Sun over ${winTxt}`);
   const earthShare = shareBar([{ f: X.earthSum.fully_visible_time_fraction, label: "whole disc", bg: C.earth }, { f: X.losSplit.clear - X.earthSum.fully_visible_time_fraction, label: "cut by ridge", bg: `repeating-linear-gradient(135deg, ${C.earth} 0 3px, ${C.plate} 3px 6px)` }, { f: X.losSplit.blocked, label: "blocked by terrain", bg: C.horizon }, { f: X.losSplit.below, label: "below horizon", bg: C["line-strong"] }], `Earth over ${winTxt}`);
 
@@ -459,10 +467,12 @@ export async function render2d(opts = {}) {
     <p class="sk-sub" id="sub">${sub}</p>
     <div class="sk-pano" id="panowrap">${pano.svg}</div>
     <div class="sk-keyrow">
-      <div class="howto" id="howto"><div><b>How to read this</b> Across: compass direction (north at both ends). Up: height above the level horizon, <b>stretched ×${pano.exag.toFixed(0)}</b>. One dot = one day; time runs <b>right → left</b>. ${gl(1)} whole disc ${gl(0.5)} part hidden ${gl(0)} hidden (hatched). Faint lines: the ${Math.max(0, X.passes.filter((p) => p.full).length - 1)} other full Sun passes of ${winTxt}.</div></div>
+      <div class="howto" id="howto"><div><b>How to read this</b> Across: compass direction (north at both ends). Up: height above the level horizon, <b>stretched ×${pano.exag.toFixed(0)}</b>. One dot = one day; time runs <b>right → left</b>, so each Sun pass <i>starts</i> at the right edge: the dates there (listed by height, not date; <b>bold</b> = this pass). ${gl(1)} whole disc ${gl(0.5)} part hidden ${gl(0)} hidden (hatched). <b>Bright</b> = the 30 days around the cursor (dashed box on the year strip); <b>faint</b> = the ${Math.max(0, X.passes.filter((p) => p.full).length - 1)} other passes of ${winTxt}.</div></div>
       <div class="sk-readout" id="readout"><div class="rt"><span>At the cursor</span><b>${fmtDTU(X.cursorMs)}</b></div>
-        <div class="rl"><b class="sun-text">SUN</b> az <em>${sN.az.toFixed(1)}°</em> · el <em>${sgn(sN.el, 2)}</em> · skyline <em>${sgn(sN.hEl, 2)}</em> · <em>${(sN.vis * 100).toFixed(0)} %</em> visible</div>
-        <div class="rl"><b class="earth-text">EARTH</b> az <em>${eN.az.toFixed(1)}°</em> · el <em>${sgn(eN.el, 2)}</em> · skyline <em>${sgn(eN.hEl, 2)}</em> · <em>${(eN.vis * 100).toFixed(0)} %</em> visible</div></div>
+        <table><thead><tr><th></th><th>az</th><th>el</th><th>skyline</th><th>visible</th></tr></thead><tbody>
+        <tr><td><b class="sun-text">SUN</b></td><td>${sN.az.toFixed(1)}°</td><td>${sgn(sN.el, 2)}</td><td>${sgn(sN.hEl, 2)}</td><td><b>${(sN.vis * 100).toFixed(0)} %</b></td></tr>
+        <tr><td><b class="earth-text">EARTH</b></td><td>${eN.az.toFixed(1)}°</td><td>${sgn(eN.el, 2)}</td><td>${sgn(eN.hEl, 2)}</td><td><b>${(eN.vis * 100).toFixed(0)} %</b></td></tr></tbody></table>
+        <div class="rcap"><b>skyline</b> = the ground's edge in that compass direction; a body below it is hidden, a body across it is partly hidden.</div></div>
     </div>
     <div class="sk-strip" id="stripwrap">
       <div class="gut">

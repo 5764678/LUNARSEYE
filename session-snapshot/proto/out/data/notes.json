@@ -1,0 +1,232 @@
+{
+ "unit": "data",
+ "title": "Data & provenance: from raw NASA files to the numbers you see",
+ "one_line": "Every number comes from one of four published datasets (8 of 9 files SHA-256-pinned); the picture shows what each file covers, what LUNARSEYE derives from it, which tag says how far to trust it, and how to verify it yourself.",
+ "before": [
+  "/before/data-desktop-full.png",
+  "/before/data-desktop-fold.png",
+  "/before/data-mobile-full.png"
+ ],
+ "problems_in_current": [
+  "Four long text cards with no picture at all: the page meant to build trust cannot be scanned (top of the Data page, all four cards).",
+  "Nothing shows how raw data becomes the numbers on the other pages; 'required_by' is only in a collapsed section.",
+  "Sizes, resolution and the 64-character SHA-256 strings sit inside the collapsed 'Files, SHA-256 hashes, citation and notes' line of each card.",
+  "The PGDA card (bottom) shows 'Read over HTTP byte ranges (not stored whole)' in the same green as the verified cards although it has no hash, so the least-verified dataset looks verified.",
+  "The six evidence tags appear nowhere on this page: no ladder, no definitions, no counts of how many numbers carry each tag.",
+  "No picture of what each file covers (75 S vs 80 S, the 3D scene, the 27 sites), and developer text leaks into the copy (docs/DATA_SOURCES.md, 'LUNARIS uses it ONLY ...')."
+ ],
+ "improvements_2d": [
+  {
+   "n": 1,
+   "title": "A headline that states the takeaway",
+   "text": "One sentence with computed counts: 4 datasets, 8 of 9 files hash-pinned, none a raw measurement.",
+   "pin": {
+    "x": 0.6198,
+    "y": 0.0342
+   }
+  },
+  {
+   "n": 2,
+   "title": "A lineage diagram instead of four text cards",
+   "text": "NASA files, what LUNARSEYE makes from them, and the pages that show it; each line says what was done, using only what the evidence blocks state.",
+   "pin": {
+    "x": 0.0208,
+    "y": 0.1029
+   }
+  },
+  {
+   "n": 3,
+   "title": "Source cards that show everything at a glance",
+   "text": "Resolution, size, short SHA-256 with a copy button, provider and licence sit on the card instead of inside a collapsed section.",
+   "pin": {
+    "x": 0.2734,
+    "y": 0.25
+   }
+  },
+  {
+   "n": 4,
+   "title": "Follow one number",
+   "text": "The gold line traces 73.5 % sunlit at Connecting ridge (6,441 of 8,760 hours) back to its two inputs: the horizon mask from LDEM and the Sun direction from SPICE.",
+   "pin": {
+    "x": 0.7648,
+    "y": 0.3147
+   }
+  },
+  {
+   "n": 5,
+   "title": "The one unhashed file is called out",
+   "text": "The 2.70 GB PGDA file has no SHA-256, so the card shows its ETag and says it is never stored whole.",
+   "pin": {
+    "x": 0.2734,
+    "y": 0.1791
+   }
+  },
+  {
+   "n": 6,
+   "title": "A source the registry does not list",
+   "text": "Site coordinates come from PGDA product 78 tiles plus 3 references cited in sites.json but missing from the four-dataset registry.",
+   "pin": {
+    "x": 0.2734,
+    "y": 0.47
+   }
+  },
+  {
+   "n": 7,
+   "title": "An evidence ladder with real counts",
+   "text": "The six tags and N/C, ordered by trust, with the product's own definitions, what the code requires, and how many saved values carry each.",
+   "pin": {
+    "x": 0.0208,
+    "y": 0.5479
+   }
+  },
+  {
+   "n": 8,
+   "title": "A coverage map",
+   "text": "Shows what each file covers on the pole, where the 27 sites sit, and how much of that the 3D scene holds.",
+   "pin": {
+    "x": 0.6302,
+    "y": 0.5479
+   }
+  },
+  {
+   "n": 9,
+   "title": "Verify it yourself",
+   "text": "The real commands, the pinned hash next to the hash computed live from the saved LDEM file.",
+   "pin": {
+    "x": 0.0208,
+    "y": 0.8698
+   }
+  }
+ ],
+ "improvements_3d": [
+  {
+   "n": 1,
+   "title": "A headline that states the takeaway",
+   "text": "The same computed sentence as the 2D picture: 4 datasets, 8 of 9 files hash-pinned, none a raw measurement.",
+   "pin": {
+    "x": 0.6971,
+    "y": 0.043
+   }
+  },
+  {
+   "n": 2,
+   "title": "The data stack: one plane per file or product",
+   "text": "Three glass layers: NASA files at the bottom, what LUNARSEYE calculates in the middle, the numbers on the pages on top. Every plane is textured from the real data.",
+   "pin": {
+    "x": 0.1699,
+    "y": 0.407
+   }
+  },
+  {
+   "n": 3,
+   "title": "Source planes with size, hash and licence on the card",
+   "text": "Name, resolution, size, short SHA-256 with a copy button and a verified flag sit under each file, so nothing hides in a collapsed section.",
+   "pin": {
+    "x": 0.4914,
+    "y": 0.782
+   }
+  },
+  {
+   "n": 4,
+   "title": "Follow one number up the stack",
+   "text": "The gold path carries 73.5 % sunlit at Connecting ridge (6,441 of 8,760 hours) from the LOLA terrain and SPICE directions, through the visibility calendar, to the three pages that show it.",
+   "pin": {
+    "x": 0.6073,
+    "y": 0.393
+   }
+  },
+  {
+   "n": 5,
+   "title": "The one unhashed file is called out",
+   "text": "The 2.70 GB PGDA file is a hatched ghost plane: never stored whole, so the card shows its ETag instead of a SHA-256.",
+   "pin": {
+    "x": 0.3321,
+    "y": 0.782
+   }
+  },
+  {
+   "n": 6,
+   "title": "A source the registry does not list",
+   "text": "The site catalogue is a dashed plane: PGDA product 78 tile centres plus 3 references cited in sites.json but missing from the four-dataset registry.",
+   "pin": {
+    "x": 0.9693,
+    "y": 0.782
+   }
+  },
+  {
+   "n": 7,
+   "title": "Trust tags on every layer",
+   "text": "Each layer states what it is made of and which tags it carries, with real counts; the evidence ladder itself is the 2D picture.",
+   "pin": {
+    "x": 0.1357,
+    "y": 0.437
+   }
+  },
+  {
+   "n": 8,
+   "title": "Window beams show how much was kept",
+   "text": "The white beams link the 250 km square on the raw 915 km LOLA tile to the terrain grid built from it (the grid is only 7.5 % of the tile's area).",
+   "pin": {
+    "x": 0.4309,
+    "y": 0.6952
+   }
+  },
+  {
+   "n": 9,
+   "title": "Verify it yourself",
+   "text": "The real commands, the pinned hash next to the hash computed live from the saved LOLA file.",
+   "pin": {
+    "x": 0.1457,
+    "y": 0.891
+   }
+  }
+ ],
+ "data_used": [
+  "datasets.json: datasets[] id/title/evidence_kind/provider/citation/usage/files[] (name, size_bytes, sha256, role, present)/local.bytes_on_disk/acquire_command/notes (resolution, samples)",
+  "health.json, tex/manifest.json: width, height, source/credit of the SVS colour map",
+  "raw/ldem_75s_240m.img (the saved LOLA file): SHA-256 and byte length computed in the page with Web Crypto; 3,812 x 3,812 int16 painted as the raw-tile texture (3D)",
+  "scene-384.json: grid_size, vertex_spacing_m, half_extent_m, heights_m (terrain grid and slope textures)",
+  "sites.json: 27 sites (lat/lon), coordinate_evidence.sources; geo.js map coordinates for the coverage map and the pins plate",
+  "terrain-<site>.json: dem (window_col_row_width_height, bytes_requested, etag), footprint, slope_at_site (Connecting ridge slope 5.5 deg, 40 m baseline)",
+  "timeline-connecting-ridge-year.json: sun/earth azimuth_deg, elevation_deg, terrain_visible_fraction, line_of_sight, horizon azimuth/elevation (1,440), summaries (visible_time_fraction, longest_hidden_s)",
+  "sun-year.json: sample_count (8,761 hourly directions)",
+  "compare-all-0/1/2.json: 27 sites x 13 columns of cells with evidence kind, summary.recommendation ranking/score/evidence.assumptions (fit score 58.2, 11 weights and scales), sun_illuminated_fraction for the Compare thumbnail"
+ ],
+ "honesty": [
+  "Hillshade textures use a synthetic light and are illustrations (chips 'SHADING = ILLUSTRATION' / 'HILLSHADE = ILLUSTRATION').",
+  "3D: layer spacing, glass shelves, beams and tile sizes are schematic, not to scale; each caption gives the real extent (915 km raw tile, 250 km scene window).",
+  "3D: the NAIF tile is a list of the five registry files with bar length = file size, not the kernel content; the site-catalogue tile draws one row per site (bar = name length, dot = latitude); the PGDA tile is a hatched ghost (80 S circle, the three demo windows at true positions, markers exaggerated because each window is 14 x 14 px).",
+  "3D: horizon and Sun/Earth plates are polar plots (north at the back, elevation exaggerated, rings every 2 deg); the Illumination, Compare and Overview tiles are thumbnails built from the real numbers, not the real page layouts.",
+  "The SHA-256 'computed' value is calculated live in the mock-up from the saved LOLA file; in the real page it would come from the server's verification record.",
+  "ASSUMED x27 counts the 27 fit scores (ranking entries) of the three saved compare batches; the API attaches one ASSUMED evidence block to each batch recommendation.",
+  "Coordinates are DEM tile centres, not landing points; Earth visibility is geometric line of sight only, not a radio link."
+ ],
+ "implementation": {
+  "files_to_change": [
+   "apps/web/src/features/data/datasets.tsx (replace four text cards with lineage diagram, ladder, coverage map, verify strip)",
+   "apps/web/src/shared/ui/evidence.tsx (export the tag glossary and per-page counts)",
+   "apps/web/src/app/globals.css (lineage node, ladder row, verify strip styles using existing tokens)",
+   "apps/web/src/features/data/ (new lazy-loaded 3D 'data stack' view using the existing three.js setup)"
+  ],
+  "new_components": [
+   "LineageDiagram (SVG, three columns, gold trace path)",
+   "EvidenceLadder (7 rows, counts from loaded responses)",
+   "CoverageMap (polar, from geo helpers)",
+   "VerifyStrip (copyable commands, pinned vs computed hash)",
+   "DataStack3D (lazy three.js, 3 glass layers, textured planes, beams)"
+  ],
+  "new_data_needed": [
+   "Evidence counts per tag: can be counted client-side from loaded responses, or a small /v1/evidence/summary endpoint",
+   "A 768 x 768 preview image of the LOLA tile (like build-web-texture) so the 3D view does not download the 29 MB raw file",
+   "Raster width/height of the PGDA file in the registry (to draw its true footprint)",
+   "The site catalogue (PGDA product 78 + 3 references) listed in the dataset registry instead of only in sites.json"
+  ],
+  "effort": "2D: M (diagram and ladder are plain SVG/HTML); 3D: L",
+  "risks": [
+   "The lineage edges must stay in sync with the evidence 'method' fields; keep them generated from the registry rather than hand-drawn",
+   "Counts in the ladder depend on which responses are loaded on the page",
+   "3D adds a WebGL view to the Data page; keep it lazy-loaded with the 2D diagram as default"
+  ]
+ },
+ "notes_for_composer": "after-3d.png is 1400x1000 css px (2800x2000 px), not 1400x860: the stack needs the height. Both pictures carry numbered pins that mean the same thing (1 headline, 2 diagram/stack, 3 source cards, 4 follow one number, 5 unhashed PGDA, 6 catalogue not in registry, 7 trust tags/ladder, 8 coverage / window beams, 9 verify). extra-2d-nopins.png and extra-3d-nopins.png are the same renders without the pin circles; pin positions in this file are fractions of the with-pins images. Both images already contain the PLANNED DESIGN chip. The 3D picture has no pin-free text blocks that need a legend beyond the pin list."
+}

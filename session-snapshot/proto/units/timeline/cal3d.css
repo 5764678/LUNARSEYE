@@ -1,0 +1,65 @@
+/* units/timeline/cal3d.css — styles of the 3D twin (shared by 3d.html and 3d-orbit.html). Tokens only. */
+  html, body { height: auto; min-height: 0; margin: 0; background: var(--plate); }
+  #stage { position: relative; width: 1400px; height: 860px; overflow: hidden; background: var(--plate); }
+  #overlay { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-sans); }
+  #overlay .leaders { position: absolute; left: 0; top: 0; }
+  .lab, .t3head, .tiles3, .legend3, .howto3, .orbit, .foot3 { position: absolute; }
+  .lab { white-space: nowrap; color: var(--fg); }
+  .lab.tick { font: 500 12px/1 var(--font-mono); color: var(--fg-press); text-shadow: 0 0 4px var(--plate), 0 0 4px var(--plate), 0 0 2px var(--plate); }
+  .lab.tick.dim2 { color: var(--muted); }
+  .lab.tag { font: 600 13px/1 var(--font-mono); color: var(--fg-hot); padding: 4px 7px 5px; border-radius: 4px; background: var(--hud); border: 1px solid var(--fg-hot); }
+    .lab.slabtitle { display: flex; flex-direction: column; gap: 5px; padding: 4px 6px; border-radius: 4px; background: color-mix(in srgb, var(--plate) 80%, transparent); }
+  .lab.slabtitle b { font: 600 20px/1.2 var(--font-sans); letter-spacing: .08em; }
+  .lab.slabtitle span { font: 400 13px/1.25 var(--font-sans); color: var(--fg-press); white-space: normal; width: 140px; }
+  .lab.ribtitle { font: 400 13px/1.35 var(--font-sans); color: var(--fg); padding: 3px 7px 4px; border-radius: 4px; background: color-mix(in srgb, var(--plate) 82%, transparent); }
+  .lab.ribtitle b { font: 600 13px/1 var(--font-mono); letter-spacing: .06em; color: var(--fg-hot); }
+  .lab.ribtitle .s { font: 400 13px/1.35 var(--font-sans); color: var(--fg-press); }
+  .lab.call { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 6px 11px 7px; border-radius: 6px; background: var(--hud); border: 1px solid var(--control-line); text-align: left; }
+  .lab.call .hd { display: flex; align-items: baseline; gap: 9px; }
+  .lab.call .k { font: 600 11px/1.3 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .lab.call b { font: 600 22px/1.25 var(--font-mono); color: var(--fg-hot); }
+  .lab.call .s { font: 500 13px/1.25 var(--font-mono); color: var(--fg); }
+  .lab.call .s2 { font: 400 13px/1.25 var(--font-sans); color: var(--muted); }
+  .lab.call.big { border: 1.5px solid var(--fg-hot); padding: 8px 14px 9px; }
+  .lab.call.big b { font-size: 24px; }
+  .lab.call.cur { border-color: var(--fg-hot); }
+  .lab.call.cur b.m { font-size: 19px; }
+  .lab.call.cur i { font-style: normal; font-weight: 600; }
+  .lab.call.narrow { white-space: normal; width: 202px; box-sizing: border-box; }
+  .lab.call.narrow .hd { margin-bottom: 1px; }
+  .lab.call.narrow b { font: 600 24px/1.2 var(--font-mono); }
+  .lab.call.narrow .s { font: 500 13px/1.3 var(--font-mono); white-space: normal; }
+  .lab.call.flat { white-space: normal; width: 500px; border-style: dashed; padding: 4px 11px 5px; }
+  .lab.call.flat .s { font: 400 13px/1.3 var(--font-sans); }
+  .lab.call.flat b.inl { font: 600 13px/1.3 var(--font-mono); color: var(--fg-hot); }
+  .lab.call.flat .hd b.inl { font-size: 17px; }
+  .t3head { left: 24px; top: 14px; width: 672px; }
+  .t3head .kicker { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .t3head h1 { font: 600 22px/1.2 var(--font-sans); margin: 5px 0 5px; }
+  .headline3 { font: 500 14.5px/1.4 var(--font-sans); margin: 0; color: var(--fg); }
+  .headline3 b { font-weight: 600; color: var(--fg-hot); }
+  .headline3 b.earth-text { color: var(--earth); }
+  .headline3 .nw { white-space: nowrap; }
+  .headline3 .ev { margin-left: 6px; }
+  .tiles3 { left: 716px; top: 40px; display: flex; gap: 6px; }
+  .tile3 { width: 160px; box-sizing: border-box; padding: 8px 10px 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--hud); display: flex; flex-direction: column; gap: 4px; }
+  .tile3 .k { font: 400 13px/1.3 var(--font-sans); color: var(--muted); white-space: nowrap; }
+  .tile3 .v { font: 600 28px/1.3 var(--font-mono); letter-spacing: -0.01em; color: var(--fg-hot); }
+  .tile3 .v small { font: 500 13px/1 var(--font-sans); color: var(--muted); margin-left: 5px; letter-spacing: 0; }
+  .tile3 .s { font: 400 13px/1.3 var(--font-sans); color: var(--fg-press); white-space: nowrap; }
+  .legend3 { left: 24px; bottom: 54px; width: 724px; box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row; gap: 3px 14px; font-size: 13px; line-height: 1.25; color: var(--fg-press); padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--hud); }
+  .legend3 .wide { grid-column: 1 / -1; }
+  .legend3 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; vertical-align: -2px; box-sizing: border-box; }
+  .legend3 .sw.glass { background: color-mix(in srgb, #fff 18%, transparent); border: 1.5px solid var(--fg-hot); }
+  .legend3 .sw.frame { border: 2px solid var(--fg-hot); background: repeating-linear-gradient(90deg, color-mix(in srgb, #fff 45%, transparent) 0 1px, transparent 1px 3px); }
+  .legend3 .sw.box { border: 2px solid var(--fg-press); background: color-mix(in srgb, var(--fg-press) 14%, transparent); }
+  .legend3 .sw.floor { background: var(--hover); border: 1px solid var(--line-strong); }
+  .howto3 { left: 760px; bottom: 54px; width: 392px; box-sizing: border-box; font-size: 13px; line-height: 1.4; }
+  .orbit { left: 1162px; bottom: 54px; width: 214px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: var(--fg); padding: 8px 12px; border: 1px dashed var(--control-line); border-radius: 6px; background: var(--hud); }
+  .orbit .row { display: flex; gap: 9px; align-items: center; }
+  .orbit svg { flex: none; color: var(--fg-press); }
+  .orbit b { color: var(--fg-hot); font-weight: 600; }
+  .lab.tick.cur { color: var(--fg-hot); font-weight: 700; padding: 2px 5px 3px; border: 1.5px solid var(--fg-hot); border-radius: 4px; background: var(--hud); text-shadow: none; }
+  .planned-inline { font: 600 10.5px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; font-style: normal; margin-left: 8px; padding: 3px 6px; border: 1px dashed var(--control-line); border-radius: 4px; color: var(--fg-press); white-space: nowrap; }
+  .foot3 { left: 24px; right: 24px; bottom: 11px; color: var(--muted); font-size: 13px; line-height: 1.35; white-space: nowrap; }
+  .foot3 b { color: var(--fg-press); font-weight: 600; }

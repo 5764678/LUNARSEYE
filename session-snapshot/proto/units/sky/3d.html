@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sky 3D — standing on the site, inside the sky (planned design)</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<link rel="stylesheet" href="/units/sky/sky.css">
+<link rel="stylesheet" href="/units/sky/sky3d.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage" class="mock-stage s3"></div>
+<script type="module">
+  import { render3d } from "/units/sky/sky3d.js";
+  const q = new URLSearchParams(location.search);
+  await render3d({ site: "connecting-ridge", win: "year", cursor: "2027-04-15T18:00:00Z", mode: q.get("mode") || "inside" });
+</script>
+</body>
+</html>

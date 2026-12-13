@@ -29,9 +29,10 @@
       [9, '[data-pin="foot"]', 14, 14, "Rank rule, honesty notes, evidence legend"],
       [10, '[data-pin="joint"]', 10, 12, "Sun and Earth together / neither"],
     ]);
-    console.log("PINS " + JSON.stringify(pins));
+    pins.forEach((p) => console.log("PIN " + JSON.stringify(p)));
     console.log("SECTIONS " + JSON.stringify([...root.children].map((c) => { const r = c.getBoundingClientRect(), R = root.getBoundingClientRect(); return [(c.className.split(" ")[0] || c.tagName), Math.round(r.top - R.top), Math.round(r.bottom - R.top)]; })));
     console.log("SIZE " + root.getBoundingClientRect().width + "x" + root.getBoundingClientRect().height);
+    { const tt = root.innerText.replace(/\u00a0/g, " ").replace(/\n+/g, " | "); for (let i = 0; i < tt.length; i += 400) console.log("TEXT " + tt.slice(i, i + 400)); }
     console.log("QA " + (P.qa.length ? "\n  " + P.qa.join("\n  ") : "clean"));
   } catch (e) { console.error("build failed", e.stack || e); }
   window.__READY__ = true;

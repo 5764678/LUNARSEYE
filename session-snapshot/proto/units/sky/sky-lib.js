@@ -36,9 +36,9 @@ export const CALC = chip("calculation", "CALC"), MODEL = chip("model", "MODEL"),
 // ---------------------------------------------------------------- text measuring + collision-free label placement
 export const FONT = {
   t11: '400 11px "IBM Plex Mono"', m11: '500 11px "IBM Plex Mono"', m12: '500 12px "IBM Plex Mono"',
-  t12: '500 12px "IBM Plex Sans"', t13: '600 13px "IBM Plex Sans"', t14: '600 14px "IBM Plex Sans"',
+  t12: '500 12px "IBM Plex Sans"', t13: '600 13px "IBM Plex Sans"', t14: '600 14px "IBM Plex Sans"', m13: '500 13px "IBM Plex Mono"',
 };
-const LH = { t11: 14, m11: 14, m12: 15, t12: 15, t13: 16, t14: 17 };
+const LH = { t11: 14, m11: 14, m12: 15, m13: 16, t12: 15, t13: 16, t14: 17 };
 let _ctx;
 export function measure(text, font) { _ctx ??= document.createElement("canvas").getContext("2d"); _ctx.font = font; return _ctx.measureText(text).width; }
 /** A multi-line label spec: lines = [{t, cls}] (cls in FONT). Computes width/height for the placer. */

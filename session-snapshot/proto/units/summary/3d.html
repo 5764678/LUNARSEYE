@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>summary — planned relief model of the site (3D), Connecting ridge</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<link rel="stylesheet" href="/units/summary/relief.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<script src="/vendor/d3/dist/d3.min.js"></script>
+</head>
+<body>
+<div id="stage">
+  <svg id="over" width="1000" height="700" viewBox="0 0 1000 700"></svg>
+  <span class="planned-chip">Planned design</span>
+</div>
+<script type="module">
+  import { THREE, makeRenderer } from "/shared/three-kit.js";
+  import { loadSun } from "/shared/data.js";
+  import { latLonToVec, fmtLat, fmtLon, RAD } from "/shared/geo.js";
+  import { loadPanel, f1, ord, chip, utc, compass16, NBSP, MINUS } from "/units/summary/panel-lib.js";
+  import { stripSVG, stripInfo, textW } from "/units/summary/charts.js";
+  import { makeFrame, buildRelief, reliefTexture, sunShade, footprintObjects, pinM, SLOPE_MAX, SLOPE_LO, SHADE, MINOR, MAJOR } from "/units/summary/relief.js";
+  import { RAMPS, loadScene } from "/shared/terrain.js";
+
+  const W = 1000, H = 700, stage = document.getElementById("stage"), over = document.getElementById("over");
+  const nf = (v) => Math.round(v).toLocaleString("en-US");
+  const sgn = (v, d = 1) => (v < 0 ? MINUS : "+") + Math.abs(v).toFixed(d);
+  const log = (k, v) => console.log(`NUM ${k} = ${typeof v === "string" ? v : JSON.stringify(v)}`);
+  try {
+    await Promise.all([document.fonts.load('600 14px "IBM Plex Sans"'), document.fonts.load('400 14px "IBM Plex Sans"'), document.fonts.load('600 14px "IBM Plex Mono"'), document.fonts.load('400 14px "IBM Plex Mono"')]);
+    const P = await loadPanel();
+    const { dem, terr, tl, sky, rank, me, site, n } = P;
+    const fr = makeFrame(dem), rel = buildRelief(dem, fr), info = rel.info;
+    const fp = terr.footprint;
+    const grid = await loadScene(); let lowerN = 0; for (let i = 0; i < grid.h.length; i++) if (grid.h[i] < me.surface_height_m) lowerN++;
+    const lowerShare = lowerN / grid.h.length;          // share of the 250 km square (scene-384.json) lower than the site: the same reason the 2D panel gives
+
+    /* ---------- the real Sun and Earth at the cursor instant (index 0 of the year timeline = 1 Jan 2027 00:00 UTC, the same cursor as the 2D panel) ---------- */
+    const cursorMs = tl.t[0], sunAz = tl.sun.az[0], sunEl = tl.sun.el[0], earthAz = tl.earth.az[0], earthEl = tl.earth.el[0];
+    const skyAt = P.horizonAt, sunSky = skyAt(sunAz), earthSky = skyAt(earthAz);
+    // cross-check the API's az/el against the saved Sun vectors (sun-year.json) in the site's own frame
+    const sunSaved = (await loadSun("year")).at(cursorMs).dir, up = latLonToVec(site.lat, site.lon);
+    const lon = site.lon * RAD, lat = site.lat * RAD, east = [-Math.sin(lon), Math.cos(lon), 0], north = [-Math.sin(lat) * Math.cos(lon), -Math.sin(lat) * Math.sin(lon), Math.cos(lat)];
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    log("sun_check_api_vs_vector", { api: [sunAz, sunEl], vector: [(((Math.atan2(dot(sunSaved, east), dot(sunSaved, north)) / RAD) % 360) + 360) % 360, Math.asin(dot(sunSaved, up)) / RAD] });
+    const dirOf = (az, el) => [Math.sin(az * RAD) * Math.cos(el * RAD), Math.sin(el * RAD), -Math.cos(az * RAD) * Math.cos(el * RAD)];   // scene: x east, y up, z south
+
+    /* ---------- scene ---------- */
+    const scene = new THREE.Scene();
+    // slope grey is UNLIT (brightness = slope only); the real Sun enters only as a neutral dark shadow overlay baked from a cast-shadow sweep of the 20 m DEM
+    const t0 = performance.now();
+    const shade = sunShade(dem, fr, { az: sunAz, el: sunEl, rad: tl.sun.r[0] });
+    const { tex } = reliefTexture(dem, info, { shade, fr });
+    log("shade_ms", Math.round(performance.now() - t0));
+    log("shade_at_site_vs_api", { lit_fraction_20m_dem: shade.at(0, 0), api_terrain_visible_fraction: tl.sun.vis[0], sun_radius_deg: tl.sun.r[0] });
+    { let sh = 0, cnt = 0; for (let k = 0; k < info.rim.length; k++) { /* sample the share of the disc in shadow */ } for (let rr = -2900; rr <= 2900; rr += 40) for (let cc = -2900; cc <= 2900; cc += 40) { if (Math.hypot(rr, cc) > 2980) continue; cnt++; if (shade.at(cc, rr) < 0.5) sh++; } log("shadow_share_of_disc", sh / cnt); }
+    const top = new THREE.Mesh(rel.geometry, new THREE.MeshBasicMaterial({ map: tex }));
+    const walls = new THREE.Mesh(rel.wallGeometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+    scene.add(top, walls);
+    const tgt = new THREE.Vector3(0, -430, 0);
+    // pins: big one for the main view (layer 1), small one for the close-up (layer 2)
+    const pinBig = pinM({ pole: 260, head: 34 }); pinBig.layers.set(1); pinBig.traverse((o) => o.layers.set(1)); scene.add(pinBig);
+    const pinSmall = pinM({ pole: 34, head: 3.6 }); pinSmall.traverse((o) => o.layers.set(2)); scene.add(pinSmall);
+    const fpo = footprintObjects(dem, fr, fp.radius_m); fpo.group.traverse((o) => o.layers.set(2)); scene.add(fpo.group);
+
+    const renderer = makeRenderer({ width: W, height: H, dsf: 2 });
+    stage.prepend(renderer.domElement);
+    tex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+
+    /* ---------- cameras: the main camera is auto-fitted so the whole ring + model fills the picture band; the close-up inset looks at the site ---------- */
+    const BAND = { x0: 26, x1: 974, y0: 100, y1: 484 };                   // where the model + ring must fit (css px)
+    const ELEV = 27, FOV = 13;
+    const towards = [-fr.E[1], -fr.N[1]];                       // image-down direction as (east, north) components
+    const hv = new THREE.Vector3(towards[0], 0, -towards[1]).normalize();       // horizontal unit vector from the model toward the camera (scene coords)
+    const RR = info.radius + 380;                                                   // ring radius, metres (a drawing choice, labelled on the picture)
+    const cam = new THREE.PerspectiveCamera(FOV, W / H, 200, 120000); cam.layers.set(0); cam.layers.enable(1);
+    const ringPt = (a, e) => [RR * Math.sin(a * RAD), RR * Math.tan(e * RAD), -RR * Math.cos(a * RAD)];
+    const hz = tl.horizon.az, he = tl.horizon.el;
+    const fitPts = [];
+    for (let i = 0; i < hz.length; i += 8) { fitPts.push(ringPt(hz[i], he[i]), ringPt(hz[i], 0)); }
+    for (const q of info.rim) { fitPts.push(q, [q[0], info.baseY, q[2]]); }
+    fitPts.push([0, 260 + 60, 0]);
+    const fitBox = () => { cam.updateMatrixWorld(); cam.updateProjectionMatrix(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of fitPts) { const v = new THREE.Vector3(...p).project(cam); const px = (v.x * 0.5 + 0.5) * W, py = (-v.y * 0.5 + 0.5) * H; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); } return { x0, y0, x1, y1 }; };
+    let D = 40000;
+    for (let it = 0; it < 8; it++) {
+      cam.clearViewOffset(); cam.position.copy(tgt).addScaledVector(hv, Math.cos(ELEV * RAD) * D).add(new THREE.Vector3(0, Math.sin(ELEV * RAD) * D, 0)); cam.lookAt(tgt);
+      const bb = fitBox(); D *= Math.max((bb.x1 - bb.x0) / (BAND.x1 - BAND.x0), (bb.y1 - bb.y0) / (BAND.y1 - BAND.y0));
+    }
+    cam.clearViewOffset(); cam.position.copy(tgt).addScaledVector(hv, Math.cos(ELEV * RAD) * D).add(new THREE.Vector3(0, Math.sin(ELEV * RAD) * D, 0)); cam.lookAt(tgt);
+    { const bb = fitBox(), dx = (BAND.x0 + BAND.x1) / 2 - (bb.x0 + bb.x1) / 2, dy = (BAND.y0 + BAND.y1) / 2 - (bb.y0 + bb.y1) / 2; cam.setViewOffset(W, H, -dx, -dy, W, H); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); }
+    const INS = { x: 764, y: 78, w: 224, h: 150 }, CAP = 56;           // CAP = caption strip under the close-up
+    const camIn = new THREE.PerspectiveCamera(30, INS.w / INS.h, 5, 20000);
+    camIn.position.set(hv.x * 232, 12 + 172, hv.z * 232); camIn.lookAt(0, -5, 0); camIn.layers.set(0); camIn.layers.enable(2); camIn.updateMatrixWorld();
+
+    const proj = (p, c = cam) => { const v = new THREE.Vector3(...p).project(c); return [(v.x * 0.5 + 0.5) * (c === cam ? W : INS.w), (-v.y * 0.5 + 0.5) * (c === cam ? H : INS.h)]; };
+    const draw = () => {
+      renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); renderer.clear(); renderer.render(scene, cam);
+      renderer.setScissorTest(true); renderer.setViewport(INS.x, H - INS.y - INS.h, INS.w, INS.h); renderer.setScissor(INS.x, H - INS.y - INS.h, INS.w, INS.h); renderer.clear(); renderer.render(scene, camIn);
+      renderer.setScissorTest(false);
+    };
+    draw();
+
+    /* ---------- SVG overlay: skyline ring, flat-horizon ring, compass, Sun / Earth rays ---------- */
+    const az = tl.horizon.az, el = tl.horizon.el, S = 4;
+    const near = (a) => { const d = [Math.sin(a * RAD), -Math.cos(a * RAD)]; return d[0] * hv.x + d[1] * hv.z > 0.0; };
+    const sky2 = [], flat2 = [];
+    for (let i = 0; i <= az.length; i += S) { const k = i % az.length, a = az[k]; sky2.push({ a, p: proj(ringPt(a, el[k])), below: el[k] < 0, near: near(a) }); flat2.push({ a, p: proj(ringPt(a, 0)), near: near(a) }); }
+    let svg = `<defs><clipPath id="noinset"><path clip-rule="evenodd" d="M0 0H${W}V${H}H0Z M${INS.x} ${INS.y}H${INS.x + INS.w}V${INS.y + INS.h + CAP}H${INS.x}Z"/></clipPath><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#b08968" stroke-width="2" opacity=".5"/></pattern></defs>`;
+    svg += `<g clip-path="url(#noinset)">`;
+    // curtain between the skyline and the flat horizon: hatched where the skyline is BELOW 0 deg (sky a flat Moon would hide)
+    for (let i = 0; i < sky2.length - 1; i++) { const a = sky2[i], b = sky2[i + 1], fa = flat2[i], fb = flat2[i + 1]; const q = `${a.p[0].toFixed(1)},${a.p[1].toFixed(1)} ${b.p[0].toFixed(1)},${b.p[1].toFixed(1)} ${fb.p[0].toFixed(1)},${fb.p[1].toFixed(1)} ${fa.p[0].toFixed(1)},${fa.p[1].toFixed(1)}`; svg += `<polygon points="${q}" fill="${a.below ? "url(#hatch)" : "#b08968"}" fill-opacity="${a.below ? (a.near ? 0.55 : 0.9) : 0.35}" stroke="none"/>`; }
+    const path = (arr, o) => { let d = "", pen = false; arr.forEach((q, i) => { const ok = o.nearOnly == null || q.near === o.nearOnly; if (ok) { d += (pen ? "L" : "M") + q.p[0].toFixed(1) + "," + q.p[1].toFixed(1); pen = true; } else pen = false; }); return `<path d="${d}" fill="none" stroke="${o.stroke}" stroke-width="${o.w}" stroke-opacity="${o.op}" ${o.dash ? `stroke-dasharray="${o.dash}"` : ""} stroke-linejoin="round"/>`; };
+    svg += path(flat2, { stroke: "#020305", w: 4, op: 0.8 }) + path(flat2, { stroke: "#c3cbd6", w: 1.5, op: 0.95, dash: "5 4" });
+    svg += path(sky2, { stroke: "#020305", w: 5.2, op: 0.85 }) + path(sky2, { stroke: "#b08968", w: 2.8, op: 1, nearOnly: false }) + path(sky2, { stroke: "#b08968", w: 2.4, op: 0.8, nearOnly: true });
+    // compass letters on the flat ring
+    for (const [t, a] of [["N", 0], ["E", 90], ["S", 180], ["W", 270]]) {
+      const p = proj([(RR + 330) * Math.sin(a * RAD), 0, -(RR + 330) * Math.cos(a * RAD)]), q0 = proj(ringPt(a, 0)), q1 = proj([(RR + 160) * Math.sin(a * RAD), 0, -(RR + 160) * Math.cos(a * RAD)]);
+      const nudge = t === "S" ? -26 : 0;
+      svg += `<line x1="${q0[0].toFixed(1)}" y1="${q0[1].toFixed(1)}" x2="${q1[0].toFixed(1)}" y2="${q1[1].toFixed(1)}" stroke="#f4f7fa" stroke-width="1.6"/><text x="${(p[0] + nudge).toFixed(1)}" y="${(p[1] + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="#f4f7fa" style="paint-order:stroke;stroke:#020305;stroke-width:4px">${t}</text>`;
+    }
+    svg += `</g>`;
+    // F4: how far the lowest ground of the window lies below the site (true vertical, same scale as the model)
+    const fallM = fr.hSite - info.minH, lp = info.lo.p, dTop = proj([lp[0], 0, lp[2]]), dBot = proj(lp);
+    const arrow = (x1, y1, x2, y2, col, w) => { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, hs = 8, hw = 4.2; const a = (x, y, s) => `M${x},${y}l${(-ux * hs * s - uy * hw).toFixed(1)},${(-uy * hs * s + ux * hw).toFixed(1)}l${(2 * uy * hw).toFixed(1)},${(-2 * ux * hw).toFixed(1)}Z`; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${w}"/><path d="${a(x2.toFixed(1), y2.toFixed(1), 1)}" fill="${col}"/>`; };
+    svg += `<line x1="${dTop[0] - 22}" y1="${dTop[1]}" x2="${dTop[0] + 22}" y2="${dTop[1]}" stroke="#020305" stroke-width="4"/><line x1="${dTop[0] - 22}" y1="${dTop[1]}" x2="${dTop[0] + 22}" y2="${dTop[1]}" stroke="#f4f7fa" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    svg += arrow(dTop[0], dTop[1], dBot[0], dBot[1], "#020305", 5.4) + arrow(dTop[0], dTop[1], dBot[0], dBot[1], "#f4f7fa", 1.8);
+    log("perch", { fallM, meanDrop: info.meanDrop, top: dTop, bot: dBot, lo_p: lp });
+    // F5: scale bar for the main model (1 km measured on the screen at the model\'s depth)
+    const rightV = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
+    const k0 = proj(tgt.clone().addScaledVector(rightV, -500).toArray()), k1 = proj(tgt.clone().addScaledVector(rightV, 500).toArray()), kmPx = Math.hypot(k1[0] - k0[0], k1[1] - k0[1]);
+    log("scalebar_1km_px", kmPx);
+    const sitePt = [0, 0, 0], siteP = proj(sitePt);
+    const sunP = proj(ringPt(sunAz, sunEl)), earthP = proj(ringPt(earthAz, earthEl)), earthSkyP = proj(ringPt(earthAz, earthSky));
+    // rays from the site: Sun (gold, solid) and Earth (blue, dashed = out of view)
+    svg += `<line x1="${siteP[0]}" y1="${(siteP[1] - 0).toFixed(1)}" x2="${sunP[0].toFixed(1)}" y2="${sunP[1].toFixed(1)}" stroke="#020305" stroke-width="5"/><line x1="${siteP[0]}" y1="${siteP[1]}" x2="${sunP[0].toFixed(1)}" y2="${sunP[1].toFixed(1)}" stroke="#ffd166" stroke-width="2.2"/>`;
+    svg += `<line x1="${siteP[0]}" y1="${siteP[1]}" x2="${earthP[0].toFixed(1)}" y2="${earthP[1].toFixed(1)}" stroke="#020305" stroke-width="5"/><line x1="${siteP[0]}" y1="${siteP[1]}" x2="${earthP[0].toFixed(1)}" y2="${earthP[1].toFixed(1)}" stroke="#6cc3ff" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    svg += `<circle cx="${sunP[0].toFixed(1)}" cy="${sunP[1].toFixed(1)}" r="12" fill="#020305"/><circle cx="${sunP[0].toFixed(1)}" cy="${sunP[1].toFixed(1)}" r="9.5" fill="#ffd166"/>`;
+    svg += `<circle cx="${earthP[0].toFixed(1)}" cy="${earthP[1].toFixed(1)}" r="12" fill="#020305"/><circle cx="${earthP[0].toFixed(1)}" cy="${earthP[1].toFixed(1)}" r="8.6" fill="#020305" stroke="#6cc3ff" stroke-width="2.6" stroke-dasharray="4 3"/>`;
+    over.innerHTML = svg;
+    // pin head position on the screen (main view)
+    const headP = proj([0, 260 + 34 * 0.4, 0]);
+
+    /* ---------- HTML labels with leader lines ---------- */
+    const labels = [];
+    const addLabel = ({ html, cls = "", x, y, ax, ay, id }) => {
+      const d = document.createElement("div"); d.className = "lbl " + cls; d.innerHTML = html; d.style.left = x + "px"; d.style.top = y + "px"; stage.appendChild(d);
+      labels.push({ d, ax, ay, id }); return d;
+    };
+    const hiAz = sky.maxAz, loAz = sky.minAz;
+    const pHi = proj(ringPt(sky.maxAz, sky.maxEl)), pLo = proj(ringPt(sky.minAz, sky.minEl));
+    const rel2 = (p) => [Math.hypot(p[0], p[2]), fr.azOf(p[0], -p[2])];
+    const [hiD, hiA] = rel2(info.hi.p), [loD, loA] = rel2(info.lo.p);
+    log("window", { minH: info.minH, maxH: info.maxH, siteH: fr.hSite, hi_dist_az: [hiD, hiA], lo_dist_az: [loD, loA], spanM: info.spanM });
+    const LAB = window.LAB || {};
+    const at = (id, x, y, p) => LAB[id] ?? [x, y];
+    addLabel({ id: "site", x: at("site", 232, 202, headP)[0], y: at("site", 232, 202, headP)[1], ax: headP[0], ay: headP[1], html: `<b>${site.name}</b> <span class="mono">${nf(me.surface_height_m)} m</span><br><span class="dim">20 m DEM ${nf(fr.hSite)} m · ${ord(rank.height.rank)} highest of ${n}</span>` });
+    addLabel({ id: "sun", cls: "sunl", x: at("sun", 22, 184, sunP)[0], y: at("sun", 22, 184, sunP)[1], ax: sunP[0], ay: sunP[1], html: `<span class="hue"><b>Sun</b></span> <span class="mono">az ${f1(sunAz)}° · ${sgn(sunEl)}°</span><br><span class="dim">skyline ${sgn(sunSky)}° → <b style="color:var(--sun)">in view</b></span>` });
+    addLabel({ id: "earth", cls: "earthl", x: at("earth", 552, 138, earthP)[0], y: at("earth", 552, 138, earthP)[1], ax: earthP[0], ay: earthP[1], html: `<span class="hue"><b>Earth</b></span> <span class="mono">az ${f1(earthAz)}° · ${sgn(earthEl)}°</span><br><span class="dim">skyline ${sgn(earthSky)}° → <b style="color:var(--fg)">hidden</b></span>` });
+    addLabel({ id: "hi", cls: "terrl", x: at("hi", 22, 330, pHi)[0], y: at("hi", 22, 330, pHi)[1], ax: pHi[0], ay: pHi[1], html: `<span class="hue"><b>Highest skyline</b></span> <span class="mono">${sgn(sky.maxEl, 2)}°</span><br><span class="dim">${compass16(hiAz)} · az ${f1(hiAz)}°</span>` });
+    addLabel({ id: "lo", cls: "terrl", x: at("lo", 604, 444, pLo)[0], y: at("lo", 604, 444, pLo)[1], ax: pLo[0], ay: pLo[1], html: `<span class="hue"><b>Lowest skyline</b></span> <span class="mono">${sgn(sky.minEl, 2)}°</span><br><span class="dim">${compass16(loAz)} · az ${f1(loAz)}°</span>` });
+
+    const dropMid = [dTop[0], (dTop[1] + dBot[1]) / 2];
+    addLabel({ id: "drop", x: LAB.drop?.[0] ?? 258, y: LAB.drop?.[1] ?? 150, ax: dropMid[0], ay: dropMid[1], html: `<b class="mono">${nf(fallM)} m lower</b><br><span class="dim">avg <span class="mono">${nf(info.meanDrop)} m</span> lower</span>` });
+    const siteLv = document.createElement("div"); siteLv.className = "sitelv"; siteLv.style.left = `${dTop[0] + 28}px`; siteLv.style.top = `${dTop[1] - 9}px`; siteLv.textContent = "site level"; stage.appendChild(siteLv);
+    const kb = document.createElement("div"); kb.className = "kbar"; kb.style.left = `${LAB.kbar?.[0] ?? 772}px`; kb.style.top = `${LAB.kbar?.[1] ?? 456}px`;
+    kb.innerHTML = `<svg width="${kmPx.toFixed(0)}" height="12"><line x1="0" y1="6" x2="${kmPx.toFixed(1)}" y2="6" stroke="#020305" stroke-width="4.4"/><line x1="0" y1="6" x2="${kmPx.toFixed(1)}" y2="6" stroke="#f4f7fa" stroke-width="2"/><line x1="1" y1="0" x2="1" y2="12" stroke="#f4f7fa" stroke-width="2"/><line x1="${(kmPx - 1).toFixed(1)}" y1="0" x2="${(kmPx - 1).toFixed(1)}" y2="12" stroke="#f4f7fa" stroke-width="2"/></svg><span>1 km</span>`;
+    stage.appendChild(kb);
+
+    const place = () => {
+      let g = "";
+      for (const l of labels) {
+        if (l.ax == null) continue;
+        const r = l.d.getBoundingClientRect(), R = stage.getBoundingClientRect();
+        const x0 = r.left - R.left, y0 = r.top - R.top, x1 = x0 + r.width, y1 = y0 + r.height;
+        const tx = Math.max(x0, Math.min(x1, l.ax)), ty = Math.max(y0, Math.min(y1, l.ay));
+        if (Math.hypot(tx - l.ax, ty - l.ay) < 3) continue;
+        g += `<line x1="${l.ax.toFixed(1)}" y1="${l.ay.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#020305" stroke-width="3.6"/><line x1="${l.ax.toFixed(1)}" y1="${l.ay.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#f4f7fa" stroke-width="1.2"/>`;
+      }
+      over.insertAdjacentHTML("beforeend", g);
+    };
+
+    /* ---------- header: title + one generated sentence (every number computed) ---------- */
+    const belowShare = info.belowShare;
+    const cursorTxt = utc(cursorMs, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
+    const hdr = document.createElement("div"); hdr.className = "hdr";
+    hdr.innerHTML = `<h1>${site.name} as a small relief model ${chip("derived_product")}</h1>
+      <p class="headline">A high perch: the site stands higher than <span class="mono">${(lowerShare * 100).toFixed(0)} %</span> of the ${nf(2 * grid.half / 1000)} km square around it (<span class="mono">${(belowShare * 100).toFixed(0)} %</span> of this ${(info.spanM / 1000).toFixed(0)} km window lies below it, down to <span class="mono">${nf(fallM)} m</span> lower), so the skyline dips below the flat horizon in <span class="terr mono">${(sky.negShare * 100).toFixed(0)} %</span> of directions.</p>`;
+    stage.appendChild(hdr);
+
+    /* ---------- bottom band: rank among the 27 (same rule and numbers as the 2D panel) ---------- */
+    const sv = (k) => P.vals(k).map(({ id, v }) => ({ id, v }));
+    const median = (k) => { const a = P.vals(k).map((v) => v.v).sort((x, y) => x - y); return a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2; };
+    const o = (r) => `${r.ties ? "tied " : ""}${ord(r.rank)} of ${r.n}`;
+    const SW = 296;
+    const mkStrips = (minDotH = 0) => {
+      const out = {};
+      const slopeV = sv("slope_at_site_deg"), nSteep = slopeV.filter((v) => v.v >= 10).length;
+      out.slope = stripSVG({ w: SW, values: slopeV, id: site.id, domain: [0, 10], ticks: [0, 5, 10].map((v) => ({ v, label: v === 10 ? "10°+" : `${v}°` })), hue: "grey", clipAt: 10, collapseClipped: true, rDot: 3.1, median: median("slope_at_site_deg"), noteIn: `${nSteep} sites > 10° ○`, minDotH }); out.slopeH = stripInfo.dotH;
+      out.rough = stripSVG({ w: SW, values: sv("roughness_rms_m"), id: site.id, domain: [0, 1.3], ticks: [0, 0.5, 1.0].map((v) => ({ v, label: v === 0 ? "0" : `${v.toFixed(1)} m` })), hue: "grey", rDot: 3.1, median: median("roughness_rms_m"), minDotH }); out.roughH = stripInfo.dotH;
+      out.height = stripSVG({ w: SW, values: sv("surface_height_m"), id: site.id, domain: [-4200, 6700], ticks: [-4000, 0, 4000].map((v) => ({ v, label: v === 0 ? "0" : `${v < 0 ? MINUS : "+"}${Math.abs(v / 1000)} km` })), hue: "horizon", rDot: 3.1, median: median("surface_height_m"), minDotH }); out.heightH = stripInfo.dotH;
+      return out;
+    };
+    const s0 = mkStrips(), dotH = Math.max(s0.slopeH, s0.roughH, s0.heightH), ST = mkStrips(dotH);
+    log("strip_dotH", [s0.slopeH, s0.roughH, s0.heightH]);
+    const tanPct = Math.tan(terr.slope_at_site.slope_deg * RAD) * 100;
+    const card = (k, x, title, pill, big, cap, st) => { const d = document.createElement("div"); d.className = "rk"; d.dataset.k = k; d.style.left = x + "px"; d.innerHTML = `<div class="t"><span>${title}</span><span class="pill">${pill}</span></div><div class="n"><b>${big}</b><span>${cap}</span></div><div class="st">${st}</div>`; stage.appendChild(d); return d; };
+    card("slope", 18, "Slope at the site", o(rank.slope), `${f1(terr.slope_at_site.slope_deg)}<small>°</small>`, `= <b>${f1(tanPct)} m</b> rise per 100 m<br>steeper than <b>${rank.slope.rank - 1}</b> of the other ${n - 1} sites`, ST.slope);
+    card("rough", 342, "Bumpiness (RMS over 100 m)", o(rank.rough), `${f1(fp.roughness_rms_m, 2)}<small> m</small>`, `after removing the tilt<br>bumpier than <b>${rank.rough.rank - 1}</b> of the other ${n - 1} sites`, ST.rough);
+    card("height", 666, "Surface height", `${ord(rank.height.rank)} highest of ${n}`, `${nf(me.surface_height_m)}<small> m</small>`, `above the reference sphere<br>higher than <b>${rank.height.worseThan}</b> of the other ${n - 1}`, ST.height);
+    // legend line under the model
+    const gcol = (s) => RAMPS.grey(SLOPE_LO + (1 - SLOPE_LO) * s), rgbS = (c) => `rgb(${c.map((v) => v | 0).join(",")})`, shadeC = (c) => [c[0] * (1 - SHADE) + 4 * SHADE, c[1] * (1 - SHADE) + 5 * SHADE, c[2] * (1 - SHADE) + 8 * SHADE];
+    const lg = document.createElement("div"); lg.className = "legend";
+    const grad = `<svg width="46" height="12" viewBox="0 0 46 12"><defs><linearGradient id="lg" x1="0" x2="1">${Array.from({ length: 10 }, (_, i) => `<stop offset="${(i / 9).toFixed(2)}" stop-color="${rgbS(gcol(i / 9))}"/>`).join("")}</linearGradient></defs><rect x="0" y="2" width="46" height="8" rx="2" fill="url(#lg)"/></svg>`;
+    const swLit = gcol(0.45), swDark = shadeC(swLit);
+    lg.innerHTML = `
+      <span class="li">${grad}<span><span class="k">Slope</span> 0° → ${SLOPE_MAX}°+ (lighter = steeper)</span></span>
+      <span class="li"><svg width="30" height="12" viewBox="0 0 30 12"><rect x="0.5" y="1.5" width="14" height="9" fill="${rgbS(swLit)}"/><rect x="14.5" y="1.5" width="14" height="9" fill="${rgbS(swDark)}"/></svg><span><span class="k">Shadow</span> of the real Sun</span></span>
+      <span class="li"><svg width="34" height="12" viewBox="0 0 34 12"><line x1="0" y1="3" x2="34" y2="3" stroke="#b08968" stroke-opacity=".75" stroke-width="2"/><line x1="0" y1="9" x2="34" y2="9" stroke="#e2be96" stroke-width="3.2"/></svg><span><span class="k">Height</span> every ${MINOR} m</span></span>
+      <span class="li"><svg width="34" height="12" viewBox="0 0 34 12"><line x1="0" y1="3" x2="34" y2="3" stroke="#b08968" stroke-width="3"/><line x1="0" y1="9" x2="34" y2="9" stroke="#c3cbd6" stroke-width="1.5" stroke-dasharray="5 4"/></svg><span><span class="k">Skyline</span> / flat Moon 0°</span></span>
+      <span class="li"><svg width="40" height="14" viewBox="0 0 40 14"><circle cx="8" cy="7" r="5.6" fill="none" stroke="#f4f7fa" stroke-width="1.8"/><rect x="19" y="2" width="9" height="9" fill="#f4f7fa" fill-opacity=".42"/><rect x="29" y="2" width="9" height="9" fill="#f4f7fa" fill-opacity=".42"/></svg><span><span class="k">50 m ring</span> = ${fp.cell_count} cells</span></span>`;
+    stage.appendChild(lg);
+    const how = document.createElement("div"); how.className = "howto panel-howto";
+    how.innerHTML = `<span><b>How to read this.</b> Lighter grey = steeper ground; dark patch = shadow of the real Sun (${cursorTxt} UTC), cast by this 20 m terrain only; hatched ring = sky a flat Moon would hide.</span>`;
+    stage.appendChild(how);
+
+    /* ---------- inset frame, title, scale bar ---------- */
+    const fr2 = document.createElement("div"); fr2.className = "inset-frame"; Object.assign(fr2.style, { left: INS.x + "px", top: INS.y + "px", width: INS.w + "px", height: INS.h + CAP + "px" }); stage.appendChild(fr2);
+    const cap = document.createElement("div"); cap.className = "inset-cap"; Object.assign(cap.style, { left: INS.x + "px", top: INS.y + INS.h + "px", width: INS.w + "px", height: CAP + "px" });
+    cap.innerHTML = `At 20 m this ground is shaded; the app\u2019s 240 m skyline counts the Sun as in view.`; stage.appendChild(cap);
+    const rightIn = new THREE.Vector3().setFromMatrixColumn(camIn.matrixWorld, 0);
+    const a0 = proj(rightIn.clone().multiplyScalar(-50).toArray(), camIn), b0 = proj(rightIn.clone().multiplyScalar(50).toArray(), camIn);
+    const barW = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]), zoomX = info.spanM / ((INS.w / barW) * 100);
+    const it = document.createElement("div"); it.className = "inset-title"; it.style.left = INS.x + "px"; it.style.top = INS.y - 26 + "px";
+    it.innerHTML = `Close-up ×${Math.round(zoomX)} <span class="dim">· the 50 m ring</span>`; stage.appendChild(it);
+    const sb = document.createElement("div"); sb.style.cssText = `position:absolute;left:${INS.x + 10}px;top:${INS.y + INS.h - 24}px;display:flex;gap:6px;align-items:center;font:600 12px/1 var(--font-mono);color:#f4f7fa;z-index:6;text-shadow:0 0 4px #020305,0 0 2px #020305`;
+    sb.innerHTML = `<svg width="${barW.toFixed(0)}" height="10"><line x1="0" y1="5" x2="${barW.toFixed(1)}" y2="5" stroke="#020305" stroke-width="4.4"/><line x1="0" y1="5" x2="${barW.toFixed(1)}" y2="5" stroke="#f4f7fa" stroke-width="2"/><line x1="1" y1="0" x2="1" y2="10" stroke="#f4f7fa" stroke-width="2"/><line x1="${(barW - 1).toFixed(1)}" y1="0" x2="${(barW - 1).toFixed(1)}" y2="10" stroke="#f4f7fa" stroke-width="2"/></svg>100 m`;
+    stage.appendChild(sb);
+    log("inset", { barPx: barW, zoom: zoomX });
+
+    place();
+    const foot = document.createElement("div"); foot.className = "foot";
+    foot.innerHTML = `<div>Strips: one dot per site (${n}) · white ring = this site · dashed = median · hollow ○ = beyond the axis · coordinates are DEM tile centres, not landing points</div><div>Terrain model, shadows, slope, bumpiness: LOLA 20 m DEM (PGDA) · skyline, in view / hidden, ranks, ${nf(me.surface_height_m)} m height: LOLA 240 m DEM (API)</div>`;
+    const ill = document.createElement("div"); ill.className = "illus-note"; ill.innerHTML = `<span class="illus-chip">Illustration</span><span>Ring radius ${(RR / 1000).toFixed(2)} km is a drawing choice; its heights are the real skyline angles.</span>`; stage.appendChild(ill);
+    stage.appendChild(foot);
+
+    /* ---------- QA: text/box overlaps + clipping ---------- */
+    const boxes = [...stage.querySelectorAll(".lbl, .rk, .legend, .howto, .hdr .headline, .hdr h1, .inset-title, .inset-frame, .foot, .planned-chip")].map((e) => ({ e, r: e.getBoundingClientRect() }));
+    const S0 = stage.getBoundingClientRect(), qa = [];
+    const nm = (e) => (e.className || e.tagName) + ":" + (e.textContent || "").trim().slice(0, 22);
+    for (let i = 0; i < boxes.length; i++) {
+      const a1 = boxes[i].r; if (a1.left < S0.left - 0.5 || a1.right > S0.right + 0.5 || a1.top < S0.top - 0.5 || a1.bottom > S0.bottom + 0.5) qa.push("OUTSIDE " + nm(boxes[i].e));
+      for (let j = i + 1; j < boxes.length; j++) { const b1 = boxes[j].r; if (boxes[i].e.contains(boxes[j].e) || boxes[j].e.contains(boxes[i].e)) continue; const w = Math.min(a1.right, b1.right) - Math.max(a1.left, b1.left), h = Math.min(a1.bottom, b1.bottom) - Math.max(a1.top, b1.top); if (w > 2 && h > 2) qa.push(`OVERLAP ${nm(boxes[i].e)} x ${nm(boxes[j].e)} (${w.toFixed(0)}x${h.toFixed(0)})`); }
+    }
+    console.log("QA " + (qa.length ? "\n  " + qa.join("\n  ") : "clean"));
+    const R0 = stage.getBoundingClientRect();
+    console.log("BOXES " + JSON.stringify([...stage.querySelectorAll(".lbl, .rk, .legend, .howto, .hdr, .inset-frame, .foot")].map((e) => [(e.dataset.k || e.className.split(" ")[0]), ...[e.getBoundingClientRect().left - R0.left, e.getBoundingClientRect().top - R0.top, e.getBoundingClientRect().width, e.getBoundingClientRect().height].map(Math.round)])));
+    console.log("ANCHORS " + JSON.stringify({ site: siteP, head: headP, sun: sunP, earth: earthP, hi: pHi, lo: pLo }));
+    draw(); requestAnimationFrame(() => { draw(); requestAnimationFrame(() => { window.__READY__ = true; }); });
+  } catch (e) { console.error("build failed", e.stack || e); window.__READY__ = true; }
+</script>
+</body>
+</html>

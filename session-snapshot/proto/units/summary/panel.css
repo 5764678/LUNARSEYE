@@ -100,7 +100,7 @@ html, body { height: auto; min-height: 0; margin: 0; background: var(--bg); over
 }
 .dnote { font-size: 13px; color: var(--muted); line-height: 1.4; padding-top: 5px; }
 .dnote b { color: var(--fg); font-weight: 600; }
-.stk { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 6px; font: 500 12.5px/1 var(--font-sans); color: var(--muted); }
+.stk { display: grid; grid-template-columns: 64px 1fr; align-items: start; gap: 6px; font: 500 12.5px/1 var(--font-sans); color: var(--muted); }
 .stk-wrap { display: grid; gap: 4px; padding-top: 5px; }
 
 /* skyline block */
@@ -120,7 +120,7 @@ html, body { height: auto; min-height: 0; margin: 0; background: var(--bg); over
 
 /* ground */
 .gA { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: start; }
-@media (max-width: 440px) { .gA { grid-template-columns: 1fr; } .gA figure { max-width: 190px; } }
+@media (max-width: 440px) { .gA { grid-template-columns: 1fr; } }
 .panel figure { margin: 0; display: grid; gap: 3px; }
 .gslope { display: grid; gap: 4px; min-width: 0; }
 
@@ -143,3 +143,17 @@ html, body { height: auto; min-height: 0; margin: 0; background: var(--bg); over
 .foot b { color: var(--fg-press); font-weight: 600; }
 .foot .chips { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; color: var(--muted); }
 .foot .chips span.k { display: inline-flex; gap: 6px; align-items: center; }
+
+.mnote.caveat { font-size: 12.5px; line-height: 1.35; color: var(--muted); padding-top: 2px; }
+
+.stk > span { display: flex; align-items: center; min-height: 22px; }
+
+@media (max-width: 440px) {
+  /* phone: the footprint map sits beside the slope number and its plain-words sentence (no dead area), the dot strip runs full width below */
+  .gA { grid-template-columns: 150px 1fr; column-gap: 12px; row-gap: 6px; }
+  .gslope { display: contents; }
+  .gA figure { grid-column: 1; grid-row: 1 / span 3; max-width: none; }
+  .gslope > .hl, .gslope > .mrow, .gslope > .mnote { grid-column: 2; min-width: 0; }
+  .gslope > .hl { flex-wrap: wrap; justify-content: flex-start; row-gap: 2px; }
+  .gslope > .slot { grid-column: 1 / -1; }
+}

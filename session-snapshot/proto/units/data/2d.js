@@ -59,7 +59,7 @@ stage.innerHTML = `
     <div class="rows" id="rows"></div>
   </section>
   <section class="sec cover" id="cover">
-    <div class="sh"><div><h2>What each file covers</h2><div class="sub">Looking down on the south pole · 0°E at the top</div></div></div>
+    <div class="sh"><div><h2>What each file covers</h2><div class="sub">Polar view · 0°E at the top</div></div></div>
     <div class="mapwrap" id="mapwrap"></div>
     <div class="cap" id="mapcap"></div>
   </section>
@@ -189,7 +189,7 @@ const LADDER = [
   { k: "model", def: "Output of a physical or ephemeris model distributed by an authority.", need: "cites at least one source", n: `${F.kinds.model} of ${F.nDatasets}`, u: `dataset · Sun &amp; Earth directions` },
   { k: "calculation", def: "A value computed by LUNARSEYE from other evidence.", need: "names its method", n: nf(F.cmp.kinds.calculation ?? 0), u: `values · ${F.cmp.nSites} sites × ${F.cmp.columns} measures` },
   { k: "assumption", def: "A value adopted by configuration or convention without observational support in the current analysis.", need: "states the assumption", n: String(F.cmp.ranked), u: `fit scores · ${F.cmp.assumptionLines} weights and scales` },
-  { k: "placeholder", def: "Stand-in content. Never valid evidence for a mission decision.", need: "never decision-grade", n: "0", u: "real NASA colour map loaded" },
+  { k: "placeholder", def: "Stand-in content. Never valid evidence for a mission decision.", need: "never decision-grade", n: String((F.kinds.placeholder ?? 0) + (F.evidenceKinds.placeholder ?? 0) + (F.cmp.kinds.placeholder ?? 0)), u: "real NASA colour map loaded" },
   { k: "nc", def: "Not computed. A missing source is shown as plain N/C, never as a chip.", need: "plain text, no chip", n: String(F.cmp.empty), u: `of ${nf(F.cmp.cells)} values are empty` },
 ];
 const RH = LADDER.length * 46;
@@ -243,7 +243,7 @@ document.getElementById("rows").innerHTML = LADDER.map((r, i) => `<div class="lr
   s += lead(crx - 3, cry + 6, 168, 226, "#ffd166") + `<g><rect x="108" y="226" width="124" height="20" rx="10" fill="#0b0f14" stroke="#ffd166"/><text x="170" y="240" text-anchor="middle" font-size="11.5" fill="#ffd166" font-family="IBM Plex Mono">${E.site}</text></g>`;
   const svgm = document.createElementNS(svgNS, "svg"); svgm.setAttribute("width", SZW); svgm.setAttribute("height", SZH); svgm.innerHTML = s;
   wrap.appendChild(svgm);
-  wrap.insertAdjacentHTML("beforeend", `<span class="illus-chip" style="top:2px;right:2px;font-size:11px;padding:3px 6px">shading = illustration</span>`);
+  document.querySelector("#cover .sh").insertAdjacentHTML("beforeend", `<span class="illus-chip" style="position:static;font-size:11px;padding:4px 7px;white-space:nowrap">shading = illustration</span>`);
   document.getElementById("mapcap").innerHTML = `<b>${F.sitesIn75} of ${F.siteR.length}</b> sites lie within <b>${(F.farSite.rho / 1000).toFixed(0)} km</b> of the pole; <b>${F.sitesInScene}</b> are inside the ±${sceneKm} km 3D scene (white square). The SVS colour map covers the whole Moon and is visual only.`;
 }
 
@@ -294,7 +294,7 @@ const PIN_DEFS = [
   { n: 5, title: "The one unhashed file is called out", text: `The ${mb(F.remoteBytes)} PGDA file has no SHA-256, so the card shows its ETag and says it is never stored whole.`, at: () => rel(document.getElementById("n-S4"), 1, 0, 4, -2) },
   { n: 6, title: "A source the registry does not list", text: `Site coordinates come from PGDA product 78 tiles plus ${nSiteRefs} references cited in sites.json but missing from the four-dataset registry.`, at: () => rel(document.getElementById("n-S5"), 1, 0, 4, -2) },
   { n: 7, title: "An evidence ladder with real counts", text: "The six tags and N/C, ordered by trust, with the product's own definitions, what the code requires, and how many saved values carry each.", at: () => rel(document.getElementById("ladder"), 0, 0, 8, 8) },
-  { n: 8, title: "A coverage map", text: "Shows what each file covers on the pole, where the 27 sites sit, and how much of that the 3D scene holds.", at: () => rel(document.getElementById("cover"), 1, 0, -8, 8) },
+  { n: 8, title: "A coverage map", text: "Shows what each file covers on the pole, where the 27 sites sit, and how much of that the 3D scene holds.", at: () => rel(document.getElementById("cover"), 0, 0, 8, 8) },
   { n: 9, title: "Verify it yourself", text: "The real commands, the pinned hash next to the hash computed live from the saved LDEM file.", at: () => rel(document.getElementById("verify"), 0, 0, 8, 8) },
 ];
 const sb = stage.getBoundingClientRect();
@@ -303,7 +303,7 @@ if (!NO_PINS) {
   const layer = document.getElementById("pinlayer");
   for (const p of pinOut) layer.insertAdjacentHTML("beforeend", `<span class="pin" style="left:${p.x}px;top:${p.y}px">${p.n}</span>`);
 }
-console.log("PINS " + JSON.stringify(pinOut.map((p) => ({ n: p.n, title: p.title, text: p.text, pin: { x: +(p.x / sb.width).toFixed(4), y: +(p.y / sb.height).toFixed(4) } }))));
+for (const p of pinOut) console.log("PIN " + JSON.stringify({ n: p.n, title: p.title, text: p.text, pin: { x: +(p.x / sb.width).toFixed(4), y: +(p.y / sb.height).toFixed(4) } }));
 console.log("SIZE " + JSON.stringify({ w: sb.width, h: sb.height }));
 console.log("FACTS " + JSON.stringify({
   nDatasets: F.nDatasets, nFiles: F.nFiles, nHashed: F.nHashed, bytesStored: F.bytesStored, bytesRemote: F.bytesRemote, kinds: F.kinds, evidenceKinds: F.evidenceKinds, cmp: { cells: F.cmp.cells, kinds: F.cmp.kinds, empty: F.cmp.empty, ranked: F.cmp.ranked, assumptionLines: F.cmp.assumptionLines, columns: F.cmp.columns, nSites: F.cmp.nSites },

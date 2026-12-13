@@ -63,8 +63,10 @@ export async function buildPanel(root) {
   }).join("");
 
   /* disc-share split (whole disc / part / none) for the Sun, and the line-of-sight split for Earth */
-  const sunSplit = (s) => ({ whole: s.fully_visible_time_fraction, part: s.visible_time_fraction - s.fully_visible_time_fraction, dark: 1 - s.visible_time_fraction });
-  const sT = sunSplit(sunT), sF = sunSplit(sunF), los = { clear: 0, below: 0, blocked: 0 };
+  const share3 = (c) => { const nn = c[0] + c[1] + c[2], raw = c.map((x) => (x / nn) * 1000), fl = raw.map(Math.floor); let rem = 1000 - fl.reduce((a, b) => a + b, 0); raw.map((r, i) => [r - fl[i], i]).sort((a, b) => b[0] - a[0]).slice(0, rem).forEach(([, i]) => fl[i]++); return fl.map((v) => `${(v / 10).toFixed(1)}${NBSP}%`); };
+  // all three shares come from the same hourly series (fully lit / partly lit / dark), so each bar adds up to 100 %
+  const sunSplit = (arr) => { let w = 0, pt = 0, d = 0; for (const v of arr) { if (v >= 0.9999) w++; else if (v > 1e-6) pt++; else d++; } return { whole: w / arr.length, part: pt / arr.length, dark: d / arr.length, lab: share3([w, pt, d]) }; };
+  const sT = sunSplit(tl.sun.vis), sF = sunSplit(tl.sun.flat), los = { clear: 0, below: 0, blocked: 0 };
   for (const v of tl.earth.los ?? []) los[v === "clear" ? "clear" : v === "terrain_obstructed" ? "blocked" : "below"]++;
   const losN = (tl.earth.los ?? []).length || 1;
 
@@ -95,12 +97,14 @@ export async function buildPanel(root) {
         <div class="hl"><span class="sun-text">Sunlit time</span><span class="rankpill">${o(rank.sun)}</span></div>
         <div class="mrow" data-pin="ring"><div class="slot" data-slot="ring-sun" style="width:68px;flex:none"></div>
           <div class="mnum"><div class="big-num sun-text">${(sunT.visible_time_fraction * 100).toFixed(1)}<small>%</small></div><div class="mlabel">Sun above the skyline</div><div class="mnote">flat Moon <b>${pctS(sunF.visible_time_fraction)}</b></div><div><span class="delta">${signed(gainPts, "pts")}</span></div></div></div>
+        <div class="mnote caveat">Any hour with part of the Sun's disc up counts as sunlit.</div>
         <div class="slot" data-slot="strip-sunlit" data-pin="strip"></div>
       </div>
       <div class="hcell">
         <div class="hl"><span class="earth-text">Earth in view</span><span class="rankpill">${o(rank.earth)}</span></div>
         <div class="mrow"><div class="slot" data-slot="ring-earth" style="width:68px;flex:none"></div>
           <div class="mnum"><div class="big-num earth-text">${(eaT.visible_time_fraction * 100).toFixed(1)}<small>%</small></div><div class="mlabel">Earth above the skyline</div><div class="mnote">flat Moon <b>${pctS(eaF.visible_time_fraction)}</b></div><div><span class="delta">${signed(pctR(eaT.visible_time_fraction) - pctR(eaF.visible_time_fraction), "pts")}</span></div></div></div>
+        <div class="mnote caveat">Geometric line of sight only, not a radio link.</div>
         <div class="slot" data-slot="strip-earth"></div>
       </div>
     </div>
@@ -163,7 +167,7 @@ export async function buildPanel(root) {
     <div class="skywrap" data-pin="sky">
       <div class="sub-h"><span>The sky from the site: one dot per day of 2027</span>${chip(tl.horizon.evidence?.kind ?? "calculation")}<span class="msub">${nf(tl.horizon.az.length)} directions · eye ${tl.raw.observer.observer_height_m} m up</span>${chip("assumption")}</div>
       <div class="slot" data-slot="sky"></div>
-      <div class="dnote" style="padding-top:0"><b>Filled dot = in view, hollow = hidden</b> (one dot per day, 00:00 UTC). Hatched = sky a flat Moon would hide but this skyline shows. At the cursor (${tm(cursorMs)}): the Sun, az ${tl.sun.az[0].toFixed(1)}° el ${signed(cEl, "°", 1).replace(NBSP, "")}, is ${Math.abs(cEl - cSky).toFixed(1)}° ${cEl >= cSky ? "above" : "below"} the skyline (${signed(cSky, "°", 1).replace(NBSP, "")}): ${tl.sun.vis[0] > 0 ? "in view" : "hidden"}. Earth, az ${tl.earth.az[0].toFixed(1)}° el ${signed(eEl, "°", 1).replace(NBSP, "")}, is ${Math.abs(eEl - eSky).toFixed(1)}° ${eEl >= eSky ? "above" : "below"} it (${signed(eSky, "°", 1).replace(NBSP, "")}): ${tl.earth.vis[0] > 0 ? "in view" : "hidden"}.</div>
+      <div class="dnote" style="padding-top:0"><b>Filled dot = in view, hollow = hidden</b> (one dot per day, 00:00 UTC; for Earth the faint ribbon below the skyline is hidden). Hatched = sky a flat Moon would hide but this skyline shows. At the cursor (${tm(cursorMs)}): the Sun, az ${tl.sun.az[0].toFixed(1)}° el ${signed(cEl, "°", 1).replace(NBSP, "")}, is ${Math.abs(cEl - cSky).toFixed(1)}° ${cEl >= cSky ? "above" : "below"} the skyline (${signed(cSky, "°", 1).replace(NBSP, "")}): ${tl.sun.vis[0] > 0 ? "in view" : "hidden"}. Earth, az ${tl.earth.az[0].toFixed(1)}° el ${signed(eEl, "°", 1).replace(NBSP, "")}, is ${Math.abs(eEl - eSky).toFixed(1)}° ${eEl >= eSky ? "above" : "below"} it (${signed(eSky, "°", 1).replace(NBSP, "")}): ${tl.earth.vis[0] > 0 ? "in view" : "hidden"}.</div>
       <div class="plainrows">
         <div><span class="k">Horizon</span><span class="v"><b>${signed(sky.minEl, "°", 2).replace(NBSP, "")} to ${signed(sky.maxEl, "°", 2).replace(NBSP, "")}</b> · ${(sky.negShare * 100).toFixed(0)} % of directions below 0°</span></div>
         <div><span class="k">Surface height</span><span class="v"><b>${nf(heightM)} m</b> above the reference sphere (${ord(rank.height.rank)} highest of ${n})</span></div>
@@ -171,7 +175,7 @@ export async function buildPanel(root) {
     </div>
     <div class="skywrap">
       <div class="sub-h"><span>Same Moon, other skylines</span><span class="msub">demo sites · same scale · dashed = flat horizon (0°)</span></div>
-      <div class="others">${others.map((d, i) => `<figure><div class="slot" data-slot="oth-${i}"></div><figcaption><b>${esc(d.name)}</b><br>${(d.neg * 100).toFixed(0)} % of directions below 0°<br>Sun <b>${signed(d.pts, "pts")}</b> vs flat Moon</figcaption></figure>`).join("")}</div>
+      <div class="others">${others.map((d, i) => `<figure><div class="slot" data-slot="oth-${i}"></div><figcaption><b>${esc(d.name)}</b><br>${d.neg > 0.995 ? (d.neg * 100).toFixed(1) : (d.neg * 100).toFixed(0)} % of directions below 0°<br>Sun <b>${signed(d.pts, "pts")}</b> vs flat Moon</figcaption></figure>`).join("")}</div>
     </div>
   </section>
 
@@ -228,12 +232,12 @@ export async function buildPanel(root) {
 
   const halfW = wOf(W("strip-sunlit"));
   const md = (k, scale = 1) => median(k) / scale;
-  const pairStrips = (a, b) => { if (window.innerWidth <= 440) return [stripSVG(a), stripSVG(b)]; const nb = (c) => (c.label ? 18 : 0) + (c.note ? 17 : 0); stripSVG(a); const ha = stripInfo.dotH; stripSVG(b); const m = Math.max(ha, stripInfo.dotH), bb = Math.max(nb(a), nb(b)); return [stripSVG({ ...a, minDotH: m, minBandH: bb }), stripSVG({ ...b, minDotH: m, minBandH: bb })]; };
+  const pairStrips = (a, b) => { if (window.innerWidth <= 440) return [stripSVG(a), stripSVG(b)]; const nb = (c) => (c.label ? 18 : 0) + (c.note || c.noteLeft ? 17 : 0); stripSVG(a); const ha = stripInfo.dotH; stripSVG(b); const m = Math.max(ha, stripInfo.dotH), bb = Math.max(nb(a), nb(b)); return [stripSVG({ ...a, minDotH: m, minBandH: bb }), stripSVG({ ...b, minDotH: m, minBandH: bb })]; };
   const pct3 = [{ v: 0, label: "0 %" }, { v: 0.5, label: "50 %" }, { v: 1, label: "100 %" }];
   const dTicks = [{ v: 10, label: "10" }, { v: 30, label: "30" }, { v: 100, label: "100" }, { v: 365, label: "365 d" }];
   const [hs1, hs2] = pairStrips({ w: halfW, values: sv("sun_illuminated_fraction"), id: site.id, domain: [0, 1], ticks: pct3, hue: "sun", median: md("sun_illuminated_fraction") }, { w: halfW, values: sv("earth_visible_fraction"), id: site.id, domain: [0, 1], ticks: pct3, hue: "earth", median: md("earth_visible_fraction") });
   put("strip-sunlit", hs1); put("strip-earth", hs2);
-  const [hs3, hs4] = pairStrips({ w: halfW, values: days(sv("sun_longest_hidden_s")), id: site.id, domain: [4, 400], scale: "log", ticks: dTicks, hue: "sun", median: md("sun_longest_hidden_s", 86400) }, { w: halfW, values: days(sv("earth_longest_outage_s")), id: site.id, domain: [5, 420], scale: "log", ticks: dTicks, hue: "earth", clipAt: 364, note: `${earthNever} sites never in view ○`, median: md("earth_longest_outage_s", 86400) });
+  const [hs3, hs4] = pairStrips({ w: halfW, values: days(sv("sun_longest_hidden_s")), id: site.id, domain: [4, 400], scale: "log", ticks: dTicks, hue: "sun", noteLeft: "log scale", median: md("sun_longest_hidden_s", 86400) }, { w: halfW, values: days(sv("earth_longest_outage_s")), id: site.id, domain: [5, 420], scale: "log", ticks: dTicks, hue: "earth", clipAt: 364, noteLeft: "log scale", note: `${earthNever} sites never in view ○`, median: md("earth_longest_outage_s", 86400) });
   put("strip-dark", hs3); put("strip-outage", hs4);
 
   /* dumbbells */
@@ -244,7 +248,7 @@ export async function buildPanel(root) {
   const pat = `<pattern id="hatchp" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--sun)" stroke-width="2.2" stroke-opacity=".9"/></pattern>`;
   const patB = `<pattern id="hatchb" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--earth)" stroke-width="2.2" stroke-opacity=".9"/></pattern>`;
   const stkW = wOf(W("stk-sun-t"));
-  const sunSegs = (s) => [{ v: s.whole, fill: "var(--sun)", label: pctS(s.whole) }, { v: s.part, fill: "var(--plate)", pattern: "hatchp", stroke: "var(--sun)", label: pctS(s.part), halo: true, textFill: "var(--fg)" }, { v: s.dark, fill: "var(--plate)", stroke: "var(--control-line)", label: pctS(s.dark), textFill: "var(--fg-press)" }];
+  const sunSegs = (s) => [{ v: s.whole, fill: "var(--sun)", label: s.lab[0] }, { v: s.part, fill: "var(--plate)", pattern: "hatchp", stroke: "var(--sun)", label: "", caption: `part of the disc up ${s.lab[1]}` }, { v: s.dark, fill: "var(--plate)", stroke: "var(--control-line)", label: s.lab[2], textFill: "var(--fg-press)" }];
   put("stk-sun-t", stackBarSVG(stkW, sunSegs(sT), 20, pat)); put("stk-sun-f", stackBarSVG(stkW, sunSegs(sF), 20, pat));
   // legend of the sun split lives in the note under the bars: whole disc (solid) / part (hatched) / dark (empty)
   const jw = wOf(W("joint-bar")), JS = `<pattern id="gb" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" style="fill:var(--sun)"/><rect x="4" width="4" height="8" style="fill:var(--earth)"/></pattern>`;
@@ -279,7 +283,7 @@ export async function buildPanel(root) {
   L("longest_dark", `${ld.n} h ${new Date(ld.startMs).toISOString()} -> ${new Date(ld.endMs).toISOString()}`); L("longest_out", `${lo.n} h ${new Date(lo.startMs).toISOString()} -> ${new Date(lo.endMs).toISOString()}`);
   L("dark_runs", `${P.darkRuns.length} (>=24h: ${P.darkRuns.filter((r) => r.n >= 24).length}); sunlit windows ${sunT.visible_windows.length}`);
   L("joint", JSON.stringify({ both: joint.both, sunOnly: joint.sunOnly, earthOnly: joint.earthOnly, neither: joint.neither, longestNeither_h: joint.longestNeither.n, start: new Date(joint.longestNeither.startMs).toISOString() }));
-  L("sun_split_t", JSON.stringify(sT)); L("sun_split_f", JSON.stringify(sF)); L("earth_los", JSON.stringify(los));
+  L("sun_split_t", JSON.stringify(sT)); L("sun_split_f", JSON.stringify(sF)); L("sun_split_summary_t", JSON.stringify({ whole: sunT.fully_visible_time_fraction, any: sunT.visible_time_fraction })); L("earth_los", JSON.stringify(los));
   for (const [k, r] of Object.entries(rank)) L(`rank_${k}`, `${r.rank} of ${r.n} ties ${r.ties} worseThan ${r.worseThan}`);
   L("earth_never_sites", earthNever); L("lower_share_scene", lowerShare);
   const cells = P.dem.footprint(fp.radius_m), sl = cells.map((c) => P.dem.slope[c.r * P.dem.n + c.c]).sort((a, b) => a - b);

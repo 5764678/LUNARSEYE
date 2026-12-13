@@ -17,101 +17,101 @@
  "improvements_2d": [
   {
    "n": 1,
-   "title": "Plain-language headline computed from the data",
-   "text": "Plain-language headline computed from the data: who wins, and the one trade-off that matters",
+   "title": "Plain-language headline",
+   "text": "Headline computed from the data: who wins, the share of 2027 in sunlight, and the one trade-off that matters.",
    "pin": {
     "x": 0.0099,
-    "y": 0.0352
+    "y": 0.0366
    }
   },
   {
    "n": 2,
    "title": "Mission-fit ladder",
-   "text": "Mission-fit ladder: each site's 0-100 score drawn as a bar split into its 8 measures (gold sunlight, blue Earth, grey landing safety)",
+   "text": "Each site's 0-100 score is drawn as a bar split into its 8 weighted measures (gold sunlight, blue Earth, grey landing safety), with the % share of the 100 points printed under each measure name.",
    "pin": {
     "x": 0.3972,
-    "y": 0.1828
+    "y": 0.1783
    }
   },
   {
    "n": 3,
    "title": "Year strips under each bar",
-   "text": "Year strips under each bar: 1 cell = 1 UTC day of Sun and of Earth in view, with the longest dark spell / Earth gap boxed and dated",
+   "text": "One cell is one UTC day of Sun and of Earth in view, with the longest dark spell and longest Earth gap boxed and dated.",
    "pin": {
     "x": 0.5061,
-    "y": 0.256
+    "y": 0.2509
    }
   },
   {
    "n": 4,
    "title": "Why #1 beats #2",
-   "text": "Why #1 beats #2: a waterfall of the 13.2-point gap, one row per measure",
+   "text": "A waterfall of the 13.2-point gap, one row per measure, headed 'values: Peak near Shackleton vs Connecting ridge' and 'points'.",
    "pin": {
     "x": 0.3551,
-    "y": 0.4796
+    "y": 0.4716
    }
   },
   {
    "n": 5,
    "title": "Does the pick hold",
-   "text": "Does the pick hold: 6/6 one-step priority changes keep the same winner",
+   "text": "6 of 6 one-step priority changes keep the same winner; a caution-style note shows that another 9-site batch holds in only 4 of 6 and names the changes that flip it.",
    "pin": {
     "x": 0.6586,
-    "y": 0.7273
+    "y": 0.6937
    }
   },
   {
    "n": 6,
    "title": "What it gives up",
-   "text": "What it gives up: the real trade-offs of the pick, with numbers",
+   "text": "The real trade-offs of the pick, with numbers and lower bounds marked.",
    "pin": {
     "x": 0.6552,
-    "y": 0.8564
+    "y": 0.8454
    }
   },
   {
    "n": 7,
-   "title": "Measures table with best (tick) and worst (cross) marked in each row, lower bounds shown in orange",
-   "text": "Measures table with best (tick) and worst (cross) marked in each row, lower bounds shown in orange",
+   "title": "Measures table with neutral best/worst marks",
+   "text": "Best of the three is a filled up-triangle and worst an outlined down-triangle in neutral grey (a rank, not a pass or fail; red and green stay reserved for limits); lower bounds are orange.",
    "pin": {
     "x": 0.2036,
-    "y": 0.7127
+    "y": 0.6986
    }
   },
   {
    "n": 8,
-   "title": "Strip per measure placing the 3 sites among all 27 (rank badges, fanned out when values coincide)",
-   "text": "Strip per measure placing the 3 sites among all 27 (rank badges, fanned out when values coincide)",
+   "title": "Strips placing the 3 sites among all 27",
+   "text": "Rank badges sit on the strip, are spread sideways when values coincide and are tied to their true value by a thin leader, so no badge spills into the next row or onto the end labels.",
    "pin": {
     "x": 0.5182,
-    "y": 0.7127
+    "y": 0.6986
    }
   },
   {
    "n": 9,
-   "title": "South-pole map of where the 3 sites sit, with distance from the pole",
-   "text": "South-pole map of where the 3 sites sit, with distance from the pole",
+   "title": "South-pole map",
+   "text": "Where the 3 sites sit with distance from the pole, plus direct labels for the #2, #3 and #4 sites of all 27; graticule labels dodge the dots.",
    "pin": {
     "x": 0.8175,
-    "y": 0.2413
+    "y": 0.2302
    }
   },
   {
    "n": 10,
-   "title": "All 27 sites ranked on the same scale with each score split by need",
-   "text": "All 27 sites ranked on the same scale with each score split by need",
+   "title": "All 27 sites ranked",
+   "text": "Every catalogue site on the same fixed scale with each score split by need.",
    "pin": {
     "x": 0.6592,
-    "y": 0.4269
+    "y": 0.4069
    }
   },
   {
    "n": 11,
    "title": "Caveats kept on the page",
-   "text": "Caveats kept on the page: assumed weights, geometric-only Earth visibility, DEM tile centres",
+   "text": "Assumed weights, geometric-only Earth visibility, DEM tile centres and what is not modelled stay visible.",
    "pin": {
     "x": 0.0211,
-    "y": 0.9341
+    "y": 0.9345
    }
   }
  ],
@@ -119,7 +119,7 @@
   {
    "n": 1,
    "title": "Headline",
-   "text": "Headline: the tallest pillar is the winner, 13.2 points ahead",
+   "text": "The tallest pillar is the winner, 71.3 points, 13.2 ahead of the runner-up; and it really is the highest pillar on screen.",
    "pin": {
     "x": 0.0171,
     "y": 0.0562
@@ -128,61 +128,61 @@
   {
    "n": 2,
    "title": "Stacked pillars",
-   "text": "Stacked pillars: height = score, blocks = points per need (gold sunlight, blue Earth, grey landing safety)",
+   "text": "Pillar height is the score; blocks are the points per need (gold sunlight, blue Earth, grey landing safety) and each block carries its need score /100; the camera angle is searched in code so the top score is also the highest pillar top on screen.",
    "pin": {
-    "x": 0.5298,
-    "y": 0.4671
+    "x": 0.4331,
+    "y": 0.4094
    }
   },
   {
    "n": 4,
    "title": "Gap bracket",
-   "text": "Gap bracket: the winner's pillar vs the runner-up's level, +13.2",
+   "text": "The winner's pillar with a ring at the runner-up's level and a bracket for the +13.2 gap.",
    "pin": {
-    "x": 0.4567,
-    "y": 0.3625
+    "x": 0.36,
+    "y": 0.2597
    }
   },
   {
    "n": 5,
    "title": "Does the pick hold",
-   "text": "Does the pick hold: 6/6 stable",
+   "text": "6 of 6 priority changes keep the same winner.",
    "pin": {
-    "x": 0.3507,
+    "x": 0.3935,
     "y": 0.8079
    }
   },
   {
    "n": 6,
    "title": "What it gives up",
-   "text": "What it gives up: landing safety, roughness, lower-bound sunlit stretch",
+   "text": "Landing safety, roughness and the lower-bound sunlit stretch, with numbers; the minus icon on the winner's grey block marks the give-up.",
    "pin": {
-    "x": 0.66,
+    "x": 0.7016,
     "y": 0.8079
    }
   },
   {
    "n": 9,
-   "title": "Real south-pole terrain with latitude rings as the map",
-   "text": "Real south-pole terrain with latitude rings as the map",
+   "title": "Real south-pole terrain",
+   "text": "LOLA terrain with latitude rings and compass labels as the map under the pillars.",
    "pin": {
     "x": 0.5714,
-    "y": 0.707
+    "y": 0.7465
    }
   },
   {
    "n": 10,
-   "title": "Dim pillars",
-   "text": "Dim pillars: the other 24 catalogue sites on the same scale, three of them out-scoring Connecting ridge",
+   "title": "Dim pillars with value tags",
+   "text": "The other 24 catalogue sites on the same scale, each with its score on top; three of them out-score Connecting ridge and are named.",
    "pin": {
-    "x": 0.3918,
-    "y": 0.5061
+    "x": 0.5111,
+    "y": 0.5482
    }
   },
   {
    "n": 11,
    "title": "Caveat strip",
-   "text": "Caveat strip: assumed weights, tile-centre coordinates, geometric Earth visibility",
+   "text": "Assumed weights, tile-centre coordinates and geometric Earth visibility.",
    "pin": {
     "x": 0.0365,
     "y": 0.9802
@@ -190,11 +190,11 @@
   },
   {
    "n": 12,
-   "title": "Height ruler 0-100 with rank badges at each compared score",
-   "text": "Height ruler 0-100 with rank badges at each compared score",
+   "title": "White rings = the winner's height",
+   "text": "Every compared pillar carries a ring and a translucent ghost up to the winner's level, and its card says how many points it falls short.",
    "pin": {
-    "x": 0.0329,
-    "y": 0.5364
+    "x": 0.4923,
+    "y": 0.2744
    }
   }
  ],
@@ -209,9 +209,11 @@
   "Weights and reference scales are ASSUMED, not mission requirements.",
   "Earth visibility is geometric line of sight only, not a radio link.",
   "Coordinates are DEM tile centres, not landing points.",
-  "Terrain hill-shading and 3D relief x2 are illustrations, not measurements.",
-  "3D pillar height is mission-fit points, not terrain height.",
-  "The 27-site ranking pools three 9-site batches; checked that all four responses share identical needs, weights and scales."
+  "Terrain hill-shading and the 3D relief x2 are illustrations, not measurements; both carry an ILLUSTRATION chip.",
+  "3D pillar height is mission-fit points, not terrain height; every pillar stands on one flat base with a thin stem to its real ground point, so equal scores are equal heights.",
+  "3D view angle (azimuth 152 deg) and elevation 14 deg orthographic are presentation choices: the azimuth is found by a search over the data so that no other site's pillar top is drawn higher on screen than the winner's.",
+  "The 27-site ranking pools three 9-site batches; the code checks that all four responses share identical needs, weights and scales.",
+  "The 'for contrast' robustness note is taken from compare-all-2.json (4 of 6 tests hold, two named flips)."
  ],
  "implementation": {
   "files_to_change": [
@@ -236,5 +238,5 @@
    "scales are assumptions and must stay labelled"
   ]
  },
- "notes_for_composer": "2D is 1408 x about 1640 css px (render at dsf 2); 3D is 1400 x 860. No pins are drawn in the PNGs. Numbering is shared between 2D and 3D (1 headline, 2 ladder/pillars, 4 why #1 beats #2, 5 holds, 6 gives up, 9 map, 10 all-27, 11 caveats)."
+ "notes_for_composer": "2D is 1408 x about 1693 css px (render at dsf 2, --full); 3D is 1400 x 860. No pins are drawn in the PNGs; pin coordinates are fractions of the image. Numbering is shared between 2D and 3D (1 headline, 2 ladder/pillars, 4 why #1 beats #2, 5 holds, 6 gives up, 9 map/terrain, 10 all-27, 11 caveats; 3D-only 12 = white rings). The 2D page is taller than the 1200 px guideline because it carries ten data panels."
 }

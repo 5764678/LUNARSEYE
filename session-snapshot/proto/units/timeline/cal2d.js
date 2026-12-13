@@ -1,6 +1,6 @@
 // units/timeline/cal2d.js — the 2D "365-day Sun & Earth calendar" mock-up. Every number is computed from the real timeline JSON.
 import { prep, HOUR, DAY, fmtD, fmtHM, fmtDT, days1, degU, pctS, thin, median, fracWords, compass16, measure, nextStart, runAt } from "./calc.js";
-import { discFigure, readoutHTML, bodyAt } from "./disc.js";
+import { discFigure, discScale, readoutHTML, bodyAt } from "./disc.js";
 import { qa } from "./qa.js";
 
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -52,18 +52,18 @@ export async function build(o) {
       <span class="sitebar"><b>${nm}</b> · ${Math.abs(tl.site.latitude_deg).toFixed(3)}°S ${tl.site.longitude_deg.toFixed(3)}°E · hours in UTC</span>
       <span class="grow"></span>
       <span class="seglabel">Window</span>
-      <span class="segmented" role="group" aria-label="Window"><button aria-pressed="true">Year 2027</button><button aria-pressed="false">90 days</button><button aria-pressed="false">30 days</button></span>
+      <span class="segmented" role="group" aria-label="Window" data-pin="11" data-pin-at="tl"><button aria-pressed="true">Year 2027</button><button aria-pressed="false">90 days</button><button aria-pressed="false">30 days</button></span>
       <span class="seglabel">Starts</span>
       <span class="btn small monthpick" title="Planned: 90-day and 30-day windows can start in any month, not only on 1 Jan">${month(tl.startMs)} <i>▾</i></span>
     </header>
     <h2 class="headline" id="headline" data-pin="1" data-pin-at="tr">At <span class="nowrap">${nm}</span> the Sun is above the skyline <span class="sun-text">${fracWords(P.api.sunFrac)}</span> of 2027 (<span class="sun-text nowrap">${sunPct}</span>), with dark spells of up to <span class="nowrap">${dkD} days</span> <span class="nowrap">(${rng(dk.startMs, dk.endMs)})</span>. Earth is in line of sight <span class="earth-text nowrap">${earPct}</span> of the time, never for more than <span class="earth-text nowrap">${evD} days</span> in a row.<span class="ev ev-calculation">CALC</span></h2>
     <div class="tiles" id="tiles">
-      <div class="tile" data-clip data-pin="2" data-pin-at="tr"><div class="k"><span>Sun above skyline</span><span class="ev ev-calculation">CALC</span></div>
+      <div class="tile" data-clip data-pin="2" data-pin-at="l"><div class="k"><span>Sun above skyline</span><span class="ev ev-calculation">CALC</span></div>
         <div class="v sun-text">${sunPct}</div><div class="bar"><i style="width:${P.api.sunFrac * 100}%;background:var(--sun)"></i></div>
         <div class="s"><b>${thin(sunHrs)}</b> of ${thin(P.totalHours)} h · flat horizon: <b>${pctS(P.api.sunFlatFrac)}</b> (terrain ${delta >= 0 ? "adds" : "removes"} <b>${Math.abs(delta).toFixed(1)} points</b>)</div></div>
       <div class="tile" data-clip><div class="k"><span>Longest dark spell</span><span class="ev ev-calculation">CALC</span></div>
         <div class="v">${dkD}<small>days</small></div><div class="bar2"><i style="width:${(dk.hours / mxD) * 100}%;background:var(--fg-hot)"></i><i style="width:${(flatDarkH / mxD) * 100}%;background:var(--control-line)"></i></div>
-        <div class="s"><b>${fmtDT(dk.startMs)} → ${fmtDT(dk.endMs)}</b> UTC · flat horizon: <b>${flatDarkD} d</b> (grey bar)</div></div>
+        <div class="s"><b>${fmtDT(dk.startMs)} → ${fmtDT(dk.endMs)}</b> UTC · grey bar: flat Moon, no terrain, <b>${flatDarkD} d</b></div></div>
       <div class="tile" data-clip><div class="k"><span>Earth in line of sight</span><span class="ev ev-calculation">CALC</span></div>
         <div class="v earth-text">${earPct}</div><div class="bar"><i style="width:${P.api.earFrac * 100}%;background:var(--earth)"></i></div>
         <div class="s">longest in view <b>${evD} d</b> · longest gap <b>${ehD} d</b> · <b>${P.earVisible.runs.length}</b> passes in the year</div></div>
@@ -154,8 +154,6 @@ export async function build(o) {
   const DEFS = `<defs>
     <linearGradient id="gSun"><stop offset="0" stop-color="${sunRamp.lo}"/><stop offset="1" stop-color="${sunRamp.hi}"/></linearGradient>
     <linearGradient id="gEar"><stop offset="0" stop-color="${earRamp.lo}"/><stop offset="1" stop-color="${earRamp.hi}"/></linearGradient>
-    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--panel-raised)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--fg-press);stroke-width:2.4"/></pattern>
-    <pattern id="hatchFlat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" style="fill:var(--plate)"/><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--control-line);stroke-width:1.6"/></pattern>
     <pattern id="hatchBrown" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--plate)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--horizon);stroke-width:2.2"/></pattern>
   </defs>`;
 
@@ -180,7 +178,7 @@ export async function build(o) {
     let d = "";
     for (let k = 0; k < 365; k++) { const hgt = (hoursArr[k] / 24) * SH; if (hgt > 0) d += `M${F(xd(k))},${F(yTop + SH)}h${F(DW + 0.15)}v${F(-hgt)}h${F(-(DW + 0.15))}z`; }
     BK.push(`<path d="${d}" style="fill:var(${tok});fill-opacity:.92"/>`, Ln(X0, yTop + SH + 0.5, X0 + PW, yTop + SH + 0.5, "stroke:var(--control-line);stroke-width:1"), Ln(X0, yTop + 0.5, X0 + PW, yTop + 0.5, "stroke:var(--line-strong);stroke-width:1;stroke-dasharray:2 3"));
-    FR.push(T(X0 - 5, yTop + 9, "24", "t-mut mono", 11, 'text-anchor="end"'), `<text transform="translate(14 ${yTop + SH / 2 + 2}) rotate(-90)" text-anchor="middle" class="t-mut" style="font-size:10.5px">h/day</text>`);
+    FR.push(T(X0 - 5, yTop + 9, "24", "t-mut mono", 11, 'text-anchor="end"'), `<text transform="translate(14 ${yTop + SH / 2 + 2}) rotate(-90)" text-anchor="middle" class="t-mut" style="font-size:11px">h/day</text>`);
   };
 
   // ============ SUN ============
@@ -221,7 +219,7 @@ export async function build(o) {
   // flat-Moon comparison row: what the same year would look like with a flat 0° horizon
   {
     const a = xt(flatRun.startMs), b = xt(flatRun.endMs), lab = `flat Moon, no terrain: dark ${flatDarkD} d (${rng(flatRun.startMs, flatRun.endMs)})`, tw = measure(lab, SANS(12, 600));
-    BK.push(`<rect data-pin="5" data-pin-at="tl" x="${F(a)}" y="${ySunFlat}" width="${F(b - a)}" height="15" fill="url(#hatchFlat)" style="stroke:var(--control-line);stroke-width:1"/>`);
+    BK.push(`<rect data-pin="5" data-pin-at="tl" x="${F(a)}" y="${ySunFlat}" width="${F(b - a)}" height="15" rx="2" style="fill:color-mix(in srgb, var(--control-line) 14%, transparent);stroke:var(--fg-press);stroke-width:1.5;stroke-dasharray:1.5 3.5;stroke-linecap:round"/>`);
     if (tw + 14 <= b - a) FR.push(T((a + b) / 2, ySunFlat + 11.5, lab, "t-hot halo-plate", 12, 'text-anchor="middle" style="font-weight:600"'));
     else FR.push(T(b + 8, ySunFlat + 11.5, lab, "t-fg", 12, 'style="font-weight:600"'));
   }
@@ -279,8 +277,8 @@ export async function build(o) {
   BK.push(`<rect data-pin="7" data-pin-at="tl" x="${X0}" y="${yBoth}" width="${PW}" height="18" style="fill:var(--plate)"/><rect x="${X0}" y="${yNei}" width="${PW}" height="18" style="fill:var(--plate)"/>`);
   for (const r of P.both.runs) {
     const a = xt(r.startMs), b = xt(r.endMs);
-    BK.push(`<rect x="${F(a)}" y="${yBoth}" width="${F(Math.max(0.8, b - a))}" height="18" fill="url(#hatch)"/>`, Ln(a, yBoth + 0.5, b, yBoth + 0.5, "stroke:var(--fg-press);stroke-width:1"), Ln(a, yBoth + 17.5, b, yBoth + 17.5, "stroke:var(--fg-press);stroke-width:1"));
-    if (r.hours >= 120) FR.push(spanNum(a, b, yBoth, 18, days1(r.hours), "fill:var(--fg-hot);paint-order:stroke;stroke:var(--plate);stroke-width:3px;stroke-linejoin:round"));
+    BK.push(`<rect x="${F(a)}" y="${yBoth}" width="${F(Math.max(0.8, b - a))}" height="18" style="fill:var(--fg-press);fill-opacity:.72"/>`);
+    if (r.hours >= 120) FR.push(spanNum(a, b, yBoth, 18, days1(r.hours), "fill:var(--on-fg)"));
   }
   for (const r of P.neither.runs) {
     const a = xt(r.startMs), b = xt(r.endMs), big = r === ne;
@@ -292,13 +290,13 @@ export async function build(o) {
   // ============ cursor (broken around the caption rows so it never cuts through text) + scrub bar ============
   const cx = xt(curMs + HOUR / 2), cd = Math.floor(cur / 24), ch = cur % 24;
   const CUR = [];
-  for (const [a, b] of [[ySunStrip - 3, ySunGrid + GH], [yEarStrip - 3, yEarGrid + GH], [yBoth - 2, yNei + 20], [yAxis, yScrub + 6]]) CUR.push(Ln(cx, a, cx, b, "stroke:var(--plate);stroke-width:4.4;stroke-opacity:.85"), Ln(cx, a, cx, b, "stroke:var(--fg-hot);stroke-width:1.6"));
+  for (const [a, b] of [[ySunGrid - 3, ySunGrid + GH], [yEarGrid - 3, yEarGrid + GH], [yBoth - 2, yNei + 20], [yAxis, yScrub + 6]]) CUR.push(Ln(cx, a, cx, b, "stroke:var(--plate);stroke-width:4.4;stroke-opacity:.85"), Ln(cx, a, cx, b, "stroke:var(--fg-hot);stroke-width:1.6"));
   for (const gy of [ySunGrid, yEarGrid]) CUR.push(`<rect x="${F(xd(cd) - 1.5)}" y="${F(gy + ch * RH - 1.5)}" width="${F(DW + 3)}" height="${RH + 3}" fill="none" style="stroke:var(--plate);stroke-width:3"/><rect x="${F(xd(cd) - 1.5)}" y="${F(gy + ch * RH - 1.5)}" width="${F(DW + 3)}" height="${RH + 3}" fill="none" style="stroke:var(--fg-hot);stroke-width:1.4"/>`);
   {
     const ty = yScrub + 14, cl = `${fmtDT(curMs)} UTC`, cw2 = Math.ceil(measure(cl, MONO(12))) + 22;
     BK.push(`<rect x="${X0}" y="${ty - 2}" width="${PW}" height="4" rx="2" style="fill:var(--line-strong)"/><rect x="${X0}" y="${ty - 2}" width="${F(cx - X0)}" height="4" rx="2" style="fill:var(--control-line)"/>`);
     FR.push(`<rect x="${F(cx - cw2 / 2)}" y="${ty - 11}" width="${cw2}" height="22" rx="11" style="fill:var(--fg-hot);stroke:var(--plate);stroke-width:2"/>`,
-      T(cx, ty + 4.2, cl, "mono", 12, 'text-anchor="middle" style="fill:var(--on-fg);font-weight:600"'), T(X0 - 5, ty + 4, "cursor", "t-mut", 11, 'text-anchor="end"'));
+      T(cx, ty + 4.2, cl, "mono", 12, 'text-anchor="middle" style="fill:var(--on-fg);font-weight:600"'), T(X0 - 5, ty + 4, "cursor", "t-mut", 11, 'text-anchor="end"'), (() => { const ht = "drag the thumb or click any bar", hw = Math.ceil(measure(ht, SANS(12))) + 14; return `<rect x="${F(X0 + PW - hw - 4)}" y="${ty - 9}" width="${hw + 8}" height="18" rx="3" style="fill:var(--panel)"/>` + T(X0 + PW - 11, ty + 4.5, ht, "t-mut", 12, 'text-anchor="end"'); })());
   }
   plot.insertAdjacentHTML("beforeend", `<svg width="${CW}" height="${CAL_H}" viewBox="0 0 ${CW} ${CAL_H}" role="img" aria-label="Sun and Earth availability by day and UTC hour">${DEFS}${BK.join("")}${CUR.join("")}${FR.join("")}</svg>`);
 
@@ -307,13 +305,14 @@ export async function build(o) {
   document.getElementById("jumps").innerHTML = `<span class="jl">Jump to</span>
     ${jb("−1 d", 0, "step")}${jb("+1 d", 0, "step")}<span class="sep"></span>
     ${jb("Next Sun window ▸", nextSun?.startMs)}${jb("Next dark spell ▸", nextDark?.startMs)}${jb("Next Earth rise ▸", nextEarth?.startMs)}
-    <span class="grow"></span><span class="dim">or drag the thumb, or click any bar</span>`;
+    <span class="grow"></span><span class="btn small play"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true"><path d="M1 1 9 5.5 1 10Z" fill="currentColor"/></svg>Play</span>
+    <span class="segmented speed" role="group" aria-label="Speed (simulated time per real second)" title="Planned: Play and speed, as in the live app"><button aria-pressed="false">1h/s</button><button aria-pressed="true">6h/s</button><button aria-pressed="false">1d/s</button><button aria-pressed="false">5d/s</button></span>`;
 
   // ---------- at-cursor card ----------
-  const sf = discFigure(tl, "sun", cur, { size: 148, uid: "sun" }), ef = discFigure(tl, "earth", cur, { size: 148, uid: "earth" });
+  const dS = discScale(tl, cur), sf = discFigure(tl, "sun", cur, { size: 148, uid: "sun", S: dS }), ef = discFigure(tl, "earth", cur, { size: 148, uid: "earth", S: dS });
   const inDark = runAt(P.sunDark.runs, curMs);
   document.getElementById("atc").innerHTML = `
-    <div class="atc-head"><b>At ${fmtDT(curMs)} UTC</b><span class="dim">${inDark ? `inside the longest dark spell · ` : ""}hourly sample, not interpolated · day ${cd + 1} of 365 · each disc is drawn against the real skyline at its compass direction</span></div>
+    <div class="atc-head"><b>At ${fmtDT(curMs)} UTC</b><span class="dim">${inDark ? `inside the longest dark spell · ` : ""}hourly sample, not interpolated · day ${cd + 1} of 365 · discs drawn against the real skyline, same scale for both (1° bars)</span></div>
     <div class="atc-body">
       <div class="body2" data-pin="9" data-pin-at="tl">${sf.html}${readoutHTML(tl, "sun", cur)}</div>
       <div class="body2">${ef.html}${readoutHTML(tl, "earth", cur)}</div>
@@ -327,7 +326,7 @@ export async function build(o) {
   const pins = {};
   for (const el of root.querySelectorAll("[data-pin]")) {
     const r = el.getBoundingClientRect(), at = el.getAttribute("data-pin-at") || "c";
-    const px = at === "tr" ? r.right - 12 : at === "tl" ? r.left + 12 : r.left + r.width / 2, py = at === "c" ? r.top + r.height / 2 : r.top + 14;
+    const px = at === "tr" ? r.right - 12 : at === "tl" ? r.left + 12 : at === "l" ? r.left : r.left + r.width / 2, py = at === "c" ? r.top + r.height / 2 : r.top + 14;
     pins[el.getAttribute("data-pin")] = { x: +((px - rect.left) / rect.width).toFixed(4), y: +((py - rect.top) / rect.height).toFixed(4) };
   }
   console.log("NUM " + JSON.stringify({ site: nm, sunPct, earPct, bothPct, neiPct, sunHrs, delta: delta.toFixed(2), flatPct: pctS(P.api.sunFlatFrac), dark: [dkD, fmtDT(dk.startMs), fmtDT(dk.endMs)], bright: [days1(br.hours), fmtDT(br.startMs), br.touchesEnd],

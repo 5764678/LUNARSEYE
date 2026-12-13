@@ -39,7 +39,7 @@ export const MISSION_SCENES: Record<MissionId, MissionScene> = {
   iss: {
     body: { x: 0, y: 0, r: 1, tint: 0 },
     ring: { cx: 0, cz: 0, a: 1.3, b: 1.3, inc: 0.9, rot: -0.45, start: 0, sweep: TAU },
-    zoom: 1.12,
+    zoom: 1.0,
     panX: 0,
     pitch: 0.36,
   },

@@ -47,19 +47,20 @@ export function ringSVG(f, flat, hue) {
 
 /* ---------------------------------------------------------------- 27-site dot strip. This site = white-ringed dot. Labels live in reserved bands (never over dots). */
 export const stripInfo = { dotH: 0 };
-export function stripSVG({ w, values, id, domain, scale = "linear", ticks, hue, clipAt = null, label = null, note = null, median = null, minDotH = 0, minBandH = 0 }) {
-  const padL = 7, padR = 8, r = 3.5, rMe = 6.4, step = 2 * r * 0.92;
+export function stripSVG({ w, values, id, domain, scale = "linear", ticks, hue, clipAt = null, label = null, note = null, median = null, minDotH = 0, minBandH = 0, noteLeft = null, noteIn = null, collapseClipped = false, rDot = 3.5 }) {
+  const padL = 7, padR = 8, r = rDot, rMe = 6.4, step = 2 * r * 0.92;
   const x = (scale === "log" ? d3.scaleLog() : d3.scaleLinear()).domain(domain).range([padL, w - padR]).clamp(true);
   const dots = values.map((d) => ({ ...d, me: d.id === id, clipped: clipAt != null && d.v >= clipAt, px: x(d.v) })).sort((a, b) => (b.me - a.me) || a.px - b.px);
   const placed = [];
   for (const d of dots) {
+    if (collapseClipped && d.clipped && !d.me) { d.y = -(r + 1.5); continue; }   // clipped sites share one hollow marker (the note carries the count)
     const rr = d.me ? rMe : r; let y = 0;
     for (let k = 0; k < 12; k++) { y = -(rr + 1.5 + k * step); if (placed.every((p) => Math.hypot(p.px - d.px, p.y - y) >= p.r + rr + 0.7)) break; }
     d.y = y; placed.push({ px: d.px, y, r: rr });
   }
   const top = Math.min(...dots.map((d) => d.y - (d.me ? rMe + 2 : r + 1)));
   stripInfo.dotH = -top;
-  const bandH = Math.max(minBandH, (label ? 18 : 0) + (note ? 17 : 0)), base = bandH + Math.max(-top, minDotH) + 4, H = base + 22;
+  const bandH = Math.max(minBandH, (label ? 18 : 0) + (note || noteLeft ? 17 : 0)), base = bandH + Math.max(-top, minDotH) + 4, H = base + 22;
   let s = `<svg width="${w}" height="${H.toFixed(0)}" viewBox="0 0 ${w} ${H.toFixed(0)}" role="img" aria-label="dot strip of ${values.length} sites">`;
   if (median != null) { const mx = x(median); s += `<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${(bandH + 1).toFixed(1)}" y2="${base}" style="stroke:var(--control-line)" stroke-dasharray="2 2.5"/>`; }
   s += `<line x1="${padL}" x2="${w - padR}" y1="${base}" y2="${base}" style="stroke:var(--control-line)"/>`;
@@ -77,6 +78,8 @@ export function stripSVG({ w, values, id, domain, scale = "linear", ticks, hue, 
   s += `<circle cx="${me.px.toFixed(1)}" cy="${my.toFixed(1)}" r="8.2" style="fill:var(--plate)"/><circle cx="${me.px.toFixed(1)}" cy="${my.toFixed(1)}" r="6.6" fill="#f4f7fa"/><circle cx="${me.px.toFixed(1)}" cy="${my.toFixed(1)}" r="4.2" style="fill:${hi}"/>`;
   if (label) { const tw = textW(label, 12.5, { weight: 600 }); s += tx(clampLeft(me.px, tw, w), 13, label, { size: 12.5, weight: 600, fill: "var(--fg)" }); }
   if (note) s += tx(w - 2, bandH - 4, note, { anchor: "end", fill: "var(--fg-press)", mono: false });
+  if (noteIn) s += tx(w - 2, base - 28, noteIn, { anchor: "end", fill: "var(--fg-press)", mono: false });
+  if (noteLeft) s += tx(padL - 3, bandH - 4, noteLeft, { fill: "var(--muted)", mono: false });
   return s + "</svg>";
 }
 
@@ -213,15 +216,14 @@ export function buildSky(host, P, w, { cursor = 0 } = {}) {
   g.beginPath(); g.moveTo(X(0), Y(0)); for (let k = 0; k < az.length; k++) g.lineTo(X(az[k]), Y(Math.min(el[k], 0))); g.lineTo(X(360), Y(0)); g.closePath(); g.fillStyle = g.createPattern(pat, "repeat"); g.fill();
   g.strokeStyle = "rgba(102,113,128,.28)"; g.lineWidth = 1; for (const t of [-6, -3, 3, 6]) { g.beginPath(); g.moveTo(x0, Y(t)); g.lineTo(x1, Y(t)); g.stroke(); }
   // one dot per day (00:00 UTC): filled = body above the skyline (in view), hollow = hidden
-  const dots = (b, col, r) => {
-    g.lineWidth = 1.6;
+  const dots = (b, col, r, rHid = r, aHid = 0.8) => {
     for (let i = 0; i < tl.n; i += 24) {
       const px = X(b.az[i]), py = Y(b.el[i]);
-      g.beginPath(); g.arc(px, py, r, 0, 6.2832);
-      if (b.vis[i] > 0) { g.fillStyle = col; g.fill(); } else { g.strokeStyle = col; g.globalAlpha = .8; g.stroke(); g.globalAlpha = 1; }
+      if (b.vis[i] > 0) { g.beginPath(); g.arc(px, py, r, 0, 6.2832); g.fillStyle = col; g.fill(); }
+      else { g.beginPath(); g.arc(px, py, rHid, 0, 6.2832); g.lineWidth = rHid < r ? 1.1 : 1.6; g.strokeStyle = col; g.globalAlpha = aHid; g.stroke(); g.globalAlpha = 1; }
     }
   };
-  dots(tl.earth, earth, 2.1); dots(tl.sun, sun, 2.3);
+  dots(tl.earth, earth, 2.1, 1.4, 0.45); dots(tl.sun, sun, 2.3);   // hidden Earth dots are small and faint so the ribbon below the skyline reads as "hidden"
   skyDots.length = 0; for (const [b, r] of [[tl.earth, 2.1], [tl.sun, 2.3]]) for (let i = 0; i < tl.n; i += 24) skyDots.push({ x: X(b.az[i]), y: Y(b.el[i]), r: r + 1 });
   skyDots.push({ x: X(sA0), y: Y(sE0), r: 9 }, { x: X(eA0), y: Y(eE0), r: 9 });
   g.beginPath(); for (let k = 0; k < az.length; k++) { const px = X(az[k]), py = Y(el[k]); k ? g.lineTo(px, py) : g.moveTo(px, py); } g.lineWidth = 2.4; g.strokeStyle = hor; g.lineJoin = "round"; g.stroke();
@@ -307,11 +309,13 @@ export function windowsSVG(P, w) {
 
 /** Stacked 100 % bar with direct labels: segs [{v (0..1), fill, label, textFill, pattern}]. */
 export function stackBarSVG(w, segs, h = 22, defs = "") {
-  let s = `<svg width="${w}" height="${h + 2}" viewBox="0 0 ${w} ${h + 2}" role="img" aria-label="stacked bar">${defs ? `<defs>${defs}</defs>` : ""}`, a = 0;
+  const capH = segs.some((g) => g.caption) ? 20 : 0;
+  let s = `<svg width="${w}" height="${h + 2 + capH}" viewBox="0 0 ${w} ${h + 2 + capH}" role="img" aria-label="stacked bar">${defs ? `<defs>${defs}</defs>` : ""}`, a = 0;
   for (const g of segs) {
     const x = a * w, ww = g.v * w; a += g.v;
     s += `<rect x="${x.toFixed(1)}" y="1" width="${Math.max(0.5, ww - 1).toFixed(1)}" height="${h}" style="fill:${g.fill}" ${g.stroke ? `stroke="${g.stroke}"` : ""}/>`;
     if (g.pattern) s += `<rect x="${x.toFixed(1)}" y="1" width="${Math.max(0.5, ww - 1).toFixed(1)}" height="${h}" fill="url(#${g.pattern})"/>`;
+    if (g.caption) { const cx = x + ww / 2, tw = textW(g.caption, 12, { weight: 600, mono: false }); s += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${h + 2}" y2="${h + 7}" style="stroke:var(--fg-press)" stroke-width="1.4"/>` + tx(clampLeft(cx, tw, w), h + 19, g.caption, { weight: 600, mono: false, fill: "var(--fg-press)" }); }
     const tw = textW(g.label, 12, { weight: 600 });
     if (g.label && ww > tw + (g.halo ? -8 : 8)) s += tx(x + ww / 2, h / 2 + 5.5, g.label, { anchor: "middle", weight: 600, fill: g.textFill ?? "#05070a", halo: !!g.halo });
   }
