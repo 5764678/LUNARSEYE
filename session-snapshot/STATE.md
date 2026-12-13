@@ -46,3 +46,8 @@ TO RESUME at 02:00 (wake-up reminder set for 2026-12-14T02:00Z, provisional UTC)
 1. Relaunch each run with Workflow({scriptPath, resumeFromRunId}) using the table above (same args as before; lens runs used args {lenses:[...]} — colour,type / info,ease / fun,motion). Only FINISHED agent calls are cached; unfinished agents restart from the files already on disk (drafts in proto/out, reports in findings/, app in showcase/app).
 2. Audit page 3 already written (findings/audit-compare-data-and-brand.md); research agents never started.
 3. Then follow "Remaining steps".
+
+## UPDATE 2026-12-13 09:30 UTC (16:30 Thailand) — ALL 9 RESTARTED (resume at 16:28 as asked)
+New task ids (use TaskStop to stop): audit wpxbry44v | builds globe+terrain wqrl62x60, sky+timeline w1h4po5b6, summary+compare wgyfmr0eh, data+brand w96dco067 | lens colour+type w1j1448zw, info+ease w4horv28y, fun+motion wt3fejne1 | NASA page wi6no0w47.
+Build workflow args: {"units":[...]} (globe,terrain / sky,timeline / summary,compare / data,brand); lens args {"lenses":[...]}; audit + showcase take no args. Script for builds/audit: /root/.claude/projects/-home-user-LUNARSEYE/186040e9-073c-55d2-af93-35ca6ef6ed50/workflows/scripts/{build-redesign-mockups-wf_681daab2-990.js,recheck-lunarseye-web-wf_a8b4a1f2-8dc.js}.
+A second wake-up is set for 02:00 Thailand time (2026-12-14). Snapshot to GitHub (branch claude/great-archimedes-rqdc42, folder session-snapshot/) again when jobs finish.
