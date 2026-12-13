@@ -51,3 +51,7 @@ TO RESUME at 02:00 (wake-up reminder set for 2026-12-14T02:00Z, provisional UTC)
 New task ids (use TaskStop to stop): audit wpxbry44v | builds globe+terrain wqrl62x60, sky+timeline w1h4po5b6, summary+compare wgyfmr0eh, data+brand w96dco067 | lens colour+type w1j1448zw, info+ease w4horv28y, fun+motion wt3fejne1 | NASA page wi6no0w47.
 Build workflow args: {"units":[...]} (globe,terrain / sky,timeline / summary,compare / data,brand); lens args {"lenses":[...]}; audit + showcase take no args. Script for builds/audit: /root/.claude/projects/-home-user-LUNARSEYE/186040e9-073c-55d2-af93-35ca6ef6ed50/workflows/scripts/{build-redesign-mockups-wf_681daab2-990.js,recheck-lunarseye-web-wf_a8b4a1f2-8dc.js}.
 A second wake-up is set for 02:00 Thailand time (2026-12-14). Snapshot to GitHub (branch claude/great-archimedes-rqdc42, folder session-snapshot/) again when jobs finish.
+
+## UPDATE 09:31 UTC — first restart at 09:28 failed (5-hour usage limit reset at 09:30 UTC); relaunched everything at 09:30:30.
+Task ids now: audit w1x5zwhbj | builds globe+terrain w3u56iz13, sky+timeline wfpbedj3i, summary+compare wy4ag14sk, data+brand w4yaywtet | lens colour+type wpma00h6i, info+ease wro8ue2cs, fun+motion wd52ibyoi | NASA page w8eznm6qw.
+Already finished before: audit pages 1-3, compare 2D+3D build+critic, brand build, NASA assets (DONE).
