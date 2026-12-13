@@ -39,3 +39,10 @@ Status helper: python3 S/peek.py <runId...>. Journals: /root/.claude/projects/-h
 4. NASA page: after build -> QA wave (theme/contrast incl. canvas in light mode, sticky/scroll/responsive 1366x768, canvas DPR/rAF cleanup, API fallbacks, code cleanliness, first-visitor UX friction list with 1-line fixes, Apple-craft review) -> fixer -> verify -> deliver folder + private artifact + friction list.
 5. Final message ends with go-ahead question (own paragraph, no links): start implementing? which branch (live = claude/gifted-allen-smvncn 5 pages vs main 3 pages).
 Constraints: commit/push only if the user asks; branch claude/great-archimedes-rqdc42; PRs draft; keep status messages short and frequent.
+
+## UPDATE 2026-12-13 ~05:10 UTC — STOPPED BY USER ("stop them all now and resume at 02.00")
+All 9 workflows were stopped (task ids wyqtng1d8 wa6sd3k47 w5ut2tzyo wkpu0863q wdox4w8ix wckgy2bvm wd50wlf58 wvrmuwnbz wboae7n53). Latest files were saved to GitHub (draft PR 5764678/LUNARSEYE#7, branch claude/great-archimedes-rqdc42, folder session-snapshot/).
+TO RESUME at 02:00 (wake-up reminder set for 2026-12-14T02:00Z, provisional UTC):
+1. Relaunch each run with Workflow({scriptPath, resumeFromRunId}) using the table above (same args as before; lens runs used args {lenses:[...]} — colour,type / info,ease / fun,motion). Only FINISHED agent calls are cached; unfinished agents restart from the files already on disk (drafts in proto/out, reports in findings/, app in showcase/app).
+2. Audit page 3 already written (findings/audit-compare-data-and-brand.md); research agents never started.
+3. Then follow "Remaining steps".

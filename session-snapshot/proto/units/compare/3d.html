@@ -68,6 +68,7 @@
   .tochip { display: flex; gap: 8px; align-items: flex-start; border: 1px dashed var(--control-line); border-radius: 6px; padding: 4px 9px; font-size: 13px; line-height: 1.34; color: var(--fg-press); background: var(--panel); margin-bottom: 5px; }
   .tochip .gl { flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; border: 1px solid var(--control-line); display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: var(--fg-press); }
   .tochip b { color: var(--fg-hot); font-weight: 600; } .tochip .mono { font-size: 12.5px; }
+  .gl2 { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--control-line); font: 600 11px/1 var(--font-mono); color: var(--fg-press); vertical-align: -2px; }
   .lg { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-press); white-space: nowrap; }
   .lg i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; flex: none; }
   .lg .mono { color: var(--muted); font-size: 12.5px; margin-left: auto; }
@@ -85,7 +86,7 @@
   <div id="ui">
     <div id="head"></div>
     <div id="band">
-      <div class="panel" id="key" style="width:440px"></div>
+      <div class="panel" id="key" style="width:500px"></div>
       <div class="panel" id="holds" style="width:424px"></div>
       <div class="panel" id="gives" style="flex:1"></div>
     </div>
@@ -116,7 +117,7 @@ const scoreEv = D.rec.evidence.kind, calcEv = D.trio.rows[0].cells.sun_illuminat
 
 // ───────────────────────── scene constants ─────────────────────────
 const CROP_KM = 205, RING_KM = 200, EXAG = 2, S = 1.1 /* km of pillar per mission-fit point */, GAP = 0.34, STEP = 2;
-const PSI = 28 * Math.PI / 180, EL = 32 * Math.PI / 180, PPK = 2.55 /* css px per km, horizontal on screen */, CX = 650, CY = 512 /* screen px of the pole */;
+const PSI = 28 * Math.PI / 180, EL = 20 * Math.PI / 180, PPK = 2.55 /* css px per km, horizontal on screen */, CX = 650, CY = 500 /* screen px of the pole */;
 const grid = await loadWide({ cropKm: CROP_KM });
 const hs = grid.hillshade({ azDeg: 315 + 28, altDeg: 30, exag: 2.4 });   // synthetic light from the upper-left of the picture (ILLUSTRATION)
 const lin = (v) => 255 * Math.pow(Math.max(0, Math.min(255, v)) / 255, 2.2);   // vertex colours are linear in three.js; the ramps are sRGB
@@ -226,6 +227,13 @@ trio.filter((t) => t.id !== win.id).forEach((t) => {
   for (const yy of [h1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(P.rad, 0.28, 8, 64), new THREE.MeshBasicMaterial({ color: 0xf4f7fa, transparent: true, opacity: 0.95 })); r.rotation.x = Math.PI / 2; r.position.set(P.base[0], DY + yy, P.base[2]); scene.add(r); }
   GHOST.push({ t, P, short: win.pts - t.pts });
 });
+// the other 24 catalogue sites get the same ghost, fainter, so every pillar visibly stops short of the winner's ring
+[...pillars.values()].filter((P) => !P.bright && P.p.pts < win.pts).forEach((P) => {
+  const h0 = P.p.pts * S, h1 = win.pts * S;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(P.rad, P.rad, h1 - h0, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xe6eaef, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }));
+  m.position.set(P.base[0], DY + (h0 + h1) / 2, P.base[2]); m.renderOrder = 4; scene.add(m);
+  const r = new THREE.Mesh(new THREE.TorusGeometry(P.rad, 0.2, 6, 40), new THREE.MeshBasicMaterial({ color: 0xe6eaef, transparent: true, opacity: 0.6 })); r.rotation.x = Math.PI / 2; r.position.set(P.base[0], DY + h1, P.base[2]); scene.add(r);
+});
 { // the "reach" ring: where the runner-up's score reaches on the winner's pillar
   const w = pillars.get(win.id), y = runner.pts * S;
   const ring = new THREE.Mesh(new THREE.TorusGeometry(w.rad + 0.6, 0.24, 8, 72), new THREE.MeshBasicMaterial({ color: 0xffffff }));
@@ -246,9 +254,9 @@ trio.filter((t) => t.id !== win.id).forEach((t) => {
 {
   const sw = (n) => `<span class="lg"><i style="background:${HUE[n.need]}"></i>${esc(n.label)}</span>`;
   document.getElementById("key").innerHTML = `<h3>How to read this picture</h3>
-    <p class="txt" style="margin:0 0 6px">Each pillar stands on a real site. <b>Height = mission-fit score (0–100)</b>, stacked from one block per need, each worth ${(NEEDS[0].weight * 100).toFixed(0)} % of the score:</p>
-    <div style="display:flex;gap:14px;flex-wrap:nowrap;margin:0 0 6px">${NEEDS.map(sw).join("")}</div>
-    <p class="txt" style="margin:0">Bright = the 3 compared sites. Dim = the other 24 catalogue sites on the same scale.</p>`;
+    <p class="txt" style="margin:0 0 5px">Each pillar stands on a real site, all on one flat base (thin stem = the ground point). <b>Height = mission-fit points (0–100)</b>, stacked from one block per need:</p>
+    <div style="display:flex;gap:14px;flex-wrap:nowrap;margin:0 0 5px">${NEEDS.map(sw).join("")}</div>
+    <p class="txt" style="margin:0">Block number = that need's score out of 100; block height = score ÷ 3 points (each need is ${(NEEDS[0].weight * 100).toFixed(0)} % of the total). <span class="gl2">−</span> = what the winner gives up. Ghost column + ring = the winner's height. Bright = 3 compared sites, dim = other 24.</p>`;
   const h = holds(D);
   const cols = NEEDS.map((n) => `<div class="hcol"><div class="hn"><i style="background:${HUE[n.need]}"></i>${esc(n.label)}</div><div class="pips">${h.tests.filter((t) => t.need === n.need).map((t) => `<span class="pip${t.flips ? " flip" : ""}"><span class="ck">${t.flips ? "!" : "✓"}</span>${t.word}</span>`).join("")}</div></div>`).join("");
   document.getElementById("holds").innerHTML = `<h3>Does the pick hold?<span class="push">${evChip(scoreEv)}</span></h3>
@@ -297,12 +305,6 @@ trio.forEach((t) => {
     const e = mk(`${giv}<i style="background:${HUE[n.need]}"></i>${nm}${f1(p.needScores[n.need] * 100)}`, "seg"); blockers.push(put(e, left ? { x: mid[0] - radPx - 10, y: mid[1], ax: 1, ay: 0.5 } : { x: mid[0] + radPx + 10, y: mid[1], ax: 0, ay: 0.5 }));
   });
 });
-// "short by" labels on the ghost caps
-GHOST.forEach(({ t, P, short }) => {
-  const e = mk(`<span class="mono" style="color:var(--fg-hot)">${MINUS}${f1(short)}</span> short of the winner's height`, "pill lvl");
-  const res = place(e, cands(P.cap[0], P.cap[1], ["up", "upright", "upleft", "right", "left"], [10, 24, 44, 70]));
-  leader(res, P.cap[0], P.cap[1], { w: 1, op: 0.8 });
-});
 // the name cards (rank badge, name, score) - preferred directions differ per card so they fan out
 const ORDER = { 1: ["upright", "up", "right", "upleft"], 2: ["downleft", "left", "upleft", "down"], 3: ["upleft", "left", "up", "upright"] };
 const ALL = ["up", "upright", "upleft", "right", "left", "downright", "downleft", "down"];
@@ -330,7 +332,13 @@ uniq.filter((p) => !p.rankInSet && p.pts > runner.pts).sort((a, b) => b.pts - a.
   ovg.insertAdjacentHTML("beforeend", `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="3.2" style="fill:#05070a;stroke:#f4f7fa;stroke-width:1.2"/>`);
 });
 
-// ───────────────────────── scale bar + level-line labels (the 0-100 ruler is gone: the level planes replace it) ─────────────────────────
+// "short by" labels on the ghost caps
+GHOST.forEach(({ t, P, short }) => {
+  const e = mk(`<span class="mono" style="color:var(--fg-hot)">${MINUS}${f1(short)}</span> below the winner's height`, "pill lvl");
+  const res = place(e, cands(P.cap[0], P.cap[1], ["up", "upright", "upleft", "right", "left"], [10, 24, 44, 70]));
+  leader(res, P.cap[0], P.cap[1], { w: 1, op: 0.8 });
+});
+// ───────────────────────── scale bar (the free-floating 0-100 ruler is gone: ghost columns and a common base replace it) ─────────────────────────
 {
   const sb = 50 * PPK, sy = 640, ruler = [];
   ruler.push(`<g transform="translate(24,${sy})"><line x1="0" x2="${sb}" y1="0" y2="0" style="stroke:var(--fg-hot);stroke-width:2"/><line x1="0" x2="0" y1="-4" y2="4" style="stroke:var(--fg-hot)"/><line x1="${sb}" x2="${sb}" y1="-4" y2="4" style="stroke:var(--fg-hot)"/><text x="${sb + 8}" y="4" class="mono" style="font-size:12px;fill:var(--fg-press)">50 km across the picture</text></g>`);

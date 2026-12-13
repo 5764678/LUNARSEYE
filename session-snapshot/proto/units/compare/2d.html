@@ -28,7 +28,7 @@
   .nw { white-space: nowrap; }
   .mchip { display: inline-flex; gap: 6px; align-items: center; padding: 2px 9px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--fg-press); background: var(--panel); white-space: nowrap; }
   .mchip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
-  .mchip .mono { font-size: 12.5px; color: var(--muted); }
+  .mchip .mono { font-size: 13px; color: var(--muted); }
   .score-card { border: 1px solid var(--control-line); border-radius: 8px; background: var(--panel-raised); padding: 9px 16px 10px; margin-top: 24px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
   .score-card .eyebrow { font-size: 12px; font-family: var(--font-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
   .score-card .nm { font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--fg-hot); }
@@ -45,17 +45,17 @@
   svg text.dim { fill: var(--muted); } svg text.fp { fill: var(--fg-press); } svg text.b6 { font-weight: 600; }
   svg text.halo { paint-order: stroke; stroke: #05070a; stroke-width: 3.5px; stroke-linejoin: round; }
   .howto { margin: 0; }
-  .chip-note { font-size: 12.5px; color: var(--muted); }
+  .chip-note { font-size: 13px; color: var(--muted); }
   .sub-line { font-size: 13.5px; color: var(--fg-press); margin: 0 0 6px; }
   .sub-line b { color: var(--fg-hot); font-weight: 600; }
   .tochip { display: flex; gap: 8px; align-items: flex-start; border: 1px dashed var(--control-line); border-radius: 6px; padding: 6px 9px; font-size: 13px; line-height: 1.36; color: var(--fg-press); background: var(--panel); }
   .tochip .gl { flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; border: 1px solid var(--control-line); display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: var(--fg-press); }
-  .tochip b { color: var(--fg-hot); font-weight: 600; } .tochip .mono { font-size: 12.5px; }
-  .pip { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; font-size: 12.5px; color: var(--fg-press); background: var(--panel); }
+  .tochip b { color: var(--fg-hot); font-weight: 600; } .tochip .mono { font-size: 13px; }
+  .pip { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; font-size: 13px; color: var(--fg-press); background: var(--panel); }
   .pip.held { border-color: color-mix(in srgb, var(--ok) 70%, var(--line-strong)); }
   .pip.flip { border-color: var(--caution); border-style: dashed; color: var(--caution); }
   .pip .ck { font: 700 13px/1 var(--font-mono); } .pip.held .ck { color: var(--ok); } .pip.flip .ck { color: var(--caution); }
-  .foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; border-top: 1px solid var(--line-strong); padding: 8px 4px 0; font-size: 12.5px; line-height: 1.42; color: var(--muted); }
+  .foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; border-top: 1px solid var(--line-strong); padding: 8px 4px 0; font-size: 13px; line-height: 1.42; color: var(--muted); }
   .foot .ev { margin-right: 4px; }
 </style>
 <script src="/vendor/d3/dist/d3.min.js"></script>
@@ -134,7 +134,7 @@ const SHORT = {
   slope_at_site_deg: ["Slope", "at site"], slope_p95_deg: ["Steep", "patches"], roughness_rms_m: ["Roughness", ""],
 };
 function ladder() {
-  const W = 852, S = 5.8, X0 = 236, GROUP_GAP = 6, SLOT_GAP = 2, HH = 72, RH = 84, BAR_Y = 4, BAR_H = 24;
+  const W = 852, S = 5.8, X0 = 236, GROUP_GAP = 6, SLOT_GAP = 2, HH = 82, RH = 84, BAR_Y = 4, BAR_H = 24;
   const slots = []; let x = X0, lastNeed = null;
   D.scales.forEach((s) => { if (lastNeed !== null) x += s.need !== lastNeed ? GROUP_GAP : SLOT_GAP; const w = s.weight * 100 * S; slots.push({ ...s, x, w }); x += w; lastNeed = s.need; });
   const X1 = x;
@@ -145,14 +145,14 @@ function ladder() {
   groups.forEach((gr) => {
     const hue = HUE[needHue(gr.n.need)];
     g += `<text x="${gr.x}" y="13" class="b6" style="font-size:13px;fill:${hue}">${esc(gr.n.label)}</text>`;
-    g += `<text x="${gr.x + gr.w}" y="13" text-anchor="end" class="m dim" style="font-size:12.5px">${(gr.n.weight * 100).toFixed(0)} %</text>`;
+    g += `<text x="${gr.x + gr.w}" y="13" text-anchor="end" class="m dim" style="font-size:13px">${(gr.n.weight * 100).toFixed(0)} %</text>`;
     g += `<rect x="${gr.x}" y="19" width="${gr.w}" height="3" rx="1.5" style="fill:${hue}"/>`;
   });
   slots.forEach((s) => {
     const [a, b] = SHORT[s.key];
     g += `<text x="${s.x + s.w / 2}" y="37" text-anchor="middle" class="fp" style="font-size:12px">${esc(a)}</text>`;
     if (b) g += `<text x="${s.x + s.w / 2}" y="50" text-anchor="middle" class="fp" style="font-size:12px">${esc(b)}</text>`;
-    g += `<text x="${s.x + s.w / 2}" y="65" text-anchor="middle" class="m dim" style="font-size:12px">${(s.weight * 100).toFixed(1)}</text>`;
+    g += `<text x="${s.x + s.w / 2}" y="65" text-anchor="middle" class="m dim" style="font-size:12px">${(s.weight * 100).toFixed(1)} %</text>`;
   });
   trio.forEach((p, i) => {
     const top = HH + i * RH, y = (dy) => top + dy, isWin = p.id === win.id;
@@ -163,10 +163,10 @@ function ladder() {
     g += `<text x="32" y="${y(17.5)}" class="b6" style="font-size:16px">${esc(p.name)}</text>`;
     g += `<text x="32" y="${y(45)}" class="m b6" style="font-size:28px">${f1(p.pts)}</text>`;
     const delta = isWin ? `+${f1(win.pts - runner.pts)} on #2` : `${MINUS}${f1(win.pts - p.pts)} to #1`;
-    g += `<text x="${32 + textW(f1(p.pts), MONO(28, 600)) + 10}" y="${y(44)}" class="m fp" style="font-size:12.5px">${delta}</text>`;
+    g += `<text x="${32 + textW(f1(p.pts), MONO(28, 600)) + 10}" y="${y(44)}" class="m fp" style="font-size:13px">${delta}</text>`;
     NEEDS.forEach((n, k) => { const hue = HUE[needHue(n.need)]; const bx = 32 + k * 64; g += `<rect x="${bx}" y="${y(52)}" width="9" height="9" rx="1.5" style="fill:${hue}"/><text x="${bx + 13}" y="${y(61)}" class="m" style="font-size:13px">${f1(p.needScores[n.need] * 100)}</text>`; });
     const nl = D.leads.get(p.id).size, nt = D.trails.get(p.id).size;
-    g += `<text x="32" y="${y(77)}" class="dim" style="font-size:12px">#${p.rank27}${p.tied27 ? "=" : ""} of 27 · best on ${nl}/${D.directedN} · worst on ${nt}</text>`;
+    g += `<text x="32" y="${y(77)}" class="dim" style="font-size:13px">#${p.rank27}${p.tied27 ? "=" : ""} of 27 · best on ${nl}/${D.directedN} · worst on ${nt}</text>`;
     p.parts.forEach((pt, k) => {
       const s = slots[k], hue = HUE[needHue(s.need)];
       g += `<rect x="${s.x}" y="${y(BAR_Y)}" width="${s.w}" height="${BAR_H}" rx="2.5" style="fill:var(--plate);stroke:var(--line-strong)"/>`;
@@ -184,21 +184,21 @@ function ladder() {
     g += box(Y.dark, ry1) + box(Y.outage, ry2);
     const t1 = "longest dark spell ", v1 = `${Y.dark.days.toFixed(1)} d`, r1 = ` (${dmy(Y.dark.startMs)} → ${dmy(Y.dark.endMs)})`;
     let t2 = "longest gap without Earth "; const v2 = `${Y.outage.days.toFixed(1)} d`, r2 = ` (${dmy(Y.outage.startMs)} → ${dmy(Y.outage.endMs)})`;
-    const wOf = (t, v, r) => textW(t, SANS(12)) + textW(v, MONO(12, 600)) + textW(r, SANS(12));
+    const wOf = (t, v, r) => textW(t, SANS(13)) + textW(v, MONO(13, 600)) + textW(r, SANS(13));
     if (wOf(t1, v1, r1) + wOf(t2, v2, r2) + 11 + 11 + 22 > RX1 - RX0) t2 = "longest Earth gap ";
     const ay = ry2 + 22, w1 = wOf(t1, v1, r1);
-    g += `<rect x="${RX0}" y="${ay - 8}" width="7" height="7" rx="1.5" style="fill:var(--sun)"/><text x="${RX0 + 11}" y="${ay}" class="fp" style="font-size:12px">${t1}<tspan class="m b6" style="fill:var(--fg-hot)">${v1}</tspan>${r1}</text>`;
+    g += `<rect x="${RX0}" y="${ay - 8}" width="7" height="7" rx="1.5" style="fill:var(--sun)"/><text x="${RX0 + 11}" y="${ay}" class="fp" style="font-size:13px">${t1}<tspan class="m b6" style="fill:var(--fg-hot)">${v1}</tspan>${r1}</text>`;
     const x2 = RX0 + 11 + w1 + 22;
-    g += `<rect x="${x2}" y="${ay - 8}" width="7" height="7" rx="1.5" style="fill:var(--earth)"/><text x="${x2 + 11}" y="${ay}" class="fp" style="font-size:12px">${t2}<tspan class="m b6" style="fill:var(--fg-hot)">${v2}</tspan>${r2}</text>`;
+    g += `<rect x="${x2}" y="${ay - 8}" width="7" height="7" rx="1.5" style="fill:var(--earth)"/><text x="${x2 + 11}" y="${ay}" class="fp" style="font-size:13px">${t2}<tspan class="m b6" style="fill:var(--fg-hot)">${v2}</tspan>${r2}</text>`;
     g += `</g>`;
   });
   const ay = HH + trio.length * RH + 4;
   const mo = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
   ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].forEach((m, i) => { g += `<line x1="${RX0 + mo[i] * kd}" x2="${RX0 + mo[i] * kd}" y1="${ay - 4}" y2="${ay}" style="stroke:var(--control-line)"/><text x="${RX0 + mo[i] * kd + 2}" y="${ay + 13}" class="m dim" style="font-size:12px">${m}</text>`; });
   g += `<text x="${RX0 - 6}" y="${ay + 13}" text-anchor="end" class="m dim" style="font-size:12px">${yr0}</text>`;
-  g += `<text x="0" y="${ay + 36}" class="dim" style="font-size:12.5px">Year strips: 1 cell = 1 UTC day, brighter = more of that day in view. White box = the longest run.</text>`;
-  g += `<text x="0" y="${ay + 54}" class="dim" style="font-size:12.5px"><tspan style="fill:var(--sun)">SUN</tspan> = sunlight above the terrain horizon · <tspan style="fill:var(--earth)">EARTH</tspan> = Earth in direct line of sight (geometric only, not a radio link).</text>`;
-  const howto = `<foreignObject x="0" y="0" width="${X0 - 14}" height="${HH - 8}"><div xmlns="http://www.w3.org/1999/xhtml" class="howto" style="height:100%;box-sizing:border-box;font-size:12px;line-height:1.32;padding:5px 8px"><span><b>How to read:</b> a bar is 100 points. Colour = points earned, empty = points missed.</span></div></foreignObject>`;
+  g += `<text x="0" y="${ay + 36}" class="dim" style="font-size:13px">Year strips: 1 cell = 1 UTC day, brighter = more of that day in view. White box = the longest run.</text>`;
+  g += `<text x="0" y="${ay + 54}" class="dim" style="font-size:13px"><tspan style="fill:var(--sun)">SUN</tspan> = sunlight above the terrain horizon · <tspan style="fill:var(--earth)">EARTH</tspan> = Earth in direct line of sight (geometric only, not a radio link).</text>`;
+  const howto = `<foreignObject x="0" y="0" width="${X0 - 14}" height="${HH - 4}"><div xmlns="http://www.w3.org/1999/xhtml" class="howto" style="height:100%;box-sizing:border-box;font-size:12.5px;line-height:1.28;padding:4px 8px"><span><b>How to read:</b> a bar is 100 points; colour = earned, empty = missed. Figure under a name = its share of the 100 points.</span></div></foreignObject>`;
   return `<div class="card-h"><h2>Mission fit (0–100), ranked</h2><span class="sub">what every point is made of: 8 weighted measures</span><span class="push">${evChip(scoreEvKind)}<span class="chip-note">weights and scales are assumptions</span></span></div>
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${howto}${g}</svg>`;
 }
@@ -216,13 +216,13 @@ function why() {
   const X = (v) => CX0 + ((v - a0) / (a1 - a0)) * (CX1 - CX0);
   const top0 = 46, nR = steps.length, H = top0 + RH * nR + 34;
   let g = "";
-  g += `<text x="${LAB + VAL - 8}" y="12" text-anchor="end" class="dim" style="font-size:12.5px">${esc(A.name)} vs ${esc(B.name)}</text><text x="${LAB + VAL + DEL - 2}" y="12" text-anchor="end" class="dim m" style="font-size:12px">points</text>`;
+  g += `<text x="${LAB + VAL - 8}" y="12" text-anchor="end" class="dim" style="font-size:13px">values, #1 vs #2</text><text x="${LAB + VAL + DEL - 2}" y="12" text-anchor="end" class="dim m" style="font-size:12px">points</text>`;
   for (let v = Math.ceil(a0 / 2) * 2; v <= a1; v += 2) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${top0 - 4}" y2="${top0 + RH * nR}" style="stroke:var(--line)"/><text x="${X(v)}" y="${top0 + RH * nR + 14}" text-anchor="middle" class="m dim" style="font-size:12px">${v}</text>`;
   g += `<text x="${CX1}" y="${top0 + RH * nR + 30}" text-anchor="end" class="dim" style="font-size:12px">mission-fit points · axis starts at ${a0} (zoomed), not at 0</text>`;
   g += `<line x1="${X(B.pts)}" x2="${X(B.pts)}" y1="${top0 - 14}" y2="${top0 + RH * nR}" style="stroke:var(--fg-press);stroke-dasharray:3 3"/>`;
   g += `<line x1="${X(A.pts)}" x2="${X(A.pts)}" y1="${top0 - 14}" y2="${top0 + RH * nR}" style="stroke:var(--fg-hot);stroke-width:1.5"/>`;
-  g += `<text x="${X(B.pts) - 6}" y="${top0 - 19}" text-anchor="end" class="fp" style="font-size:12.5px">${esc(B.name)} <tspan class="m b6">${f1(B.pts)}</tspan></text>`;
-  g += `<text x="${X(A.pts) - 6}" y="${top0 - 19}" text-anchor="end" class="b6" style="font-size:12.5px;fill:var(--fg-hot)">${esc(A.name)} <tspan class="m">${f1(A.pts)}</tspan></text>`;
+  g += `<text x="${X(B.pts) - 6}" y="${top0 - 19}" text-anchor="end" class="fp" style="font-size:13px">${esc(B.name)} <tspan class="m b6">${f1(B.pts)}</tspan></text>`;
+  g += `<text x="${X(A.pts) - 6}" y="${top0 - 19}" text-anchor="end" class="b6" style="font-size:13px;fill:var(--fg-hot)">${esc(A.name)} <tspan class="m">${f1(A.pts)}</tspan></text>`;
   steps.forEach((t, i) => {
     const y = top0 + i * RH, hue = HUE[needHue(t.s.need)], copy = MEASURE_COPY[t.s.key], unit = col(t.s.key).unit;
     const ta = formatCell(t.s.key, A.cells[t.s.key], unit).text, tb = formatCell(t.s.key, B.cells[t.s.key], unit).text;
@@ -231,7 +231,7 @@ function why() {
     if (i === 0 || steps[i - 1].s.need !== t.s.need) g += `<line x1="0" x2="${W}" y1="${y - 0.5}" y2="${y - 0.5}" style="stroke:var(--line-strong)"/>`;
     g += `<rect x="0" y="${y + 2}" width="3" height="${RH - 4}" rx="1.5" style="fill:${hue}"/>`;
     g += `<text x="10" y="${y + 14.5}" style="font-size:13px">${esc(copy.plain)}</text>`;
-    g += `<text x="${LAB + VAL - 8}" y="${y + 14.5}" text-anchor="end" class="m" style="font-size:12.5px"><tspan style="fill:var(--fg-hot)">${esc(ta)}</tspan><tspan class="dim"> vs </tspan>${esc(tb)}${extra ? `<tspan class="dim"> (${extra})</tspan>` : ""}</text>`;
+    g += `<text x="${LAB + VAL - 8}" y="${y + 14.5}" text-anchor="end" class="m" style="font-size:13px"><tspan style="fill:var(--fg-hot)">${esc(ta)}</tspan><tspan class="dim"> vs </tspan>${esc(tb)}${extra ? `<tspan class="dim"> (${extra})</tspan>` : ""}</text>`;
     g += `<text x="${LAB + VAL + DEL - 2}" y="${y + 14.5}" text-anchor="end" class="m b6" style="font-size:13.5px;fill:${t.d >= 0 ? "var(--fg-hot)" : "var(--fg-press)"}">${fmtD(t.d)}</text>`;
     const [p0, p1] = levels[i], xa = X(Math.min(p0, p1)), xb = X(Math.max(p0, p1));
     if (t.d >= 0) g += `<rect x="${xa}" y="${y + 3.5}" width="${Math.max(2, xb - xa)}" height="${RH - 7}" rx="2" style="fill:${hue}"/>`;
@@ -260,7 +260,7 @@ function matrix() {
     const l1 = words.slice(0, half).join(" "), l2 = words.slice(half).join(" ");
     g += `<text x="${x + 25}" y="${l2 ? 13 : 19}" class="b6" style="font-size:13px">${esc(l1)}</text>${l2 ? `<text x="${x + 25}" y="28" class="b6" style="font-size:13px">${esc(l2)}</text>` : ""}`;
   });
-  g += `<text x="0" y="48" class="dim" style="font-size:12.5px">Measure</text><text x="${LAB + BET / 2}" y="34" text-anchor="middle" class="dim" style="font-size:12px">Better</text>`;
+  g += `<text x="0" y="48" class="dim" style="font-size:13px">Measure</text><text x="${LAB + BET / 2}" y="34" text-anchor="middle" class="dim" style="font-size:12px">Better</text>`;
   g += `<text x="${STR0}" y="14" class="b6" style="font-size:13px">Where they sit among all 27 sites</text>`;
   g += `<text x="${STR0}" y="48" class="dim" style="font-size:12px">worse</text><text x="${STR1}" y="48" text-anchor="end" class="dim" style="font-size:12px">better</text>`;
   g += `<path d="M${STR0 + 42},44 H${STR1 - 48} M${STR1 - 54},41 L${STR1 - 48},44 L${STR1 - 54},47" style="fill:none;stroke:var(--control-line)"/>`;
@@ -276,16 +276,16 @@ function matrix() {
       trio.forEach((p, i) => {
         const x = LAB + BET + i * (CW + CG), f = cellText(p, m.key), part = m.scale ? p.parts.find((q) => q.key === m.key) : null;
         const lead = D.leaders.get(m.key)?.site_ids.includes(p.id), worst = D.trails.get(p.id).has(m.key);
-        const tint = lead ? "color-mix(in srgb, var(--ok) 13%, var(--panel-raised))" : worst ? "color-mix(in srgb, var(--critical) 12%, var(--panel-raised))" : "var(--panel-raised)";
+        const tint = lead ? "color-mix(in srgb, var(--fg-hot) 9%, var(--panel-raised))" : "var(--panel-raised)";
         g += `<rect x="${x}" y="${ry + 1}" width="${CW}" height="${RH - 2}" rx="3" style="fill:${tint}"/>`;
         if (part) g += `<rect x="${x}" y="${ry + 1}" width="${Math.max(2, CW * part.norm)}" height="${RH - 2}" rx="3" style="fill:${hue};fill-opacity:.30"/><rect x="${x}" y="${ry + RH - 4.8}" width="${Math.max(2, CW * part.norm)}" height="2.8" rx="1.4" style="fill:${hue}"/>`;
         if (m.key === "surface_height_m") { const nrm = clamp01((p.values[m.key] - m.min) / (m.max - m.min)); g += `<rect x="${x}" y="${ry + RH - 4.8}" width="${Math.max(2, CW * nrm)}" height="2.8" rx="1.4" style="fill:var(--horizon)"/>`; }
         const txt = f.censored ? f.text.replace("≥ ", "") : f.text;
         g += `<text x="${x + 7}" y="${ry + RH / 2 + 4.7}" class="m" style="font-size:13px;font-weight:${lead ? 600 : 400}">${f.censored ? `<tspan style="fill:var(--caution)">≥ </tspan>` : ""}${esc(txt)}</text>`;
-        if (lead) g += `<path d="M${x + CW - 17},${ry + RH / 2} l3.3,3.6 l6.4,-7.6" style="fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>`;
-        if (worst) g += `<path d="M${x + CW - 17},${ry + RH / 2 - 3.5} l7,7 M${x + CW - 10},${ry + RH / 2 - 3.5} l-7,7" style="fill:none;stroke:var(--critical);stroke-width:2;stroke-linecap:round"/>`;
+        if (lead) g += `<path d="M${x + CW - 13},${ry + RH / 2 - 4.5} l5.5,9 h-11 z" style="fill:var(--fg-hot)"/>`;
+        if (worst) g += `<path d="M${x + CW - 13},${ry + RH / 2 + 4.5} l5.5,-9 h-11 z" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round" transform="rotate(180 ${x + CW - 13} ${ry + RH / 2})"/>`;
       });
-      const T0 = STR0 + 60, T1 = STR1 - 68, cy = ry + RH / 2, flip = m.better === "lower";
+      const T0 = STR0 + 60, T1 = STR1 - 68, cy = ry + RH / 2 + 5.5, trackY = ry + RH / 2 + 5.5, flip = m.better === "lower";
       const posOf = (v) => { const f = (v - m.min) / (m.max - m.min); return T0 + (flip ? 1 - f : f) * (T1 - T0); };
       const lowEnd = flip ? m.max : m.min, hiEnd = flip ? m.min : m.max;
       const fmtEnd = (v) => formatCell(m.key, { value: v, limitations: [] }, m.col.unit).text;
@@ -293,9 +293,12 @@ function matrix() {
       D.pooled.forEach((p) => { if (!p.rankInSet) g += `<circle cx="${posOf(p.values[m.key]).toFixed(1)}" cy="${cy}" r="2.8" style="fill:var(--control-line);fill-opacity:.9"/>`; });
       g += `<text x="${T0 - 14}" y="${cy + 4.2}" text-anchor="end" class="m dim" style="font-size:12px">${esc(fmtEnd(lowEnd))}</text><text x="${T1 + 14}" y="${cy + 4.2}" class="m dim" style="font-size:12px">${esc(fmtEnd(hiEnd))}</text>`;
       // the three compared sites: rank badges; badges that would touch are fanned out vertically (lanes) so every digit stays readable
-      const pts = trio.map((p) => ({ p, x: posOf(p.values[m.key]) })).sort((a, b) => a.x - b.x), lanes = [0, -10.5, 10.5], used = lanes.map(() => []);
-      pts.forEach((o) => { const li = lanes.findIndex((_, k) => used[k].every((ux) => Math.abs(ux - o.x) > 2 * BR + 1)); o.lane = li < 0 ? 0 : li; used[o.lane].push(o.x); });
-      pts.sort((a, b) => Math.abs(lanes[b.lane]) - Math.abs(lanes[a.lane])).forEach((o) => { g += badge(o.x.toFixed(1), (cy + lanes[o.lane]).toFixed(1), BR, o.p.rankInSet); });
+      // rank badges sit just above the track; nearby ones are spread sideways (>= one badge diameter) and tied to their true value by a thin leader
+      const pts = trio.map((p) => ({ p, x: posOf(p.values[m.key]), bx: 0 })).sort((a, b) => a.x - b.x), MIN = 2 * BR + 1.5;
+      pts.forEach((o) => { o.bx = o.x; });
+      for (let it = 0; it < 40; it++) for (let k = 0; k + 1 < pts.length; k++) { const gap = pts[k + 1].bx - pts[k].bx; if (gap < MIN) { const d = (MIN - gap) / 2 + 0.01; pts[k].bx -= d; pts[k + 1].bx += d; } }
+      pts.forEach((o) => { const by = ry + RH / 2 - 5.5; g += `<line x1="${o.x.toFixed(1)}" y1="${trackY}" x2="${o.bx.toFixed(1)}" y2="${(by + BR).toFixed(1)}" style="stroke:var(--fg-hot);stroke-width:1;stroke-opacity:.8"/><circle cx="${o.x.toFixed(1)}" cy="${trackY}" r="2" style="fill:var(--fg-hot)"/>`; });
+      pts.forEach((o) => { g += badge(o.bx.toFixed(1), (ry + RH / 2 - 5.5).toFixed(1), BR, o.p.rankInSet); });
     });
     y += rows.length * RH;
   });
@@ -305,7 +308,7 @@ function matrix() {
 }
 {
   const m = matrix();
-  document.getElementById("matrix").innerHTML = `<div class="card-h"><h2>Measures</h2><span class="sub">every number behind the score; best <span style="color:var(--ok)">✓</span> and worst <span style="color:var(--critical)">✕</span> of the three marked</span><span class="push">${evChip(calcKind)}</span></div>${m.svg}
+  document.getElementById("matrix").innerHTML = `<div class="card-h"><h2>Measures</h2><span class="sub">every number behind the score; best <span style="color:var(--fg-hot)">▲</span> and worst <span style="color:var(--muted)">▽</span> of the three (a rank, not a pass or fail)</span><span class="push">${evChip(calcKind)}</span></div>${m.svg}
     <div class="chip-note" style="margin-top:6px;line-height:1.42">Bar in a cell = how close the value is to the best possible on the mission scale (longer is better). <span style="color:var(--caution)">≥</span> = lower bound: the run touches the edge of the window. Terrain rows are context, not scored. ${esc(m.flatNote.charAt(0).toUpperCase() + m.flatNote.slice(1))}.</div>`;
 }
 
@@ -313,11 +316,11 @@ function matrix() {
 function robust() {
   const h = holds(D);
   const pip = (t) => `<div class="pip ${t.flips ? "flip" : "held"}"><span class="ck">${t.flips ? "!" : "✓"}</span>${t.word}</div>`;
-  const cols = NEEDS.map((n) => `<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:12.5px;display:flex;gap:5px;align-items:center;color:var(--fg-press);white-space:nowrap"><i style="width:9px;height:9px;border-radius:2px;background:${HUE[needHue(n.need)]};display:inline-block;flex:none"></i>${esc(n.label)}</div>${h.tests.filter((t) => t.need === n.need).map(pip).join("")}</div>`).join("");
-  const shakyHtml = h.shaky ? `<div style="margin-top:7px;font-size:12.5px;line-height:1.38;color:var(--muted)"><span class="mono" style="color:var(--caution)">For contrast</span> · in another batch of 9 sites the pick (${esc(h.shaky.site.name)}) holds in only <span class="mono" style="color:var(--caution)">${h.shaky.held} of ${h.shaky.tested}</span> tests; the <span class="mono" style="color:var(--caution)">!</span> marks the changes that flip it.</div>` : "";
+  const cols = NEEDS.map((n) => `<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:13px;display:flex;gap:5px;align-items:center;color:var(--fg-press);white-space:nowrap"><i style="width:9px;height:9px;border-radius:2px;background:${HUE[needHue(n.need)]};display:inline-block;flex:none"></i>${esc(n.label)}</div>${h.tests.filter((t) => t.need === n.need).map(pip).join("")}</div>`).join("");
+  const shakyHtml = h.shaky ? `<div style="margin-top:7px;font-size:13px;line-height:1.38;color:var(--muted)"><span class="mono" style="color:var(--caution)">For contrast</span> · in another batch of 9 sites the pick (${esc(h.shaky.site.name)}) holds in only <span class="mono" style="color:var(--caution)">${h.shaky.held} of ${h.shaky.tested}</span> tests; the <span class="mono" style="color:var(--caution)">!</span> marks the changes that flip it.</div>` : "";
   return `<div class="card-h"><h2>Does the pick hold?</h2><span class="sub">each priority moved one step</span><span class="push">${evChip(scoreEvKind)}</span></div>
     <div style="display:flex;gap:12px;align-items:center;margin:2px 0 9px"><span class="mono" style="font-size:32px;font-weight:600;color:var(--ok);line-height:1;white-space:nowrap">${h.held}/${h.tested}</span><span style="font-size:13.5px;line-height:1.38;color:var(--fg-press)">${esc(h.statement)}</span></div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${cols}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${cols}</div>${shakyHtml}
     <div class="card-h" style="margin-top:12px"><h2>What it gives up</h2><span class="sub">${esc(win.name)}</span></div>
     <div style="display:flex;flex-direction:column;gap:5px">${givesUp(D).map((c) => `<div class="tochip"><span class="gl">−</span><span>${c.html}</span></div>`).join("")}</div>`;
 }
@@ -333,10 +336,10 @@ function list27() {
     if (inSet) g += `<rect x="-5" y="${y - 0.4}" width="${W + 10}" height="${RH + 0.8}" rx="3" style="fill:var(--panel-raised);stroke:${p.id === win.id ? "var(--fg-press)" : "var(--line-strong)"}"/>`;
     if (inSet) g += badge(7, y + RH / 2, 7, inSet);
     g += `<text x="${NAME_X - 7}" y="${y + 11.2}" text-anchor="end" class="m dim" style="font-size:12px">${p.rank27}${p.tied27 ? "=" : ""}</text>`;
-    g += `<text x="${NAME_X}" y="${y + 11.2}" style="font-size:12.5px;${inSet ? "font-weight:600" : ""}">${esc(p.name)}</text>`;
+    g += `<text x="${NAME_X}" y="${y + 11.2}" style="font-size:13px;${inSet ? "font-weight:600" : ""}">${esc(p.name)}</text>`;
     let bx = BAR_X;
     NEEDS.forEach((n) => { const w = p.needPts[n.need] * S; if (w > 0.2) g += `<rect x="${bx}" y="${y + 3.2}" width="${w}" height="${RH - 6.4}" style="fill:${HUE[needHue(n.need)]};fill-opacity:${inSet ? 0.95 : 0.55}"/>`; bx += w; });
-    g += `<text x="${W}" y="${y + 11.2}" text-anchor="end" class="m" style="font-size:12.5px;${inSet ? "font-weight:600" : ""}">${f1(p.pts)}</text>`;
+    g += `<text x="${W}" y="${y + 11.2}" text-anchor="end" class="m" style="font-size:13px;${inSet ? "font-weight:600" : ""}">${f1(p.pts)}</text>`;
   });
   return `<div class="card-h"><h2>All 27 sites on the same scale</h2><span class="sub">rank · site · score split by need</span></div>
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>
@@ -399,22 +402,26 @@ function polarMap() {
     let chosen = null;
     outer: for (const d of [16, 26, 38, 54, 74]) for (const [ux, uy, anchor] of DIR) {
       const tx = x + ux * d * (uy === 0 ? 1 : 0.8), ty = y + uy * d * (ux === 0 ? 1 : 0.8) + (uy < 0 ? -2 : uy > 0 ? 12 : 4);
-      const r1 = rectText([{ s: nm, f: SANS(12.5, 600) }, { s: sub, f: SANS(12) }], null, 12.5, tx, ty, anchor, 2);
+      const r1 = rectText([{ s: nm, f: SANS(13, 600) }, { s: sub, f: SANS(12) }], null, 12.5, tx, ty, anchor, 2);
       if (r1.l < 0 || r1.r > W || r1.t < 0 || r1.b > H || hitR(r1)) continue;
       chosen = { tx, ty, anchor, r: r1 }; break outer;
     }
-    if (!chosen) { MAPLOG.push("no free spot for " + nm); const tx = x + 16, ty = y - 8; chosen = { tx, ty, anchor: "start", r: rectText([{ s: nm, f: SANS(12.5, 600) }], null, 12.5, tx, ty, "start", 2) }; }
+    if (!chosen) { MAPLOG.push("no free spot for " + nm); const tx = x + 16, ty = y - 8; chosen = { tx, ty, anchor: "start", r: rectText([{ s: nm, f: SANS(13, 600) }], null, 12.5, tx, ty, "start", 2) }; }
     placed.push(chosen.r);
     const ex = Math.max(chosen.r.l, Math.min(chosen.r.r, x)), ey = Math.max(chosen.r.t, Math.min(chosen.r.b, y));
     g += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" style="stroke:var(--fg-hot);stroke-opacity:.75"/>`;
-    g += `<text x="${chosen.tx.toFixed(1)}" y="${chosen.ty.toFixed(1)}" text-anchor="${chosen.anchor}" class="b6 halo" style="font-size:12.5px">${esc(nm)}</text><text x="${chosen.tx.toFixed(1)}" y="${(chosen.ty + 14).toFixed(1)}" text-anchor="${chosen.anchor}" class="halo" style="font-size:12px;fill:var(--fg-press)">${sub}</text>`;
+    g += `<text x="${chosen.tx.toFixed(1)}" y="${chosen.ty.toFixed(1)}" text-anchor="${chosen.anchor}" class="b6 halo" style="font-size:13px">${esc(nm)}</text><text x="${chosen.tx.toFixed(1)}" y="${(chosen.ty + 14).toFixed(1)}" text-anchor="${chosen.anchor}" class="halo" style="font-size:12px;fill:var(--fg-press)">${sub}</text>`;
   });
   // rank tags for the best of the other sites (placed after the labels so they dodge them)
   dots.filter((d) => d.p.rank27 <= 4).forEach((d) => {
-    const tag = `#${d.p.rank27}`;
-    for (const [ux, uy, anchor] of DIR) { const tx = d.x + ux * 8, ty = d.y + uy * 8 + (uy < 0 ? -1 : uy > 0 ? 11 : 4); const r1 = rectText(tag, MONO(12, 600), 12, tx, ty, anchor); if (r1.l < 0 || r1.r > W || r1.t < 0 || r1.b > H || hitR(r1)) continue; placed.push(r1); g += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" class="m b6 halo" style="font-size:12px;fill:var(--fg-hot)">${tag}</text>`; break; }
+    const tag = `#${d.p.rank27} ${d.p.name.replace(/ \(.*\)/, "")}`;
+    let done = false;
+    for (const dd of [8, 18, 30, 46]) { for (const [ux, uy, anchor] of DIR) { const tx = d.x + ux * dd, ty = d.y + uy * dd + (uy < 0 ? -1 : uy > 0 ? 11 : 4); const r1 = rectText(tag, MONO(12, 600), 12, tx, ty, anchor); if (r1.l < 0 || r1.r > W || r1.t < 0 || r1.b > H || hitR(r1)) continue; placed.push(r1);
+      if (dd > 8) { const ex = Math.max(r1.l, Math.min(r1.r, d.x)), ey = Math.max(r1.t, Math.min(r1.b, d.y)); g += `<line x1="${d.x.toFixed(1)}" y1="${d.y.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" style="stroke:var(--fg-press);stroke-opacity:.7"/>`; }
+      g += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" class="m b6 halo" style="font-size:12px;fill:var(--fg-hot)">${esc(tag)}</text>`; done = true; break; } if (done) break; }
+    if (!done) MAPLOG.push("no free spot for " + tag);
   });
-  const key = `<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:5px;font-size:12.5px;color:var(--fg-press)">
+  const key = `<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:5px;font-size:13px;color:var(--fg-press)">
     <span style="display:inline-flex;gap:6px;align-items:center"><svg width="20" height="20" viewBox="0 0 20 20">${badge(10, 10, 8, "n")}</svg>compared site (rank in the set)</span>
     <span style="display:inline-flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.3" style="fill:var(--bg);stroke:var(--fg-press);stroke-width:1.2"/></svg>other site</span>
     <span style="display:inline-flex;gap:6px;align-items:center"><span class="mono" style="font-weight:600;color:var(--fg-hot)">#n</span>rank of all 27</span></div>`;
