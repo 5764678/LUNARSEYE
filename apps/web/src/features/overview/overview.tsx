@@ -7,7 +7,7 @@ import { useMemo } from "react";
 
 import { SiteSummary } from "@/features/timeline/summary";
 import { TimelinePanel } from "@/features/timeline/timeline-panel";
-import { describeError, keys, type Evidence } from "@/shared/api/client";
+import { errorReason, keys, type Evidence } from "@/shared/api/client";
 import { useSelectedSite, useSun, useTimeline } from "@/shared/api/queries";
 import { basisLine, overviewAnswer } from "@/shared/lib/answers";
 import { bodyFixedToScene, formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
@@ -174,7 +174,15 @@ export function Overview() {
                   <EvidenceBadge title="Sun direction lighting the globe" evidence={sun.data?.evidence} />
                 </>
               ) : sun.isError ? (
-                <span className="error">{describeError(sun.error)}</span>
+                <>
+                  <span className="error">
+                    Sun direction unavailable: {errorReason(sun.error)}. The globe is drawn without the
+                    Sun.
+                  </span>{" "}
+                  <button type="button" className="btn small" onClick={() => void sun.refetch()}>
+                    Retry
+                  </button>
+                </>
               ) : (
                 "computing the SPICE Sun direction…"
               )}
@@ -197,7 +205,7 @@ export function Overview() {
                 Smooth sphere lit from the computed Sun direction: terrain shadows are not drawn, and the
                 night side is lifted for visibility. Sunlight numbers come from the timeline.
               </p>
-              <p>Drag to rotate, scroll to zoom, click a marker to pick a site.</p>
+              <p>Drag to rotate. Hold Ctrl (⌘ on a Mac) and scroll to zoom, or pinch with two fingers. Click a marker to pick a site.</p>
             </HudNote>
           </div>
         </div>
