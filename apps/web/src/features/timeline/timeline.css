@@ -1,0 +1,176 @@
+/* The Sun and Earth calendar (features/timeline). Tokens only (app/tokens.css): no raw colour,
+ * size or duration. Gold is the Sun, blue is the Earth, brown is terrain; the neutral greys mean
+ * "both up" and the cursor. Nothing below 12 px. Loaded by timeline-panel.tsx. */
+
+.cal-panel { display: flex; flex-direction: column; }
+.cal-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.cal-title h2 { margin: 0; }
+.cal-site { color: var(--muted); font-size: var(--t-body); }
+.cal-site b { color: var(--fg); font-weight: var(--w-strong); }
+
+.cal-headline { margin: var(--space-2) 0 0; max-inline-size: 56rem; font-weight: var(--w-strong); }
+.cal-headline-tags { display: inline-flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); vertical-align: middle; }
+.cal-tag { display: inline-flex; align-items: center; gap: var(--space-1); font: var(--w-medium) var(--t-caption) / 1 var(--font-sans); }
+
+/* ── the four answer tiles ──────────────────────────────────────────────────────────── */
+.cal-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-4); }
+.cal-tile { min-width: 0; padding: var(--space-3) var(--space-4); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius-md); }
+.cal-hint { display: block; }
+.cal-bar { display: grid; gap: 3px; margin-top: var(--space-2); }
+.cal-track { display: block; height: 6px; background: var(--line-strong); border-radius: 3px; overflow: hidden; }
+.cal-bar i { display: block; height: 6px; border-radius: 3px; }
+.cal-bar i.sun { background: var(--sun); }
+.cal-bar i.earth { background: var(--earth); }
+.cal-bar i.both { background: var(--fg-press); }
+.cal-bar i.dark { background: var(--fg-hot); }
+.cal-bar i.flat { background: var(--control-line); }
+
+/* ── the chart ──────────────────────────────────────────────────────────────────────── */
+.cal { position: relative; margin-top: var(--space-4); padding: var(--space-2) 0 var(--space-1); background: var(--panel); border-radius: var(--radius-sm); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cal:focus-visible { outline-offset: 4px; }
+.cal-plot-ref { height: 0; margin-left: var(--x0); }
+.cal-months { position: relative; height: 18px; margin-left: var(--x0); }
+.cal-months span { position: absolute; top: 0; padding-left: var(--space-1); border-left: 1px solid var(--control-line); color: var(--muted); font-size: var(--t-caption); line-height: 16px; white-space: nowrap; }
+.cal-lanes { position: relative; }
+.cal-lane { margin-top: var(--space-2); }
+.cal-lane + .cal-lane { margin-top: var(--space-4); }
+
+.cal-head { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--space-2); padding-left: var(--x0); margin-bottom: var(--space-1); }
+.cal-head > * { background: var(--panel); }
+.cal.compact .cal-head { padding-left: 0; }
+.cal-name { display: inline-flex; align-items: center; gap: var(--space-1); font: var(--w-strong) var(--t-body) / 1.2 var(--font-sans); letter-spacing: var(--tr-label); }
+.cal-key { width: 10px; height: 10px; border-radius: 2px; background: var(--fg-press); }
+.cal-key.sun { background: var(--sun); }
+.cal-key.earth { background: var(--earth); }
+.cal-cap { background: var(--panel); color: var(--muted); font-size: var(--t-caption); line-height: var(--lh-caption); }
+.cal-cap.right { margin-left: auto; color: var(--fg-press); }
+.cal-legend { background: var(--panel); display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin-left: auto; color: var(--muted); font-size: var(--t-caption); }
+.cal-swatch { display: inline-block; width: 12px; height: 9px; border-radius: 1px; }
+.cal-swatch.off { background: var(--plate); border: 1px solid var(--control-line); }
+.cal-swatch.earth { background: var(--earth); }
+.cal-swatch.blocked { background: repeating-linear-gradient(45deg, var(--horizon) 0 1.5px, transparent 1.5px 4px); border: 1px solid var(--horizon); }
+.cal-ramp { display: inline-block; width: 64px; height: 9px; border: 1px solid var(--line-strong); }
+.cal-ramp.sun { background: linear-gradient(90deg, color-mix(in srgb, var(--sun) 24%, var(--plate)), color-mix(in srgb, var(--sun) 88%, var(--plate))); }
+.cal-ramp.earth { background: linear-gradient(90deg, color-mix(in srgb, var(--earth) 24%, var(--plate)), color-mix(in srgb, var(--earth) 88%, var(--plate))); }
+
+/* Callouts above a strip: a pill on the longest outage, a label on the longest stretch. */
+.cal-callouts { position: relative; z-index: 2; height: 30px; margin-left: var(--x0); margin-right: var(--xr); }
+.cal-pill { position: absolute; top: 0; height: 22px; padding: 0 10px; border: 1px solid transparent; border-radius: var(--radius-sm); font: var(--w-strong) var(--t-caption) / 20px var(--font-mono); white-space: nowrap; }
+.cal-pill.right { right: 0; }
+.cal-pill.mark { background: var(--fg-hot); color: var(--on-fg); }
+.cal-pill.sun { background: var(--plate); border-color: var(--sun); color: var(--sun); }
+.cal-pill.earth { background: var(--plate); border-color: var(--earth); color: var(--earth); }
+.cal-pill:not(.right)::after { content: ""; position: absolute; top: 100%; left: var(--tip); width: 0; height: 0; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg-hot); border-bottom: 0; }
+.cal-chips { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: 0 0 var(--space-2) var(--x0); }
+.cal-chip { padding: 1px var(--space-2); border: 1px solid var(--control-line); border-radius: var(--radius-sm); font: var(--w-strong) var(--t-caption) / 1.5 var(--font-mono); }
+.cal-chip.mark { background: var(--fg-hot); border-color: var(--fg-hot); color: var(--on-fg); }
+.cal-chip.sun { background: var(--plate); border-color: var(--sun); color: var(--sun); }
+.cal-chip.earth { background: var(--plate); border-color: var(--earth); color: var(--earth); }
+.cal.compact .cal-chips { margin-left: 0; }
+
+.cal-row { position: relative; margin-left: var(--x0); }
+.cal-lane .cal-row:not(.cal-flatrow) { background: var(--plate); box-shadow: 0 0 0 1px var(--line-strong); }
+.cal-gridrow { margin-top: var(--space-1); }
+.cal-gutter { position: absolute; top: 0; right: 100%; bottom: 0; width: var(--x0); pointer-events: none; }
+.cal-hour { position: absolute; right: 6px; transform: translateY(-50%); color: var(--muted); font: var(--w-regular) var(--t-caption) / 1 var(--font-mono); }
+.cal-axis-name { position: absolute; top: 50%; left: 0; color: var(--muted); font-size: var(--t-caption); line-height: 1; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); white-space: nowrap; }
+.cal-canvas { display: block; }
+.cal-svg { display: block; overflow: visible; }
+.cal-over { position: absolute; top: 0; left: 0; }
+.cal-cell { position: absolute; z-index: 1; box-sizing: border-box; border: 1.5px solid var(--fg-hot); outline: 1px solid var(--plate); pointer-events: none; }
+
+.cal-bars.sun { fill: var(--sun); fill-opacity: 0.92; }
+.cal-bars.earth { fill: var(--earth); fill-opacity: 0.92; }
+.cal-rule { stroke: var(--control-line); stroke-width: 1; }
+.cal-gridline { stroke: var(--panel); stroke-opacity: 0.35; stroke-width: 1; }
+.cal-halo { fill: none; stroke: var(--plate); stroke-width: 4.2; stroke-linejoin: miter; }
+.cal-outline { fill: none; stroke: var(--fg-hot); stroke-width: 1.7; stroke-linejoin: miter; }
+.cal-num { font: var(--w-strong) var(--t-caption) var(--font-mono); }
+.cal-num.on-bar { fill: var(--on-fg); }
+.cal-num.soft { fill: var(--fg-press); }
+.cal-num.hot { fill: var(--fg-hot); }
+.cal-word { fill: var(--muted); font: var(--w-regular) var(--t-caption) var(--font-sans); }
+.cal-chevron { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cal-chevron.sun { stroke: var(--sun); }
+.cal-chevron.earth { stroke: var(--earth); }
+.cal-both { fill: var(--fg-press); fill-opacity: 0.9; }
+.cal-neither { fill: none; stroke: var(--control-line); stroke-width: 1; }
+.cal-neither.hot { stroke: var(--fg-hot); stroke-width: 2; }
+
+/* The flat-Moon comparison: a dotted outline, no fill, so it is never read as data. */
+.cal-flatrow { height: 26px; margin-top: var(--space-1); }
+.cal-flatbox { position: absolute; top: 0; height: 7px; border: 2px dotted var(--fg-press); border-radius: 2px; }
+.cal-flatlabel { position: absolute; z-index: 2; top: 9px; padding: 0 8px; border: 1px dotted var(--fg-press); border-radius: var(--radius-sm); background: var(--panel); color: var(--fg-press); font: var(--w-strong) var(--t-caption) / 16px var(--font-mono); white-space: nowrap; }
+
+.cal-cursor { position: absolute; z-index: 1; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--fg-hot); box-shadow: -1px 0 0 var(--plate), 1px 0 0 var(--plate); transform: translateX(-1px); pointer-events: none; }
+
+.cal-scrub { position: relative; height: 30px; margin-top: var(--space-1); }
+.cal-scrub-track { position: absolute; top: 13px; right: 0; left: 0; height: 4px; border-radius: 2px; background: var(--line-strong); }
+.cal-thumb { position: absolute; top: 3px; height: 24px; border-radius: 12px; background: var(--fg-hot); color: var(--on-fg); font: var(--w-strong) var(--t-caption) / 24px var(--font-mono); text-align: center; white-space: nowrap; cursor: grab; }
+.cal-scrub-hint { position: absolute; top: 5px; right: 0; color: var(--muted); font-size: var(--t-caption); line-height: 20px; }
+
+/* ── jumps ──────────────────────────────────────────────────────────────────────────── */
+.cal-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.cal-jumps-label { color: var(--muted); font-size: var(--t-caption); }
+.cal-jump { min-block-size: 32px; }
+@media (pointer: coarse) { .cal-jump { min-block-size: 44px; } }
+
+/* ── the cursor read-out ────────────────────────────────────────────────────────────── */
+.cal-readout { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.cal-readout-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin-bottom: var(--space-3); }
+.cal-readout-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.cal-body { display: flex; align-items: flex-start; gap: var(--space-3); min-width: 0; }
+.cal-body-text { min-width: 0; }
+.cal-body-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-1); font-size: var(--t-lead); }
+.cal-state { padding: 1px var(--space-2); border: 1px solid var(--control-line); border-radius: var(--radius-pill); color: var(--fg); font: var(--w-medium) var(--t-caption) / 1.4 var(--font-sans); white-space: nowrap; }
+.cal-state.hidden { border-style: dashed; color: var(--muted); }
+.cal-big { margin: 0 0 var(--space-2); font: var(--w-strong) var(--t-title) / var(--lh-title) var(--font-sans); letter-spacing: var(--tr-title); }
+.cal-next { margin: var(--space-2) 0 0; font-size: var(--t-body-dense); }
+.cal-next b { color: var(--muted); font-weight: var(--w-medium); }
+.cal-when { min-block-size: 24px; padding: 0; background: none; border: 0; color: var(--fg); font: inherit; font-family: var(--font-mono); text-decoration: underline; text-decoration-color: var(--control-line); text-underline-offset: 3px; cursor: pointer; }
+@media (hover: hover) { .cal-when:hover { text-decoration-color: var(--fg); } }
+
+.cal-disc { flex: none; width: 148px; margin: 0; }
+.cal-disc svg { display: block; width: 148px; height: 148px; }
+.cal-disc .plate { fill: var(--plate); }
+.cal-disc .rule { stroke: var(--fg); stroke-opacity: 0.1; }
+.cal-disc .body.sun { fill: var(--sun); }
+.cal-disc .body.earth { fill: var(--earth); }
+.cal-disc .body.dim { fill-opacity: 0.4; }
+.cal-disc .ground { fill: var(--terrain-fill); fill-opacity: 0.94; }
+.cal-disc .zero { stroke: var(--fg); stroke-opacity: 0.75; stroke-dasharray: 4 3; }
+.cal-disc .skyline { fill: none; stroke: var(--horizon); stroke-width: 1.6; }
+.cal-disc .outline { fill: none; stroke: var(--fg); stroke-opacity: 0.8; stroke-dasharray: 3 2.5; }
+.cal-disc .hatch { stroke: var(--fg-hot); stroke-width: 1.3; stroke-opacity: 0.8; }
+.cal-disc .dim-arrow { fill: none; stroke: var(--fg-hot); stroke-width: 1.2; }
+.cal-disc .dim-arrow .chip { fill: var(--plate); fill-opacity: 0.9; stroke: none; }
+.cal-disc .dim-arrow .lead { stroke-opacity: 0.5; stroke-dasharray: 2 2; }
+.cal-disc text { fill: var(--fg-press); stroke: none; font: var(--w-medium) var(--t-caption) var(--font-mono); }
+.cal-disc text.big { fill: var(--fg-hot); font-weight: var(--w-strong); font-size: 14px; }
+.cal-disc text.state { fill: var(--fg-hot); font-weight: var(--w-strong); }
+.cal-disc text.skyline { fill: var(--horizon); }
+.cal-disc .frame { fill: none; stroke: var(--line-strong); }
+
+/* ── the key and the honest note ────────────────────────────────────────────────────── */
+.cal-notes { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
+.cal-key-box { padding: var(--space-3) var(--space-4); border: 1px dashed var(--control-line); border-radius: var(--radius-md); color: var(--fg-press); font-size: var(--t-body-dense); line-height: var(--lh-body); }
+.cal-key-box b, .cal-honest b { color: var(--fg); font-weight: var(--w-strong); }
+.cal-honest { margin: 0; max-inline-size: none; color: var(--muted); font-size: var(--t-body-dense); line-height: var(--lh-body); }
+
+.cal-placeholder { display: grid; place-items: center; min-block-size: 420px; margin-top: var(--space-4); padding: 0 var(--space-5); border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); color: var(--muted); text-align: center; }
+
+/* ── smaller screens ────────────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .cal-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cal-notes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .cal-readout-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .cal-tiles { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--space-3); }
+  .cal-tile { padding: var(--space-2) 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+  .cal-body { flex-direction: column; }
+  .cal-readout { padding: var(--space-3); }
+  .cal-placeholder { min-block-size: 260px; }
+}

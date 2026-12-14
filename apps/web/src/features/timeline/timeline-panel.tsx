@@ -1,109 +1,44 @@
 "use client";
 
-import { useCallback, useMemo, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useMemo, type ReactNode } from "react";
 
-import type { BodySeries, SiteTimeline } from "@/shared/api/client";
-import { bound, deg, pct } from "@/shared/lib/format";
-import { clamp, DAY_MS, formatUtc } from "@/shared/lib/time/time";
+import type { Evidence, SiteTimeline } from "@/shared/api/client";
 import { TimeControls } from "@/features/time/controls";
+import { formatStamp, periodInfo } from "@/shared/lib/answers";
+import { formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
+import { clamp, DAY_MS } from "@/shared/lib/time/time";
 import { useTime } from "@/shared/state/time";
-import { EvidenceBadge, EvidenceValue } from "@/shared/ui/evidence";
+import { EvidenceBadge } from "@/shared/ui/evidence";
+import { Stat } from "@/shared/ui/stat";
 
-import { DiskView } from "./disk-view";
-import { nextEpoch } from "./keyboard";
-import {
-  ELEVATION_H,
-  ElevationAxis,
-  ElevationLane,
-  FRACTION_H,
-  FractionAxis,
-  FractionLane,
-  elevationScale,
-  laneVars,
-} from "./lanes";
+import { azimuthRange, buildCalendar, nextStart, type Calendar, type Run } from "./calendar";
+import { CalendarChart } from "./calendar-chart";
+import { calendarFacts, CALC_EVIDENCE, type Tile } from "./insight";
+import { CursorReadout } from "./readout";
+import "./timeline.css";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const toneClass = (tone: Tile["tone"]) => (tone === "sun" ? "sun-text" : tone === "earth" ? "earth-text" : undefined);
 
-function ticks(startMs: number, endMs: number): Array<{ position: number; label: string }> {
-  const span = endMs - startMs;
-  const out: Array<{ position: number; label: string }> = [];
-  if (span > 120 * DAY_MS) {
-    const d = new Date(startMs);
-    for (let m = d.getUTCMonth(), y = d.getUTCFullYear(); ; m += 1) {
-      const t = Date.UTC(y, m, 1);
-      if (t > endMs) break;
-      if (t >= startMs && t < endMs) out.push({ position: (t - startMs) / span, label: MONTHS[m % 12]! });
-    }
-    return out;
+function JumpChip({ label, run, onJump }: { label: string; run: Run | null; onJump: (ms: number) => void }) {
+  if (!run) {
+    return (
+      <button type="button" className="btn small cal-jump" disabled>
+        {label} <span className="dim">none left</span>
+      </button>
+    );
   }
-  const every = span > 45 * DAY_MS ? 10 : 5;
-  for (let t = startMs, i = 0; t < endMs; t += DAY_MS, i += 1) {
-    if (i % every === 0) {
-      const d = new Date(t);
-      out.push({
-        position: (t - startMs) / span,
-        label: `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`,
-      });
-    }
-  }
-  return out;
-}
-
-const LOS_LABEL: Record<string, string> = {
-  clear: "clear",
-  terrain_obstructed: "blocked by terrain",
-  below_geometric_horizon: "below the horizon",
-};
-
-/** One body at the cursor. The kind of evidence is named once in the heading; each value
- *  opens the evidence behind it. */
-function Readout({ body, index, name }: { body: BodySeries; index: number; name: string }) {
-  const terrain = body.terrain_visible_fraction?.[index];
-  const truncated = body.terrain_truncated?.[index] ?? false;
-  const horizon = body.terrain_horizon_elevation_deg?.[index];
-  const los = body.line_of_sight?.[index];
-  const position = `${body.azimuth_deg[index]!.toFixed(2)}° / ${deg(body.elevation_deg[index]!)}`;
-  const horizonText = horizon === undefined || horizon === null ? "not computed" : deg(horizon);
-  const visibleText =
-    terrain === undefined || terrain === null ? "not computed" : (truncated ? bound("≤", pct(terrain)) : pct(terrain));
   return (
-    <div className="readout-block">
-      <h3 className="readout-title">
-        {name} <EvidenceBadge title={`${name} geometry and visibility`} evidence={body.evidence} />
-      </h3>
-      <dl className="readout">
-        <dt>Azimuth / elevation</dt>
-        <dd>
-          <EvidenceValue title={`${name} azimuth and elevation`} evidence={body.geometry_evidence} value={position} />
-        </dd>
-        <dt>Terrain horizon at that azimuth</dt>
-        <dd>
-          <EvidenceValue
-            title={`${name}: terrain horizon at its azimuth`}
-            evidence={horizon == null ? null : body.evidence}
-            value={horizonText}
-          />
-        </dd>
-        <dt>Visible disc (terrain)</dt>
-        <dd>
-          <EvidenceValue
-            title={`Visible ${name} disc`}
-            evidence={terrain == null ? null : body.evidence}
-            value={visibleText}
-          />
-          <span className="dim">flat: {pct(body.astronomical_visible_fraction[index]!)}</span>
-        </dd>
-        {los ? (
-          <>
-            <dt>Line of sight</dt>
-            <dd className={`los-${los}`}>{LOS_LABEL[los]}</dd>
-          </>
-        ) : null}
-      </dl>
-    </div>
+    <button type="button" className="btn small cal-jump" onClick={() => onJump(run.startMs)}>
+      {label} ▸ <span className="mono dim">{formatStamp(run.startMs)}</span>
+    </button>
   );
 }
 
+/**
+ * The Sun and Earth calendar: a plain headline, four answer tiles, a year strip of hours lit
+ * per day above a day-by-hour grid for each body, jumps for the cursor, and the cursor read-out.
+ * Everything is worked out from the hourly timeline the page already fetched.
+ */
 export function TimelinePanel({
   timeline,
   startMs,
@@ -113,202 +48,140 @@ export function TimelinePanel({
   timeline: SiteTimeline | null;
   startMs: number;
   endMs: number;
-  /** Shown where the lanes will be until the timeline arrives (a <LoadState>). */
+  /** Shown where the calendar will be until the timeline arrives (a <LoadState>). */
   status?: ReactNode;
 }) {
   const epochMs = useTime((s) => s.epochMs) ?? startMs;
   const setEpoch = useTime((s) => s.setEpoch);
   const setPlaying = useTime((s) => s.setPlaying);
-  const track = useRef<HTMLDivElement>(null);
-
-  const scrub = useCallback(
-    (clientX: number) => {
-      const box = track.current?.getBoundingClientRect();
-      if (!box) return;
-      const f = clamp((clientX - box.left) / box.width, 0, 1);
-      setEpoch(startMs + f * (endMs - startMs));
+  const cal = useMemo<Calendar | null>(() => (timeline ? buildCalendar(timeline) : null), [timeline]);
+  const period = useMemo(() => (timeline ? periodInfo(timeline.start_utc, timeline.end_utc) : null), [timeline]);
+  const facts = useMemo(() => (timeline && cal ? calendarFacts(timeline, cal) : null), [timeline, cal]);
+  const azimuth = useMemo(() => (timeline && cal ? azimuthRange(timeline.earth.azimuth_deg, cal.cells) : null), [timeline, cal]);
+  const jump = useCallback(
+    (ms: number) => {
+      setPlaying(false);
+      setEpoch(clamp(ms, startMs, endMs));
     },
-    [startMs, endMs, setEpoch],
+    [setEpoch, setPlaying, startMs, endMs],
   );
 
-  /** The slider keyboard pattern; the key map lives in `nextEpoch` (and its tests). */
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const next = nextEpoch(
-      event.key,
-      epochMs,
-      startMs,
-      endMs,
-      (timeline?.step_s ?? 3600) * 1000,
-      event.shiftKey,
-    );
-    if (next === null) return;
-    event.preventDefault();
-    setPlaying(false);
-    setEpoch(next);
-  };
+  const evidenceFor = (tile: Tile): Evidence | null =>
+    !timeline ? null : tile.source === "sun" ? timeline.sun.evidence : tile.source === "earth" ? timeline.earth.evidence : CALC_EVIDENCE;
 
-  const position = clamp((epochMs - startMs) / (endMs - startMs), 0, 1);
-  const axis = useMemo(() => ticks(startMs, endMs), [startMs, endMs]);
   const count = timeline?.sample_count ?? 0;
-  const index = count ? clamp(Math.round((epochMs - startMs) / (timeline!.step_s * 1000)), 0, count - 1) : 0;
-
-  const sunLines = useMemo(
-    () =>
-      timeline
-        ? [
-            { values: timeline.sun.elevation_deg, className: "line sun" },
-            ...(timeline.sun.terrain_horizon_elevation_deg
-              ? [{ values: timeline.sun.terrain_horizon_elevation_deg, className: "line horizon" }]
-              : []),
-          ]
-        : [],
-    [timeline],
-  );
-  const earthLines = useMemo(
-    () =>
-      timeline
-        ? [
-            { values: timeline.earth.elevation_deg, className: "line earth" },
-            ...(timeline.earth.terrain_horizon_elevation_deg
-              ? [{ values: timeline.earth.terrain_horizon_elevation_deg, className: "line horizon" }]
-              : []),
-          ]
-        : [],
-    [timeline],
-  );
-  const sunScale = useMemo(() => elevationScale(sunLines), [sunLines]);
-  const earthScale = useMemo(() => elevationScale(earthLines), [earthLines]);
+  const index = timeline && count ? clamp(Math.round((epochMs - startMs) / (timeline.step_s * 1000)), 0, count - 1) : 0;
+  const site = timeline?.site;
 
   return (
-    <section className="timeline" aria-label="Timeline">
+    <section className="timeline cal-panel" aria-label="Sun and Earth calendar">
+      <header className="cal-title">
+        <h2 className="t-title">Sun &amp; Earth calendar</h2>
+        {site ? (
+          <span className="cal-site">
+            <b>{site.name}</b>
+            <span className="mono dim">
+              {" "}
+              · {formatLatitude(site.latitude_deg)} · {formatLongitude(site.longitude_deg)} · hours in UTC
+            </span>
+          </span>
+        ) : null}
+      </header>
       <TimeControls />
 
-      <div className="lanes-grid">
-        <div className="lane-labels">
-          <div className="lane-label" style={laneVars(ELEVATION_H)}>
-            <div className="lane-title">
-              <b className="sun-text">Sun elevation</b>
-              <span className="dim">vs terrain horizon at its azimuth</span>
-            </div>
-            {timeline ? <ElevationAxis scale={sunScale} /> : null}
-          </div>
-          <div className="lane-label" style={laneVars(FRACTION_H)}>
-            <div className="lane-title">
-              <b className="sun-text">Sun disc visible</b>
-              <span className="dim">filled: terrain · line: flat</span>
-            </div>
-            {timeline ? <FractionAxis /> : null}
-          </div>
-          <div className="lane-label" style={laneVars(ELEVATION_H)}>
-            <div className="lane-title">
-              <b className="earth-text">Earth elevation</b>
-              <span className="dim">vs terrain horizon at its azimuth</span>
-            </div>
-            {timeline ? <ElevationAxis scale={earthScale} /> : null}
-          </div>
-          <div className="lane-label" style={laneVars(FRACTION_H)}>
-            <div className="lane-title">
-              <b className="earth-text">Earth disc visible</b>
-              <span className="dim">filled: terrain · line: flat</span>
-            </div>
-            {timeline ? <FractionAxis /> : null}
-          </div>
-        </div>
-        <div
-          className="track"
-          ref={track}
-          role="slider"
-          tabIndex={0}
-          aria-label="Timeline position"
-          aria-describedby="timeline-help"
-          aria-orientation="horizontal"
-          aria-valuemin={startMs}
-          aria-valuemax={endMs}
-          aria-valuenow={Math.round(epochMs)}
-          aria-valuetext={`${formatUtc(epochMs, false)} UTC`}
-          onKeyDown={onKeyDown}
-          onPointerDown={(event) => {
-            event.currentTarget.setPointerCapture(event.pointerId);
-            setPlaying(false);
-            scrub(event.clientX);
-          }}
-          onPointerMove={(event) => {
-            if (event.buttons === 1) scrub(event.clientX);
-          }}
-        >
-          <span id="timeline-help" className="sr-only">
-            Left and right arrows move one sample, Shift with an arrow, Page Up and Page Down move one day,
-            Home and End jump to the ends of the window.
-          </span>
-          {timeline ? (
-            <>
-              <ElevationLane lines={sunLines} scale={sunScale} />
-              <FractionLane
-                terrain={timeline.sun.terrain_visible_fraction}
-                astronomical={timeline.sun.astronomical_visible_fraction}
-                className="sun"
-              />
-              <ElevationLane lines={earthLines} scale={earthScale} />
-              <FractionLane
-                terrain={timeline.earth.terrain_visible_fraction}
-                astronomical={timeline.earth.astronomical_visible_fraction}
-                className="earth"
-              />
-            </>
-          ) : (
-            <div className="lanes-placeholder">{status ?? <p className="dim">The timeline appears here when the numbers are ready.</p>}</div>
-          )}
-          <div className="cursor" style={{ left: `${position * 100}%` }} />
-          <div className="ticks">
-            {axis.map((t) => (
-              <span key={`${t.label}-${t.position}`} style={{ left: `${t.position * 100}%` }}>
-                {t.label}
+      {timeline && cal && facts && period ? (
+        <>
+          <p className="cal-headline t-title">
+            {facts.headline.map((part, i) => (
+              <span key={i} className={toneClass(part.tone)}>
+                {part.text}
               </span>
+            ))}{" "}
+            <span className="cal-headline-tags">
+              <span className="cal-tag">
+                <span className="sun-text">Sun</span>
+                <EvidenceBadge title="Sun: share above the skyline" evidence={timeline.sun.evidence} />
+              </span>
+              <span className="cal-tag">
+                <span className="earth-text">Earth</span>
+                <EvidenceBadge title="Earth: share in line of sight" evidence={timeline.earth.evidence} />
+              </span>
+            </span>
+          </p>
+
+          <div className="cal-tiles">
+            {facts.tiles.map((tile) => (
+              <div className={`cal-tile ${tile.id}`} key={tile.id}>
+                <Stat
+                  value={tile.value}
+                  {...(tile.unit ? { unit: tile.unit } : {})}
+                  label={<span className={toneClass(tile.tone)}>{tile.label}</span>}
+                  tag={<EvidenceBadge title={tile.label} evidence={evidenceFor(tile)} value={`${tile.value} ${tile.unit}`.trim()} />}
+                  hint={tile.hint.map((line) => (
+                    <span key={line} className="cal-hint">
+                      {line}
+                    </span>
+                  ))}
+                />
+                <div className="cal-bar" aria-hidden="true">
+                  <span className="cal-track">
+                    <i className={tile.id} style={{ width: `${Math.max(tile.share > 0 ? 1 : 0, tile.share * 100)}%` }} />
+                  </span>
+                  {tile.shareFlat !== undefined ? (
+                    <span className="cal-track">
+                      <i className="flat" style={{ width: `${Math.max(tile.shareFlat > 0 ? 1 : 0, tile.shareFlat * 100)}%` }} />
+                    </span>
+                  ) : null}
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      </div>
 
-      {timeline ? (
-        <div className="at-cursor">
-          <div className="at-cursor-head">
-            <b>At {formatUtc(Date.parse(timeline.epochs_utc[index]!), false)} UTC</b>
-            <span className="dim small">computed sample values (not interpolated)</span>
+          <CalendarChart
+            cal={cal}
+            period={period}
+            sunEvidence={timeline.sun.evidence}
+            earthEvidence={timeline.earth.evidence}
+            flatDarkHours={timeline.sun.astronomical.longest_hidden_s / 3600}
+            azimuthRange={azimuth}
+            stepMs={timeline.step_s * 1000}
+          />
+
+          <div className="cal-jumps" role="group" aria-label="Move the cursor">
+            <span className="cal-jumps-label">Jump to</span>
+            <button type="button" className="btn small cal-jump" onClick={() => jump(epochMs - DAY_MS)}>
+              −1 d
+            </button>
+            <button type="button" className="btn small cal-jump" onClick={() => jump(epochMs + DAY_MS)}>
+              +1 d
+            </button>
+            <JumpChip label="Next Sun window" run={nextStart(cal.runs.sunLit, epochMs)} onJump={jump} />
+            <JumpChip label="Next dark spell" run={nextStart(cal.runs.sunDark, epochMs)} onJump={jump} />
+            <JumpChip label="Next Earth rise" run={nextStart(cal.runs.earthIn, epochMs)} onJump={jump} />
           </div>
-          <div className="at-cursor-body">
-            <div className="body-block">
-              {timeline.horizon.available ? (
-                <DiskView
-                  horizon={timeline.horizon}
-                  azimuthDeg={timeline.sun.azimuth_deg[index]!}
-                  elevationDeg={timeline.sun.elevation_deg[index]!}
-                  radiusDeg={timeline.sun.angular_radius_deg[index]!}
-                  className="disc sun"
-                  halfSpanDeg={1.5}
-                />
-              ) : null}
-              <Readout body={timeline.sun} index={index} name="Sun" />
+
+          <CursorReadout timeline={timeline} cal={cal} index={index} period={period} onJump={jump} />
+
+          <div className="cal-notes">
+            <div className="cal-key-box">
+              <b>How to read this.</b> One column is one day and one row is one UTC hour. Bright means above the terrain
+              skyline; dark means hidden. A number is a length in days. An open arrow &#9656; means the stretch goes on past
+              the edge of the window. A white outline marks the longest outage. Near the pole the bands are vertical,
+              because a lunar day lasts about a month.
             </div>
-            <div className="body-block">
-              {timeline.horizon.available ? (
-                <DiskView
-                  horizon={timeline.horizon}
-                  azimuthDeg={timeline.earth.azimuth_deg[index]!}
-                  elevationDeg={timeline.earth.elevation_deg[index]!}
-                  radiusDeg={timeline.earth.angular_radius_deg[index]!}
-                  className="disc earth"
-                  halfSpanDeg={4}
-                />
-              ) : null}
-              <Readout body={timeline.earth} index={index} name="Earth" />
-            </div>
+            <p className="cal-honest">
+              <b>Honest by design.</b> Earth in view is geometric line of sight only, not a radio link. The skyline is the
+              terrain horizon from the 240&nbsp;m LOLA map; smaller features are not resolved. Coordinates are the centre of
+              a map tile, not a landing point. &ldquo;Together&rdquo; and &ldquo;neither&rdquo; are arithmetic on the two
+              series, not a separate result.
+            </p>
           </div>
-          <p className="dim small">
-            The disc drawings illustrate the computed geometry to scale. Quantitative values are the visible
-            disc fractions, computed against the horizon mask.
-          </p>
-        </div>
-      ) : null}
+        </>
+      ) : timeline ? (
+        <p className="cal-placeholder dim">The calendar needs one Sun and Earth reading an hour; this timeline does not have them.</p>
+      ) : (
+        <div className="cal-placeholder">{status ?? <p className="dim">The calendar appears here when the numbers are ready.</p>}</div>
+      )}
     </section>
   );
 }
