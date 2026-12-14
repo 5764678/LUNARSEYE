@@ -16,6 +16,7 @@ import {
   skylineStats,
   splitPasses,
   spreadAlong,
+  thinEvenly,
   sunShares,
   timeTicks,
   trailRange,
@@ -193,6 +194,34 @@ describe("spreadAlong", () => {
   it("returns positions in the order they were given", () => {
     const out = spreadAlong([90, 10, 50], 16, 0, 200);
     expect(out).toEqual([90, 10, 50]);
+  });
+});
+
+describe("thinEvenly", () => {
+  const items = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+  it("keeps everything when there is room", () => {
+    expect(thinEvenly(items, 10)).toEqual(items);
+    expect(thinEvenly(items, 99)).toEqual(items);
+  });
+  it("keeps the first and the last and spreads the rest", () => {
+    expect(thinEvenly(items, 4)).toEqual(["a", "d", "g", "j"]);
+    const five = thinEvenly(items, 5);
+    expect(five).toHaveLength(5);
+    expect(five[0]).toBe("a");
+    expect(five[4]).toBe("j");
+  });
+  it("keeps the one the cursor is on", () => {
+    const out = thinEvenly(items, 4, 4);
+    expect(out).toContain("e");
+    expect(out).toHaveLength(4);
+    expect(out[0]).toBe("a");
+    expect(out[3]).toBe("j");
+    expect(out).toEqual([...out].sort());
+  });
+  it("copes with one slot and with an empty list", () => {
+    expect(thinEvenly(items, 1)).toEqual(["a"]);
+    expect(thinEvenly(items, 1, 6)).toEqual(["g"]);
+    expect(thinEvenly([], 3)).toEqual([]);
   });
 });
 

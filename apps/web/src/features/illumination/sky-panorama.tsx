@@ -31,6 +31,7 @@ import {
   skylineStats,
   splitPasses,
   spreadAlong,
+  thinEvenly,
   type Frame,
   type Run,
 } from "./sky-model";
@@ -40,6 +41,9 @@ import s from "./sky.module.css";
 const MIN_WIDTH = 780;
 /** Labels at or below this priority number always stay; the rest give way to the callouts at the cursor. */
 const KEEP_PRIO = 2;
+/** Vertical gap between the dates of the Sun passes at the right edge, and the least that 12 px type can take. */
+const PASS_GAP = 17;
+const PASS_GAP_MIN = 14;
 const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW", "N"];
 const TONE_FILL: Record<Tone, string> = {
   sun: "var(--sun)",
@@ -386,9 +390,15 @@ function buildStatic({ tl, epochs, f, trail, facts, cursorPass, ids }: StaticInp
 
   // Pass starts at the right edge: each lap of the Sun begins where it crosses north. Listed by height, not by date.
   const passes = splitPasses(sun.azimuth_deg, 0, n - 1).filter((p) => sun.azimuth_deg[p.a]! > 340);
-  const ends = passes.map((p) => ({ p, ey: y(sun.elevation_deg[p.a]!), ex: x(sun.azimuth_deg[p.a]!) }));
+  const allEnds = passes.map((p) => ({ p, ey: y(sun.elevation_deg[p.a]!), ex: x(sun.azimuth_deg[p.a]!) }));
   const listTop = f.padT + 46;
-  const spread = spreadAlong(ends.map((e) => e.ey), 17, listTop, yB - 6);
+  // A short chart (a laptop, a phone in landscape) has no room for every pass at 17 px apart: the stack
+  // would run up into the "Sun pass starts" heading. Keep as many dates as fit at 14 px (12 px type) and say so.
+  const room = yB - 6 - listTop;
+  const fit = Math.max(1, Math.floor(room / PASS_GAP_MIN) + 1);
+  const ends = thinEvenly(allEnds, fit, allEnds.findIndex((e) => e.p.a === cursorPass));
+  const passGap = ends.length > 1 ? Math.min(PASS_GAP, room / (ends.length - 1)) : PASS_GAP;
+  const spread = spreadAlong(ends.map((e) => e.ey), passGap, listTop, yB - 6);
   const passList = ends.map((e, k) => {
     const mine = cursorPass === e.p.a;
     return (

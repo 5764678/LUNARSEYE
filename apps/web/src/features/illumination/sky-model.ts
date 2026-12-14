@@ -264,6 +264,24 @@ export function spreadAlong(positions: readonly number[], gap: number, lo: numbe
   return out;
 }
 
+/**
+ * Keep `keep` of `items`, evenly spread through the list and always including the first and the
+ * last, plus the item at `must` if given. Used when a list of labels has no room to show all.
+ */
+export function thinEvenly<T>(items: readonly T[], keep: number, must?: number): T[] {
+  const n = items.length;
+  if (keep >= n) return [...items];
+  if (keep <= 1) return n > 0 ? [items[must !== undefined && must >= 0 && must < n ? must : 0]!] : [];
+  const at = Array.from({ length: keep }, (_, k) => Math.round((k * (n - 1)) / (keep - 1)));
+  if (must !== undefined && must >= 0 && must < n && !at.includes(must)) {
+    let nearest = 1;
+    for (let k = 1; k < at.length - 1; k += 1) if (Math.abs(at[k]! - must) < Math.abs(at[nearest]! - must)) nearest = k;
+    at[Math.min(nearest, at.length - 2)] = must;
+    at.sort((u, v) => u - v);
+  }
+  return at.map((i) => items[i]!);
+}
+
 // ── plot frame ─────────────────────────────────────────────────────────────────────────
 
 /** The chart's drawing frame: pixel margins, the elevation range shown, and the two scales. */
