@@ -70,6 +70,8 @@ export function useSiteShares(sites: readonly SiteOut[] | undefined) {
 
   return {
     shares: merged.shares,
+    /** The extra numbers the summary and Terrain page rank on (same requests as `shares`). */
+    metrics: merged.metrics,
     evidence: merged.evidence,
     total: results.length,
     done,

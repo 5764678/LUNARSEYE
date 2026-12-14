@@ -1,10 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 
 import { TimeControls } from "@/features/time/controls";
-import { describeError, errorReason, keys, type Evidence, type SiteOut, type SiteTerrain } from "@/shared/api/client";
+import { describeError, errorReason, keys, type SiteOut } from "@/shared/api/client";
 import {
   useSelectedSite,
   useSiteTerrain,
@@ -14,7 +14,7 @@ import {
 } from "@/shared/api/queries";
 import { BRAND } from "@/shared/brand";
 import { terrainAnswer } from "@/shared/lib/answers";
-import { bound, deg, pct, quantity, tightenUnits, withUnit } from "@/shared/lib/format";
+import { bound, deg, pct, withUnit } from "@/shared/lib/format";
 import { formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
 import { globeSunAt, type GlobeSunSeries } from "@/shared/lib/globe/sun";
 import { directionToLocal } from "@/shared/lib/terrain/polar";
@@ -26,6 +26,8 @@ import { EvidenceBadge, EvidenceValue } from "@/shared/ui/evidence";
 import { HudNote } from "@/shared/ui/hud-note";
 import { Icon } from "@/shared/ui/icons";
 import { LoadState } from "@/shared/ui/load-state";
+
+import { TerrainKit } from "@/features/summary/terrain-kit";
 
 import { terrainInsight } from "./insight";
 import { ReliefSection } from "./relief-section";
@@ -44,33 +46,6 @@ const NO_SITES: SiteOut[] = [];
 
 const RADIUS_HINT = `${RADIUS_MIN_M} … ${RADIUS_MAX_M}; sets the roughness baseline (2 × radius)`;
 
-function Row({
-  label,
-  value,
-  note,
-  evidence,
-}: {
-  label: string;
-  value: string | null;
-  note?: ReactNode;
-  evidence: Evidence | null;
-}) {
-  return (
-    <tr>
-      <th scope="row">{label}</th>
-      <td className="num">
-        {value === null ? (
-          <span className="dim">not computed</span>
-        ) : (
-          <EvidenceValue title={label} evidence={evidence} value={value} />
-        )}
-      </td>
-      <td className="dim small">{note}</td>
-    </tr>
-  );
-}
-
-const num = quantity;
 /** A lower or upper bound: `≤ 5.0 %` when the ray left DEM coverage, else the plain value. */
 const upperBound = (truncated: boolean | null | undefined, text: string) => (truncated ? bound("≤", text) : text);
 
@@ -79,65 +54,6 @@ function RetryButton({ onClick }: { onClick: () => void }) {
     <button type="button" className="btn small" onClick={onClick}>
       Retry
     </button>
-  );
-}
-
-function Analysis({ data }: { data: SiteTerrain }) {
-  const fp = data.footprint;
-  const e = data.evidence;
-  return (
-    <>
-      <table className="data">
-        <caption className="sr-only">Terrain at the site</caption>
-        <tbody>
-          <Row label="Height at site" value={num(data.height_m, 1, "m")} note="above the 1737.4 km sphere, bilinear" evidence={e} />
-          <Row
-            label="Slope at site"
-            value={num(data.slope_at_site.slope_deg, 2, "°")}
-            note={`baseline ${withUnit(data.slope_at_site.baseline_m.toFixed(0), "m")}`}
-            evidence={e}
-          />
-          <Row
-            label="Footprint slope, mean"
-            value={num(fp.slope_mean_deg, 2, "°")}
-            note={`baseline ${withUnit(fp.slope_baseline_m.toFixed(0), "m")}`}
-            evidence={e}
-          />
-          <Row
-            label="Footprint slope, 95th percentile"
-            value={num(fp.slope_p95_deg, 2, "°")}
-            note={`baseline ${withUnit(fp.slope_baseline_m.toFixed(0), "m")}`}
-            evidence={e}
-          />
-          <Row
-            label="Footprint slope, max"
-            value={num(fp.slope_max_deg, 2, "°")}
-            note={`baseline ${withUnit(fp.slope_baseline_m.toFixed(0), "m")}`}
-            evidence={e}
-          />
-          <Row
-            label="Roughness (RMS about best-fit plane)"
-            value={num(fp.roughness_rms_m, 2, "m")}
-            note={`baseline ${withUnit(fp.roughness_baseline_m.toFixed(0), "m")}`}
-            evidence={e}
-          />
-          <Row
-            label="Footprint height range"
-            value={`${fp.height_min_m.toFixed(1)} … ${withUnit(fp.height_max_m.toFixed(1), "m")}`}
-            note={`${fp.cell_count} cells, ${fp.missing_cell_count} missing`}
-            evidence={e}
-          />
-        </tbody>
-      </table>
-      <p className="dim small">
-        DEM window: {tightenUnits(data.dem.title)}, {withUnit(data.dem.resolution_m, "m")},{" "}
-        {data.dem.window_col_row_width_height[2]}×{data.dem.window_col_row_width_height[3]} px,{" "}
-        {data.dem.served_from_cache
-          ? "served from the local window cache"
-          : `${(data.dem.bytes_requested / 1e6).toFixed(1)} MB requested over HTTP ranges`}
-        . ETag {data.dem.etag ?? "none"}.
-      </p>
-    </>
   );
 }
 
@@ -455,7 +371,7 @@ export function Terrain() {
                 N/C · {describeError(terrain.error)} <RetryButton onClick={() => void terrain.refetch()} />
               </p>
             ) : terrain.data ? (
-              <Analysis data={terrain.data} />
+              <TerrainKit data={terrain.data} />
             ) : (
               <p className="dim">
                 Reading a window of the PGDA 20&nbsp;m DEM over HTTP byte ranges. The first read for a site takes about
