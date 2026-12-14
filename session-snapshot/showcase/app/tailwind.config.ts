@@ -2,6 +2,8 @@ import type { Config } from 'tailwindcss'
 
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  // hover styles only where a pointer can really hover, so a tap on a phone never leaves a link stuck in its hover state
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
@@ -9,22 +11,18 @@ export default {
         surface: 'var(--c-surface)',
         'surface-2': 'var(--c-surface-2)',
         pop: 'var(--c-pop)',
-        glass: 'var(--c-glass)',
+        pill: 'var(--c-pill)',
         fg: 'var(--c-fg)',
         'fg-2': 'var(--c-fg-2)',
+        nav: 'var(--c-nav)',
         hairline: 'var(--c-hairline)',
-        cobalt: 'var(--c-cobalt)',
-        amber: 'var(--c-amber)',
         link: 'var(--c-link)',
-        'amber-text': 'var(--c-amber-text)',
         live: 'var(--c-live)',
         partial: 'var(--c-partial)',
         idle: 'var(--c-idle)',
       },
       borderColor: { DEFAULT: 'var(--c-hairline)' },
-      fontFamily: { sans: 'var(--font-sans)', mono: 'var(--font-mono)' },
-      boxShadow: { card: 'var(--shadow-card)', pop: 'var(--shadow-pop)' },
-      letterSpacing: { display: '-0.035em' },
+      boxShadow: { card: 'var(--shadow-card)', pop: 'var(--shadow-pop)', pill: 'var(--shadow-pill)' },
       transitionTimingFunction: { apple: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
     },
   },

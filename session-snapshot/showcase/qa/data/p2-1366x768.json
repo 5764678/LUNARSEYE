@@ -1,0 +1,270 @@
+[
+ {
+  "id": "base-delayed",
+  "vp": "1366x768",
+  "note": "all mocks OK, every API delayed 900 ms so pre/final snapshots bracket the first data arrival",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "QA Mocked Nebula In Narrowband Light",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0.00032,
+  "clsAfterScroll": 0.00032,
+  "shifts": [
+   {
+    "t": 1277,
+    "v": 0.00007,
+    "nodes": [
+     "micro inline-flex items-center gap-1.5 whitespace-nowrap "
+    ]
+   },
+   {
+    "t": 1402,
+    "v": 0.00008,
+    "nodes": [
+     "micro inline-flex items-center gap-1.5 whitespace-nowrap !te"
+    ]
+   },
+   {
+    "t": 1468,
+    "v": 0.00017,
+    "nodes": [
+     "flex flex-col items-end gap-2"
+    ]
+   }
+  ],
+  "rectDelta": {},
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 1,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5211
+ },
+ {
+  "id": "real-short-title",
+  "vp": "1366x768",
+  "note": "delayed, realistic short APOD title (24 chars)",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "The Pillars of Creation",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0.00032,
+  "clsAfterScroll": 0.00032,
+  "shifts": [
+   {
+    "t": 1253,
+    "v": 0.00007,
+    "nodes": [
+     "micro inline-flex items-center gap-1.5 whitespace-nowrap "
+    ]
+   },
+   {
+    "t": 1319,
+    "v": 0.00008,
+    "nodes": [
+     "micro inline-flex items-center gap-1.5 whitespace-nowrap !te"
+    ]
+   },
+   {
+    "t": 1351,
+    "v": 0.00017,
+    "nodes": [
+     "flex flex-col items-end gap-2",
+     "micro rounded-full bg-black/60 px-3 py-1.5 !text-white"
+    ]
+   }
+  ],
+  "rectDelta": {},
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 1,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5323
+ },
+ {
+  "id": "apod-video-thumb",
+  "vp": "1366x768",
+  "note": "",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "Video Entry",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "A video entry.",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; img.youtube.com/vi/X/0.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0.00025,
+  "clsAfterScroll": 0.00025,
+  "shifts": [
+   {
+    "t": 1243,
+    "v": 0.00008,
+    "nodes": [
+     "micro inline-flex items-center gap-1.5 whitespace-nowrap !te"
+    ]
+   },
+   {
+    "t": 1302,
+    "v": 0.00017,
+    "nodes": [
+     "flex flex-col items-end gap-2"
+    ]
+   }
+  ],
+  "rectDelta": {},
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 2,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5253
+ },
+ {
+  "id": "apod-longtext",
+  "vp": "1366x768",
+  "note": "",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "A Very Long Astronomy Picture Title A Very Long Astronomy Pi",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0.00024,
+  "clsAfterScroll": 0.00024,
+  "shifts": [
+   {
+    "t": 1374,
+    "v": 0.00007,
+    "nodes": [
+     "micro inline-flex items-center gap-1.5 whitespace-nowrap !te"
+    ]
+   },
+   {
+    "t": 1416,
+    "v": 0.00017,
+    "nodes": [
+     "flex flex-col items-end gap-2"
+    ]
+   }
+  ],
+  "rectDelta": {},
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 1,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5223
+ },
+ {
+  "id": "apod-real-long",
+  "vp": "1366x768",
+  "note": "realistic long APOD title (80 chars) + long credit",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "Perseids Over the Ancient Bristlecone Pines of the White Mou",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0.00025,
+  "clsAfterScroll": 0.00025,
+  "shifts": [
+   {
+    "t": 1220,
+    "v": 0.00025,
+    "nodes": [
+     "flex flex-col items-end gap-2"
+    ]
+   }
+  ],
+  "rectDelta": {},
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 2,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5234
+ }
+]

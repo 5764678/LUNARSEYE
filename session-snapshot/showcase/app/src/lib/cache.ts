@@ -5,9 +5,10 @@ interface Entry {
   data: unknown
 }
 
+/** localStorage, so a second tab or a revisit within the TTL spends no quota of the shared NASA demo key. */
 function store(): Storage | null {
   try {
-    return window.sessionStorage
+    return window.localStorage
   } catch {
     return null
   }

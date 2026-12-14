@@ -1,7 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useActiveSection } from '../hooks/useActiveSection'
 import { useUtcClock } from '../hooks/useUtcClock'
+import { APPLE_EASE } from '../lib/motion'
 import { StatusDot } from './StatusDot'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -17,14 +19,24 @@ function UtcClock() {
   return (
     <div className="hidden items-center sm:flex">
       <span className="sr-only">Mission clock, Coordinated Universal Time</span>
-      <span aria-hidden="true" className="tnum inline-block w-[12ch] text-right text-[0.8125rem] text-fg-2">
+      <span aria-hidden="true" className="tnum inline-block w-[12ch] text-right text-[0.8125rem] text-nav">
         UTC {text}
       </span>
     </div>
   )
 }
 
-function MobileMenu() {
+/** The mission clock for phones, where the header has no room for it: first row of the section menu. */
+function MenuClock() {
+  const text = useUtcClock()
+  return (
+    <p className="micro m-0 px-4 pb-2 pt-2" aria-hidden="true">
+      UTC <span className="tnum">{text}</span>
+    </p>
+  )
+}
+
+function MobileMenu({ active }: { active: string | null }) {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLElement>(null)
@@ -57,7 +69,7 @@ function MobileMenu() {
         ref={button}
         type="button"
         aria-expanded={open}
-        aria-controls="section-menu"
+        aria-controls={open ? 'section-menu' : undefined}
         aria-label={open ? 'Close section menu' : 'Open section menu'}
         onClick={() => setOpen((o) => !o)}
         className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-fg"
@@ -73,16 +85,20 @@ function MobileMenu() {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+            transition={{ duration: 0.22, ease: APPLE_EASE }}
             className="absolute right-0 top-full mt-2 w-60 rounded-2xl border border-hairline bg-pop p-2 shadow-pop"
           >
+            <MenuClock />
             <ul className="m-0 grid list-none gap-0.5 p-0">
               {LINKS.map((l) => (
                 <li key={l.href}>
                   <a
                     href={l.href}
                     onClick={close}
-                    className="flex min-h-12 items-center rounded-xl px-4 text-[1.0625rem] text-fg transition-colors duration-200 hover:bg-surface-2"
+                    aria-current={active === l.href.slice(1) ? 'location' : undefined}
+                    className={`flex min-h-12 items-center rounded-xl px-4 text-[1.0625rem] text-fg transition-colors duration-200 hover:bg-surface-2 ${
+                      active === l.href.slice(1) ? 'bg-surface-2' : ''
+                    }`}
                   >
                     {l.label}
                   </a>
@@ -97,6 +113,7 @@ function MobileMenu() {
 }
 
 export function Header() {
+  const active = useActiveSection(LINKS.map((l) => l.href.slice(1)))
   return (
     <header className="site-header">
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-5 sm:px-8">
@@ -107,7 +124,7 @@ export function Header() {
             <circle cx="26.6" cy="11" r="2.2" fill="var(--c-amber)" stroke="none" />
           </svg>
           <span className="whitespace-nowrap text-[0.9375rem] font-semibold tracking-tight text-fg">
-            Orbital<span className="hidden font-normal text-fg-2 min-[360px]:inline"> / Telemetry</span>
+            Orbital<span className="hidden font-normal text-nav min-[360px]:inline"> / Telemetry</span>
           </span>
         </a>
         <div className="flex items-center gap-0.5 sm:gap-2">
@@ -117,7 +134,10 @@ export function Header() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="flex min-h-11 items-center rounded-full px-3.5 text-[0.875rem] text-fg-2 transition-colors duration-300 hover:text-fg"
+                    aria-current={active === l.href.slice(1) ? 'location' : undefined}
+                    className={`flex min-h-11 items-center rounded-full px-3.5 text-[0.875rem] transition-colors duration-300 hover:text-fg ${
+                      active === l.href.slice(1) ? 'text-fg' : 'text-nav'
+                    }`}
                   >
                     {l.label}
                   </a>
@@ -128,7 +148,7 @@ export function Header() {
           <UtcClock />
           <StatusDot />
           <ThemeToggle />
-          <MobileMenu />
+          <MobileMenu active={active} />
         </div>
       </div>
     </header>

@@ -1,9 +1,10 @@
 import { motion, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
+import { useCallback } from 'react'
 import { FACTS, type StageFact } from '../data/facts'
-import { usePrefersReducedMotion } from '../hooks/useReducedMotion'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { useScene } from '../hooks/useScene'
-import { STAGE_WINDOWS } from '../lib/stages'
+import { STAGE_WINDOWS, stageFocus } from '../lib/stages'
 import { RichText } from './RichText'
 
 /** The first sentence of a stage's sourced explanation: one tight line for the keynote callout. */
@@ -16,7 +17,7 @@ function stageAt(index: number): StageFact | undefined {
   return FACTS.stages[index]
 }
 
-/** "24+ h" -> number "24+" and unit "h"; punctuation is tucked in because monospace commas are very wide. */
+/** "24+ hours" -> number "24+" and unit "hours"; punctuation is tucked in because monospace commas are very wide. */
 function BigFact({ value, className = '' }: { value: string; className?: string }) {
   const space = value.indexOf(' ')
   const num = space === -1 ? value : value.slice(0, space)
@@ -59,19 +60,27 @@ function Callout({ fact, index, progress }: { fact: StageFact; index: number; pr
   )
 }
 
-function Tick({ index, progress }: { index: number; progress: MotionValue<number> }) {
+/** One stage tick: a progress bar that is also a button, so a visitor can step from stage to stage. */
+function Tick({ index, progress, onJump }: { index: number; progress: MotionValue<number>; onJump: (index: number) => void }) {
   const fill = useTransform(progress, [index / 3, (index + 1) / 3], [0, 1], { clamp: true })
   const w = STAGE_WINDOWS[index] ?? STAGE_WINDOWS[0]
   const label = useTransform(progress, [w[0] - 0.04, w[1], w[2], w[3] + 0.02], [0.4, 1, 1, 0.4])
   return (
-    <div className="w-12 sm:w-20">
-      <motion.span style={{ opacity: label }} className="micro mb-1.5 block">
+    <button
+      type="button"
+      onClick={() => onJump(index)}
+      // the name contains the visible tick text ("01"), per WCAG 2.5.3 Label in Name
+      aria-label={`Go to stage 0${index + 1} of 03`}
+      // the pseudo-element grows the hit area to a comfortable size without moving the bars
+      className="relative block w-8 rounded-full text-left before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] min-[360px]:w-12 sm:w-20"
+    >
+      <motion.span style={{ opacity: label }} className="micro mb-1.5 block" aria-hidden="true">
         0{index + 1}
       </motion.span>
-      <div className="h-[3px] overflow-hidden rounded-full bg-surface-2">
-        <motion.div style={{ scaleX: fill }} className="h-full origin-left rounded-full bg-fg" />
-      </div>
-    </div>
+      <span className="block h-[3px] overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
+        <motion.span style={{ scaleX: fill }} className="block h-full origin-left rounded-full bg-fg" />
+      </span>
+    </button>
   )
 }
 
@@ -137,6 +146,18 @@ export function OrbitalScrub() {
   const reduced = usePrefersReducedMotion()
   // the stage chrome appears as the stage pins, so it never floats in the middle of the hero
   const chrome = useTransform(scrub, [0, 0.025], [0, 1])
+  // ... and only takes clicks once it is visible
+  const chromeEvents = useTransform(chrome, (v) => (v > 0.6 ? 'auto' : 'none'))
+  // land in the middle of a stage's hold (the track is 300svh, the pinned travel 200svh)
+  const jumpTo = useCallback(
+    (index: number) => {
+      const track = trackRef.current
+      if (!track) return
+      const top = track.getBoundingClientRect().top + window.scrollY
+      window.scrollTo({ top: top + (track.offsetHeight - window.innerHeight) * stageFocus(index), behavior: 'smooth' })
+    },
+    [trackRef],
+  )
   if (reduced) return <StaticStages />
   return (
     <section id="orbit" ref={trackRef} aria-labelledby="orbit-title" className="track-300 relative">
@@ -146,24 +167,23 @@ export function OrbitalScrub() {
         </h2>
         <StageList />
         <motion.div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-[calc(var(--header-h)+0.75rem)] z-10"
+          className="pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+0.75rem)] z-10 focus-within:!opacity-100"
           style={{ paddingTop: 'env(safe-area-inset-top, 0px)', opacity: chrome }}
         >
           <div className="mx-auto flex max-w-[1200px] items-start justify-between gap-4 px-5 sm:px-8">
-            <div className="flex items-start gap-3 sm:gap-4">
+            <motion.div style={{ pointerEvents: chromeEvents }} className="flex items-start gap-2 min-[360px]:gap-3 sm:gap-4">
               {[0, 1, 2].map((i) => (
-                <Tick key={i} index={i} progress={scrub} />
+                <Tick key={i} index={i} progress={scrub} onJump={jumpTo} />
               ))}
-            </div>
+            </motion.div>
           </div>
         </motion.div>
         <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+0.25rem)] z-10 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
           <div className="mx-auto flex max-w-[1200px] justify-end px-2 sm:px-5">
             <motion.a
               href="#telemetry"
-              style={{ opacity: chrome }}
-              className="pointer-events-auto inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[0.875rem] text-fg-2 transition-colors duration-300 hover:text-fg"
+              style={{ opacity: chrome, pointerEvents: chromeEvents }}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[0.875rem] text-fg-2 transition-colors duration-300 hover:text-fg focus-visible:!opacity-100"
             >
               Skip to telemetry <ArrowDown className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             </motion.a>

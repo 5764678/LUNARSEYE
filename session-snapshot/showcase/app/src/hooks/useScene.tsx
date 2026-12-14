@@ -11,6 +11,8 @@ export interface SceneValues {
   hero: MotionValue<number>
   scrub: MotionValue<number>
   mission: MotionValue<number>
+  /** 0..1 as the mission section leaves the screen upwards (the footer sliding over it) */
+  missionExit: MotionValue<number>
   velocity: MotionValue<number>
 }
 
@@ -25,15 +27,18 @@ export function SceneProvider({ children }: { children: ReactNode }) {
   const { scrollYProgress: heroRaw } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const { scrollYProgress: scrubRaw } = useScroll({ target: trackRef, offset: ['start start', 'end end'] })
   const { scrollYProgress: missionRaw } = useScroll({ target: missionRef, offset: ['start end', 'center center'] })
+  const { scrollYProgress: missionExit } = useScroll({ target: missionRef, offset: ['end end', 'end start'] })
 
   const hero = useSpring(heroRaw, SCROLL_SPRING)
   const scrub = useSpring(scrubRaw, SCROLL_SPRING)
   const mission = useSpring(missionRaw, SCROLL_SPRING)
-  const velocity = useSpring(useVelocity(scrollY), SCROLL_SPRING)
+  // scroll velocity is in px/s, so its rest threshold is half a pixel per second (0.001 would keep the spring's rAF loop
+  // alive for about four seconds after every flick)
+  const velocity = useSpring(useVelocity(scrollY), { ...SCROLL_SPRING, restDelta: 0.5 })
 
   const value = useMemo<SceneValues>(
-    () => ({ heroRef, trackRef, missionRef, hero, scrub, mission, velocity }),
-    [hero, scrub, mission, velocity],
+    () => ({ heroRef, trackRef, missionRef, hero, scrub, mission, missionExit, velocity }),
+    [hero, scrub, mission, missionExit, velocity],
   )
   return <SceneContext.Provider value={value}>{children}</SceneContext.Provider>
 }

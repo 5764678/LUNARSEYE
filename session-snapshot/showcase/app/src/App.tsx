@@ -12,12 +12,11 @@ import type { MissionId } from './data/missions'
 import { NasaDataContext } from './hooks/nasaContext'
 import { MissionProvider, useMission } from './hooks/useMission'
 import { useNasaData } from './hooks/useNasaData'
-import { usePrefersReducedMotion } from './hooks/useReducedMotion'
+import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion'
 import { SceneProvider, useScene } from './hooks/useScene'
 import { useSystemThemeSync } from './hooks/useTheme'
 import { smoothstep } from './lib/math'
-
-const APPLE_EASE = [0.2, 0.8, 0.2, 1] as const
+import { APPLE_EASE } from './lib/motion'
 
 /** One accent glow per mission; the selected one fades up as the switcher section arrives. */
 function MissionGlow({ mid, tone }: { mid: MissionId; tone: 'cobalt' | 'amber' | 'duo' }) {
@@ -81,11 +80,15 @@ function Shell() {
 export function App() {
   const { apod, neo, iss } = useNasaData()
   const data = useMemo(() => ({ apod, neo, iss }), [apod, neo, iss])
+  const reduced = usePrefersReducedMotion()
   useSystemThemeSync()
   return (
     <NasaDataContext.Provider value={data}>
       <MissionProvider>
-        <SceneProvider>
+        {/* The scroll-linked tree (useScroll targets, inline motion styles, the canvas observers) is built for one motion
+            preference. Flipping the OS setting while the page is open remounts it cleanly; fetched data and the chosen
+            mission live above this key and survive. */}
+        <SceneProvider key={reduced ? 'static' : 'scroll'}>
           <Shell />
         </SceneProvider>
       </MissionProvider>

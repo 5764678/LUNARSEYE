@@ -1,0 +1,12 @@
+1366x768 dark: 41 samples, geo={"top0":768,"span":1536,"trackH":2304,"stageH":768}, errors=8
+1440x900 dark: 41 samples, geo={"top0":900,"span":1800,"trackH":2700,"stageH":900}, errors=8
+1920x1080 dark: 41 samples, geo={"top0":1080,"span":2160,"trackH":3240,"stageH":1080}, errors=8
+768x1024 dark: 41 samples, geo={"top0":1024,"span":2048,"trackH":3072,"stageH":1024}, errors=8
+390x844 dark: 41 samples, geo={"top0":844,"span":1688,"trackH":2532,"stageH":844}, errors=8
+360x640 dark: 41 samples, geo={"top0":640,"span":1280,"trackH":1920,"stageH":640}, errors=8
+844x390 dark: 41 samples, geo={"top0":390,"span":780,"trackH":1170,"stageH":390}, errors=8
+320x568 dark: 41 samples, geo={"top0":568,"span":1136,"trackH":1704,"stageH":568}, errors=8
+1366x768 light: 21 samples, geo={"top0":768,"span":1536,"trackH":2304,"stageH":768}, errors=8
+360x640 light: 21 samples, geo={"top0":640,"span":1280,"trackH":1920,"stageH":640}, errors=6
+844x390 light: 21 samples, geo={"top0":390,"span":780,"trackH":1170,"stageH":390}, errors=6
+ALLDONE

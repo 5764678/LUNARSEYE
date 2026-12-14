@@ -1,0 +1,76 @@
+{
+ "slow drag 300px over 600ms (500px/s, little fling)": {
+  "swipesToTelemetry": 12,
+  "perSwipePx": [
+   288,
+   287,
+   288,
+   288,
+   287,
+   288,
+   287,
+   288,
+   287,
+   288,
+   288,
+   287
+  ],
+  "msFullyVisible": [
+   3566,
+   3584,
+   3533
+  ],
+  "maxOpacity": [
+   1,
+   1,
+   1
+  ]
+ },
+ "normal swipe 400px over 220ms (~1800px/s)": {
+  "swipesToTelemetry": 8,
+  "perSwipePx": [
+   420,
+   419,
+   413,
+   417,
+   420,
+   419,
+   419,
+   385
+  ],
+  "msFullyVisible": [
+   1667,
+   1700,
+   667
+  ],
+  "maxOpacity": [
+   1,
+   1,
+   1
+  ]
+ },
+ "quick flick 300px over 90ms (~3300px/s)": {
+  "swipesToTelemetry": 9,
+  "perSwipePx": [
+   409,
+   409,
+   285,
+   285,
+   414,
+   285,
+   414,
+   407,
+   386
+  ],
+  "msFullyVisible": [
+   1566,
+   1283,
+   516
+  ],
+  "maxOpacity": [
+   1,
+   1,
+   1
+  ]
+ }
+}

@@ -3,10 +3,9 @@ import { useRef, type KeyboardEvent } from 'react'
 import { MISSIONS, type MissionId } from '../data/missions'
 import { useMission } from '../hooks/useMission'
 import { useScene } from '../hooks/useScene'
+import { APPLE_EASE } from '../lib/motion'
 import { RichText } from './RichText'
 import { Term } from './Term'
-
-const APPLE_EASE = [0.2, 0.8, 0.2, 1] as const
 
 /**
  * Segmented pill with a shared-layout active indicator. The canvas geometry, the accent glow and the spec panels
@@ -37,10 +36,11 @@ export function MissionSwitcher() {
       id="missions"
       ref={missionRef}
       aria-labelledby="missions-title"
-      className="mission-section relative flex min-h-[100svh] flex-col justify-end px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(var(--header-h)+2rem)] sm:px-8"
+      className="mission-section relative flex min-h-[100svh] flex-col justify-end pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(var(--header-h)+2rem)]"
     >
-      <div className="mission-inner mx-auto w-full max-w-[1200px]">
-        <p className="micro mb-4">Mission switcher</p>
+      {/* the side padding lives inside the 1200 px box, like the header and the bento, so every section shares one left edge */}
+      <div className="mission-inner mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+        <p className="micro mb-4 hidden sm:block">Mission switcher</p>
         <h2 id="missions-title" className="sr-only">
           Choose a mission
         </h2>
@@ -57,7 +57,8 @@ export function MissionSwitcher() {
                 data-active={active}
                 initial={false}
                 animate={{ opacity: active ? 1 : 0, y: active ? 0 : 14 }}
-                transition={{ duration: 0.6, ease: APPLE_EASE }}
+                // the leaving panel is gone in 0.2 s before the new one arrives, so two mission names never sit on top of each other
+                transition={{ duration: active ? 0.5 : 0.2, delay: active ? 0.12 : 0, ease: APPLE_EASE }}
                 className="mission-panel [grid-area:1/1]"
               >
                 <p className="micro m-0 mb-3">

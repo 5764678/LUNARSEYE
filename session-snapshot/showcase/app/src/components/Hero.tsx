@@ -1,6 +1,6 @@
 import { motion, useTransform } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
-import { usePrefersReducedMotion } from '../hooks/useReducedMotion'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { useScene } from '../hooks/useScene'
 
 /**
@@ -11,7 +11,8 @@ export function Hero() {
   const { heroRef, hero } = useScene()
   const reduced = usePrefersReducedMotion()
   const scale = useTransform(hero, [0, 0.7], [1, 0.82])
-  const opacity = useTransform(hero, [0, 0.7], [1, 0])
+  // the headline hands over to the first stage callout instead of leaving a blank beat of bare globe
+  const opacity = useTransform(hero, [0, 0.85], [1, 0])
   const y = useTransform(hero, [0, 1], [0, 90])
   const cue = useTransform(hero, [0, 0.12], [1, 0])
 
@@ -35,7 +36,7 @@ export function Hero() {
         href="#orbit"
         aria-label="Scroll to the orbital stage"
         style={reduced ? undefined : { opacity: cue }}
-        className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 flex min-h-11 min-w-11 -translate-x-1/2 flex-col items-center justify-center gap-1 rounded-full text-fg-2"
+        className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 flex min-h-11 min-w-11 -translate-x-1/2 flex-col items-center justify-center gap-1 rounded-full text-fg-2 focus-visible:!opacity-100"
       >
         <span className="cue-bob block">
           <ArrowDown className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />

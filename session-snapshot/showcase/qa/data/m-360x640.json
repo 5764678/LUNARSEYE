@@ -1,0 +1,698 @@
+[
+ {
+  "id": "base",
+  "vp": "360x640",
+  "note": "all mocks OK (delayed 900 ms)",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "QA Mocked Nebula In Narrowband Light",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0,
+  "clsAfterScroll": 0,
+  "shifts": [],
+  "rectDelta": {},
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 1,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5086
+ },
+ {
+  "id": "apod-429-json",
+  "vp": "360x640",
+  "note": "",
+  "dot": "Partly live [partial]",
+  "srEqualsDot": true,
+  "prov": "Reference | Live · just now | Live · just now",
+  "apodTitle": "The Helix Nebula: Unraveling at the Seams",
+  "apodBadge": "Reference image",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: reference image (the shared NASA demo key is rate limited)",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0,
+  "clsAfterScroll": 0,
+  "shifts": [],
+  "rectDelta": {},
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 1,
+   "img": 0,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 1,
+  "failed": 0,
+  "ms": 5086
+ },
+ {
+  "id": "apod-video-thumb",
+  "vp": "360x640",
+  "note": "",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "Video Entry",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "A video entry.",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; img.youtube.com/vi/X/0.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0.01288,
+  "clsAfterScroll": 0.01288,
+  "shifts": [
+   {
+    "t": 1199,
+    "v": 0.00282,
+    "nodes": [
+     "p-6 pt-0 sm:p-8 sm:pt-0",
+     "micro inline-flex items-center gap-1.5 whitespace-nowrap !te"
+    ]
+   },
+   {
+    "t": 1209,
+    "v": 0.01006,
+    "nodes": [
+     "flex flex-col items-end gap-2",
+     "p-6 pt-0 sm:p-8 sm:pt-0"
+    ]
+   }
+  ],
+  "rectDelta": {},
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 2,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5081
+ },
+ {
+  "id": "apod-longtext",
+  "vp": "360x640",
+  "note": "",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "A Very Long Astronomy Picture Title A Very Long Astronomy Pi",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0.04896,
+  "clsAfterScroll": 0.04896,
+  "shifts": [
+   {
+    "t": 1172,
+    "v": 0.00075,
+    "nodes": [
+     "micro inline-flex items-center gap-1.5 whitespace-nowrap !te"
+    ]
+   },
+   {
+    "t": 1206,
+    "v": 0.04821,
+    "nodes": [
+     "p-6 pt-0 sm:p-8 sm:pt-0",
+     "flex flex-col items-end gap-2"
+    ]
+   }
+  ],
+  "rectDelta": {
+   "apod": {
+    "pre": {
+     "x": 20,
+     "y": 360,
+     "w": 320,
+     "h": 544
+    },
+    "fin": {
+     "x": 20,
+     "y": 360,
+     "w": 320,
+     "h": 876
+    }
+   },
+   "neo": {
+    "pre": {
+     "x": 20,
+     "y": 920,
+     "w": 320,
+     "h": 503
+    },
+    "fin": {
+     "x": 20,
+     "y": 1252,
+     "w": 320,
+     "h": 503
+    }
+   },
+   "iss": {
+    "pre": {
+     "x": 20,
+     "y": 1439,
+     "w": 320,
+     "h": 392
+    },
+    "fin": {
+     "x": 20,
+     "y": 1771,
+     "w": 320,
+     "h": 392
+    }
+   },
+   "rover": {
+    "pre": {
+     "x": 20,
+     "y": 1847,
+     "w": 320,
+     "h": 976
+    },
+    "fin": {
+     "x": 20,
+     "y": 2179,
+     "w": 320,
+     "h": 976
+    }
+   },
+   "telemetryH": {
+    "pre": 2920,
+    "fin": 3252
+   },
+   "doc": {
+    "pre": 6959,
+    "fin": 7291
+   }
+  },
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 2,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5075
+ },
+ {
+  "id": "apod-real-long",
+  "vp": "360x640",
+  "note": "realistic long APOD title (80 chars) + long credit",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "Perseids Over the Ancient Bristlecone Pines of the White Mou",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0.01232,
+  "clsAfterScroll": 0.01232,
+  "shifts": [
+   {
+    "t": 1153,
+    "v": 0.00071,
+    "nodes": [
+     "micro inline-flex items-center gap-1.5 whitespace-nowrap !te"
+    ]
+   },
+   {
+    "t": 1166,
+    "v": 0.01161,
+    "nodes": [
+     "p-6 pt-0 sm:p-8 sm:pt-0",
+     "flex flex-col items-end gap-2"
+    ]
+   }
+  ],
+  "rectDelta": {},
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 1,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5080
+ },
+ {
+  "id": "neo-count0",
+  "vp": "360x640",
+  "note": "",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "QA Mocked Nebula In Narrowband Light",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)0objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: none listedMiss distance–Not availableVelocity–Not availableNo close approaches are listed for this d",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0,
+  "clsAfterScroll": 0,
+  "shifts": [],
+  "rectDelta": {
+   "neo": {
+    "pre": {
+     "x": 20,
+     "y": 920,
+     "w": 320,
+     "h": 487
+    },
+    "fin": {
+     "x": 20,
+     "y": 920,
+     "w": 320,
+     "h": 444
+    }
+   },
+   "iss": {
+    "pre": {
+     "x": 20,
+     "y": 1424,
+     "w": 320,
+     "h": 392
+    },
+    "fin": {
+     "x": 20,
+     "y": 1381,
+     "w": 320,
+     "h": 392
+    }
+   },
+   "rover": {
+    "pre": {
+     "x": 20,
+     "y": 1831,
+     "w": 320,
+     "h": 976
+    },
+    "fin": {
+     "x": 20,
+     "y": 1789,
+     "w": 320,
+     "h": 976
+    }
+   },
+   "telemetryH": {
+    "pre": 2905,
+    "fin": 2862
+   },
+   "doc": {
+    "pre": 6944,
+    "fin": 6901
+   }
+  },
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 1,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5098
+ },
+ {
+  "id": "neo-big-numbers",
+  "vp": "360x640",
+  "note": "LD 4,500.2 / km 1.7e9 / 123.45 km/s",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "QA Mocked Nebula In Narrowband Light",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)1objectAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2020 QA1)Miss distance4,500.2LD1,730.0 million kmVelocity123.46km/s11–23 m wide, passes 05:07 UTCNot ",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0.00229,
+  "clsAfterScroll": 0.00229,
+  "shifts": [
+   {
+    "t": 396,
+    "v": 0.00229,
+    "nodes": [
+     "flex flex-col items-end gap-2"
+    ]
+   }
+  ],
+  "rectDelta": {
+   "neo": {
+    "pre": {
+     "x": 20,
+     "y": 920,
+     "w": 320,
+     "h": 487
+    },
+    "fin": {
+     "x": 20,
+     "y": 920,
+     "w": 320,
+     "h": 503
+    }
+   },
+   "iss": {
+    "pre": {
+     "x": 20,
+     "y": 1424,
+     "w": 320,
+     "h": 392
+    },
+    "fin": {
+     "x": 20,
+     "y": 1439,
+     "w": 320,
+     "h": 392
+    }
+   },
+   "rover": {
+    "pre": {
+     "x": 20,
+     "y": 1831,
+     "w": 320,
+     "h": 976
+    },
+    "fin": {
+     "x": 20,
+     "y": 1847,
+     "w": 320,
+     "h": 976
+    }
+   },
+   "telemetryH": {
+    "pre": 2905,
+    "fin": 2920
+   },
+   "doc": {
+    "pre": 6944,
+    "fin": 6959
+   }
+  },
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 1,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5143
+ },
+ {
+  "id": "neo-long-name",
+  "vp": "360x640",
+  "note": "",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "QA Mocked Nebula In Narrowband Light",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)1objectAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2026 XX Extremely Long Provisional Designation Name 123456789)Miss distance140.6LD54.1 million kmVelo",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0,
+  "clsAfterScroll": 0,
+  "shifts": [],
+  "rectDelta": {
+   "neo": {
+    "pre": {
+     "x": 20,
+     "y": 920,
+     "w": 320,
+     "h": 487
+    },
+    "fin": {
+     "x": 20,
+     "y": 920,
+     "w": 320,
+     "h": 503
+    }
+   },
+   "iss": {
+    "pre": {
+     "x": 20,
+     "y": 1424,
+     "w": 320,
+     "h": 392
+    },
+    "fin": {
+     "x": 20,
+     "y": 1439,
+     "w": 320,
+     "h": 392
+    }
+   },
+   "rover": {
+    "pre": {
+     "x": 20,
+     "y": 1831,
+     "w": 320,
+     "h": 976
+    },
+    "fin": {
+     "x": 20,
+     "y": 1847,
+     "w": 320,
+     "h": 976
+    }
+   },
+   "telemetryH": {
+    "pre": 2905,
+    "fin": 2920
+   },
+   "doc": {
+    "pre": 6944,
+    "fin": 6959
+   }
+  },
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 2,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5117
+ },
+ {
+  "id": "neo-hazardous",
+  "vp": "360x640",
+  "note": "",
+  "dot": "Live [live+pulse]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Live · just now",
+  "apodTitle": "QA Mocked Nebula In Narrowband Light",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)1objectAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2020 QA1)Miss distance140.6LD54.1 million kmVelocity10.60km/s11–23 m wide, passes 05:07 UTCClassed as",
+  "iss": "ISS orbital telemetryLive · just nowGround position16.60° S153.12° WA live fix, refreshed every few seconds while this tab is open.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/sNominal 7.66 km/s",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "broken": [],
+  "cls": 0,
+  "clsAfterScroll": 0,
+  "shifts": [],
+  "rectDelta": {
+   "neo": {
+    "pre": {
+     "x": 20,
+     "y": 920,
+     "w": 320,
+     "h": 487
+    },
+    "fin": {
+     "x": 20,
+     "y": 920,
+     "w": 320,
+     "h": 521
+    }
+   },
+   "iss": {
+    "pre": {
+     "x": 20,
+     "y": 1424,
+     "w": 320,
+     "h": 392
+    },
+    "fin": {
+     "x": 20,
+     "y": 1457,
+     "w": 320,
+     "h": 392
+    }
+   },
+   "rover": {
+    "pre": {
+     "x": 20,
+     "y": 1831,
+     "w": 320,
+     "h": 976
+    },
+    "fin": {
+     "x": 20,
+     "y": 1865,
+     "w": 320,
+     "h": 976
+    }
+   },
+   "telemetryH": {
+    "pre": 2905,
+    "fin": 2938
+   },
+   "doc": {
+    "pre": 6944,
+    "fin": 6977
+   }
+  },
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "notify": 1,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 0,
+  "failed": 0,
+  "ms": 5097
+ },
+ {
+  "id": "iss-both-down",
+  "vp": "360x640",
+  "note": "",
+  "dot": "Partly live [partial]",
+  "srEqualsDot": true,
+  "prov": "Live · just now | Live · just now | Modelled",
+  "apodTitle": "QA Mocked Nebula In Narrowband Light",
+  "apodBadge": "14 Dec 2026",
+  "apodNote": "",
+  "apodImgs": "/img/apod-fallback.jpg:op1.00:nw1920 ; mage/2612/Example_1024.jpg:op1.00:nw2400",
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objectsAsteroids and comets (NEOs) making a close pass of Earth that day.Closest: (2013 JK14)Miss distance140.6LD54.1 million kmVelocity10.60km/s24–55 m wide, passes 05:07 UTCNot clas",
+  "iss": "ISS orbital telemetryModelledGround position35.27° S170.74° WA modelled orbit track, anchored to a real fix. It switches to a live fix when one arrives.Altitude (LEO)408kmNominal 408 kmVelocity7.66km/",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: modelled track (no live position yet)"
+  ],
+  "broken": [],
+  "cls": 0,
+  "clsAfterScroll": 0,
+  "shifts": [],
+  "rectDelta": {},
+  "overflowX": false,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 1,
+   "notify": 1,
+   "img": 1,
+   "other": 0
+  },
+  "logs": [],
+  "netLogs": 2,
+  "failed": 2,
+  "ms": 5014
+ }
+]

@@ -19,6 +19,7 @@ export function RoverCard() {
   return (
     <Card
       id="rover"
+      wide
       label="Mars · Perseverance rover"
       right={
         <span className="micro inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -37,7 +38,8 @@ export function RoverCard() {
               value={sol}
               minCh={5}
               duration={1.4}
-              className="!text-left text-[clamp(3.5rem,7vw,6rem)] font-semibold leading-[0.9] tracking-[-0.04em]"
+              align="left"
+              className="text-[clamp(3.5rem,7vw,6rem)] font-semibold leading-[0.9] tracking-[-0.04em]"
             />
           </p>
           <p className="m-0 mt-3 max-w-[34ch] text-[0.9375rem] leading-snug text-fg-2">
@@ -46,8 +48,8 @@ export function RoverCard() {
 
           <div className="mt-8 grid grid-cols-2 gap-6">
             <Stat
-              label="Jezero air temperature"
-              caption="Range seen by the MEDA weather station on sols 43 and 44 (Apr 2021). Reference, not a live reading."
+              label="Jezero air temperature, Apr 2021 range"
+              caption="Seen by the MEDA weather station on sols 43 and 44. Reference, not a live reading."
               className="col-span-2"
             >
               <span className={`tnum ${bigNumber}`}>
@@ -66,6 +68,7 @@ export function RoverCard() {
                 <span aria-hidden="true" className={`mt-[0.55rem] block h-2 w-2 shrink-0 rounded-full ${DOT[i.status]}`} />
                 <span className="min-w-0">
                   <span className="block text-[1rem] font-medium leading-snug text-fg">{i.short}</span>
+                  <span className="block text-[0.8125rem] leading-snug text-fg-2">{i.does}</span>
                   <span className="block text-[0.8125rem] leading-snug text-fg-2">{i.status_label}</span>
                 </span>
               </li>

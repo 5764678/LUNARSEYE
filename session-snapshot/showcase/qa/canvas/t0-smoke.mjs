@@ -1,0 +1,13 @@
+import { chromium, newPage, PREVIEW, sleep } from './lib.mjs'
+const browser = await chromium.launch()
+const { page, logs } = await newPage(browser)
+await page.goto(PREVIEW, { waitUntil: 'load' })
+await sleep(2500)
+console.log(JSON.stringify(await page.evaluate(() => window.__qa.snap())))
+const a = await page.evaluate(() => window.__qa.snap())
+await sleep(2000)
+const b = await page.evaluate(() => window.__qa.snap())
+console.log('per sec clear', (b.clear - a.clear) / 2, 'fired', (b.fired - a.fired) / 2)
+console.log(logs)
+console.log(await page.evaluate(() => ({ cv: [document.querySelector('.scene-canvas').width, document.querySelector('.scene-canvas').height], ws: window.__qa.cv.widthSets })))
+await browser.close()

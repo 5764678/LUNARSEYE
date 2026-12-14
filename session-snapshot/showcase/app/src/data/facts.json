@@ -48,6 +48,7 @@
       {
         "name": "Mastcam-Z",
         "short": "Mastcam-Z",
+        "does": "Zoomable colour cameras on the mast",
         "status": "active",
         "status_label": "Active: imaging on sol 2066",
         "as_of": "2026-12-12",
@@ -60,6 +61,7 @@
       {
         "name": "SuperCam",
         "short": "SuperCam",
+        "does": "Laser and camera that read rock chemistry from a distance",
         "status": "active",
         "status_label": "Active: no anomaly reported",
         "as_of": "2026-03-02",
@@ -72,6 +74,7 @@
       {
         "name": "PIXL (Planetary Instrument for X-ray Lithochemistry)",
         "short": "PIXL",
+        "does": "X-ray mapper of rock chemistry, on the arm",
         "status": "active",
         "status_label": "Active: X-ray tube past planned life",
         "as_of": "2026-03-02",
@@ -84,6 +87,7 @@
       {
         "name": "SHERLOC (Scanning Habitable Environments with Raman & Luminescence for Organics & Chemicals)",
         "short": "SHERLOC",
+        "does": "Ultraviolet scanner that hunts for organic matter, on the arm",
         "status": "active",
         "status_label": "Active: dust cover stuck, data not degraded",
         "as_of": "2026-03-02",
@@ -96,6 +100,7 @@
       {
         "name": "MEDA (Mars Environmental Dynamics Analyzer)",
         "short": "MEDA",
+        "does": "Weather station: wind, temperature, pressure and dust",
         "status": "active",
         "status_label": "Active: no anomaly reported",
         "as_of": "2026-03-02",
@@ -108,6 +113,7 @@
       {
         "name": "RIMFAX (Radar Imager for Mars Subsurface Experiment)",
         "short": "RIMFAX",
+        "does": "Ground-penetrating radar that images layers below the surface",
         "status": "active",
         "status_label": "Active: no anomaly reported",
         "as_of": "2026-03-02",
@@ -120,6 +126,7 @@
       {
         "name": "MOXIE (Mars Oxygen In-Situ Resource Utilization Experiment)",
         "short": "MOXIE",
+        "does": "Experiment that made oxygen from Martian carbon dioxide",
         "status": "retired",
         "status_label": "Retired: final run 7 Aug 2023",
         "as_of": "2023-08-07",
@@ -219,7 +226,7 @@
     {
       "id": 1,
       "title": "Deep Space Network & Telemetry Latency",
-      "fact_big": "24+ h",
+      "fact_big": "24+ hours",
       "fact_big_label": "one-way signal time from Voyager 1, past one light-day since 18 Nov 2026",
       "body": "NASA's Deep Space Network uses three antenna sites spaced about 120 degrees apart, so a spacecraft can stay in contact as Earth turns. Voyager 1 passed one light-day from Earth on 18 November 2026, so a radio signal now needs just over 24 hours to reach us. By comparison the Moon is about 1.3 seconds away and Mars is 3 to 22 minutes, depending on where the planets are.",
       "sources": [
@@ -341,6 +348,14 @@
     {
       "term": "MEDA",
       "plain": "Mars Environmental Dynamics Analyzer, Perseverance's weather station."
+    },
+    {
+      "term": "Telemetry",
+      "plain": "Measurements a spacecraft radios home: position, temperatures, power and the state of its instruments."
+    },
+    {
+      "term": "Inclination",
+      "plain": "The tilt of an orbit against Earth's equator. The ISS is tilted 51.6 degrees, so its ground track reaches that far north and south."
     }
   ]
 }

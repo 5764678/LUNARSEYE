@@ -1,0 +1,156 @@
+{
+ "geometry": {
+  "mission": [
+   0,
+   900
+  ],
+  "orbit": [
+   900,
+   3600
+  ],
+  "telemetry": [
+   3600,
+   5650
+  ],
+  "missions": [
+   5650,
+   6550
+  ],
+  "footer": [
+   6550,
+   7025
+  ],
+  "docH": 7025,
+  "vh": 900
+ },
+ "bg": [
+  [
+   "mission",
+   "rgba(0, 0, 0, 0)"
+  ],
+  [
+   "orbit",
+   "rgba(0, 0, 0, 0)"
+  ],
+  [
+   "telemetry",
+   "rgb(0, 0, 0)"
+  ],
+  [
+   "missions",
+   "rgba(0, 0, 0, 0)"
+  ],
+  [
+   "footer",
+   "rgb(0, 0, 0)"
+  ]
+ ],
+ "sweep": {
+  "samples": 52,
+  "runningWhileFullyCovered": [
+   3600
+  ],
+  "pausedWhileCanvasVisible": []
+ },
+ "states": {
+  "hero top": {
+   "clear": 60,
+   "stroke": 1860,
+   "draw": 1500,
+   "rafAll": 60,
+   "pendingEngine": 1
+  },
+  "orbit 15%": {
+   "clear": 59.2,
+   "stroke": 1950,
+   "draw": 1773,
+   "rafAll": 118.3,
+   "pendingEngine": 1
+  },
+  "orbit 50%": {
+   "clear": 60,
+   "stroke": 1860,
+   "draw": 1500,
+   "rafAll": 120,
+   "pendingEngine": 1
+  },
+  "orbit 85%": {
+   "clear": 60,
+   "stroke": 1860,
+   "draw": 1500,
+   "rafAll": 120,
+   "pendingEngine": 1
+  },
+  "bento 30%": {
+   "clear": 0,
+   "stroke": 0,
+   "draw": 0,
+   "rafAll": 60,
+   "pendingEngine": 0
+  },
+  "bento 80%": {
+   "clear": 60,
+   "stroke": 1980,
+   "draw": 1500,
+   "rafAll": 120,
+   "pendingEngine": 1
+  },
+  "missions 30%": {
+   "clear": 60,
+   "stroke": 660,
+   "draw": 600,
+   "rafAll": 120,
+   "pendingEngine": 1
+  },
+  "footer": {
+   "clear": 45.8,
+   "stroke": 504,
+   "draw": 458,
+   "rafAll": 91.7,
+   "pendingEngine": 1
+  }
+ },
+ "hiddenTab": {
+  "before": {
+   "clear": 61,
+   "stroke": 1891,
+   "draw": 1525,
+   "rafAll": 122,
+   "pendingEngine": 1
+  },
+  "state": {
+   "hidden": false,
+   "vs": "visible"
+  },
+  "whileHidden": {
+   "clear": 60.7,
+   "stroke": 1881,
+   "draw": 1517,
+   "rafAll": 117.3,
+   "pendingEngine": 1
+  },
+  "after": {
+   "clear": 61,
+   "stroke": 1891,
+   "draw": 1525,
+   "rafAll": 83,
+   "pendingEngine": 1
+  }
+ },
+ "reduced": {
+  "hero": {
+   "clear": 0,
+   "stroke": 0,
+   "draw": 0,
+   "rafAll": 0,
+   "pendingEngine": 0
+  },
+  "orbit": {
+   "clear": 0,
+   "stroke": 0,
+   "draw": 0,
+   "rafAll": 60,
+   "pendingEngine": 0
+  }
+ }
+}

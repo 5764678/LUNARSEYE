@@ -1,11 +1,12 @@
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useRef, type ReactNode } from 'react'
-import { usePrefersReducedMotion } from '../hooks/useReducedMotion'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { SCROLL_SPRING } from '../hooks/useScene'
 import { ApodCard } from './cards/ApodCard'
 import { IssCard } from './cards/IssCard'
 import { NeoCard } from './cards/NeoCard'
 import { RoverCard } from './cards/RoverCard'
+import { Term } from './Term'
 
 /** Scroll-linked rise: the card's own progress through the viewport, run through the owner's spring. */
 function Rise({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -36,7 +37,8 @@ export function BentoGrid() {
           The numbers behind the orbit.
         </h2>
         <p className="lede mt-6">
-          Four windows onto NASA’s open data. Each card says plainly whether it is live, cached, modelled or a reference value.
+          Four windows onto NASA’s open data. <Term k="Telemetry">Telemetry</Term> is simply what a mission radios home, and each card
+          says plainly whether it is live, cached, modelled or a reference value.
         </p>
 
         <div className="mt-14 grid grid-cols-1 gap-4 sm:mt-20 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">

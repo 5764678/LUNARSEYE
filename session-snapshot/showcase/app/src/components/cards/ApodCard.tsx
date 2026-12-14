@@ -23,7 +23,7 @@ export function ApodCard() {
   return (
     <article
       aria-labelledby="apod-title"
-      className="bento-card isolate flex h-full min-h-[34rem] flex-col justify-between !border-hairline text-white"
+      className="bento-card isolate flex h-full min-h-[34rem] flex-col justify-between text-white"
       style={{ backgroundColor: `rgb(${r},${g},${b})` }}
     >
       <div
@@ -61,9 +61,9 @@ export function ApodCard() {
       />
 
       <div className="flex items-start justify-between gap-4 p-6 sm:p-8">
-        <h3 className="micro m-0 !text-white/85">APOD</h3>
+        <h3 className="micro m-0 text-white/85">APOD</h3>
         <div className="flex flex-col items-end gap-2">
-          <span className="micro rounded-full bg-black/60 px-3 py-1.5 !text-white">
+          <span className="micro rounded-full bg-black/60 px-3 py-1.5 text-white">
             {isFallback ? 'Reference image' : fmtIsoDate(d.date ?? '')}
           </span>
           <Provenance result={apod} reference="Reference" onImage />
@@ -71,7 +71,7 @@ export function ApodCard() {
       </div>
 
       <div className="p-6 pt-0 sm:p-8 sm:pt-0">
-        <h4 id="apod-title" className="display m-0 text-[clamp(1.75rem,3.4vw,3rem)] text-white">
+        <h4 id="apod-title" className="display m-0 line-clamp-3 text-[clamp(1.75rem,3.4vw,3rem)] text-white">
           {isFallback ? FALLBACK_META.title : d.title}
         </h4>
         <p className="m-0 mt-3 line-clamp-3 max-w-[46rem] text-[1rem] leading-relaxed text-white/85">

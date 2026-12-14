@@ -30,7 +30,7 @@ export function StatusDot() {
           aria-hidden="true"
           className={`block h-2.5 w-2.5 rounded-full ${DOT[summary.level]} ${summary.level === 'live' ? 'pulse-opacity' : ''}`}
         />
-        <span className="micro hidden w-[5.75rem] text-left sm:inline-block" aria-hidden="true">
+        <span className="micro hidden w-[5.75rem] text-left text-nav sm:inline-block" aria-hidden="true">
           {summary.label}
         </span>
       </button>

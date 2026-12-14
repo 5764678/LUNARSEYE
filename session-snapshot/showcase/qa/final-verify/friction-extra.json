@@ -1,0 +1,88 @@
+{
+ "reload": [
+  {
+   "from": 1700,
+   "y": 1700,
+   "ops": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "from": 1551,
+   "y": 0,
+   "ops": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "from": 3000,
+   "y": 0,
+   "ops": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "from": 1700,
+   "y": 1700,
+   "ops": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "from": 1551,
+   "y": 0,
+   "ops": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "mobile": {
+  "hoverUnconditioned": [],
+  "hoverInsideMedia": 5,
+  "captionNominal": "13px",
+  "captionRelative": "13px",
+  "captionSeen": "13px",
+  "labels": {
+   "rover": {
+    "lines": 1,
+    "h": 15
+   },
+   "iss": {
+    "lines": 1,
+    "h": 15
+   },
+   "neo": {
+    "lines": 1,
+    "h": 15
+   }
+  },
+  "headerBox": [
+   36,
+   36
+  ]
+ },
+ "issDigits": {
+  "requests": 7,
+  "bursts": 6,
+  "burstMs": [
+   498,
+   511,
+   498,
+   510,
+   500,
+   499
+  ],
+  "windowMs": 30000,
+  "mutations": 788
+ }
+}

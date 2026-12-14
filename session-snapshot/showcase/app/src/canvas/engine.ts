@@ -54,6 +54,14 @@ const SPRITE = 256
 const NO_DASH: number[] = []
 const AXIS_DASH = [2, 7]
 
+// backing-store budget: DPR is capped at 2 (a 3x canvas quadruples the fill cost of hairlines that read the same at 2x)
+// and the bitmap is limited to a pixel count, so a 5K display does not rasterise 15 MP every frame
+const DPR_CAP = 2
+const MAX_PIXELS = 6_000_000 // 1440x900 @ 2x (5.2 MP) and 390x844 @ 3x phones stay at full resolution
+// frame-time governor: this many slow frames in net steps the resolution down by half a DPR, and never back up
+const SLOW_FRAME_MS = 40
+const SLOW_FRAME_LIMIT = 45
+
 /** Camera keyframes along u = hero + scrub: 0 page top, 1 scrub start, 2 scrub end. */
 const U_KEYS = [0, 1, 1.19, 1.53, 1.88, 2]
 const ZOOM_KEYS = [1.9, 1.0, 1.16, 0.92, 0.66, 0.64]
@@ -227,6 +235,10 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
   let W = 0
   let H = 0
   let dpr = 1
+  let dprCeil = DPR_CAP
+  let slowFrames = 0
+  let frames = 0
+  let dprQuery: MediaQueryList | null = null
   let destroyed = false
   let active = false
   let reduced = false
@@ -234,7 +246,6 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
   let rafId = 0
   let last = 0
   let time = 0
-  let frames = 0
   let mobile = false
   let shortLandscape = false
   let hushLeft: CanvasGradient | null = null
@@ -1216,7 +1227,7 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
     if ((stageText > 0.02 || mE > 0.02 || heroText > 0.02) && hushLeft && hushBottom && hushHero) {
       ctx.globalCompositeOperation = 'destination-out'
       if (heroText > 0.02) {
-        ctx.globalAlpha = 0.6 * heroText
+        ctx.globalAlpha = 0.72 * heroText
         ctx.fillStyle = hushHero
         ctx.fillRect(0, 0, W, H)
       }
@@ -1248,11 +1259,20 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
 
   function frame(now: number): void {
     rafId = requestAnimationFrame(frame)
-    const dt = clamp((now - last) / 1000, 0, 0.05)
+    const gap = now - last
+    const dt = clamp(gap / 1000, 0, 0.05)
     last = now
     time += dt
+    // safety net for environments that change devicePixelRatio without firing the resolution media query (emulation)
     frames += 1
-    if (frames % 90 === 0 && Math.min(window.devicePixelRatio || 1, 2) !== dpr) resize()
+    if (frames % 90 === 0 && wantedDpr(W, H) !== dpr) resize()
+    // a device that cannot hold the frame rate at this resolution trades pixels for smoothness (one way, in half steps)
+    slowFrames = gap > SLOW_FRAME_MS ? slowFrames + 1 : Math.max(0, slowFrames - 1)
+    if (slowFrames > SLOW_FRAME_LIMIT && dprCeil > 1) {
+      dprCeil = Math.max(1, dprCeil - 0.5)
+      slowFrames = 0
+      resize()
+    }
     render(dt)
   }
 
@@ -1279,13 +1299,17 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
     return g
   }
 
-  // ---------------------------------------------------------------- sizing (DPR capped at 2: a 3x canvas
-  // quadruples fill cost for hairlines that read identically at 2x)
+  // ---------------------------------------------------------------- sizing
+  /** The device-pixel ratio to draw at: the display's, within the DPR cap, the governor's ceiling and the pixel budget. */
+  function wantedDpr(w: number, h: number): number {
+    return Math.min(window.devicePixelRatio || 1, dprCeil, Math.sqrt(MAX_PIXELS / (w * h)))
+  }
+
   function resize(): void {
     const rect = canvas.getBoundingClientRect()
     const w = Math.max(1, Math.round(rect.width))
     const h = Math.max(1, Math.round(rect.height))
-    const nd = Math.min(window.devicePixelRatio || 1, 2)
+    const nd = wantedDpr(w, h)
     if (w === W && h === H && nd === dpr) return
     W = w
     H = h
@@ -1297,7 +1321,7 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
     shortLandscape = !mobile && H < 520
     hushLeft = hush(W * 0.14, H, Math.min(W * 0.44, H * 0.8))
     hushBottom = hush(W * 0.5, H, Math.max(W * 0.5, H * 0.45))
-    hushHero = hush(W * 0.5, H * 0.5, Math.max(W * 0.42, H * 0.34))
+    hushHero = hush(W * 0.5, H * 0.5, Math.max(W * 0.46, H * 0.38))
     nParticles = mobile ? 260 : MAX_PARTICLES
     render(0) // repaint in the same task: no blank flash on resize
   }
@@ -1305,6 +1329,19 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
   const ro = new ResizeObserver(() => resize())
   ro.observe(canvas)
   window.addEventListener('resize', resize, { passive: true })
+
+  // a display change (dragging the window to another monitor, an OS scale change) moves devicePixelRatio without a
+  // resize event; the resolution query fires once per change, even while the loop is paused, and is re-armed each time
+  const onDprChange = (): void => {
+    watchDpr()
+    resize()
+  }
+  function watchDpr(): void {
+    dprQuery?.removeEventListener('change', onDprChange)
+    dprQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`)
+    dprQuery.addEventListener('change', onDprChange, { once: true })
+  }
+  watchDpr()
 
   const onPointer = (e: PointerEvent): void => {
     if (e.pointerType === 'touch') return
@@ -1371,6 +1408,7 @@ export function createSceneEngine(canvas: HTMLCanvasElement, inputs: SceneInputs
       stop()
       ro.disconnect()
       window.removeEventListener('resize', resize)
+      dprQuery?.removeEventListener('change', onDprChange)
       window.removeEventListener('pointermove', onPointer)
       document.removeEventListener('visibilitychange', onVisibility)
     },

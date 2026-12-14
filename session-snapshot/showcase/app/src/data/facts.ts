@@ -18,6 +18,8 @@ export interface StageFact {
 export interface InstrumentFact {
   name: string
   short: string
+  /** one plain-language line: what the instrument does */
+  does: string
   status: 'active' | 'standby' | 'limited' | 'retired'
   status_label: string
   as_of: string
@@ -78,6 +80,8 @@ const EXPANSIONS: Record<string, string> = {
   NeoWs: 'Near Earth Object Web Service',
   LEO: 'Low Earth orbit',
   AU: 'Astronomical unit',
+  Telemetry: 'Measurements sent home',
+  Inclination: 'Orbital inclination',
 }
 
 /** Plain-language fallbacks used only when facts.json has no entry for a term. */
@@ -92,6 +96,8 @@ const PLAIN: Record<string, string> = {
   APOD: 'NASA’s Astronomy Picture of the Day, a new image or video with a short explanation each day.',
   NeoWs: 'NASA’s web service listing near-Earth objects by approach date.',
   LEO: 'Low Earth orbit: roughly 160 to 2,000 km above the surface.',
+  Telemetry: 'Measurements a spacecraft radios home.',
+  Inclination: 'The tilt of an orbit against Earth’s equator.',
 }
 
 export interface GlossaryEntry {

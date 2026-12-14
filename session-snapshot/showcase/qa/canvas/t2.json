@@ -1,0 +1,74 @@
+{
+ "storm": {
+  "sets": 40,
+  "blankAfterSet": 0,
+  "errs": 0,
+  "final": {
+   "css": [
+    1183,
+    899
+   ],
+   "bmp": [
+    2366,
+    1798
+   ],
+   "dpr": 2
+  },
+  "engine": {
+   "pendingEngine": 1,
+   "pendingTotal": 1,
+   "requested": 132,
+   "cancelled": 0,
+   "fired": 131,
+   "clear": 123,
+   "stroke": 3813,
+   "draw": 3075,
+   "fill": 492,
+   "listeners": 161,
+   "RO": 1,
+   "IO": 9,
+   "MO": 1
+  },
+  "expectedFinalBmp": [
+   2366,
+   1798
+  ],
+  "logs": [
+   "warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+  ]
+ },
+ "resizeMs_dpr1": {
+  "n": 20,
+  "p50": 1.7,
+  "p95": 3.4,
+  "max": 3.4
+ },
+ "resizeMs_dpr2": {
+  "n": 20,
+  "p50": 5.8,
+  "p95": 10.1,
+  "max": 10.1
+ },
+ "pausedResize": {
+  "drawsWhilePausedResize": 1,
+  "bmpAfter": [
+   1100,
+   700
+  ],
+  "cssAfter": [
+   1100,
+   700
+  ],
+  "repaintedAtSet": true,
+  "alphaAfterScrollBack": 225177,
+  "pendingEngineAfterScrollBack": 1
+ },
+ "dprChange_hero(active)": {
+  "msUntilBitmapUpdated": 451,
+  "afterScrollBackMs": null
+ },
+ "dprChange_bento(paused)": {
+  "msUntilBitmapUpdated": null,
+  "afterScrollBackMs": 434
+ }
+}

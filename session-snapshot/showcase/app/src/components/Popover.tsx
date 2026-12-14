@@ -11,7 +11,7 @@ interface PopoverProps {
 
 /**
  * Anchored, portalled popover: opens on tap/click/Enter (never hover-only), closes on Esc,
- * outside press, scroll or resize, and is clamped to the viewport so it can't clip at screen edges.
+ * outside press, focus moving elsewhere, scroll or resize, and is clamped to the viewport so it can't clip at screen edges.
  */
 export function Popover({ open, onClose, anchorRef, id, children }: PopoverProps) {
   const ref = useRef<HTMLDivElement>(null)
@@ -45,14 +45,21 @@ export function Popover({ open, onClose, anchorRef, id, children }: PopoverProps
       if (t instanceof Node && (ref.current?.contains(t) || anchorRef.current?.contains(t))) return
       onClose()
     }
+    // a tooltip must not outlive the keyboard focus that opened it: Tab away and it closes
+    const onFocusIn = (e: FocusEvent): void => {
+      const t = e.target
+      if (t instanceof Node && !ref.current?.contains(t) && !anchorRef.current?.contains(t)) onClose()
+    }
     const away = (): void => onClose()
     document.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onDown)
+    document.addEventListener('focusin', onFocusIn)
     window.addEventListener('scroll', away, { passive: true, once: true })
     window.addEventListener('resize', away)
     return () => {
       document.removeEventListener('keydown', onKey)
       document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('focusin', onFocusIn)
       window.removeEventListener('scroll', away)
       window.removeEventListener('resize', away)
     }

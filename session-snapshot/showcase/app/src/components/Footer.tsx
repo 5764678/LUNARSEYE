@@ -28,8 +28,9 @@ const linkClass = 'inline-flex min-h-11 items-center rounded-full text-[0.9375re
 
 export function Footer() {
   return (
-    <footer className="relative z-10 rounded-t-[2.5rem] border-t border-hairline bg-bg transition-colors duration-500 px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-16 sm:px-8">
-      <div className="mx-auto max-w-[1200px]">
+    <footer className="relative z-10 rounded-t-[2.5rem] border-t border-hairline bg-bg pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-16 transition-colors duration-500">
+      {/* the side padding lives inside the 1200 px box, like the header and the bento, so every section shares one left edge */}
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <p className="m-0 text-[1.25rem] font-semibold tracking-tight text-fg">
@@ -104,7 +105,7 @@ export function Footer() {
                     {s.label}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>{' '}
-                  <span className="tnum text-[0.75rem] opacity-80">{fmtIsoDate(s.retrieved)}</span>
+                  <span className="tnum text-[0.75rem]">{fmtIsoDate(s.retrieved)}</span>
                 </li>
               ))}
             </ul>

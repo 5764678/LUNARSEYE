@@ -1,0 +1,80 @@
+[
+ {
+  "cfg": "desktop1366",
+  "dpr": 1,
+  "cssW": 1366,
+  "cssH": 768,
+  "bmpW": 1366,
+  "bmpH": 768,
+  "innerH": 768,
+  "deviceW": 1366,
+  "deviceH": 768,
+  "bitmapOverDevice": 1,
+  "bitmapMegapixels": 1.05
+ },
+ {
+  "cfg": "desktop1366",
+  "dpr": 2,
+  "cssW": 1366,
+  "cssH": 768,
+  "bmpW": 2732,
+  "bmpH": 1536,
+  "innerH": 768,
+  "deviceW": 2732,
+  "deviceH": 1536,
+  "bitmapOverDevice": 1,
+  "bitmapMegapixels": 4.2
+ },
+ {
+  "cfg": "desktop1366",
+  "dpr": 3,
+  "cssW": 1366,
+  "cssH": 768,
+  "bmpW": 2732,
+  "bmpH": 1536,
+  "innerH": 768,
+  "deviceW": 4098,
+  "deviceH": 2304,
+  "bitmapOverDevice": 0.667,
+  "bitmapMegapixels": 4.2
+ },
+ {
+  "cfg": "phone390",
+  "dpr": 1,
+  "cssW": 390,
+  "cssH": 844,
+  "bmpW": 390,
+  "bmpH": 844,
+  "innerH": 844,
+  "deviceW": 390,
+  "deviceH": 844,
+  "bitmapOverDevice": 1,
+  "bitmapMegapixels": 0.33
+ },
+ {
+  "cfg": "phone390",
+  "dpr": 2,
+  "cssW": 390,
+  "cssH": 844,
+  "bmpW": 780,
+  "bmpH": 1688,
+  "innerH": 844,
+  "deviceW": 780,
+  "deviceH": 1688,
+  "bitmapOverDevice": 1,
+  "bitmapMegapixels": 1.32
+ },
+ {
+  "cfg": "phone390",
+  "dpr": 3,
+  "cssW": 390,
+  "cssH": 844,
+  "bmpW": 780,
+  "bmpH": 1688,
+  "innerH": 844,
+  "deviceW": 1170,
+  "deviceH": 2532,
+  "bitmapOverDevice": 0.667,
+  "bitmapMegapixels": 1.32
+ }
+]

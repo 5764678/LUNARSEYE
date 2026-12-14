@@ -1,0 +1,632 @@
+{
+ "S1 apod cached 5 h + neo cached 50 min, ISS live": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Cached",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Cached · 50 min ago",
+    "neoCount": "7"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Live",
+    "apod": "Cached Nebula From This Morning",
+    "apodProv": "Cached · 5 h ago",
+    "neoProv": "Cached · 50 min ago",
+    "neoCount": "7"
+   },
+   {
+    "tag": "final",
+    "dot": "Live",
+    "apod": "Cached Nebula From This Morning",
+    "apodProv": "Cached · 5 h ago",
+    "neoProv": "Cached · 50 min ago",
+    "neoCount": "7"
+   }
+  ],
+  "dot": "Data status: Live. Show sources",
+  "prov": {
+   "apod-title": "Cached · 5 h ago",
+   "neo-label": "Cached · 50 min ago",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "Cached Nebula From This Morning",
+  "badge": "14 Dec 2026",
+  "popover": [
+   "Picture of the day: cached, fetched 5 h ago",
+   "Near-Earth objects: cached, fetched 50 min ago",
+   "Station position: live, updated just now"
+  ],
+  "neo": "Cached · 50 min agoApproaches on 14 Dec 2026 (UTC)7o",
+  "counts": {
+   "apod": 0,
+   "neo": 0,
+   "img": 1
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": null
+ },
+ "S2 only APOD cached (5 h), NEO live": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Partly live",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Live",
+    "apod": "Cached Nebula From This Morning",
+    "apodProv": "Cached · 5 h ago",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Live",
+    "apod": "Cached Nebula From This Morning",
+    "apodProv": "Cached · 5 h ago",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Live. Show sources",
+  "prov": {
+   "apod-title": "Cached · 5 h ago",
+   "neo-label": "Live · just now",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "Cached Nebula From This Morning",
+  "badge": "14 Dec 2026",
+  "popover": [
+   "Picture of the day: cached, fetched 5 h ago",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objec",
+  "counts": {
+   "apod": 0,
+   "neo": 1,
+   "img": 1
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": null
+ },
+ "S3 apod cached but its image is gone (404)": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Reference",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Partly live",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Partly live",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Partly live. Show sources",
+  "prov": {
+   "apod-title": "Reference",
+   "neo-label": "Live · just now",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "The Helix Nebula: Unraveling at the Seams",
+  "badge": "Reference image",
+  "popover": [
+   "Picture of the day: reference image (today’s image could not be loaded)",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objec",
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "img": 2
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": null
+ },
+ "S4 apod cached older than 6 h TTL is ignored": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Reference",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Live. Show sources",
+  "prov": {
+   "apod-title": "Live · just now",
+   "neo-label": "Live · just now",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "QA Mocked Nebula In Narrowband Light",
+  "badge": "14 Dec 2026",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objec",
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "img": 1
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": null
+ },
+ "S5 failure markers (429 one minute ago): no request, reason shown at first paint": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Reference",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Partly live",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Partly live",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Partly live. Show sources",
+  "prov": {
+   "apod-title": "Reference",
+   "neo-label": "Reference",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "The Helix Nebula: Unraveling at the Seams",
+  "badge": "Reference image",
+  "popover": [
+   "Picture of the day: reference image (the shared NASA demo key is rate limited)",
+   "Near-Earth objects: reference record (the shared NASA demo key is rate limited)",
+   "Station position: live, updated just now"
+  ],
+  "neo": "ReferenceApproaches on 13 Dec 2026 (UTC)3objectsAste",
+  "counts": {
+   "apod": 0,
+   "neo": 0,
+   "img": 0
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": null
+ },
+ "S6 failure markers older than 2 min are ignored": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Reference",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Live. Show sources",
+  "prov": {
+   "apod-title": "Live · just now",
+   "neo-label": "Live · just now",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "QA Mocked Nebula In Narrowband Light",
+  "badge": "14 Dec 2026",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objec",
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "img": 1
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": null
+ },
+ "S7 corrupt / wrong-shape cache entries": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Reference",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Live. Show sources",
+  "prov": {
+   "apod-title": "Live · just now",
+   "neo-label": "Live · just now",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "QA Mocked Nebula In Narrowband Light",
+  "badge": "14 Dec 2026",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objec",
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "img": 1
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": null
+ },
+ "S8 apod cache entry missing fields": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Reference",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Live. Show sources",
+  "prov": {
+   "apod-title": "Live · just now",
+   "neo-label": "Live · just now",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "QA Mocked Nebula In Narrowband Light",
+  "badge": "14 Dec 2026",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objec",
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "img": 1
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": null
+ },
+ "S9 sessionStorage throws SecurityError on access": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Reference",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Live. Show sources",
+  "prov": {
+   "apod-title": "Live · just now",
+   "neo-label": "Live · just now",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "QA Mocked Nebula In Narrowband Light",
+  "badge": "14 Dec 2026",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objec",
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "img": 1
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": null
+ },
+ "S10 sessionStorage.setItem throws QuotaExceededError": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Reference",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Live. Show sources",
+  "prov": {
+   "apod-title": "Live · just now",
+   "neo-label": "Live · just now",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "QA Mocked Nebula In Narrowband Light",
+  "badge": "14 Dec 2026",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objec",
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "img": 1
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": null
+ },
+ "S11 round trip: APOD+NEO 429, then reload": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Reference",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Partly live",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Partly live",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Partly live. Show sources",
+  "prov": {
+   "apod-title": "Reference",
+   "neo-label": "Reference",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "The Helix Nebula: Unraveling at the Seams",
+  "badge": "Reference image",
+  "popover": [
+   "Picture of the day: reference image (the shared NASA demo key is rate limited)",
+   "Near-Earth objects: reference record (the shared NASA demo key is rate limited)",
+   "Station position: live, updated just now"
+  ],
+  "neo": "ReferenceApproaches on 13 Dec 2026 (UTC)3objectsAste",
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "img": 0
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": {
+   "newApodReq": 0,
+   "newNeoReq": 0
+  }
+ },
+ "S12 round trip: all ok, then reload (cache hit)": {
+  "timeline": [
+   {
+    "tag": "t+60ms",
+    "dot": "Reference",
+    "apod": "The Helix Nebula: Unraveling at the Seams",
+    "apodProv": "Reference",
+    "neoProv": "Reference",
+    "neoCount": "3"
+   },
+   {
+    "tag": "t+0.5s",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   },
+   {
+    "tag": "final",
+    "dot": "Live",
+    "apod": "QA Mocked Nebula In Narrowband Light",
+    "apodProv": "Live · just now",
+    "neoProv": "Live · just now",
+    "neoCount": "3"
+   }
+  ],
+  "dot": "Data status: Live. Show sources",
+  "prov": {
+   "apod-title": "Live · just now",
+   "neo-label": "Live · just now",
+   "iss-label": "Live · just now",
+   "rover-label": "Computed + reference"
+  },
+  "apod": "QA Mocked Nebula In Narrowband Light",
+  "badge": "14 Dec 2026",
+  "popover": [
+   "Picture of the day: live, updated just now",
+   "Near-Earth objects: live, updated just now",
+   "Station position: live, updated just now"
+  ],
+  "neo": "Live · just nowApproaches on 14 Dec 2026 (UTC)3objec",
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "img": 2
+  },
+  "cls": 0,
+  "broken": [],
+  "logs": [],
+  "afterReload": {
+   "newApodReq": 0,
+   "newNeoReq": 0
+  }
+ }
+}

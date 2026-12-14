@@ -3,12 +3,20 @@ import { smoothstep } from './math'
 /**
  * Scroll-progress windows of the three pinned stages: [fade-in start, fully in, start of fade-out, gone].
  * Shared by the DOM callouts and the canvas director so text and geometry are always in step.
+ * Each hold (fully in .. start of fade-out) is 24 % of the pinned travel and the fades are short (3-4 %), so a normal
+ * wheel flick or a keyboard page step shows every stage at full strength for a readable beat.
  */
 export const STAGE_WINDOWS = [
-  [0.04, 0.12, 0.26, 0.34],
-  [0.38, 0.46, 0.6, 0.68],
-  [0.72, 0.8, 0.94, 0.98],
+  [0.02, 0.06, 0.3, 0.33],
+  [0.35, 0.39, 0.63, 0.66],
+  [0.68, 0.72, 0.95, 0.98],
 ] as const
+
+/** Scroll progress at the middle of a stage's hold: where the stage ticks and the "Orbit" anchor jump to. */
+export function stageFocus(index: number): number {
+  const w = STAGE_WINDOWS[index]
+  return w ? (w[1] + w[2]) / 2 : 0
+}
 
 export function stageWeight(index: number, progress: number): number {
   const w = STAGE_WINDOWS[index]

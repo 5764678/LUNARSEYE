@@ -1,0 +1,208 @@
+{
+ "spaceStepping": [
+  {
+   "press": 1,
+   "y": 672,
+   "progress": -0.063,
+   "ops": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "press": 2,
+   "y": 1344,
+   "progress": 0.375,
+   "ops": [
+    0,
+    0.57,
+    0
+   ]
+  },
+  {
+   "press": 3,
+   "y": 2016,
+   "progress": 0.813,
+   "ops": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "press": 4,
+   "y": 2688,
+   "progress": 1.25,
+   "ops": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "press": 5,
+   "y": 3360,
+   "progress": 1.688,
+   "ops": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "press": 6,
+   "y": 4032,
+   "progress": 2.125,
+   "ops": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "press": 7,
+   "y": 4704,
+   "progress": 2.563,
+   "ops": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "press": 8,
+   "y": 5376,
+   "progress": 3,
+   "ops": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "spaceStagesSeenAtFullOpacity": [
+  3
+ ],
+ "steady wheel 100px/180ms": {
+  "secondsAtOpacityGE0_9": [
+   0.83,
+   0.77,
+   0.78
+  ],
+  "maxOpacity": [
+   1,
+   1,
+   1
+  ]
+ },
+ "fast wheel 100px/60ms": {
+  "secondsAtOpacityGE0_9": [
+   0.4,
+   0.33,
+   0.5
+  ],
+  "maxOpacity": [
+   1,
+   1,
+   1
+  ]
+ },
+ "ticks": [
+  {
+   "tick": 3,
+   "y": 2051,
+   "progress": 0.835,
+   "ops": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "tick": 1,
+   "y": 1044,
+   "progress": 0.18,
+   "ops": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "tick": 2,
+   "y": 1551,
+   "progress": 0.51,
+   "ops": [
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "orbitAnchor": {
+  "y": 960,
+  "progress": 0.125,
+  "ops": [
+   1,
+   0,
+   0
+  ]
+ },
+ "heroCueLanding": {
+  "y": 960,
+  "progress": 0.125,
+  "ops": [
+   1,
+   0,
+   0
+  ]
+ },
+ "ariaCurrent": {
+  "overview": "Overview:location Orbit:- Telemetry:- Missions:-",
+  "orbit": "Overview:- Orbit:location Telemetry:- Missions:-",
+  "telemetry": "Overview:- Orbit:- Telemetry:location Missions:-",
+  "missions": "Overview:- Orbit:- Telemetry:- Missions:location"
+ },
+ "deepLinks": {
+  "#telemetry": {
+   "y": 3008,
+   "targetTop": 64,
+   "callouts": [
+    0,
+    0,
+    0
+   ]
+  },
+  "#orbit": {
+   "y": 960,
+   "targetTop": -192,
+   "callouts": [
+    1,
+    0,
+    0
+   ]
+  },
+  "#missions": {
+   "y": 5272,
+   "targetTop": 64,
+   "callouts": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "reloadAt1700": {
+  "y": 1700,
+  "restoration": "auto"
+ },
+ "blankBeat": {
+  "px": 870,
+  "from": 660,
+  "to": 1500,
+  "vh": 768,
+  "heroFadeEndY": 660,
+  "stage1StartY": 840
+ }
+}

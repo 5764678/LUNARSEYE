@@ -48,11 +48,11 @@ export interface NeoObject {
   missDistanceLd: number
   missDistanceKm: number
   velocityKmS: number
-  diameterMinM: number
-  diameterMaxM: number
+  /** null when NASA lists no size for the object */
+  diameterMinM: number | null
+  diameterMaxM: number | null
   hazardous: boolean
   approachUtc: string | null
-  detailUrl: string | null
 }
 
 export interface NeoData {
@@ -75,7 +75,6 @@ export const FALLBACK_NEO: NeoData = {
     diameterMaxM: 54.706632051,
     hazardous: false,
     approachUtc: '2026-Dec-13 05:07',
-    detailUrl: 'https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3638286',
   },
 }
 
@@ -86,5 +85,4 @@ export interface IssData {
   velocityKmS: number
   /** true when altitude/velocity are the nominal constants rather than a live reading */
   nominal: boolean
-  timestamp: number
 }

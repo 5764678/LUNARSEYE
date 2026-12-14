@@ -39,7 +39,7 @@ export const MISSIONS: readonly Mission[] = [
     specs: [
       { label: 'Nominal altitude', value: fmtNum(iss.nominal_altitude_km), unit: 'km' },
       { label: 'Nominal velocity', value: fmtNum(iss.nominal_velocity_km_s, 2), unit: 'km/s' },
-      { label: 'Inclination', value: fmtNum(iss.inclination_deg, 2), unit: '°' },
+      { label: 'Inclination', value: fmtNum(iss.inclination_deg, 2), unit: '°', term: 'Inclination' },
       { label: 'Orbit period', value: fmtNum(iss.period_min, 1), unit: 'min' },
     ],
   },

@@ -1,7 +1,8 @@
 import { animate, useInView } from 'framer-motion'
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
-import { usePrefersReducedMotion } from '../hooks/useReducedMotion'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { fmtNum } from '../lib/format'
+import { APPLE_EASE } from '../lib/motion'
 
 interface NumProps {
   value: number
@@ -11,13 +12,15 @@ interface NumProps {
   /** reserve width so neighbours never move when digits change */
   minCh?: number
   duration?: number
+  /** right-aligned by default (digits grow leftwards inside the reserved width); left for a figure that sits on a label edge */
+  align?: 'left' | 'right'
 }
 
 /**
  * A tabular-figure counter. Text is written imperatively (no React renders per frame), counts up once
  * when first revealed and eases between live values afterwards. It never changes its box.
  */
-export function Num({ value, decimals = 0, format, className = '', minCh, duration = 1.2 }: NumProps) {
+export function Num({ value, decimals = 0, format, className = '', minCh, duration = 1.2, align = 'right' }: NumProps) {
   const ref = useRef<HTMLSpanElement>(null)
   const reduced = usePrefersReducedMotion()
   const inView = useInView(ref, { once: true, margin: '0px 0px -8% 0px' })
@@ -46,8 +49,8 @@ export function Num({ value, decimals = 0, format, className = '', minCh, durati
     }
     const from = revealed.current ? shown.current : 0
     const controls = animate(from, value, {
-      duration: revealed.current ? 0.9 : duration,
-      ease: [0.2, 0.8, 0.2, 1],
+      duration: revealed.current ? 0.5 : duration, // a live update is a quick glide, not another count-up
+      ease: APPLE_EASE,
       onUpdate: paint,
     })
     revealed.current = true
@@ -57,7 +60,7 @@ export function Num({ value, decimals = 0, format, className = '', minCh, durati
   return (
     <span
       ref={ref}
-      className={`tnum inline-block whitespace-nowrap text-right ${className}`}
+      className={`tnum inline-block whitespace-nowrap ${align === 'left' ? 'text-left' : 'text-right'} ${className}`}
       style={minCh ? { minWidth: `${minCh}ch` } : undefined}
     />
   )
