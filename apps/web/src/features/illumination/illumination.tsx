@@ -3,7 +3,6 @@
 import { useMemo } from "react";
 
 import { keys, type BodySeries, type Evidence, type HorizonSummary, type SiteTimeline } from "@/shared/api/client";
-import { TimeControls } from "@/features/time/controls";
 import { useSelectedSite, useTimeline } from "@/shared/api/queries";
 import {
   basisLine,
@@ -19,15 +18,14 @@ import {
 } from "@/shared/lib/answers";
 import { bound, duration, pct, withUnit } from "@/shared/lib/format";
 import { formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
-import { clamp, formatUtc } from "@/shared/lib/time/time";
+import { clamp } from "@/shared/lib/time/time";
 import { useTime } from "@/shared/state/time";
 import { useMissionUrl } from "@/shared/state/url";
 import { AnswerStrip } from "@/shared/ui/answer-strip";
 import { EvidenceBadge, EvidenceValue } from "@/shared/ui/evidence";
-import { Icon } from "@/shared/ui/icons";
 import { LoadState } from "@/shared/ui/load-state";
 
-import { SkyChart } from "./sky-chart";
+import { SkyCard } from "./sky-card";
 import "./spans.css";
 
 const MAX_WINDOWS_SHOWN = 40;
@@ -223,61 +221,7 @@ function Loaded({ timeline }: { timeline: SiteTimeline }) {
   const period = periodInfo(timeline.start_utc, timeline.end_utc);
   return (
     <>
-      <div className="card">
-        <div className="panel-head">
-          <h2>
-            Sky from the site{" "}
-            <EvidenceBadge title="Terrain skyline" evidence={horizon.evidence} />
-          </h2>
-          <span className="dim small">
-            dots: positions at {formatUtc(Date.parse(timeline.epochs_utc[index]!), false)} UTC
-          </span>
-        </div>
-        {horizon.available ? (
-          <>
-            <SkyChart horizon={horizon} sun={sun} earth={earth} index={index} />
-            <ul className="legend">
-              <li>
-                <span className="swatch swatch-horizon" />
-                Terrain skyline (LOLA 240&nbsp;m, {horizon.azimuth_deg!.length} azimuths,{" "}
-                {withUnit(horizon.max_range_m! / 1000, "km")})
-              </li>
-              <li>
-                <span className="swatch swatch-sun" />
-                Sun, bar = disc height{" "}
-                <EvidenceBadge title="Sun azimuth and elevation" evidence={sun.geometry_evidence} />
-              </li>
-              <li>
-                <span className="swatch swatch-earth" />
-                Earth, bar = disc height{" "}
-                <EvidenceBadge title="Earth azimuth and elevation" evidence={earth.geometry_evidence} />
-              </li>
-              <li>
-                {horizon.truncated_count ? (
-                  <>
-                    <Icon name="lower-bound" size={12} className="caution-text" />
-                    {horizon.truncated_count} azimuths where the ray left DEM coverage: the skyline there is a
-                    lower bound
-                  </>
-                ) : (
-                  "No truncated azimuths: every ray stayed inside DEM coverage"
-                )}
-              </li>
-            </ul>
-            <p className="dim small">
-              Azimuth runs clockwise from local north. The two axes have different scales, so a
-              disc appears as a bar. Where a bar dips under the skyline, that part of the disc
-              is hidden by terrain.
-            </p>
-          </>
-        ) : (
-          <p className="dim">
-            N/C · terrain skyline not computed: {horizon.unavailable_reason}. The tables below
-            report the astronomical horizon only.
-          </p>
-        )}
-        <TimeControls />
-      </div>
+      <SkyCard timeline={timeline} index={index} />
 
       <div className="cols">
         <SummaryTable
