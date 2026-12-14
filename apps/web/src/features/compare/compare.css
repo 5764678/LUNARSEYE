@@ -3,7 +3,7 @@
  * Earth, grey is landing safety; ahead / behind and higher / lower are neutral glyphs, never
  * red or green. Nothing below 12 px. Loaded by compare.tsx. */
 
-.jump { align-self: center; color: var(--muted); font-size: var(--t-body); }
+.jump { display: inline-flex; align-items: center; min-height: 24px; align-self: center; color: var(--muted); font-size: var(--t-body); } /* 24 px target, not the 21 px of the text */
 @media (hover: hover) { .jump:hover { color: var(--fg); } }
 .inputs-anchor { scroll-margin-top: var(--space-4); }
 .nowrap { white-space: nowrap; }
