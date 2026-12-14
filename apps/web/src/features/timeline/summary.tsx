@@ -1,7 +1,7 @@
 "use client";
 
 import type { Evidence, HorizonSummary, SiteTimeline } from "@/shared/api/client";
-import { deg, duration, pct } from "@/shared/lib/format";
+import { deg, duration, NBSP, pct, withUnit } from "@/shared/lib/format";
 import { formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
 import { EvidenceBadge, EvidenceValue } from "@/shared/ui/evidence";
 
@@ -59,7 +59,7 @@ function BodyStats({
   evidence: Evidence;
   labels: Labels;
 }) {
-  const upper = terrain?.any_truncated ? "≤ " : "";
+  const upper = terrain?.any_truncated ? `≤${NBSP}` : "";
   const row = (label: string, get: (s: HorizonSummary) => string, bound = false) => (
     <StatRow
       label={label}
@@ -106,9 +106,9 @@ export function SiteSummary({
   const { site, horizon, sun, earth } = timeline;
   const period = `${timeline.start_utc.slice(0, 10)} → ${timeline.end_utc.slice(0, 10)} · every ${
     timeline.step_s / 3600
-  } h · ${timeline.sample_count} samples`;
+  }${NBSP}h · ${timeline.sample_count} samples`;
   const elevationRange = horizon.available ? `${deg(horizon.min_elevation_deg!)} … ${deg(horizon.max_elevation_deg!)}` : null;
-  const surfaceHeight = horizon.available ? `${horizon.surface_height_m!.toFixed(0)} m` : null;
+  const surfaceHeight = horizon.available ? withUnit(horizon.surface_height_m!.toFixed(0), "m") : null;
   return (
     <div className="summary">
       <div className="summary-head">
@@ -178,7 +178,7 @@ export function SiteSummary({
                 Horizon elevation, min … max
                 <span className="row-note">
                   {horizon.available
-                    ? `${horizon.azimuth_deg!.length} azimuths, ${horizon.max_range_m! / 1000} km; ${horizon.truncated_count} truncated`
+                    ? `${horizon.azimuth_deg!.length} azimuths, ${withUnit(horizon.max_range_m! / 1000, "km")}; ${horizon.truncated_count} truncated`
                     : horizon.unavailable_reason}
                 </span>
               </th>
@@ -195,7 +195,7 @@ export function SiteSummary({
                 Surface height at site
                 <span className="row-note">
                   {horizon.available
-                    ? `above the 1737.4 km sphere; eye ${horizon.observer_height_m} m above it`
+                    ? `above the 1737.4${NBSP}km sphere; eye ${withUnit(horizon.observer_height_m ?? "", "m")} above it`
                     : "site placed on the reference sphere"}
                 </span>
               </th>

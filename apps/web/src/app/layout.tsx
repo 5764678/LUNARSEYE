@@ -27,6 +27,10 @@ const plexMono = localFont({
   ],
   variable: "--font-plex-mono",
   display: "swap",
+  // Plex Mono is 0.6 em a character, like Menlo and Courier New. next/font's default fallback
+  // is Arial scaled to 131 %, a proportional face, so mono text moved on swap.
+  adjustFontFallback: false,
+  fallback: ["Menlo", "Courier New", "monospace"],
 });
 
 export const metadata: Metadata = {

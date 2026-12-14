@@ -13,7 +13,7 @@ import {
   useTimeline,
 } from "@/shared/api/queries";
 import { BRAND } from "@/shared/brand";
-import { deg, pct } from "@/shared/lib/format";
+import { bound, deg, pct, quantity, withUnit } from "@/shared/lib/format";
 import { formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
 import { globeSunAt, type GlobeSunSeries } from "@/shared/lib/globe/sun";
 import { directionToLocal } from "@/shared/lib/terrain/polar";
@@ -62,8 +62,9 @@ function Row({
   );
 }
 
-const num = (value: number | null | undefined, digits: number, unit: string) =>
-  value == null ? null : `${value.toFixed(digits)} ${unit}`;
+const num = quantity;
+/** A lower or upper bound: `≤ 5.0 %` when the ray left DEM coverage, else the plain value. */
+const upperBound = (truncated: boolean | null | undefined, text: string) => (truncated ? bound("≤", text) : text);
 
 function RetryButton({ onClick }: { onClick: () => void }) {
   return (
@@ -85,43 +86,43 @@ function Analysis({ data }: { data: SiteTerrain }) {
           <Row
             label="Slope at site"
             value={num(data.slope_at_site.slope_deg, 2, "°")}
-            note={`baseline ${data.slope_at_site.baseline_m.toFixed(0)} m`}
+            note={`baseline ${withUnit(data.slope_at_site.baseline_m.toFixed(0), "m")}`}
             evidence={e}
           />
           <Row
             label="Footprint slope, mean"
             value={num(fp.slope_mean_deg, 2, "°")}
-            note={`baseline ${fp.slope_baseline_m.toFixed(0)} m`}
+            note={`baseline ${withUnit(fp.slope_baseline_m.toFixed(0), "m")}`}
             evidence={e}
           />
           <Row
             label="Footprint slope, 95th percentile"
             value={num(fp.slope_p95_deg, 2, "°")}
-            note={`baseline ${fp.slope_baseline_m.toFixed(0)} m`}
+            note={`baseline ${withUnit(fp.slope_baseline_m.toFixed(0), "m")}`}
             evidence={e}
           />
           <Row
             label="Footprint slope, max"
             value={num(fp.slope_max_deg, 2, "°")}
-            note={`baseline ${fp.slope_baseline_m.toFixed(0)} m`}
+            note={`baseline ${withUnit(fp.slope_baseline_m.toFixed(0), "m")}`}
             evidence={e}
           />
           <Row
             label="Roughness (RMS about best-fit plane)"
             value={num(fp.roughness_rms_m, 2, "m")}
-            note={`baseline ${fp.roughness_baseline_m.toFixed(0)} m`}
+            note={`baseline ${withUnit(fp.roughness_baseline_m.toFixed(0), "m")}`}
             evidence={e}
           />
           <Row
             label="Footprint height range"
-            value={`${fp.height_min_m.toFixed(1)} … ${fp.height_max_m.toFixed(1)} m`}
+            value={`${fp.height_min_m.toFixed(1)} … ${withUnit(fp.height_max_m.toFixed(1), "m")}`}
             note={`${fp.cell_count} cells, ${fp.missing_cell_count} missing`}
             evidence={e}
           />
         </tbody>
       </table>
       <p className="dim small">
-        DEM window: {data.dem.title}, {data.dem.resolution_m} m,{" "}
+        DEM window: {data.dem.title}, {withUnit(data.dem.resolution_m, "m")},{" "}
         {data.dem.window_col_row_width_height[2]}×{data.dem.window_col_row_width_height[3]} px,{" "}
         {data.dem.served_from_cache
           ? "served from the local window cache"
@@ -253,7 +254,7 @@ export function Terrain() {
         <div className="scene-overlay">
           <div className="hud">
             <div>
-              <b>South-pole terrain</b> ±125 km, LOLA 240 m{" "}
+              <b>South-pole terrain</b> ±125 km, LOLA 240&nbsp;m{" "}
               <EvidenceBadge title="South-pole terrain mesh" evidence={scene.data?.evidence} />
             </div>
             <div>
@@ -289,7 +290,7 @@ export function Terrain() {
                   <EvidenceValue
                     title="Visible Sun disc (terrain horizon)"
                     evidence={t.sun.evidence}
-                    value={`${t.sun.terrain_truncated?.[index] ? "≤ " : ""}${pct(t.sun.terrain_visible_fraction[index]!)}`}
+                    value={upperBound(t.sun.terrain_truncated?.[index], pct(t.sun.terrain_visible_fraction[index]!))}
                   />
                 ) : (
                   <span className="dim">not computed</span>
@@ -350,7 +351,7 @@ export function Terrain() {
               <Analysis data={terrain.data} />
             ) : (
               <p className="dim">
-                Reading a window of the PGDA 20 m DEM over HTTP byte ranges. The first read for a site takes about
+                Reading a window of the PGDA 20&nbsp;m DEM over HTTP byte ranges. The first read for a site takes about
                 10–15 s; after that it is cached.
               </p>
             )}
@@ -425,7 +426,7 @@ export function Terrain() {
                   ) : null}
                   {hazard.max_roughness_m != null ? (
                     <tr>
-                      <th scope="row">Roughness vs {hazard.max_roughness_m} m</th>
+                      <th scope="row">Roughness vs {withUnit(hazard.max_roughness_m, "m")}</th>
                       <td className={flagClass(hazard.roughness_exceeds)}>
                         <EvidenceValue
                           title="Roughness flag"

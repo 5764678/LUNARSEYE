@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import type { Evidence } from "@/shared/api/client";
 import { BRAND } from "@/shared/brand";
+import { tightenUnits } from "@/shared/lib/format";
 import { useEvidence } from "@/shared/state/evidence";
 
 import { Icon } from "./icons";
@@ -132,12 +133,12 @@ export function EvidenceDrawer() {
           <p>
             <span className={`ev ev-${open.evidence.kind}`}>{kind.tag}</span> <b>{kind.label}</b>
           </p>
-          <p>{open.evidence.statement}</p>
+          <p>{tightenUnits(open.evidence.statement)}</p>
 
           {open.evidence.method ? (
             <section>
               <h3>Method</h3>
-              <p>{open.evidence.method}</p>
+              <p>{tightenUnits(open.evidence.method)}</p>
             </section>
           ) : null}
 
@@ -170,7 +171,7 @@ export function EvidenceDrawer() {
               <h3>Assumptions</h3>
               <ul>
                 {(open.evidence.assumptions ?? []).map((text) => (
-                  <li key={text}>{text}</li>
+                  <li key={text}>{tightenUnits(text)}</li>
                 ))}
               </ul>
             </section>
@@ -181,7 +182,7 @@ export function EvidenceDrawer() {
               <h3>Limits</h3>
               <ul>
                 {(open.evidence.limitations ?? []).map((text) => (
-                  <li key={text}>{text}</li>
+                  <li key={text}>{tightenUnits(text)}</li>
                 ))}
               </ul>
             </section>

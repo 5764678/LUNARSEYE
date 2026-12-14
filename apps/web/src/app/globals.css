@@ -1,6 +1,6 @@
 /* LUNARSEYE component styles.
  * Tokens live in tokens.css. Nothing in this file writes a raw colour or font family.
- * Contents: base · frame · controls · evidence · sites · overview · summary · cards and
+ * Contents: base · type · frame · controls · evidence · sites · overview · summary · cards and
  * tables · timeline · sky chart · terrain · compare · data · intro · drawer · responsive. */
 
 /* ── base ───────────────────────────────────────────────────────────────────────────── */
@@ -11,21 +11,21 @@ body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--fg);
-  font: 400 var(--fs-3) / 1.45 var(--font-sans);
+  font: var(--w-regular) var(--t-body) / var(--lh-body) var(--font-sans);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.25; }
-h1 { font-size: var(--fs-5); }
-h2 { font-size: var(--fs-4); }
-h3 { margin: var(--space-3) 0 var(--space-1); font-size: var(--fs-2); color: var(--muted); }
+h1, h2, h3 { margin: 0; font-weight: var(--w-strong); }
+h1 { font-size: var(--t-title); line-height: var(--lh-title); letter-spacing: var(--tr-title); }
+h2 { font-size: var(--t-lead); line-height: var(--lh-title); letter-spacing: var(--tr-lead); } /* card titles */
+h3 { margin: var(--space-3) 0 var(--space-1); font-size: var(--t-body); line-height: 1.3; color: var(--muted); }
 p { margin: var(--space-2) 0; }
 a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--control-line); text-underline-offset: 3px; }
 a:hover { text-decoration-color: var(--fg); }
 button, input { font: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-.mono { font-family: var(--font-mono); font-size: var(--fs-2); }
+.mono { font-family: var(--font-mono); font-size: var(--t-caption); }
 .dim { color: var(--muted); }
 .small { font-size: var(--fs-2); }
 .pad { padding: var(--space-3); }
@@ -39,6 +39,52 @@ button, input { font: inherit; }
   clip-path: inset(50%); white-space: nowrap; border: 0;
 }
 .icon { display: inline-block; flex: none; vertical-align: -0.2em; }
+
+/* ── type ───────────────────────────────────────────────────────────────────────────────
+ * Sizes, line heights and tracking come from tokens.css. Use a role class, not a size:
+ *   .t-hero     ONE number per screen (73.5 %)          .t-lead     a short answer paragraph
+ *   .t-display  the answer sentence                      .t-body     tables, lists, controls
+ *   .t-stat     secondary numbers (19.7 d)               .t-caption  notes, ticks, table heads
+ *   .t-title    page and site names                      .t-label    UPPERCASE eyebrow
+ *                                                        .t-tag      CALC / DERIVED / ASSUMED chip
+ * Components: shared/ui/stat.tsx (<Stat>, <AnswerLine>). Numbers: shared/lib/format.ts. */
+.t-hero { font: var(--w-strong) var(--t-hero) / var(--lh-hero) var(--font-sans); letter-spacing: var(--tr-hero); font-variant-numeric: tabular-nums; font-feature-settings: "kern", "tnum"; }
+.t-display { font: var(--w-strong) var(--t-display) / var(--lh-display) var(--font-sans); letter-spacing: var(--tr-display); text-wrap: balance; }
+.t-stat { font: var(--w-strong) var(--t-stat) / var(--lh-stat) var(--font-sans); letter-spacing: var(--tr-stat); font-variant-numeric: tabular-nums; font-feature-settings: "kern", "tnum"; }
+.t-title { font: var(--w-strong) var(--t-title) / var(--lh-title) var(--font-sans); letter-spacing: var(--tr-title); text-wrap: balance; }
+.t-lead { font: var(--w-regular) var(--t-lead) / var(--lh-lead) var(--font-sans); letter-spacing: var(--tr-lead); }
+.t-body { font: var(--w-regular) var(--t-body) / var(--lh-body) var(--font-sans); letter-spacing: var(--tr-body); }
+.t-caption { font: var(--w-regular) var(--t-caption) / var(--lh-caption) var(--font-sans); letter-spacing: var(--tr-caption); color: var(--muted); }
+.t-label { font: var(--w-strong) var(--t-caption) / 1.2 var(--font-sans); letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--muted); }
+.t-tag { font: var(--w-strong) var(--t-caption) / var(--lh-ui) var(--font-mono); letter-spacing: var(--tr-tag); text-transform: uppercase; }
+/* The unit beside a hero or stat number: smaller, muted, on the same baseline ("73.5" then "%"). */
+.t-unit { margin-inline-start: 0.12em; color: var(--muted); font-size: max(0.42em, var(--t-caption)); font-weight: var(--w-medium); letter-spacing: 0; }
+
+/* Numbers. Plex digits are already one width in every face, so tabular-nums changes nothing
+   today; it is the declared intent and insurance if the font fails to load. What makes a
+   read-out jump is the number of digits (9.1 vs 354.0), so reserve the width (.readout). */
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "kern", "tnum"; }
+.dp { margin-inline: -0.07em; } /* tuck the decimal point of a hero or stat number: 73<span class="dp">.</span>5 */
+.num-id { font-feature-settings: "zero"; } /* slashed zero for identifiers, hashes, kernel names */
+.q { white-space: nowrap; } /* a quantity that must not split, for a string that has no U+00A0 */
+
+/* Wrapping and measure. `ch` is the width of "0" (0.6 em in Plex), but prose averages about
+   0.45 em a character, so 54ch is about 70 characters a line, the top of the comfortable
+   range; the answer sentences get 48ch. Measured on the live pages: longest line 72 to 75. */
+:root { --measure: 54ch; --measure-headline: 48ch; }
+h1, h2, h3, .verdict-text { text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
+p, li { max-inline-size: var(--measure); }
+.verdict-text { max-inline-size: var(--measure-headline); }
+
+/* Stat and AnswerLine (shared/ui/stat.tsx). */
+.stat { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.stat-value { display: flex; align-items: baseline; white-space: nowrap; }
+.stat-label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); color: var(--muted); }
+.stat-hint { color: var(--muted); font-size: var(--t-caption); line-height: var(--lh-caption); }
+.answer-line { margin: 0; }
+.answer-line.t-display { max-inline-size: 30ch; } /* about 36 characters of display type a line */
+.answer-line.t-title { max-inline-size: var(--measure-headline); }
 
 /* ── frame ──────────────────────────────────────────────────────────────────────────── */
 .app {
@@ -112,6 +158,8 @@ button, input { font: inherit; }
 }
 @media (pointer: coarse) {
   .btn, .segmented button, .topbar nav a, .field input { min-block-size: 44px; }
+  /* iOS Safari zooms the page when an input under 16 px takes focus. */
+  input, select, textarea, .field input { font-size: 16px; }
 }
 
 /* ── evidence: kind chip, inspectable value, disclosure ─────────────────────────────── */
@@ -205,7 +253,7 @@ span.ev { cursor: default; }
 .card { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md); }
 .card > h2, .card > .panel-head { margin-bottom: var(--space-2); }
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
-table.data { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--t-body-dense); font-variant-numeric: tabular-nums; }
 table.data thead th { padding: var(--space-1) var(--space-3) var(--space-1) 0; color: var(--muted); font-size: var(--fs-2); font-weight: 500; text-align: left; }
 table.data tbody th { padding: var(--space-1) var(--space-3) var(--space-1) 0; border-top: 1px solid var(--line); color: var(--fg); font-weight: 400; text-align: left; vertical-align: middle; }
 table.data td { padding: var(--space-1) var(--space-3) var(--space-1) 0; border-top: 1px solid var(--line); vertical-align: middle; }
@@ -292,7 +340,13 @@ table.data.mono td, table.data.mono th { white-space: nowrap; }
 .disk-figure figcaption { margin-top: var(--space-1); color: var(--muted); font: 400 var(--fs-1) / 1.3 var(--font-mono); }
 .readout-block { min-width: 0; }
 .readout-title { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); color: var(--fg); font-size: var(--fs-3); }
-.readout { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-1) var(--space-3); margin: 0; font-variant-numeric: tabular-nums; }
+.readout { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-1) var(--space-3); margin: 0; font-size: var(--t-body-dense); font-variant-numeric: tabular-nums; }
+/* Reserve the width of the widest value, so the cursor read-outs do not twitch while the
+   timeline is scrubbed: 337.06° / −0.79° is 8.0 em, −0.85° is 3.5 em, 100.0 % is 4.1 em. */
+.readout dd > button { display: inline-block; text-align: right; }
+.readout dd:nth-of-type(1) > button { min-inline-size: 8.2em; }
+.readout dd:nth-of-type(2) > button { min-inline-size: 3.6em; }
+.readout dd:nth-of-type(3) > button { min-inline-size: 4.4em; }
 .readout dt { color: var(--muted); }
 .readout dd { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
 .los-clear { color: var(--fg); } /* no hue: green means a pass, and Earth in view is Earth data */
@@ -366,11 +420,10 @@ table.compare td.best { background: color-mix(in srgb, var(--fg) 7%, transparent
 .recommendation { border-color: var(--line-strong); }
 .rec-pick { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin-top: var(--space-2); }
 .rec-name { font-size: var(--fs-6); font-weight: 600; line-height: 1.2; }
-.rec-score { color: var(--muted); font-size: var(--fs-4); font-variant-numeric: tabular-nums; }
 .conf-chip { padding: 1px var(--space-2); border: 1px solid var(--control-line); border-radius: var(--radius-pill); color: var(--fg-press); font-size: var(--fs-1); font-weight: 600; }
 .conf-clear .conf-chip { border-color: var(--ok); color: var(--ok); }
 .conf-none .conf-chip { border-color: var(--critical); color: var(--critical); }
-.rec-headline { max-width: 62rem; margin: var(--space-2) 0 var(--space-1); font-size: var(--fs-4); line-height: 1.5; }
+.recommendation .stat, .recommendation .answer-line { margin-top: var(--space-3); }
 .rec-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-5); }
 .rec-why ul { margin: 0; padding-left: var(--space-4); }
 .rec-why li { margin-bottom: var(--space-1); }
@@ -395,7 +448,7 @@ table.files tbody + tbody > tr:first-child > * { border-top: 1px solid var(--lin
 
 /* ── overview intro ─────────────────────────────────────────────────────────────────── */
 .intro { flex: none; padding: var(--space-3) var(--space-4); background: var(--panel); border-bottom: 1px solid var(--line); }
-.intro p { max-width: 62rem; margin: 0 0 var(--space-1); }
+.intro p { margin: 0 0 var(--space-1); }
 .intro .ev { cursor: default; }
 .intro-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
 

@@ -11,9 +11,16 @@
  *   3. Anything you can operate has a boundary of at least 3:1 (--control-line). Decorative
  *      hairlines (--line, --line-strong) may stay faint.
  *
- * Nothing outside this file writes a colour. Components use var(--token); WebGL reads the
- * same tokens at runtime through shared/ui/tokens.ts.
+ * Nothing outside this file writes a colour or a type size. Components use var(--token);
+ * WebGL reads the same tokens at runtime through shared/ui/tokens.ts.
+ *
+ * Layout of this file, which is what keeps a second theme cheap:
+ *   1. THEME TOKENS: colour only. A theme replaces exactly this block, every name in it
+ *      (see "Light theme" in docs/round2/STATUS.md). No light theme ships yet.
+ *   2. SCALE TOKENS: type, space, radius, layout. The same in every theme.
  */
+
+/* ── 1. THEME TOKENS (colour) ───────────────────────────────────────────────────────── */
 :root {
   color-scheme: dark;
 
@@ -63,16 +70,58 @@
   --site-marker: var(--fg-press);
   --site-marker-selected: var(--fg-hot);
   --site-halo: var(--plate);
+}
 
-  /* Type. Plex Sans for text, Plex Mono for numbers, coordinates, times and chips. */
+/* ── 2. SCALE TOKENS (theme-independent) ────────────────────────────────────────────── */
+:root {
+  /* Type. Plex Sans for text, Plex Mono for numbers, coordinates, times and chips.
+   * Nine roles (globals.css, "type"), three weights (400 / 500 / 600), nothing below 12 px.
+   * Big steps at the top (144 / 56 / 40), small steps in the app range (24 / 18 / 14 / 12).
+   * The top five sizes are fluid between a 390 px and a 1440 px viewport; the rem part keeps
+   * them honouring the reader's own font-size setting. */
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --fs-1: 0.6875rem; /* 11px chips and chart ticks only */
-  --fs-2: 0.75rem; /* 12px notes, table heads, labels */
-  --fs-3: 0.8125rem; /* 13px body */
-  --fs-4: 0.9375rem; /* 15px card titles */
-  --fs-5: 1.125rem; /* 18px page titles */
-  --fs-6: 1.375rem; /* 22px drawer value */
+
+  --t-hero: clamp(4.5rem, 2.829rem + 6.857vw, 9rem); /* 72 to 144: ONE number per screen */
+  --t-display: clamp(2rem, 1.443rem + 2.286vw, 3.5rem); /* 32 to 56: the answer sentence */
+  --t-stat: clamp(1.75rem, 1.471rem + 1.143vw, 2.5rem); /* 28 to 40: secondary numbers */
+  --t-title: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem); /* 20 to 24: page and site names */
+  --t-lead: clamp(1rem, 0.954rem + 0.19vw, 1.125rem); /* 16 to 18: card titles, short answers */
+  --t-body: 0.875rem; /* 14 (15 on phones, below) */
+  --t-body-dense: 0.875rem; /* 14 everywhere: tables and read-outs */
+  --t-caption: 0.75rem; /* 12: the floor. Notes, table heads, chart ticks, chips */
+
+  --lh-hero: 0.95;
+  --lh-display: 1.07;
+  --lh-stat: 1.05;
+  --lh-title: 1.2;
+  --lh-lead: 1.45;
+  --lh-body: 1.5;
+  --lh-caption: 1.45;
+  --lh-ui: 1; /* single-line controls and chips */
+
+  --tr-hero: -0.035em;
+  --tr-display: -0.025em;
+  --tr-stat: -0.025em;
+  --tr-title: -0.015em;
+  --tr-lead: -0.005em;
+  --tr-body: 0;
+  --tr-caption: 0.005em;
+  --tr-label: 0.08em; /* uppercase sans */
+  --tr-tag: 0.04em; /* uppercase mono, already wide */
+
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-strong: 600; /* the three weights that ship */
+
+  /* Old names, kept as aliases so the stylesheet can move over in small steps. Change a size
+   * where its role is defined, not here. */
+  --fs-1: var(--t-caption); /* chips and chart ticks (was 11 px) */
+  --fs-2: var(--t-caption); /* notes, table heads, labels */
+  --fs-3: var(--t-body); /* body (was 13 px) */
+  --fs-4: var(--t-lead); /* card titles and short answers (was 15 px) */
+  --fs-5: var(--t-title); /* page titles (was 18 px) */
+  --fs-6: var(--t-title); /* drawer value, recommended site name (was 22 px) */
 
   /* Space: a 4px scale. */
   --space-1: 4px;
@@ -89,4 +138,9 @@
   --topbar-h: 44px;
   --sidebar-w: 288px;
   --side-w: 400px;
+}
+
+/* Phones: 15 px body. Tables and read-outs keep 14 (--t-body-dense). */
+@media (max-width: 720px), (pointer: coarse) and (max-width: 900px) {
+  :root { --t-body: 0.9375rem; }
 }

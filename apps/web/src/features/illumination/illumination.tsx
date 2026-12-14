@@ -4,7 +4,7 @@ import type { BodySeries, Evidence, HorizonSummary, SiteTimeline } from "@/share
 import { TimeControls } from "@/features/time/controls";
 import { describeError } from "@/shared/api/client";
 import { useSelectedSite, useTimeline } from "@/shared/api/queries";
-import { duration, pct } from "@/shared/lib/format";
+import { bound, duration, pct, withUnit } from "@/shared/lib/format";
 import { formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
 import { clamp, formatUtc } from "@/shared/lib/time/time";
 import { useTime } from "@/shared/state/time";
@@ -23,8 +23,8 @@ interface Row {
 
 function rows(names: { visible: string; hidden: string; any: string }): Row[] {
   return [
-    { label: "Mean visible disc", value: (s) => `${s.any_truncated ? "≤ " : ""}${pct(s.mean_visible_disk_fraction)}` },
-    { label: names.any, value: (s) => `${s.any_truncated ? "≤ " : ""}${pct(s.visible_time_fraction)}` },
+    { label: "Mean visible disc", value: (s) => (s.any_truncated ? bound("≤", pct(s.mean_visible_disk_fraction)) : pct(s.mean_visible_disk_fraction)) },
+    { label: names.any, value: (s) => (s.any_truncated ? bound("≤", pct(s.visible_time_fraction)) : pct(s.visible_time_fraction)) },
     { label: "Time with the whole disc visible", value: (s) => pct(s.fully_visible_time_fraction) },
     { label: names.visible, value: (s) => duration(s.longest_visible_s, s.longest_visible_censored) },
     { label: names.hidden, value: (s) => duration(s.longest_hidden_s, s.longest_hidden_censored) },
@@ -112,11 +112,11 @@ function WindowTable({ title, body, evidence }: { title: string; body: BodySerie
               {shown.map((w) => (
                 <tr key={w.start_utc}>
                   <td>
-                    {w.censored_start ? "≤ " : ""}
+                    {w.censored_start ? "≤\u00A0" : ""}
                     {formatUtc(Date.parse(w.start_utc), false)}
                   </td>
                   <td>
-                    {w.censored_end ? "≥ " : ""}
+                    {w.censored_end ? "≥\u00A0" : ""}
                     {formatUtc(Date.parse(w.end_utc), false)}
                   </td>
                   <td>{duration(w.duration_s, w.censored_start || w.censored_end)}</td>
@@ -166,8 +166,8 @@ function Loaded({ timeline }: { timeline: SiteTimeline }) {
             <ul className="legend">
               <li>
                 <span className="swatch swatch-horizon" />
-                Terrain skyline (LOLA 240 m, {horizon.azimuth_deg!.length} azimuths,{" "}
-                {horizon.max_range_m! / 1000} km)
+                Terrain skyline (LOLA 240&nbsp;m, {horizon.azimuth_deg!.length} azimuths,{" "}
+                {withUnit(horizon.max_range_m! / 1000, "km")})
               </li>
               <li>
                 <span className="swatch swatch-sun" />
@@ -220,7 +220,7 @@ function Loaded({ timeline }: { timeline: SiteTimeline }) {
       </div>
       <p className="dim small">
         Period {timeline.start_utc.slice(0, 10)} → {timeline.end_utc.slice(0, 10)}, every{" "}
-        {timeline.step_s / 3600} h ({timeline.sample_count} samples). Published illumination
+        {withUnit(timeline.step_s / 3600, "h")} ({timeline.sample_count} samples). Published illumination
         values use other periods and DEMs, so they are not directly comparable. Earth
         visibility is geometric line of sight only and does not imply a radio link.
       </p>

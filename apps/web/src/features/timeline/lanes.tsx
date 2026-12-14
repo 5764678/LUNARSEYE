@@ -153,10 +153,10 @@ export function FractionAxis() {
   return (
     <>
       <div className="lane-axis" aria-hidden="true">
-        <span className="top">100 %</span>
-        <span className="bottom">0 %</span>
+        <span className="top">100&nbsp;%</span>
+        <span className="bottom">0&nbsp;%</span>
       </div>
-      <span className="lane-range">0 % … 100 %</span>
+      <span className="lane-range">0&nbsp;% … 100&nbsp;%</span>
     </>
   );
 }

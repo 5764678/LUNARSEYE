@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useRef, type KeyboardEvent } from "react";
 
 import type { BodySeries, SiteTimeline } from "@/shared/api/client";
-import { deg, pct } from "@/shared/lib/format";
+import { bound, deg, pct } from "@/shared/lib/format";
 import { clamp, DAY_MS, formatUtc } from "@/shared/lib/time/time";
 import { TimeControls } from "@/features/time/controls";
 import { useTime } from "@/shared/state/time";
@@ -65,7 +65,7 @@ function Readout({ body, index, name }: { body: BodySeries; index: number; name:
   const position = `${body.azimuth_deg[index]!.toFixed(2)}° / ${deg(body.elevation_deg[index]!)}`;
   const horizonText = horizon === undefined || horizon === null ? "not computed" : deg(horizon);
   const visibleText =
-    terrain === undefined || terrain === null ? "not computed" : `${truncated ? "≤ " : ""}${pct(terrain)}`;
+    terrain === undefined || terrain === null ? "not computed" : (truncated ? bound("≤", pct(terrain)) : pct(terrain));
   return (
     <div className="readout-block">
       <h3 className="readout-title">
@@ -255,7 +255,7 @@ export function TimelinePanel({
           ) : (
             <div className="lanes-placeholder">
               Computing the timeline… the first request for a site also computes its horizon mask from the
-              240 m DEM (about 2 s).
+              240&nbsp;m DEM (about 2&nbsp;s).
             </div>
           )}
           <div className="cursor" style={{ left: `${position * 100}%` }} />

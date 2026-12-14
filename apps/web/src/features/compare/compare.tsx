@@ -10,10 +10,11 @@ import {
   type SiteList,
 } from "@/shared/api/client";
 import { useCompare, useSites } from "@/shared/api/queries";
-import { deg, duration, pct } from "@/shared/lib/format";
+import { deg, duration, pct, quantity, tightenUnits, withUnit } from "@/shared/lib/format";
 import { useMissionUrl } from "@/shared/state/url";
 import { EvidenceBadge, EvidenceValue } from "@/shared/ui/evidence";
 import { Icon } from "@/shared/ui/icons";
+import { AnswerLine, Stat } from "@/shared/ui/stat";
 
 import {
   isDefaultMission,
@@ -41,7 +42,7 @@ function formatCell(key: string, cell: Cell): string | null {
     case "deg":
       return key.startsWith("horizon") ? deg(value, 2) : `${value.toFixed(2)}°`;
     case "m":
-      return `${value.toFixed(key === "roughness_rms_m" ? 3 : 0)} m`;
+      return quantity(value, key === "roughness_rms_m" ? 3 : 0, "m");
     default:
       return String(Math.round(value));
   }
@@ -174,7 +175,7 @@ function ComparisonTable({ data }: { data: SiteComparison }) {
                         </span>
                       ) : null}
                       {cell.baseline_m ? (
-                        <div className="dim small">baseline {cell.baseline_m.toFixed(0)} m</div>
+                        <div className="dim small">baseline {withUnit(cell.baseline_m.toFixed(0), "m")}</div>
                       ) : null}
                     </td>
                   );
@@ -324,28 +325,28 @@ function Recommendation({ data }: { data: SiteComparison }) {
     <div className={`card recommendation conf-${rec.confidence}`}>
       <div className="panel-head">
         <div className="eyebrow">Recommended site for this mission</div>
-        <span className="dim small">
-          weights and scales are assumptions{" "}
-          <EvidenceBadge
-            title="Mission-fit score"
-            evidence={rec.evidence}
-            value={top ? `${points(top.score)} / 100` : undefined}
-          />
-        </span>
+        <span className="dim small">weights and scales are assumptions</span>
       </div>
       <div className="rec-pick">
         <span className="rec-name">{rec.name ?? "No site qualifies"}</span>
-        {top ? <span className="rec-score">{points(top.score)} / 100</span> : null}
         <span className="conf-chip">{CONFIDENCE[rec.confidence]}</span>
       </div>
-      <p className="rec-headline">{rec.headline}</p>
+      {top ? (
+        <Stat
+          value={points(top.score)}
+          unit="/ 100"
+          label="Mission-fit score"
+          tag={<EvidenceBadge title="Mission-fit score" evidence={rec.evidence} value={`${points(top.score)} / 100`} />}
+        />
+      ) : null}
+      <AnswerLine size="title">{tightenUnits(rec.headline)}</AnswerLine>
       {rec.reasons.length + rec.tradeoffs.length > 0 ? (
         <div className="rec-why">
           <div>
             <h3>Why</h3>
             <ul>
               {rec.reasons.map((reason) => (
-                <li key={reason}>{reason}</li>
+                <li key={reason}>{tightenUnits(reason)}</li>
               ))}
             </ul>
           </div>
@@ -354,7 +355,7 @@ function Recommendation({ data }: { data: SiteComparison }) {
             {rec.tradeoffs.length > 0 ? (
               <ul>
                 {rec.tradeoffs.map((tradeoff) => (
-                  <li key={tradeoff}>{tradeoff}</li>
+                  <li key={tradeoff}>{tightenUnits(tradeoff)}</li>
                 ))}
               </ul>
             ) : (
@@ -366,12 +367,12 @@ function Recommendation({ data }: { data: SiteComparison }) {
       {rec.robustness ? (
         <p className={rec.robustness.flips.length > 0 ? "rec-robust shaky" : "rec-robust"}>
           {rec.robustness.flips.length > 0 ? <Icon name="info" size={14} /> : null}{" "}
-          {rec.robustness.statement}
+          {tightenUnits(rec.robustness.statement)}
         </p>
       ) : null}
       {rec.caveats.map((caveat) => (
         <p key={caveat} className="caveat">
-          {caveat}
+          {tightenUnits(caveat)}
         </p>
       ))}
       <h3>All compared sites</h3>
@@ -424,7 +425,7 @@ function Recommendation({ data }: { data: SiteComparison }) {
       </div>
       <p className="dim small">
         Each need is scored on fixed scales, so a site's score does not change when other sites are
-        added or removed. Open the ASSUMED tag for every weight, scale and limit. {rec.method}
+        added or removed. Open the ASSUMED tag for every weight, scale and limit. {tightenUnits(rec.method)}
       </p>
     </div>
   );
@@ -435,15 +436,15 @@ function Verdict({ data }: { data: SiteComparison }) {
   return (
     <div className="card verdict">
       <div className="eyebrow">Trade-offs, measure by measure</div>
-      <p className="verdict-text">{summary.verdict}</p>
+      <p className="verdict-text">{tightenUnits(summary.verdict)}</p>
       <p className="dim small">
         Built only from per-measure leads, trails and Pareto dominance. No weights are involved.{" "}
-        {summary.method}
+        {tightenUnits(summary.method)}
       </p>
       <ul className="standings">
         {summary.sites.map((s) => (
           <li key={s.site_id}>
-            <b>{s.name}</b> · {s.dominance}
+            <b>{s.name}</b> · {tightenUnits(s.dominance)}
           </li>
         ))}
       </ul>
@@ -484,7 +485,7 @@ export function Compare() {
         </div>
         {compare.isFetching ? (
           <span className="dim small">
-            Computing… the first read of each site's 20 m terrain and horizon takes a while.
+            Computing… the first read of each site's 20&nbsp;m terrain and horizon takes a while.
           </span>
         ) : null}
       </div>
@@ -509,7 +510,7 @@ export function Compare() {
             <h3>Assumptions</h3>
             <ul>
               {data.assumptions.map((a) => (
-                <li key={a}>{a}</li>
+                <li key={a}>{tightenUnits(a)}</li>
               ))}
             </ul>
           </div>
