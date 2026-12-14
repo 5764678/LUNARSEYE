@@ -177,3 +177,8 @@ export function describeError(error: unknown): string {
   }
   return error instanceof Error ? error.message : "Unknown error.";
 }
+
+/** `describeError` without its final full stop, for use inside a sentence ("... (500). The globe ..."). */
+export function errorReason(error: unknown): string {
+  return describeError(error).replace(/[.\s]+$/, "");
+}

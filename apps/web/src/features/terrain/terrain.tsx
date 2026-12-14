@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { TimeControls } from "@/features/time/controls";
-import { describeError, keys, type Evidence, type SiteTerrain } from "@/shared/api/client";
+import { describeError, errorReason, keys, type Evidence, type SiteTerrain } from "@/shared/api/client";
 import {
   useSelectedSite,
   useSiteTerrain,
@@ -273,9 +273,11 @@ export function Terrain() {
       <div className="terrain-view">
         <div className="viz-fill">
           {scene.isError ? (
-            <p className="error pad">
-              {describeError(scene.error)} <RetryButton onClick={() => void scene.refetch()} />
-            </p>
+            <div className="globe-loading" role="alert">
+              <p className="error viz-error">
+                <b>The terrain picture did not load.</b> {errorReason(scene.error)}. <RetryButton onClick={() => void scene.refetch()} />
+              </p>
+            </div>
           ) : null}
           {grid ? (
             <TerrainScene
@@ -303,7 +305,7 @@ export function Terrain() {
               {sun.isError ? (
                 <>
                   <span className="error">
-                    Sun direction unavailable: {describeError(sun.error)}. The terrain is drawn under flat
+                    Sun direction unavailable: {errorReason(sun.error)}. The terrain is drawn under flat
                     ambient light, not the Sun.
                   </span>{" "}
                   <RetryButton onClick={() => void sun.refetch()} />
@@ -339,7 +341,7 @@ export function Terrain() {
               </div>
             ) : site && timeline.isError ? (
               <div className="error">
-                {site.name}: Sun elevation and visible Sun disc not computed ({describeError(timeline.error)}){" "}
+                {site.name}: Sun elevation and visible Sun disc not computed ({errorReason(timeline.error)}){" "}
                 <RetryButton onClick={() => void timeline.refetch()} />
               </div>
             ) : site ? (
