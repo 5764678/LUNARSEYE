@@ -1,9 +1,14 @@
 "use client";
 
-import { describeError } from "@/shared/api/client";
+import { useMemo } from "react";
+
+import { keys, type Evidence } from "@/shared/api/client";
 import { useDatasets } from "@/shared/api/queries";
 import { BRAND } from "@/shared/brand";
+import { dataAnswer } from "@/shared/lib/answers";
 import { tightenUnits } from "@/shared/lib/format";
+import { AnswerStrip } from "@/shared/ui/answer-strip";
+import { LoadState } from "@/shared/ui/load-state";
 
 const STATUS_LABEL: Record<string, string> = {
   acquired: "Acquired and verified locally",
@@ -15,19 +20,32 @@ const STATUS_LABEL: Record<string, string> = {
 const mb = (bytes: number | null) =>
   bytes === null ? "size unknown" : bytes >= 1e9 ? `${(bytes / 1e9).toFixed(2)} GB` : `${(bytes / 1e6).toFixed(1)} MB`;
 
+/** The counts in the answer are taken from the registry shown below, so they are a calculation. */
+const COUNT_EVIDENCE: Evidence = {
+  kind: "calculation",
+  statement: "Counts of the datasets, files and SHA-256 hashes listed on this page.",
+  method: "Counted from the dataset registry the service returns. No other source is used.",
+  sources: [],
+  assumptions: [],
+  limitations: [
+    "A hash proves a stored file is unchanged since it was acquired. It does not prove the source data is correct.",
+  ],
+};
+
 /** What the app computes from: every dataset, who made it, how it is used, its hash. */
 export function Datasets() {
-  const { data, isLoading, isError, error } = useDatasets();
+  const registry = useDatasets();
+  const { data } = registry;
+  const answer = useMemo(() => (data ? dataAnswer(data.datasets) : null), [data]);
   return (
     <div className="page">
-      <div className="page-head">
-        <h1>Data sources</h1>
-        <span className="dim">
-          Every number in {BRAND} traces to one of these. Acquired files are SHA-256 checked.
-        </span>
-      </div>
-      {isLoading ? <p className="dim pad">Loading the registry…</p> : null}
-      {isError ? <p className="error">{describeError(error)}</p> : null}
+      <AnswerStrip
+        eyebrow="Data sources"
+        meta={`Every number in ${BRAND} traces to one of these. Acquired files are SHA-256 checked.`}
+        answer={answer}
+        evidence={{ registry: COUNT_EVIDENCE }}
+        status={<LoadState query={registry} queryKey={keys.datasets} what="the list of datasets" />}
+      />
       {data?.datasets.map((d) => (
         <section className="card" key={d.id} aria-label={d.title}>
           <div className="panel-head">

@@ -5,15 +5,19 @@ import { useMemo, useState } from "react";
 import { WINDOWS } from "@/features/time/windows";
 import {
   describeError,
+  keys,
   type MissionAnswers,
   type SiteComparison,
   type SiteList,
 } from "@/shared/api/client";
 import { useCompare, useSites } from "@/shared/api/queries";
+import { compareAnswer } from "@/shared/lib/answers";
 import { deg, duration, pct, quantity, tightenUnits, withUnit } from "@/shared/lib/format";
 import { useMissionUrl } from "@/shared/state/url";
+import { AnswerStrip, type EvidenceBySource } from "@/shared/ui/answer-strip";
 import { EvidenceBadge, EvidenceValue } from "@/shared/ui/evidence";
 import { Icon } from "@/shared/ui/icons";
+import { LoadState } from "@/shared/ui/load-state";
 import { AnswerLine, Stat } from "@/shared/ui/stat";
 
 import {
@@ -48,6 +52,10 @@ function formatCell(key: string, cell: Cell): string | null {
   }
 }
 
+/** The `sites` value that means "I unchecked every site". With no `sites` at all the page
+ *  starts from the demo trio, so an empty choice has to be written down or it would snap back. */
+const NO_SITES = "none";
+
 /** Sites in the compared set: the URL's `sites`, else the cited demo trio. */
 function useSelection(sites: SiteList | undefined) {
   const { params, setParams } = useMissionUrl();
@@ -59,9 +67,11 @@ function useSelection(sites: SiteList | undefined) {
   }, [raw, sites]);
   const toggle = (id: string) => {
     const next = ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id].slice(0, MAX_SITES);
-    setParams({ sites: next.join(",") || null });
+    setParams({ sites: next.join(",") || NO_SITES });
   };
-  return { ids, toggle };
+  /** Back to the demo trio (the URL then carries no `sites`). */
+  const reset = () => setParams({ sites: null });
+  return { ids, toggle, reset };
 }
 
 function Picker({
@@ -452,24 +462,59 @@ function Verdict({ data }: { data: SiteComparison }) {
   );
 }
 
+/** The three numbers for the recommended site, each with the evidence of the cell it came from. */
+function recommendedEvidence(data: SiteComparison | undefined): EvidenceBySource {
+  if (!data) return {};
+  const rec = data.summary.recommendation;
+  const row = data.rows.find((r) => r.site_id === rec.site_id);
+  const cell = (key: string) => {
+    const c = row?.cells[key];
+    return c?.evidence ? { ...c.evidence, limitations: c.limitations } : null;
+  };
+  return {
+    sun: cell("sun_illuminated_fraction"),
+    earth: cell("earth_visible_fraction"),
+    mission: rec.evidence,
+  };
+}
+
 export function Compare() {
   const { windowId, window, params, setParams } = useMissionUrl();
   const sites = useSites();
-  const { ids, toggle } = useSelection(sites.data);
+  const { ids, toggle, reset } = useSelection(sites.data);
   const query = params.toString();
   const mission = useMemo(() => parseMission(new URLSearchParams(query)), [query]);
   const compare = useCompare(ids, window, mission);
-  const data = compare.data;
+  // With no site chosen the query is off, but it would still hand back the last result.
+  const data = ids.length > 0 ? compare.data : undefined;
+  const answer = useMemo(() => (data ? compareAnswer(data) : null), [data]);
+  const evidence = useMemo(() => recommendedEvidence(data), [data]);
+  const noneChosen = sites.data !== undefined && ids.length === 0;
 
   return (
     <div className="page">
-      <div className="page-head">
-        <h1>Compare sites</h1>
-        <span className="dim">
-          Up to {MAX_SITES} cited sites, same window. Say what the mission needs and get one
-          recommended site, with a number and its evidence in every cell.
-        </span>
-      </div>
+      <AnswerStrip
+        eyebrow="Compare sites"
+        meta={`Up to ${MAX_SITES} cited sites, same window. Say what the mission needs and get one recommended site, with a number and its evidence in every cell.`}
+        answer={answer}
+        evidence={evidence}
+        idle={noneChosen}
+        status={
+          sites.isError || sites.isPending ? (
+            <LoadState query={sites} queryKey={keys.sites} what="the list of sites" />
+          ) : noneChosen ? (
+            <p className="dim">No site is chosen, so there is nothing to compare yet. Tick a site below.</p>
+          ) : (
+            <LoadState
+              query={compare}
+              queryKey={keys.compare(ids, window, mission)}
+              what="the comparison"
+              wait="The first read of each site takes about 10 to 15 seconds; after that it is cached."
+              slowAfterMs={45_000}
+            />
+          )
+        }
+      />
       <div className="controls">
         <div className="segmented" role="group" aria-label="Analysis window">
           {WINDOWS.map((w) => (
@@ -483,22 +528,36 @@ export function Compare() {
             </button>
           ))}
         </div>
-        {compare.isFetching ? (
-          <span className="dim small">
-            Computing… the first read of each site's 20&nbsp;m terrain and horizon takes a while.
+        {data && compare.isFetching ? (
+          <span className="dim small" role="status">
+            Updating… the first read of each site's 20&nbsp;m terrain and horizon takes a while.
           </span>
         ) : null}
       </div>
 
-      {sites.isError ? <p className="error">{describeError(sites.error)}</p> : null}
       <MissionQuestions mission={mission} setParams={setParams} />
       {sites.data ? <Picker sites={sites.data} ids={ids} toggle={toggle} /> : null}
-      {ids.length === 0 && sites.data ? (
-        <p className="dim pad">Choose at least one site.</p>
+      {noneChosen ? (
+        <div className="load-state notice" role="status">
+          <p>
+            <b>No site is chosen.</b> The comparison is cleared until you tick one. You can also start again from the 3
+            demo sites.
+          </p>
+          <button type="button" className="btn small" onClick={reset}>
+            Use the 3 demo sites
+          </button>
+        </div>
       ) : null}
-      {compare.isError ? <p className="error">{describeError(compare.error)}</p> : null}
-      {compare.isLoading && ids.length > 0 ? (
-        <p className="dim pad">Computing the comparison…</p>
+      {ids.length > 0 && compare.isError && data ? (
+        <div className="load-state failed" role="alert">
+          <p>
+            <b>Could not update the comparison.</b> The numbers below are from your last choice.
+          </p>
+          <p className="dim small">{describeError(compare.error)}</p>
+          <button type="button" className="btn small" onClick={() => void compare.refetch({ cancelRefetch: true })}>
+            Try again
+          </button>
+        </div>
       ) : null}
 
       {data ? (

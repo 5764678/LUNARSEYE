@@ -7,16 +7,18 @@ import { useMemo } from "react";
 
 import { SiteSummary } from "@/features/timeline/summary";
 import { TimelinePanel } from "@/features/timeline/timeline-panel";
-import { describeError, type Evidence } from "@/shared/api/client";
-import { BRAND } from "@/shared/brand";
+import { describeError, keys, type Evidence } from "@/shared/api/client";
 import { useSelectedSite, useSun, useTimeline } from "@/shared/api/queries";
+import { basisLine, overviewAnswer } from "@/shared/lib/answers";
 import { bodyFixedToScene, formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
 import { globeSunAt, type GlobeSunSeries } from "@/shared/lib/globe/sun";
 import { useTime } from "@/shared/state/time";
 import { useMissionUrl } from "@/shared/state/url";
+import { AnswerStrip } from "@/shared/ui/answer-strip";
 import { EvidenceBadge } from "@/shared/ui/evidence";
 import { HudNote } from "@/shared/ui/hud-note";
 import { Icon } from "@/shared/ui/icons";
+import { LoadState } from "@/shared/ui/load-state";
 
 const MoonGlobe = dynamic(() => import("@/viewport/moon-globe"), {
   ssr: false,
@@ -31,34 +33,21 @@ interface TextureManifest {
   source: { dataset_id: string; dataset_title: string; source_url: string; sha256: string };
 }
 
-/** One paragraph on what this is, and the shortest paths into the analysis. */
-function Intro() {
+/** Quiet links to the other pages, kept on the Overview. The answer above is the loudest thing. */
+function NextPages() {
   const { href } = useMissionUrl();
   return (
-    <section className="intro" aria-label={`About ${BRAND}`}>
-      <p>
-        <b>Which lunar south-pole sites get sunlight, and can see Earth?</b> {BRAND} answers with SPICE
-        geometry and the LOLA terrain, and shows the source, method and limits behind every number: click
-        any <span className="ev ev-calculation">CALC</span>{" "}
-        <span className="ev ev-derived_product">DERIVED</span>{" "}
-        <span className="ev ev-assumption">ASSUMED</span> tag.
-      </p>
-      <p className="dim">
-        <b>1</b> Pick a cited site (list or globe marker) · <b>2</b> press Play or drag the timeline ·{" "}
-        <b>3</b> open the other pages for the horizon, the terrain and a side-by-side.
-      </p>
-      <div className="intro-actions">
-        <Link className="btn primary" href={href("/compare")}>
-          Compare the demo trio
-        </Link>
-        <Link className="btn" href={href("/illumination")}>
-          Sky and horizon at this site
-        </Link>
-        <Link className="btn" href={href("/terrain")}>
-          Terrain at this site
-        </Link>
-      </div>
-    </section>
+    <>
+      <Link className="btn" href={href("/illumination")}>
+        Sky and horizon at this site
+      </Link>
+      <Link className="btn" href={href("/terrain")}>
+        Terrain at this site
+      </Link>
+      <Link className="btn" href={href("/compare")}>
+        Compare 3 demo sites
+      </Link>
+    </>
   );
 }
 
@@ -76,6 +65,7 @@ export function Overview() {
     },
   });
   const epochMs = useTime((s) => s.epochMs);
+  const answer = useMemo(() => (timeline.data ? overviewAnswer(timeline.data) : null), [timeline.data]);
 
   const sunSeries = useMemo((): GlobeSunSeries | null => {
     if (!sun.data) return null;
@@ -118,8 +108,41 @@ export function Overview() {
 
   return (
     <>
-      <h1 className="sr-only">Overview{site ? ` · ${site.name}` : ""}</h1>
-      <Intro />
+      <AnswerStrip
+        eyebrow={`Overview${site ? ` · ${site.name}` : ""}`}
+        meta={
+          site ? (
+            <>
+              <span className="mono">
+                {formatLatitude(site.latitude_deg)} · {formatLongitude(site.longitude_deg)}
+              </span>
+              {timeline.data
+                ? ` · ${basisLine(timeline.data, timeline.data.horizon.available, timeline.data.horizon.observer_height_m ?? null)}`
+                : null}
+            </>
+          ) : null
+        }
+        answer={answer}
+        evidence={{ sun: timeline.data?.sun.evidence, earth: timeline.data?.earth.evidence }}
+        status={
+          siteId === null ? (
+            sites.isError ? (
+              <LoadState query={sites} queryKey={keys.sites} what="the list of sites" />
+            ) : (
+              <p className="dim">Loading the list of sites…</p>
+            )
+          ) : (
+            <LoadState
+              query={timeline}
+              queryKey={keys.timeline(siteId, window)}
+              what={`${site?.name ?? "the site"}'s sunlight and Earth view`}
+              wait="The first request for a site also builds its skyline, about 2 seconds."
+            />
+          )
+        }
+        intro="Pick a site, press Play, or open another page to go deeper."
+        actions={<NextPages />}
+      />
       <div className="top-row">
         <div className="globe">
           <div className="viz-fill">
@@ -180,18 +203,31 @@ export function Overview() {
         </div>
 
         <div className="side">
-          {timeline.isError ? <p className="error pad">{describeError(timeline.error)}</p> : null}
           {timeline.data && sites.data ? (
             <SiteSummary timeline={timeline.data} coordinateEvidence={sites.data.coordinate_evidence} />
-          ) : !timeline.isError ? (
+          ) : (
             <p className="dim pad">
-              {site ? `Computing ${site.name}…` : "Pick a site to see its sunlight and Earth visibility."}
+              {site ? "The numbers for this site appear here when they are ready." : "Pick a site to see its sunlight and Earth view."}
             </p>
-          ) : null}
+          )}
         </div>
       </div>
 
-      <TimelinePanel timeline={timeline.data ?? null} startMs={window.startMs} endMs={window.endMs} />
+      <TimelinePanel
+        timeline={timeline.data ?? null}
+        startMs={window.startMs}
+        endMs={window.endMs}
+        status={
+          siteId === null ? null : (
+            <LoadState
+              query={timeline}
+              queryKey={keys.timeline(siteId, window)}
+              what="the timeline"
+              wait="The first request for a site also builds its skyline from the 240 m terrain map, about 2 seconds."
+            />
+          )
+        }
+      />
     </>
   );
 }

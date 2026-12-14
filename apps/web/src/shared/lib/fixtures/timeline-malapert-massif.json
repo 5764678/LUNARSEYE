@@ -1,0 +1,630 @@
+{
+ "_note": "Real GET /v1/sites/{id}/timeline?start_utc=2027-01-01T00:00:00Z&end_utc=2028-01-01T00:00:00Z&step_s=3600 from the live service (14 Dec 2026), per-sample arrays and evidence text dropped; summaries and windows kept as returned.",
+ "site": {
+  "id": "077362d8-ff32-5440-b9e4-8358e4f411f0",
+  "name": "Malapert massif",
+  "latitude_deg": -85.9948,
+  "longitude_deg": 359.764
+ },
+ "start_utc": "2027-01-01T00:00:00Z",
+ "end_utc": "2028-01-01T00:00:00Z",
+ "step_s": 3600.0,
+ "sample_count": 8761,
+ "terrain_horizon_available": true,
+ "horizon": {
+  "available": true,
+  "unavailable_reason": null,
+  "truncated_count": 0,
+  "min_elevation_deg": -4.8253,
+  "max_elevation_deg": 4.6042,
+  "max_range_m": 200000.0,
+  "surface_height_m": 4785.94,
+  "observer_height_m": 2.0
+ },
+ "sun": {
+  "astronomical": {
+   "horizon": "astronomical",
+   "mean_visible_disk_fraction": 0.4879061484281016,
+   "visible_time_fraction": 0.5103881278538813,
+   "fully_visible_time_fraction": 0.4657534246575342,
+   "longest_visible_s": 1641600.0003374815,
+   "longest_visible_censored": false,
+   "longest_hidden_s": 1533599.9997423887,
+   "longest_hidden_censored": false,
+   "resolution_s": 3600.0,
+   "any_truncated": false,
+   "visible_windows": [
+    {
+     "start_utc": "2027-01-01T00:00:00Z",
+     "end_utc": "2027-01-02T00:00:00Z",
+     "duration_s": 86400.00002777576,
+     "censored_start": true,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-01-14T00:00:00Z",
+     "end_utc": "2027-01-30T17:00:00Z",
+     "duration_s": 1443600.0004564524,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-02-13T15:00:00Z",
+     "end_utc": "2027-02-28T08:00:00Z",
+     "duration_s": 1270800.0002824068,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-03-16T04:00:00Z",
+     "end_utc": "2027-03-29T03:00:00Z",
+     "duration_s": 1119600.0000804663,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-04-15T08:00:00Z",
+     "end_utc": "2027-04-27T05:00:00Z",
+     "duration_s": 1025999.9999041557,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-05-14T23:00:00Z",
+     "end_utc": "2027-05-26T19:00:00Z",
+     "duration_s": 1022399.9997632504,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-06-13T02:00:00Z",
+     "end_utc": "2027-06-25T20:00:00Z",
+     "duration_s": 1101599.9996575117,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-07-11T19:00:00Z",
+     "end_utc": "2027-07-26T04:00:00Z",
+     "duration_s": 1241999.9996091127,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-08-09T09:00:00Z",
+     "end_utc": "2027-08-25T14:00:00Z",
+     "duration_s": 1400399.999660492,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-09-06T23:00:00Z",
+     "end_utc": "2027-09-24T21:00:00Z",
+     "duration_s": 1547999.9998298883,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-10-05T20:00:00Z",
+     "end_utc": "2027-10-24T19:00:00Z",
+     "duration_s": 1638000.000086546,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-11-04T04:00:00Z",
+     "end_utc": "2027-11-23T04:00:00Z",
+     "duration_s": 1641600.0003374815,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-12-04T03:00:00Z",
+     "end_utc": "2027-12-22T03:00:00Z",
+     "duration_s": 1555200.0004793406,
+     "censored_start": false,
+     "censored_end": false
+    }
+   ]
+  },
+  "terrain": {
+   "horizon": "terrain",
+   "mean_visible_disk_fraction": 0.4138154971601413,
+   "visible_time_fraction": 0.46415525114155254,
+   "fully_visible_time_fraction": 0.36575342465753424,
+   "longest_visible_s": 1033200.0001325607,
+   "longest_visible_censored": false,
+   "longest_hidden_s": 2379599.9994887114,
+   "longest_hidden_censored": false,
+   "resolution_s": 3600.0,
+   "any_truncated": false,
+   "visible_windows": [
+    {
+     "start_utc": "2027-01-01T05:00:00Z",
+     "end_utc": "2027-01-12T15:00:00Z",
+     "duration_s": 986400.00032866,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-01-19T17:00:00Z",
+     "end_utc": "2027-01-28T18:00:00Z",
+     "duration_s": 781200.0002442598,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-01-31T07:00:00Z",
+     "end_utc": "2027-02-05T17:00:00Z",
+     "duration_s": 468000.0001344681,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-02-05T19:00:00Z",
+     "end_utc": "2027-02-05T23:00:00Z",
+     "duration_s": 14400.000002980232,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-02-06T06:00:00Z",
+     "end_utc": "2027-02-06T08:00:00Z",
+     "duration_s": 7200.000001072884,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-02-06T11:00:00Z",
+     "end_utc": "2027-02-06T14:00:00Z",
+     "duration_s": 10800.000002026558,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-02-06T18:00:00Z",
+     "end_utc": "2027-02-10T23:00:00Z",
+     "duration_s": 363600.0000976324,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-02-25T10:00:00Z",
+     "end_utc": "2027-02-27T04:00:00Z",
+     "duration_s": 151200.0000294447,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-03-02T09:00:00Z",
+     "end_utc": "2027-03-05T22:00:00Z",
+     "duration_s": 306000.0000516176,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-03-09T08:00:00Z",
+     "end_utc": "2027-03-12T03:00:00Z",
+     "duration_s": 241200.00003254414,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-04-01T05:00:00Z",
+     "end_utc": "2027-04-03T21:00:00Z",
+     "duration_s": 230400.0000023842,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-04-10T04:00:00Z",
+     "end_utc": "2027-04-10T05:00:00Z",
+     "duration_s": 3600.0,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-05-01T10:00:00Z",
+     "end_utc": "2027-05-02T11:00:00Z",
+     "duration_s": 89999.9999871254,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-05-02T20:00:00Z",
+     "end_utc": "2027-05-03T05:00:00Z",
+     "duration_s": 32399.999995589256,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-05-30T18:00:00Z",
+     "end_utc": "2027-06-01T20:00:00Z",
+     "duration_s": 179999.99995231628,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-06-07T14:00:00Z",
+     "end_utc": "2027-06-07T16:00:00Z",
+     "duration_s": 7199.999998927116,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-06-07T18:00:00Z",
+     "end_utc": "2027-06-07T20:00:00Z",
+     "duration_s": 7199.999998927116,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-06-08T02:00:00Z",
+     "end_utc": "2027-06-08T06:00:00Z",
+     "duration_s": 14399.99999678135,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-06-28T13:00:00Z",
+     "end_utc": "2027-07-01T18:00:00Z",
+     "duration_s": 277199.9999116659,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-07-05T09:00:00Z",
+     "end_utc": "2027-07-08T04:00:00Z",
+     "duration_s": 241199.9999228716,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-07-22T14:00:00Z",
+     "end_utc": "2027-07-24T16:00:00Z",
+     "duration_s": 179999.99994540215,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-07-27T15:00:00Z",
+     "end_utc": "2027-07-31T15:00:00Z",
+     "duration_s": 345599.99989783764,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-08-01T02:00:00Z",
+     "end_utc": "2027-08-01T08:00:00Z",
+     "duration_s": 21599.99999475479,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-08-01T11:00:00Z",
+     "end_utc": "2027-08-01T15:00:00Z",
+     "duration_s": 14399.99999678135,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-08-02T22:00:00Z",
+     "end_utc": "2027-08-03T00:00:00Z",
+     "duration_s": 7199.999998927116,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-08-03T03:00:00Z",
+     "end_utc": "2027-08-03T10:00:00Z",
+     "duration_s": 25199.999993801117,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-08-03T12:00:00Z",
+     "end_utc": "2027-08-07T00:00:00Z",
+     "duration_s": 302399.9999155998,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-08-14T19:00:00Z",
+     "end_utc": "2027-08-23T08:00:00Z",
+     "duration_s": 737999.9998253584,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-08-25T15:00:00Z",
+     "end_utc": "2027-09-05T17:00:00Z",
+     "duration_s": 957599.9998209476,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-09-12T01:00:00Z",
+     "end_utc": "2027-09-22T02:00:00Z",
+     "duration_s": 867599.9999097586,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-09-23T17:00:00Z",
+     "end_utc": "2027-10-05T10:00:00Z",
+     "duration_s": 1011599.9999636412,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-10-10T18:00:00Z",
+     "end_utc": "2027-10-21T19:00:00Z",
+     "duration_s": 954000.0000555515,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-10-23T02:00:00Z",
+     "end_utc": "2027-11-04T01:00:00Z",
+     "duration_s": 1033200.0001325607,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-11-09T04:00:00Z",
+     "end_utc": "2027-11-20T07:00:00Z",
+     "duration_s": 961200.0002024174,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-11-21T17:00:00Z",
+     "end_utc": "2027-12-03T12:00:00Z",
+     "duration_s": 1018800.0002679825,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-12-09T09:00:00Z",
+     "end_utc": "2027-12-19T16:00:00Z",
+     "duration_s": 889200.0002769232,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-12-21T15:00:00Z",
+     "end_utc": "2028-01-01T00:00:00Z",
+     "duration_s": 896400.0002969503,
+     "censored_start": false,
+     "censored_end": true
+    }
+   ]
+  }
+ },
+ "earth": {
+  "astronomical": {
+   "horizon": "astronomical",
+   "mean_visible_disk_fraction": 0.6765078684253566,
+   "visible_time_fraction": 0.7344748858447488,
+   "fully_visible_time_fraction": 0.6232876712328768,
+   "longest_visible_s": 1785600.000103712,
+   "longest_visible_censored": false,
+   "longest_hidden_s": 655200.0001950264,
+   "longest_hidden_censored": false,
+   "resolution_s": 3600.0,
+   "any_truncated": false,
+   "visible_windows": [
+    {
+     "start_utc": "2027-01-07T02:00:00Z",
+     "end_utc": "2027-01-26T18:00:00Z",
+     "duration_s": 1699200.0005514622,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-02-03T08:00:00Z",
+     "end_utc": "2027-02-23T05:00:00Z",
+     "duration_s": 1717200.0004348755,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-03-02T14:00:00Z",
+     "end_utc": "2027-03-22T15:00:00Z",
+     "duration_s": 1731600.0002188683,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-03-29T17:00:00Z",
+     "end_utc": "2027-04-18T22:00:00Z",
+     "duration_s": 1745999.999956727,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-04-25T19:00:00Z",
+     "end_utc": "2027-05-16T00:00:00Z",
+     "duration_s": 1745999.9997086525,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-05-22T22:00:00Z",
+     "end_utc": "2027-06-12T00:00:00Z",
+     "duration_s": 1735199.9995282888,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-06-19T03:00:00Z",
+     "end_utc": "2027-07-09T03:00:00Z",
+     "duration_s": 1727999.9994465113,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-07-16T10:00:00Z",
+     "end_utc": "2027-08-05T11:00:00Z",
+     "duration_s": 1731599.9994757175,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-08-12T15:00:00Z",
+     "end_utc": "2027-09-01T22:00:00Z",
+     "duration_s": 1753199.9996105433,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-09-08T19:00:00Z",
+     "end_utc": "2027-09-29T08:00:00Z",
+     "duration_s": 1774799.9998346567,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-10-05T22:00:00Z",
+     "end_utc": "2027-10-26T14:00:00Z",
+     "duration_s": 1785600.000103712,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-11-02T00:00:00Z",
+     "end_utc": "2027-11-22T15:00:00Z",
+     "duration_s": 1782000.0003550053,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-11-29T06:00:00Z",
+     "end_utc": "2027-12-19T15:00:00Z",
+     "duration_s": 1760400.0005264282,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-12-26T13:00:00Z",
+     "end_utc": "2028-01-01T00:00:00Z",
+     "duration_s": 471600.00015723705,
+     "censored_start": false,
+     "censored_end": true
+    }
+   ]
+  },
+  "terrain": {
+   "horizon": "terrain",
+   "mean_visible_disk_fraction": 0.4618509927595144,
+   "visible_time_fraction": 0.5070776255707763,
+   "fully_visible_time_fraction": 0.4160958904109589,
+   "longest_visible_s": 1249199.9998853207,
+   "longest_visible_censored": false,
+   "longest_hidden_s": 1173600.0003488064,
+   "longest_hidden_censored": false,
+   "resolution_s": 3600.0,
+   "any_truncated": false,
+   "visible_windows": [
+    {
+     "start_utc": "2027-01-10T09:00:00Z",
+     "end_utc": "2027-01-24T01:00:00Z",
+     "duration_s": 1180800.0003832579,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-02-06T15:00:00Z",
+     "end_utc": "2027-02-20T12:00:00Z",
+     "duration_s": 1198800.0003026724,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-03-05T21:00:00Z",
+     "end_utc": "2027-03-19T20:00:00Z",
+     "duration_s": 1206000.0001511574,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-04-02T02:00:00Z",
+     "end_utc": "2027-04-16T00:00:00Z",
+     "duration_s": 1202399.9999685287,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-04-29T06:00:00Z",
+     "end_utc": "2027-05-13T01:00:00Z",
+     "duration_s": 1191599.9997992516,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-05-26T08:00:00Z",
+     "end_utc": "2027-06-09T03:00:00Z",
+     "duration_s": 1191599.9996745586,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-06-22T12:00:00Z",
+     "end_utc": "2027-07-06T10:00:00Z",
+     "duration_s": 1202399.9996141195,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-07-19T17:00:00Z",
+     "end_utc": "2027-08-02T20:00:00Z",
+     "duration_s": 1220399.9996306896,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-08-15T22:00:00Z",
+     "end_utc": "2027-08-30T06:00:00Z",
+     "duration_s": 1238399.999726057,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-09-12T03:00:00Z",
+     "end_utc": "2027-09-26T14:00:00Z",
+     "duration_s": 1249199.9998853207,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-10-09T07:00:00Z",
+     "end_utc": "2027-10-23T16:00:00Z",
+     "duration_s": 1242000.0000737906,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-11-05T10:00:00Z",
+     "end_utc": "2027-11-19T17:00:00Z",
+     "duration_s": 1234800.000247836,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-12-02T13:00:00Z",
+     "end_utc": "2027-12-16T21:00:00Z",
+     "duration_s": 1238400.0003718138,
+     "censored_start": false,
+     "censored_end": false
+    },
+    {
+     "start_utc": "2027-12-29T18:00:00Z",
+     "end_utc": "2028-01-01T00:00:00Z",
+     "duration_s": 194400.00006496906,
+     "censored_start": false,
+     "censored_end": true
+    }
+   ]
+  }
+ }
+}

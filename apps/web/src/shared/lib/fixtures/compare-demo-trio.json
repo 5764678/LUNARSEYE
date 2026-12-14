@@ -1,0 +1,106 @@
+{
+ "_note": "Real GET /v1/compare for the demo trio, 2027, default mission answers, from the live service (14 Dec 2026). Evidence, columns and per-site detail dropped; the cells the answers read are kept as returned.",
+ "start_utc": "2027-01-01T00:00:00Z",
+ "end_utc": "2028-01-01T00:00:00Z",
+ "rows": [
+  {
+   "site_id": "91d5b1cd-a013-5587-a197-97254c02e844",
+   "name": "Connecting ridge",
+   "cells": {
+    "sun_illuminated_fraction": {
+     "value": 0.7352739726027397,
+     "unit": "fraction"
+    },
+    "earth_visible_fraction": {
+     "value": 0.5417808219178082,
+     "unit": "fraction"
+    },
+    "sun_longest_hidden_s": {
+     "value": 1699199.999808073,
+     "unit": "s"
+    },
+    "earth_longest_outage_s": {
+     "value": 1094400.0003255606,
+     "unit": "s"
+    }
+   }
+  },
+  {
+   "site_id": "077362d8-ff32-5440-b9e4-8358e4f411f0",
+   "name": "Malapert massif",
+   "cells": {
+    "sun_illuminated_fraction": {
+     "value": 0.46415525114155254,
+     "unit": "fraction"
+    },
+    "earth_visible_fraction": {
+     "value": 0.5070776255707763,
+     "unit": "fraction"
+    },
+    "sun_longest_hidden_s": {
+     "value": 2379599.9994887114,
+     "unit": "s"
+    },
+    "earth_longest_outage_s": {
+     "value": 1173600.0003488064,
+     "unit": "s"
+    }
+   }
+  },
+  {
+   "site_id": "6f10133c-c805-5f9a-bca5-2bbd2058efff",
+   "name": "Peak near Shackleton",
+   "cells": {
+    "sun_illuminated_fraction": {
+     "value": 0.8825342465753425,
+     "unit": "fraction"
+    },
+    "earth_visible_fraction": {
+     "value": 0.6060502283105023,
+     "unit": "fraction"
+    },
+    "sun_longest_hidden_s": {
+     "value": 493199.9999411106,
+     "unit": "s"
+    },
+    "earth_longest_outage_s": {
+     "value": 964800.0002871752,
+     "unit": "s"
+    }
+   }
+  }
+ ],
+ "summary": {
+  "recommendation": {
+   "site_id": "6f10133c-c805-5f9a-bca5-2bbd2058efff",
+   "name": "Peak near Shackleton",
+   "runner_up_site_id": "91d5b1cd-a013-5587-a197-97254c02e844",
+   "margin": 0.131555176756,
+   "confidence": "clear",
+   "headline": "Peak near Shackleton is the best fit for this mission: 71.3/100 against 58.2/100 for Connecting ridge (a clear lead).",
+   "ranking": [
+    {
+     "site_id": "6f10133c-c805-5f9a-bca5-2bbd2058efff",
+     "name": "Peak near Shackleton",
+     "score": 0.713425989192,
+     "rank": 1,
+     "status": "recommended"
+    },
+    {
+     "site_id": "91d5b1cd-a013-5587-a197-97254c02e844",
+     "name": "Connecting ridge",
+     "score": 0.581870812436,
+     "rank": 2,
+     "status": "ranked"
+    },
+    {
+     "site_id": "077362d8-ff32-5440-b9e4-8358e4f411f0",
+     "name": "Malapert massif",
+     "score": 0.503684439649,
+     "rank": 3,
+     "status": "ranked"
+    }
+   ]
+  }
+ }
+}

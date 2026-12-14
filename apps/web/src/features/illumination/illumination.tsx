@@ -1,18 +1,34 @@
 "use client";
 
-import type { BodySeries, Evidence, HorizonSummary, SiteTimeline } from "@/shared/api/client";
+import { useMemo } from "react";
+
+import { keys, type BodySeries, type Evidence, type HorizonSummary, type SiteTimeline } from "@/shared/api/client";
 import { TimeControls } from "@/features/time/controls";
-import { describeError } from "@/shared/api/client";
 import { useSelectedSite, useTimeline } from "@/shared/api/queries";
+import {
+  basisLine,
+  dayHour,
+  formatEdgeStamp,
+  hiddenSpells,
+  illuminationAnswer,
+  longestSpell,
+  periodInfo,
+  visibleSpells,
+  type PeriodInfo,
+  type Spell,
+} from "@/shared/lib/answers";
 import { bound, duration, pct, withUnit } from "@/shared/lib/format";
 import { formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
 import { clamp, formatUtc } from "@/shared/lib/time/time";
 import { useTime } from "@/shared/state/time";
 import { useMissionUrl } from "@/shared/state/url";
+import { AnswerStrip } from "@/shared/ui/answer-strip";
 import { EvidenceBadge, EvidenceValue } from "@/shared/ui/evidence";
 import { Icon } from "@/shared/ui/icons";
+import { LoadState } from "@/shared/ui/load-state";
 
 import { SkyChart } from "./sky-chart";
+import "./spans.css";
 
 const MAX_WINDOWS_SHOWN = 40;
 
@@ -82,60 +98,116 @@ function SummaryTable({ title, body, list }: { title: string; body: BodySeries; 
   );
 }
 
-function WindowTable({ title, body, evidence }: { title: string; body: BodySeries; evidence: Evidence }) {
-  const summary = body.terrain ?? body.astronomical;
-  const windows = summary.visible_windows;
-  const shown = windows.slice(0, MAX_WINDOWS_SHOWN);
+/** One row per stretch: when it starts, when it ends, how long. Times are UTC; a stretch cut
+ *  off at the edge of the period names the edge and its length is a lower bound (≥). */
+function SpanTable({
+  title,
+  spans,
+  period,
+  evidence,
+  summaryText,
+  note,
+  markLongest = false,
+}: {
+  title: string;
+  spans: Spell[];
+  period: PeriodInfo;
+  evidence: Evidence;
+  summaryText: string;
+  note?: string;
+  markLongest?: boolean;
+}) {
+  const shown = spans.slice(0, MAX_WINDOWS_SHOWN);
+  const longest = markLongest ? longestSpell(spans) : null;
   return (
     <div className="card">
       <div className="panel-head">
         <h2>
           {title} <EvidenceBadge title={title} evidence={evidence} />
         </h2>
-        <span className="dim small">
-          {windows.length} windows · {summary.horizon} horizon · edges ± {duration(summary.resolution_s)}
-        </span>
+        <span className="dim small">{summaryText}</span>
       </div>
-      {windows.length === 0 ? (
+      {spans.length === 0 ? (
         <p className="dim">None in this period.</p>
       ) : (
         <div className="table-scroll">
           <table className="data mono">
             <thead>
               <tr>
-                <th scope="col">Start (UTC)</th>
-                <th scope="col">End (UTC)</th>
-                <th scope="col">Duration</th>
+                <th scope="col">Starts (UTC)</th>
+                <th scope="col">Ends (UTC)</th>
+                <th scope="col" className="num">
+                  Lasts
+                </th>
               </tr>
             </thead>
             <tbody>
               {shown.map((w) => (
-                <tr key={w.start_utc}>
+                <tr key={w.startMs} className={w === longest ? "longest-row" : undefined}>
                   <td>
-                    {w.censored_start ? "≤\u00A0" : ""}
-                    {formatUtc(Date.parse(w.start_utc), false)}
+                    {formatEdgeStamp(w.startMs, w.cutAtStart, "start", period)}
+                    {w === longest ? <span className="tag longest-tag">longest</span> : null}
                   </td>
-                  <td>
-                    {w.censored_end ? "≥\u00A0" : ""}
-                    {formatUtc(Date.parse(w.end_utc), false)}
+                  <td>{formatEdgeStamp(w.endMs, w.cutAtEnd, "end", period)}</td>
+                  <td className="num">
+                    {w.cutAtStart || w.cutAtEnd ? `≥\u00A0` : ""}
+                    {dayHour(w.durationS / 3600)}
                   </td>
-                  <td>{duration(w.duration_s, w.censored_start || w.censored_end)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
-      {windows.length > shown.length ? (
+      {spans.length > shown.length ? (
         <p className="dim small">
-          Showing the first {shown.length} of {windows.length}. Shorten the period to see the rest.
+          Showing the first {shown.length} of {spans.length}. Shorten the period to see the rest.
         </p>
       ) : null}
-      <p className="dim small">
-        “≥” marks a window that touches the edge of the analysis period: it started before or
-        continues after it, so its duration is a lower bound.
-      </p>
+      {note ? <p className="dim small">{note}</p> : null}
     </div>
+  );
+}
+
+const CUT_NOTE =
+  "“≥” marks a stretch that touches the edge of the period: it started before it or goes on after it, so its length is a lower bound.";
+
+function WindowTable({ title, body, evidence, period, timeline }: { title: string; body: BodySeries; evidence: Evidence; period: PeriodInfo; timeline: SiteTimeline }) {
+  const summary = body.terrain ?? body.astronomical;
+  const spans = useMemo(
+    () => visibleSpells(summary.visible_windows, timeline.start_utc, timeline.end_utc),
+    [summary, timeline.start_utc, timeline.end_utc],
+  );
+  return (
+    <SpanTable
+      title={title}
+      spans={spans}
+      period={period}
+      evidence={evidence}
+      summaryText={`${spans.length} windows · ${summary.horizon} horizon · edges ± ${duration(summary.resolution_s)}`}
+      note={CUT_NOTE}
+    />
+  );
+}
+
+/** The gaps between the windows: when the Sun is out of sight (dark spells) or Earth is (outages). */
+function GapTable({ title, body, evidence, period, timeline, what }: { title: string; body: BodySeries; evidence: Evidence; period: PeriodInfo; timeline: SiteTimeline; what: string }) {
+  const summary = body.terrain ?? body.astronomical;
+  const spans = useMemo(
+    () => hiddenSpells(summary.visible_windows, timeline.start_utc, timeline.end_utc),
+    [summary, timeline.start_utc, timeline.end_utc],
+  );
+  const longest = longestSpell(spans);
+  return (
+    <SpanTable
+      title={title}
+      spans={spans}
+      period={period}
+      evidence={evidence}
+      markLongest
+      summaryText={`${spans.length} ${spans.length === 1 ? "spell" : "spells"}${longest ? ` · longest ${dayHour(longest.durationS / 3600)}` : ""}`}
+      note={`Found from the gaps between the windows beside it: the time ${what}. ${CUT_NOTE}`}
+    />
   );
 }
 
@@ -148,6 +220,7 @@ function Loaded({ timeline }: { timeline: SiteTimeline }) {
     timeline.sample_count - 1,
   );
   const { horizon, sun, earth } = timeline;
+  const period = periodInfo(timeline.start_utc, timeline.end_utc);
   return (
     <>
       <div className="card">
@@ -226,8 +299,28 @@ function Loaded({ timeline }: { timeline: SiteTimeline }) {
       </p>
 
       <div className="cols">
-        <WindowTable title="Sunlit windows" body={sun} evidence={sun.evidence} />
-        <WindowTable title="Earth-visible windows" body={earth} evidence={earth.evidence} />
+        <div>
+          <WindowTable title="Sunlit windows" body={sun} evidence={sun.evidence} period={period} timeline={timeline} />
+          <GapTable
+            title="Dark spells"
+            body={sun}
+            evidence={sun.evidence}
+            period={period}
+            timeline={timeline}
+            what="the whole Sun is below the skyline"
+          />
+        </div>
+        <div>
+          <WindowTable title="Earth-visible windows" body={earth} evidence={earth.evidence} period={period} timeline={timeline} />
+          <GapTable
+            title="Earth outages"
+            body={earth}
+            evidence={earth.evidence}
+            period={period}
+            timeline={timeline}
+            what="Earth is out of view"
+          />
+        </div>
       </div>
     </>
   );
@@ -235,24 +328,45 @@ function Loaded({ timeline }: { timeline: SiteTimeline }) {
 
 export function Illumination() {
   const { window } = useMissionUrl();
-  const { siteId, site } = useSelectedSite();
+  const { sites, siteId, site } = useSelectedSite();
   const timeline = useTimeline(siteId, window);
+  const answer = useMemo(() => (timeline.data ? illuminationAnswer(timeline.data) : null), [timeline.data]);
   return (
-    <div className="page">
-      <div className="page-head">
-        <h1>Illumination &amp; Earth{site ? ` · ${site.name}` : ""}</h1>
-        {site ? (
-          <span className="mono dim">
-            {formatLatitude(site.latitude_deg)} · {formatLongitude(site.longitude_deg)}
-          </span>
-        ) : null}
-      </div>
-      {timeline.isError ? <p className="error">{describeError(timeline.error)}</p> : null}
-      {timeline.data ? (
-        <Loaded timeline={timeline.data} />
-      ) : !timeline.isError ? (
-        <p className="dim">Computing the sky and timelines…</p>
-      ) : null}
-    </div>
+    <>
+      <AnswerStrip
+        eyebrow={`Illumination & Earth${site ? ` · ${site.name}` : ""}`}
+        meta={
+          site ? (
+            <>
+              <span className="mono">
+                {formatLatitude(site.latitude_deg)} · {formatLongitude(site.longitude_deg)}
+              </span>
+              {timeline.data
+                ? ` · ${basisLine(timeline.data, timeline.data.horizon.available, timeline.data.horizon.observer_height_m ?? null)}`
+                : null}
+            </>
+          ) : null
+        }
+        answer={answer}
+        evidence={{ sun: timeline.data?.sun.evidence, earth: timeline.data?.earth.evidence }}
+        status={
+          siteId === null ? (
+            sites.isError ? (
+              <LoadState query={sites} queryKey={keys.sites} what="the list of sites" />
+            ) : (
+              <p className="dim">Loading the list of sites…</p>
+            )
+          ) : (
+            <LoadState
+              query={timeline}
+              queryKey={keys.timeline(siteId, window)}
+              what={`${site?.name ?? "the site"}'s sky and timelines`}
+              wait="The first request for a site also builds its skyline, about 2 seconds."
+            />
+          )
+        }
+      />
+      <div className="page">{timeline.data ? <Loaded timeline={timeline.data} /> : null}</div>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, type KeyboardEvent } from "react";
+import { useCallback, useMemo, useRef, type KeyboardEvent, type ReactNode } from "react";
 
 import type { BodySeries, SiteTimeline } from "@/shared/api/client";
 import { bound, deg, pct } from "@/shared/lib/format";
@@ -108,10 +108,13 @@ export function TimelinePanel({
   timeline,
   startMs,
   endMs,
+  status,
 }: {
   timeline: SiteTimeline | null;
   startMs: number;
   endMs: number;
+  /** Shown where the lanes will be until the timeline arrives (a <LoadState>). */
+  status?: ReactNode;
 }) {
   const epochMs = useTime((s) => s.epochMs) ?? startMs;
   const setEpoch = useTime((s) => s.setEpoch);
@@ -253,10 +256,7 @@ export function TimelinePanel({
               />
             </>
           ) : (
-            <div className="lanes-placeholder">
-              Computing the timeline… the first request for a site also computes its horizon mask from the
-              240&nbsp;m DEM (about 2&nbsp;s).
-            </div>
+            <div className="lanes-placeholder">{status ?? <p className="dim">The timeline appears here when the numbers are ready.</p>}</div>
           )}
           <div className="cursor" style={{ left: `${position * 100}%` }} />
           <div className="ticks">

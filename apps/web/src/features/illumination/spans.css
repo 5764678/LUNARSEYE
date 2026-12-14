@@ -1,0 +1,6 @@
+/*
+ * The Dark spells and Earth outages tables (features/illumination/illumination.tsx).
+ * The longest row is marked with weight and a word, never with a colour of its own.
+ */
+.longest-row td { font-weight: var(--w-strong); color: var(--fg); }
+.longest-tag { margin-left: var(--space-2); color: var(--fg); border-color: var(--control-line); white-space: nowrap; }

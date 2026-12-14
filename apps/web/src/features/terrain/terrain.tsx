@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { TimeControls } from "@/features/time/controls";
-import { describeError, type Evidence, type SiteTerrain } from "@/shared/api/client";
+import { describeError, keys, type Evidence, type SiteTerrain } from "@/shared/api/client";
 import {
   useSelectedSite,
   useSiteTerrain,
@@ -13,6 +13,7 @@ import {
   useTimeline,
 } from "@/shared/api/queries";
 import { BRAND } from "@/shared/brand";
+import { terrainAnswer } from "@/shared/lib/answers";
 import { bound, deg, pct, quantity, tightenUnits, withUnit } from "@/shared/lib/format";
 import { formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
 import { globeSunAt, type GlobeSunSeries } from "@/shared/lib/globe/sun";
@@ -20,9 +21,11 @@ import { directionToLocal } from "@/shared/lib/terrain/polar";
 import { clamp } from "@/shared/lib/time/time";
 import { useTime } from "@/shared/state/time";
 import { useMissionUrl } from "@/shared/state/url";
+import { AnswerStrip } from "@/shared/ui/answer-strip";
 import { EvidenceBadge, EvidenceValue } from "@/shared/ui/evidence";
 import { HudNote } from "@/shared/ui/hud-note";
 import { Icon } from "@/shared/ui/icons";
+import { LoadState } from "@/shared/ui/load-state";
 
 import { interpretThresholds, RADIUS_DEFAULT_M, RADIUS_MAX_M, RADIUS_MIN_M } from "./thresholds";
 
@@ -184,11 +187,12 @@ export function Terrain() {
 
   // What is applied can differ from what was typed (clamped, ignored): the field says so.
   const applied = interpretThresholds(radiusText, slopeText, roughnessText);
-  const terrain = useSiteTerrain(siteId, {
+  const terrainParams = {
     footprintRadiusM: applied.radiusM,
     maxSlopeDeg: applied.maxSlopeDeg,
     maxRoughnessM: applied.maxRoughnessM,
-  });
+  };
+  const terrain = useSiteTerrain(siteId, terrainParams);
   const scene = useTerrainScene(GRID_SIZE);
   const sun = useSun(window);
   const timeline = useTimeline(siteId, window);
@@ -222,13 +226,50 @@ export function Terrain() {
   const t = timeline.data;
   const index = t ? clamp(Math.round((epochMs - window.startMs) / (t.step_s * 1000)), 0, t.sample_count - 1) : 0;
   const hazard = terrain.data?.hazard ?? null;
+  const answer = useMemo(
+    () => (site && terrain.data ? terrainAnswer(site.name, terrain.data) : null),
+    [site, terrain.data],
+  );
 
   const flagText = (exceeds: boolean | null) => (exceeds === null ? "not computed" : exceeds ? "exceeds" : "within");
   const flagClass = (exceeds: boolean | null) => (exceeds === null ? "num dim" : exceeds ? "num flag bad" : "num flag good");
 
   return (
     <div className="terrain-page">
-      <h1 className="sr-only">Terrain{site ? ` · ${site.name}` : ""}</h1>
+      <AnswerStrip
+        eyebrow={`Terrain${site ? ` · ${site.name}` : ""}`}
+        meta={
+          site ? (
+            <>
+              <span className="mono">
+                {formatLatitude(site.latitude_deg)} · {formatLongitude(site.longitude_deg)}
+              </span>
+              {terrain.data
+                ? ` · ${withUnit(terrain.data.dem.resolution_m, "m")} terrain map, landing area ${withUnit(terrain.data.footprint.radius_m, "m")} in radius`
+                : null}
+            </>
+          ) : null
+        }
+        answer={answer}
+        evidence={{ terrain: terrain.data?.evidence }}
+        status={
+          siteId === null ? (
+            sites.isError ? (
+              <LoadState query={sites} queryKey={keys.sites} what="the list of sites" />
+            ) : (
+              <p className="dim">Loading the list of sites…</p>
+            )
+          ) : (
+            <LoadState
+              query={terrain}
+              queryKey={keys.terrain(siteId, terrainParams)}
+              what={`the ground numbers for ${site?.name ?? "the site"}`}
+              wait="The first read of a site takes about 10 to 15 seconds; after that it is cached."
+              slowAfterMs={45_000}
+            />
+          )
+        }
+      />
       <div className="terrain-view">
         <div className="viz-fill">
           {scene.isError ? (

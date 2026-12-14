@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import { SitePicker } from "@/features/sites/site-list";
 import { SiteNotFound } from "@/features/sites/site-not-found";
@@ -10,6 +10,7 @@ import { describeError } from "@/shared/api/client";
 import { useHealth, useSelectedSite } from "@/shared/api/queries";
 import { BRAND } from "@/shared/brand";
 import { useMissionUrl } from "@/shared/state/url";
+import "@/shared/ui/answers.css";
 import { EvidenceDrawer } from "@/shared/ui/evidence";
 
 const NAV = [
@@ -60,8 +61,23 @@ export function Shell({ children }: { children: ReactNode }) {
   // Compare and Data are about the whole catalogue, so they have no single-site list.
   const singleSite = pathname !== "/compare" && pathname !== "/data";
 
+  // After a page change, focus moves to <main>, so Page Down and Space scroll the page and a
+  // screen reader starts at the new content. Not on the first load: focus there would start
+  // inside <main> and Tab could never reach the skip link before it. Comparing with the last
+  // path (not a "first run" flag) also keeps React's double-run of effects in dev from focusing.
+  const main = useRef<HTMLElement>(null);
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    main.current?.focus({ preventScroll: true });
+  }, [pathname]);
+
   return (
     <div className={singleSite ? "app" : "app no-sidebar"}>
+      <a className="skip" href="#main">
+        Skip to results
+      </a>
       <header className="topbar">
         <div className="brand">{BRAND}</div>
         <nav aria-label="Pages">
@@ -91,7 +107,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </aside>
       ) : null}
 
-      <main className="main">
+      <main className="main" id="main" tabIndex={-1} ref={main}>
         {singleSite && unknownSiteParam !== null ? (
           <SiteNotFound
             requested={unknownSiteParam}
