@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { useMemo } from "react";
 
 import { SiteSummary } from "@/features/timeline/summary";
@@ -51,7 +52,14 @@ function NextPages() {
   );
 }
 
+/** The one Moon picture the globe draws. `build-web-texture` writes this file name. */
+const MOON_TEXTURE = "/textures/moon/moon-color.jpg";
+
 export function Overview() {
+  // Start the 1.7 MB texture with the document, not after the canvas mounts, so the Moon is the
+  // first thing drawn. It is called here, in the page that draws the globe, so the other four
+  // pages never fetch it. `crossOrigin` matches the texture loader's, so the browser reuses it.
+  preload(MOON_TEXTURE, { as: "image", fetchPriority: "high", crossOrigin: "anonymous" });
   const { window, setParams } = useMissionUrl();
   const { sites, siteId, site } = useSelectedSite();
   const timeline = useTimeline(siteId, window);
