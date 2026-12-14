@@ -1,0 +1,67 @@
+/* The shell around both 3D views (see stage.tsx). Colours, durations and easings come from the
+   foundation tokens in app/tokens.css; only transform and opacity are animated. */
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--plate);
+  cursor: grab;
+}
+.stage:active { cursor: grabbing; }
+.stage[data-hover="true"] { cursor: pointer; }
+
+/* The canvas fades in once the Moon (or the terrain) is really there, never before. */
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--fade, 800ms) var(--ease-decelerate);
+}
+.layer[data-ready="true"] { opacity: 1; }
+
+/* One finger scrolls the page; two fingers rotate and zoom. The camera controls set an inline
+   touch-action of none on the wrapper they listen to, so this needs !important on it and on
+   the canvas: the browser uses the intersection of the values along the chain. */
+.layer div,
+.layer canvas { touch-action: pan-y !important; }
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-3);
+  pointer-events: none;
+}
+
+.hint,
+.tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  max-width: min(260px, calc(100% - 2 * var(--space-3)));
+  padding: var(--space-1) var(--space-2);
+  background: var(--hud);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--fg);
+  font-size: var(--fs-2);
+  line-height: var(--lh-caption);
+  white-space: pre-line;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+.hint[data-show="true"],
+.tip[data-show="true"] { opacity: 1; }
+.tip { transition-duration: var(--dur-instant); }
+.hint { top: auto; left: 50%; bottom: var(--space-3); transform: translateX(-50%); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .layer { transition-duration: 160ms; }
+}

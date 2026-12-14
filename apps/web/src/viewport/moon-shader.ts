@@ -11,8 +11,9 @@
  *    crater field. It is NOT lunar data and does not depict real features. Evaluated in
  *    3D on the sphere, so there is no seam or polar pinching.
  *
- * Shading: Lunar-Lambert reflectance (McEwen 1991 form) with a view-relative display
- * light. The light is NOT the computed Sun direction.
+ * Shading: Lunar-Lambert reflectance (McEwen 1991 form). The light direction (uLightDir) is
+ * the computed SPICE Sun direction passed in by the globe; uLit only eases it in on the
+ * first reveal. Until a Sun arrives uLit is 0 and only the dim night floor shows.
  *
  * Noise: gradient noise with analytic derivatives after Inigo Quilez; hash after
  * Dave Hoskins ("Hash without Sine", MIT).
@@ -38,6 +39,7 @@ export const moonVertexShader = /* glsl */ `
 export const moonFragmentShader = /* glsl */ `
   uniform vec3 uLightDir;
   uniform float uNightFloor;
+  uniform float uLit;
   uniform int uMode;
   uniform sampler2D uColorMap;
   uniform float uExposure;
@@ -214,7 +216,8 @@ export const moonFragmentShader = /* glsl */ `
     }
 
     float terminator = smoothstep(-0.03, 0.08, dot(nGeom, l));
-    float radiance = lunarLambert(n, l, v) * terminator;
+    // uLit eases the Sun in once, when the SPICE direction first arrives (0 = no light yet).
+    float radiance = lunarLambert(n, l, v) * terminator * uLit;
     vec3 color = albedo * (radiance * uExposure + uNightFloor);
 
     gl_FragColor = vec4(color, 1.0);
