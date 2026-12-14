@@ -4,10 +4,10 @@
 //
 // Needs `playwright` resolvable (preinstalled in the Claude cloud container). Exits non-zero
 // on the first failed check. Checks: API health through the web proxy; each of the five
-// pages renders with no console errors; the compare verdict states the known demo-trio
-// result (Peak near Shackleton leads on slope/sunlight/Earth, worst on roughness); the mission
-// recommendation names Malapert, narrowly, when only landing safety matters, and Peak near
-// Shackleton once sunlight is marked critical; a compare value opens its evidence drawer with a source.
+// pages renders its one-sentence answer (`.answer-line`) with no console errors; the Compare
+// answer line says Malapert massif is only just ahead when only landing safety matters; the
+// mission-fit ladder ranks Malapert first with a narrow lead, and Peak near Shackleton once
+// sunlight is marked critical; a compare value opens its evidence drawer with a source and method.
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -24,11 +24,11 @@ check(health?.status === "ok", `/api/health is ok (${JSON.stringify(health?.chec
 
 const browser = await chromium.launch();
 const pages = [
-  ["/", ".lanes-grid, .lanes-placeholder"],
-  ["/illumination", ".sky-chart"],
-  ["/terrain", "table.data"],
-  ["/compare?power=none&comms=none&landing=high", ".verdict-text"],
-  ["/data", "section.card"],
+  ["/", ".answer-line"],
+  ["/illumination", ".answer-line"],
+  ["/terrain", ".answer-line"],
+  ["/compare?power=none&comms=none&landing=high", ".ladder-row.pick"],
+  ["/data", ".answer-line"],
 ];
 for (const [route, selector] of pages) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -38,20 +38,20 @@ for (const [route, selector] of pages) {
   await page.goto(BASE + route, { waitUntil: "domcontentloaded" });
   let rendered = true;
   try {
-    await page.waitForSelector(selector, { timeout: 120_000 });
+    await page.waitForSelector(selector, { timeout: 90_000 });
   } catch {
     rendered = false;
   }
   check(rendered && errors.length === 0, `${route} renders without console errors ${errors.join(" | ")}`);
 
   if (route.startsWith("/compare") && rendered) {
-    const verdict = await page.textContent(".verdict-text");
+    const answer = await page.textContent(".answer-line");
     check(
-      /Peak near Shackleton leads on slope, sunlight and darkness and Earth visibility; trade-off: worst on roughness/.test(verdict),
-      "compare verdict matches the known demo-trio result",
+      /Malapert massif is only just ahead/.test(answer),
+      `compare answer line says Malapert massif is only just ahead (got "${answer.slice(0, 70)}")`,
     );
     const pick = async () =>
-      `${await page.textContent(".rec-name")} / ${await page.textContent(".conf-chip")}`;
+      `${await page.textContent(".ladder-row.pick .ladder-site")} / ${await page.textContent(".ladder-card .conf-chip")}`;
     check(
       (await pick()) === "Malapert massif / Narrow lead",
       `landing-only mission recommends Malapert, narrowly (got ${await pick()})`,
@@ -61,13 +61,13 @@ for (const [route, selector] of pages) {
       .getByRole("button", { name: "Critical" })
       .click();
     const changed = await page
-      .waitForFunction(() => document.querySelector(".rec-name")?.textContent === "Peak near Shackleton", null, {
+      .waitForFunction(() => document.querySelector(".ladder-row.pick .ladder-site")?.textContent === "Peak near Shackleton", null, {
         timeout: 60_000,
       })
       .then(() => true, () => false);
     check(changed, `answering "sunlight: critical" changes the pick to Peak near Shackleton (got ${await pick()})`);
-    await page.locator("table.compare button.inspect").first().click();
-    const drawer = await page.locator(".drawer").textContent();
+    await page.locator("table button.inspect").first().click();
+    const drawer = await page.locator("dialog[open]").textContent();
     check(/Sources/.test(drawer) && /Method/.test(drawer), "evidence value opens source + method");
   }
   await page.close();
