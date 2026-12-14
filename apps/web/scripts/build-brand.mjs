@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 
 import { loadDem, shade } from "./brand-moon.mjs";
 import { shareHtml } from "./brand-share.mjs";
+import { BRAND } from "../src/shared/brand.ts";
 import { CSS_TOKENS, horizonBins, mapRadiusKm, markSvg, tileSvg } from "../src/shared/lib/brand/mark.ts";
 
 const require = createRequire(import.meta.url);
@@ -102,10 +103,10 @@ writeFileSync(
 mkdirSync(OUT, { recursive: true });
 const dataOpts = { tokens, horizon: bins, sites, id: "b" };
 const icons = {
-  16: tileSvg({ ...dataOpts, size: 16, scale: 1, label: "LUNARSEYE icon" }),
-  32: tileSvg({ ...dataOpts, size: 32, scale: 1, label: "LUNARSEYE icon" }),
-  180: tileSvg({ ...dataOpts, size: 180, full: true, label: "LUNARSEYE icon" }),
-  512: tileSvg({ ...dataOpts, size: 512, label: "LUNARSEYE icon" }),
+  16: tileSvg({ ...dataOpts, size: 16, scale: 1, label: `${BRAND} icon` }),
+  32: tileSvg({ ...dataOpts, size: 32, scale: 1, label: `${BRAND} icon` }),
+  180: tileSvg({ ...dataOpts, size: 180, full: true, label: `${BRAND} icon` }),
+  512: tileSvg({ ...dataOpts, size: 512, label: `${BRAND} icon` }),
 };
 for (const [px, svg] of Object.entries(icons)) writeFileSync(join(OUT, `icon-${px}.svg`), svg + "\n");
 const marks = {
@@ -115,7 +116,7 @@ const marks = {
   "mark-mono-dark": { theme: "mono", ink: tokens.fg },
 };
 for (const [name, opts] of Object.entries(marks)) {
-  writeFileSync(join(OUT, `${name}.svg`), markSvg({ ...dataOpts, ...opts, detail: "full", box: "tight", size: 412, label: "LUNARSEYE mark" }) + "\n");
+  writeFileSync(join(OUT, `${name}.svg`), markSvg({ ...dataOpts, ...opts, detail: "full", box: "tight", size: 412, label: `${BRAND} mark` }) + "\n");
 }
 
 // ── terrain light for the share picture ────────────────────────────────────────────────

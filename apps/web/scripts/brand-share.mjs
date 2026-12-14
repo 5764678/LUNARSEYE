@@ -3,6 +3,7 @@
  * computed from the data passed in; the Moon is the NASA SVS colour map in polar projection,
  * lit by the terrain shading of brand-moon.mjs.
  */
+import { BRAND, TAGLINE } from "../src/shared/brand.ts";
 import { mapRadiusKm, markSvg } from "../src/shared/lib/brand/mark.ts";
 
 const W = 1200;
@@ -55,7 +56,7 @@ export function shareHtml(d) {
     .join("");
 
   const compass = (txt, x, y, anchor) => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="cmp">${txt}</text>`;
-  const mark = markSvg({ tokens: d.tokens, horizon: d.bins, sites: d.sites, detail: "full", box: "tight", size: 132, id: "share", label: "LUNARSEYE mark" });
+  const mark = markSvg({ tokens: d.tokens, horizon: d.bins, sites: d.sites, detail: "full", box: "tight", size: 132, id: "share", label: `${BRAND} mark` });
 
   const script = `
   const D = ${JSON.stringify({
@@ -137,8 +138,8 @@ svg.over{position:absolute;left:0;top:0}
 .suntxt{font:400 14px "IBM Plex Mono",monospace;fill:var(--sun)}
 </style></head><body>
 <div class="abs" style="left:56px;top:44px">${mark}</div>
-<div class="abs word">LUNARSEYE</div>
-<div class="abs tagline">lunar south-pole site analysis</div>
+<div class="abs word">${BRAND}</div>
+<div class="abs tagline">${TAGLINE}</div>
 <div class="abs" style="left:56px;top:372px">
   <div class="num">${d.sites.length}</div>
   <div class="cap">cited candidate sites,<br>${fmt(d.latMin, 1)}°S to ${fmt(d.latMax, 1)}°S<span class="chip">DERIVED</span></div>
