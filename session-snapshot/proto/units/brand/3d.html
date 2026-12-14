@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hero render — planned design</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<style>
+  html, body { height: auto; min-height: 0; margin: 0; background: var(--plate); overflow: hidden; }
+  #stage { position: relative; width: 1400px; height: 860px; overflow: hidden; background: var(--plate); }
+  #stage canvas { position: absolute; left: 0; top: 0; }
+  #ovl { position: absolute; inset: 0; pointer-events: none; }
+  #vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 56% 40%, transparent 48%, rgb(2 3 5 / .52) 100%); }
+  #lines { position: absolute; inset: 0; }
+  /* top bar: brand left, chips right, one row, nothing else */
+  .h-top { position: absolute; left: 0; right: 0; top: 0; height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 8px 22px; background: linear-gradient(rgb(2 3 5 / .86), rgb(2 3 5 / 0)); }
+  .h-brand { display: flex; align-items: center; gap: 14px; }
+  .h-brand svg { display: block; }
+  .h-brand .wm { font: 600 17px/1 var(--font-mono); letter-spacing: .18em; color: var(--fg-hot); }
+  .h-chips { display: flex; gap: 8px; align-items: center; }
+  .h-chips .planned-chip, .h-chips .illus-chip { position: static; }
+  /* one compact data card, fixed row heights (all classes prefixed h- so nothing collides with the product's app.css) */
+  .h-card { position: absolute; left: 20px; bottom: 20px; width: 456px; box-sizing: border-box; background: var(--hud); border: 1px solid var(--line-strong); border-radius: 8px; padding: 13px 16px 12px; }
+  .h-k { font: 600 11px/14px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); height: 14px; white-space: nowrap; }
+  .h-site { font: 600 19px/24px var(--font-sans); color: var(--fg-hot); margin-top: 6px; height: 24px; }
+  .h-co { font: 400 13px/18px var(--font-mono); color: var(--muted); height: 18px; white-space: nowrap; }
+  .h-rows { display: grid; grid-template-columns: 1fr auto 46px; column-gap: 10px; margin-top: 8px; }
+  .h-rows > * { height: 28px; display: flex; align-items: center; border-top: 1px solid var(--line); font: 400 13.5px/1 var(--font-sans); color: var(--fg); white-space: nowrap; }
+  .h-rows > b { justify-content: flex-end; font: 600 14px/1 var(--font-mono); color: var(--fg-hot); font-variant-numeric: tabular-nums; }
+  .h-rows > .h-e { color: var(--earth); } .h-rows > .h-s { color: var(--sun); }
+  .h-rows > i { justify-content: flex-end; font-style: normal; }
+  .h-strip { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 9px; }
+  .h-strip .h-t { font: 600 11px/14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); height: 14px; white-space: nowrap; }
+  .h-strip svg { display: block; margin-top: 5px; }
+  .h-fine { margin-top: 8px; font: 400 13px/1.4 var(--font-sans); color: var(--muted); }
+  /* annotations on the scene */
+  .h-lab { position: absolute; font: 400 13.5px/1.35 var(--font-sans); color: var(--fg); white-space: nowrap; }
+  .h-lab b { font: 600 15px/1.25 var(--font-sans); display: block; }
+  .h-lab .m { font: 400 13px/1.35 var(--font-mono); color: var(--muted); display: block; }
+  .h-lab.e b { color: var(--earth); } .h-lab.s b { color: var(--sun); }
+  .h-lab.pill { background: var(--hud); border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 10px; }
+  .h-how { position: absolute; right: 22px; top: 84px; width: 372px; font-size: 13px; }
+  /* legend + credit, bottom right */
+  .h-legend { position: absolute; right: 22px; bottom: 20px; width: 430px; box-sizing: border-box; background: var(--hud); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 14px 10px; }
+  .h-legend .h-r { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center; height: 24px; font: 400 13px/1.2 var(--font-sans); color: var(--fg); }
+  .h-legend .h-r svg { display: block; }
+  .h-legend .h-cr { margin-top: 6px; padding-top: 7px; border-top: 1px solid var(--line); font: 400 12px/1.45 var(--font-mono); color: var(--muted); }
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage" class="mock-stage">
+  <div id="ovl">
+    <div id="vig"></div>
+    <svg id="lines" width="1400" height="860"></svg>
+    <div class="h-top"><div class="h-brand" id="brand"></div><div class="h-chips"><span class="illus-chip">Illustration</span><span class="planned-chip">Planned design</span></div></div>
+    <div class="howto h-how" id="how"></div>
+    <div class="h-card" id="card"></div>
+    <div class="h-legend" id="legend"></div>
+  </div>
+</div>
+<script type="module">
+import { THREE, makeRenderer } from "/shared/three-kit.js";
+import { CSM } from "three/addons/csm/CSM.js";
+import { loadWide, RAMPS } from "/shared/terrain.js";
+import { loadSites, loadTimeline, loadSun } from "/shared/data.js";
+import { mapToLocalKm, dirToLocal, RAD, R, fmtLat, fmtLon } from "/shared/geo.js";
+import { BRAND, tokens, markSVG, profileFromHorizon } from "./brand-mark.js";
+import { qaText } from "./qa.js";
+
+await document.fonts.load('600 15px "IBM Plex Sans"'); await document.fonts.load('600 13px "IBM Plex Mono"'); await document.fonts.load('400 13px "IBM Plex Sans"');
+const T = tokens();
+const W = 1400, H = 860, DSF = 2;
+const t0 = performance.now();
+const log = (...a) => console.log(...a);
+// ---------- knobs ----------
+const VFOV = 26, PITCH = -6, YAW = -9, LIFT_KM = 0.25, EARTH_D = 1200;
+// ---------- data ----------
+const sites = await loadSites();
+const tl = await loadTimeline("shackleton", "year");
+const site = sites.find((s) => s.name === tl.site.name);
+const grid = await loadWide({ cropKm: 160 });                      // LOLA 480 m, 75°S..90°S, cropped to +-160 km around the pole
+const dm = await (await fetch("/assets/brand-dem20-shackleton-4km.json")).json();   // PGDA LOLA 20 m window around the site
+const dem = new Float32Array(await (await fetch("/assets/brand-dem20-shackleton-4km.f32")).arrayBuffer());
+const E = tl.earth, S = tl.sun, hAz = tl.horizon.az, hEl = tl.horizon.el;
+const horizonAt = (az) => { az = ((az % 360) + 360) % 360; const f = az / (360 / hAz.length), i = Math.floor(f) % hAz.length, j = (i + 1) % hAz.length, u = f - Math.floor(f); return hEl[i] * (1 - u) + hEl[j] * u; };
+
+// local frames at the site
+const lat = tl.site.latitude_deg * RAD, lon = tl.site.longitude_deg * RAD;
+const upME = [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)];
+const eastME = [-Math.sin(lon), Math.cos(lon), 0];
+const northME = [-Math.sin(lat) * Math.cos(lon), -Math.sin(lat) * Math.sin(lon), Math.cos(lat)];
+const dirME = (azDeg, elDeg) => { const a = azDeg * RAD, e = elDeg * RAD; return [0, 1, 2].map((i) => Math.cos(e) * (Math.sin(a) * eastME[i] + Math.cos(a) * northME[i]) + Math.sin(e) * upME[i]); };
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+// ---------- choose the instant from the timeline (no hand-picked date) ----------
+const cands = [];
+for (let i = 0; i < tl.n; i++) {
+  const eAbove = E.el[i] - E.hEl[i], sAbove = S.el[i] - S.hEl[i];
+  const dAz = Math.abs(((S.az[i] - E.az[i] + 540) % 360) - 180);
+  if (E.vis[i] === 1 && eAbove > 0.6 && eAbove < 3.0 && S.el[i] > 0.3 && sAbove > 0.15 && sAbove < 1.8 && dAz > 55 && dAz < 125) cands.push({ i, dAz, eAbove });
+}
+cands.sort((a, b) => Math.abs(a.dAz - 90) - Math.abs(b.dAz - 90));
+const I = cands[0].i;
+const eAz = E.az[I], eEl = E.el[I], eR = E.r[I], sAz = S.az[I], sEl = S.el[I], sR = S.r[I];
+const eHor = horizonAt(eAz);
+const eDirME = dirME(eAz, eEl), sDirME = dirME(sAz, sEl);
+const sep = Math.acos(Math.max(-1, Math.min(1, dot(eDirME, sDirME)))) / RAD, litFrac = (1 - Math.cos(sep * RAD)) / 2;
+const when = new Date(tl.t[I]);
+const sunYear = (await loadSun("year")).at(tl.t[I]).dir;
+const eMin = Math.min(...E.el), eMax = Math.max(...E.el);
+log(`candidates ${cands.length}; chosen ${when.toISOString()}  Earth az ${eAz.toFixed(1)} el ${eEl.toFixed(2)} (terrain horizon ${eHor.toFixed(2)}, ${(eEl - eHor).toFixed(2)} above) radius ${eR.toFixed(3)} deg; Sun az ${sAz.toFixed(1)} el ${sEl.toFixed(2)} radius ${sR.toFixed(3)}; sep ${sep.toFixed(1)}; Earth lit ${(litFrac * 100).toFixed(0)} %; Earth/Sun width ${(eR / sR).toFixed(2)}; Earth el range ${eMin.toFixed(2)}..${eMax.toFixed(2)}`);
+log(`Sun direction check: timeline az/el vs sun-year.json angle ${(Math.acos(Math.max(-1, Math.min(1, dot(sDirME, sunYear)))) / RAD).toFixed(3)} deg`);
+
+// ---------- procedural regolith bump (ILLUSTRATION: fine grain + small craters; large relief and shadows are real) ----------
+function regolith(size = 1024, seed = 11) {
+  let s = seed >>> 0; const rnd = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const h = new Float32Array(size * size);
+  for (const [cells, amp] of [[6, 0.6], [12, 0.38], [24, 0.24], [48, 0.16], [96, 0.1], [192, 0.07], [384, 0.045]]) {
+    const lat2 = Float32Array.from({ length: cells * cells }, rnd);
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const fx = (x / size) * cells, fy = (y / size) * cells, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+      const x1 = (x0 + 1) % cells, y1 = (y0 + 1) % cells;
+      h[y * size + x] += amp * (lat2[y0 * cells + x0] * (1 - sx) * (1 - sy) + lat2[y0 * cells + x1] * sx * (1 - sy) + lat2[y1 * cells + x0] * (1 - sx) * sy + lat2[y1 * cells + x1] * sx * sy);
+    }
+  }
+  for (let k = 0; k < 340; k++) {
+    const r = 5 + Math.pow(rnd(), 2.4) * 80, cx = rnd() * size, cy = rnd() * size, depth = 0.05 + 0.0016 * r;
+    const R2 = Math.ceil(r * 1.5);
+    for (let dy = -R2; dy <= R2; dy++) for (let dx = -R2; dx <= R2; dx++) {
+      const d = Math.hypot(dx, dy) / r; if (d > 1.5) continue;
+      const v = (d < 1 ? -(1 - d * d) * depth : 0) + Math.exp(-(((d - 1.03) / 0.13) ** 2)) * depth * 0.5;
+      const X = (((Math.floor(cx) + dx) % size) + size) % size, Y = (((Math.floor(cy) + dy) % size) + size) % size;
+      h[Y * size + X] += v;
+    }
+  }
+  let lo = Infinity, hi = -Infinity; for (const v of h) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  const c = document.createElement("canvas"); c.width = c.height = size; const x = c.getContext("2d"), im = x.createImageData(size, size);
+  for (let i = 0; i < h.length; i++) { const g = Math.round(255 * (h[i] - lo) / (hi - lo)); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = g; im.data[i * 4 + 3] = 255; }
+  x.putImageData(im, 0, 0);
+  const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true;
+  return tex;
+}
+
+// ---------- terrain: coarse LOLA 480 m mesh + a PGDA 20 m near-field tile blended into it ----------
+const TILE_M = 1800, span = grid.hMax - grid.hMin;
+const hash2 = (a, b) => { const q = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return q - Math.floor(q); };
+const vnoise = (x, y) => { const x0 = Math.floor(x), y0 = Math.floor(y), tx = x - x0, ty = y - y0, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty); return hash2(x0, y0) * (1 - sx) * (1 - sy) + hash2(x0 + 1, y0) * sx * (1 - sy) + hash2(x0, y0 + 1) * (1 - sx) * sy + hash2(x0 + 1, y0 + 1) * sx * sy; };
+const mottle = (x, y, k) => 0.5 * vnoise(x / k, y / k) + 0.3 * vnoise(x / (k / 3), y / (k / 3)) + 0.2 * vnoise(x / (k / 9), y / (k / 9));   // ILLUSTRATION: soft brightness patches of the regolith, 0..1
+const albedo = (h, x, y, k) => { const u = RAMPS.umber(0.42 + 0.3 * ((h - grid.hMin) / span)), m = 0.74 + 0.5 * mottle(x, y, k); return [(0.5 * u[0] + 0.5 * 138) / 255 * m, (0.5 * u[1] + 0.5 * 133) / 255 * m, (0.5 * u[2] + 0.5 * 126) / 255 * m]; };
+const smooth = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+const DN = dm.n, DS = dm.spacing_m, dc0 = dm.col - dm.col0, dr0 = dm.row - dm.row0;
+const innerHalf = ((DN - 1) / 2) * DS - 600;                          // coarse cells overlapping this square are removed (fine tile covers them)
+const Fh = new Float32Array(DN * DN);
+for (let r = 0; r < DN; r++) for (let c = 0; c < DN; c++) {
+  const x = dm.mx + (c - dc0) * DS, y = dm.my - (r - dr0) * DS;
+  const f = dem[r * DN + c], cs = grid.heightAtMap(x, y) ?? f;
+  const d = Math.min(c, DN - 1 - c, r, DN - 1 - r) * DS;              // metres to the tile border
+  let h = f;
+  if (d < 1200) {
+    h = f + (1 - smooth(d / 1200)) * Math.max(0, cs - f);              // fill dips up to the coarse surface near the border
+    if (d < 600) { const s = smooth(d / 600); h = cs + (h - cs) * s; } // blend into the coarse surface at the border
+    h = Math.max(h, cs + 4 * (1 - smooth(d / 600)));                  // small lip: the fine tile always covers the coarse mesh
+  }
+  Fh[r * DN + c] = h;
+}
+function meshFrom(n, xy, hAt, keepCell, noiseK) {
+  const pos = new Float32Array(n * n * 3), uv = new Float32Array(n * n * 2), col = new Float32Array(n * n * 3);
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const i = r * n + c, [x, y] = xy(r, c), h = hAt(i), p = mapToLocalKm(x, y, h);
+    pos[i * 3] = p[0]; pos[i * 3 + 1] = p[1]; pos[i * 3 + 2] = p[2];
+    uv[i * 2] = x / TILE_M; uv[i * 2 + 1] = y / TILE_M;
+    const a = albedo(h, x, y, noiseK); col[i * 3] = a[0]; col[i * 3 + 1] = a[1]; col[i * 3 + 2] = a[2];
+  }
+  const idx = [];
+  for (let r = 0; r < n - 1; r++) for (let c = 0; c < n - 1; c++) {
+    if (keepCell && !keepCell(r, c)) continue;
+    const a = r * n + c, b = a + 1, d = a + n, e = d + 1; idx.push(a, d, b, b, d, e);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(idx), 1)); g.computeVertexNormals();
+  return g;
+}
+const geoC = meshFrom(grid.n, (r, c) => grid.xy(r, c), (i) => grid.h[i], (r, c) => {
+  const [xa, ya] = grid.xy(r, c), [xb, yb] = grid.xy(r + 1, c + 1);
+  const overlaps = Math.max(xa, xb) > dm.mx - innerHalf && Math.min(xa, xb) < dm.mx + innerHalf && Math.max(ya, yb) > dm.my - innerHalf && Math.min(ya, yb) < dm.my + innerHalf;
+  return !overlaps;
+}, 3000);
+const geoF = meshFrom(DN, (r, c) => [dm.mx + (c - dc0) * DS, dm.my - (r - dr0) * DS], (i) => Fh[i], null, 700);
+const surfAPI = tl.observer.surface_height_m;
+const surfF = (() => { const cc = Math.round(dc0), rr = Math.round(dr0); return Fh[rr * DN + cc]; })();
+log(`site ${tl.site.name}: 20 m tile height ${surfF.toFixed(0)} m, wide grid ${grid.heightAtMap(site.x, site.y).toFixed(0)} m, API surface height ${surfAPI.toFixed(0)} m; coarse n=${grid.n}, fine n=${DN}; built ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+
+// ---------- renderer, scenes, camera ----------
+const renderer = makeRenderer({ width: W, height: H, dsf: DSF, shadows: true });
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.55;
+document.getElementById("stage").prepend(renderer.domElement);
+const scene = new THREE.Scene(), sky = new THREE.Scene();
+
+const p0 = mapToLocalKm(site.x, site.y, surfF);
+const centre = new THREE.Vector3(0, -R / 1000, 0);
+const upL = new THREE.Vector3(p0[0], p0[1], p0[2]).sub(centre).normalize();
+const camPos = new THREE.Vector3(p0[0], p0[1], p0[2]).addScaledVector(upL, LIFT_KM);
+const toL = (d) => new THREE.Vector3(...dirToLocal(d));
+const cam = new THREE.PerspectiveCamera(VFOV, W / H, 0.02, 3200);
+cam.up.copy(upL); cam.position.copy(camPos);
+cam.lookAt(camPos.clone().add(toL(dirME(eAz + YAW, PITCH)).multiplyScalar(10)));
+cam.updateMatrixWorld(true);
+
+// the real Sun (timeline direction at the site, same instant as the Earth), cascaded shadow maps so the foreground is crisp
+const sunL = toL(sDirME).normalize();
+const csm = new CSM({
+  camera: cam, parent: scene, cascades: 4, maxFar: 220, mode: "custom",
+  customSplitsCallback: (n, near, far, target) => { target.push(3 / 220, 15 / 220, 60 / 220, 1); },
+  shadowMapSize: 3072, shadowBias: -0.00002, lightDirection: sunL.clone().negate(), lightIntensity: 5.0, lightMargin: 150, lightNear: 0.01, lightFar: 700,
+});
+csm.lights.forEach((l, k) => { l.color.set(0xfff3dc); l.shadow.normalBias = [0.003, 0.012, 0.045, 0.16][k]; });
+scene.add(new THREE.AmbientLight(0xffffff, 0.09));
+{ // faint non-physical fill from the anti-Sun side so shadowed flanks keep their shape (ILLUSTRATION, disclosed in the legend)
+  const fill = new THREE.DirectionalLight(0xe8e3dc, 0.55);
+  fill.position.copy(sunL.clone().negate().multiplyScalar(100).addScaledVector(upL, 38)); fill.target.position.copy(camPos); scene.add(fill, fill.target);
+}
+const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, bumpMap: regolith(), bumpScale: 3.4 });
+csm.setupMaterial(mat);
+for (const g of [geoC, geoF]) { const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); }
+
+// Earth: true angular size, at the timeline azimuth / elevation (ILLUSTRATION: the surface texture is procedural, blue only)
+function earthTex() {
+  const w = 1024, h = 512, c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"), im = x.createImageData(w, h);
+  const hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const vn = (u, v, cells) => { const fx = u * cells, fy = v * cells, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty); const a = hash(x0 % cells, y0), b = hash((x0 + 1) % cells, y0), c2 = hash(x0 % cells, y0 + 1), d = hash((x0 + 1) % cells, y0 + 1); return a * (1 - sx) * (1 - sy) + b * sx * (1 - sy) + c2 * (1 - sx) * sy + d * sx * sy; };
+  const fbm = (u, v, o) => { let s = 0, a = 0.5, f = 4; for (let k = 0; k < o; k++) { s += a * vn(u, v, f); a *= 0.5; f *= 2; } return s; };
+  const ocean = RAMPS.blue(0.5), land = RAMPS.blue(0.78);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const u = i / w, v = j / h, isLand = fbm(u, v, 5) > 0.55 ? 1 : 0, cl = Math.max(0, Math.min(1, (fbm(u + 0.3, v * 1.4 + 0.2, 6) - 0.46) * 3.2));
+    const base = isLand ? land : ocean, o = (j * w + i) * 4;
+    im.data[o] = base[0] * (1 - cl) + 236 * cl; im.data[o + 1] = base[1] * (1 - cl) + 244 * cl; im.data[o + 2] = base[2] * (1 - cl) + 252 * cl; im.data[o + 3] = 255;
+  }
+  x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const eDirL = toL(eDirME).normalize();
+const earth = new THREE.Mesh(new THREE.SphereGeometry(EARTH_D * Math.tan(eR * RAD), 96, 64), new THREE.MeshStandardMaterial({ map: earthTex(), roughness: 1, metalness: 0, color: 0xcfd8e0 }));
+earth.position.copy(camPos).addScaledVector(eDirL, EARTH_D); earth.rotation.set(0.5, 1.2, 0.2); sky.add(earth);
+const sunSky = new THREE.DirectionalLight(0xfff3dc, 3.2); sunSky.position.copy(earth.position).addScaledVector(sunL, 50); sunSky.target = earth; sky.add(sunSky, earth);
+// a few faint stars (ILLUSTRATION), neutral white, never blue
+{
+  let s = 5; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const N = 1500, p = new Float32Array(N * 3), c = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const z = rnd() * 2 - 1, a = rnd() * Math.PI * 2, rr = Math.sqrt(1 - z * z), d = 2900;
+    p[i * 3] = camPos.x + rr * Math.cos(a) * d; p[i * 3 + 1] = camPos.y + z * d; p[i * 3 + 2] = camPos.z + rr * Math.sin(a) * d;
+    const b = Math.pow(rnd(), 5) * 0.7 + 0.1; c[i * 3] = b; c[i * 3 + 1] = b; c[i * 3 + 2] = b * 0.97;
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("color", new THREE.BufferAttribute(c, 3));
+  sky.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.7, depthWrite: false, toneMapped: false })));
+}
+
+// ---------- measured skyline: render the terrain as a white silhouette and read the column through the Earth ----------
+const proj = (v) => { const q = v.clone().project(cam); return [(q.x * 0.5 + 0.5) * W, (-q.y * 0.5 + 0.5) * H]; };
+const [ex, ey] = proj(earth.position);
+const rPx = (Math.tan(eR * RAD) / Math.tan((VFOV * RAD) / 2)) * (H / 2);
+const maskScene = new THREE.Scene(), wm = new THREE.MeshBasicMaterial({ color: 0xffffff });
+for (const g of [geoC, geoF]) { const m = new THREE.Mesh(g, wm); m.frustumCulled = false; maskScene.add(m); }
+renderer.setClearColor(0x000000, 1); renderer.toneMapping = THREE.NoToneMapping; renderer.autoClear = true;
+renderer.render(maskScene, cam);
+const gl = renderer.getContext(), Hd = renderer.domElement.height, xd = Math.round(ex * DSF);
+const buf = new Uint8Array(Hd * 4); gl.readPixels(xd, 0, 1, Hd, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+let skyRowDev = null; for (let k = Hd - 1; k >= 0; k--) if (buf[k * 4] > 128) { skyRowDev = Hd - 1 - k; break; }
+const skyY = skyRowDev === null ? proj(camPos.clone().addScaledVector(toL(dirME(eAz, eHor)), 300))[1] : skyRowDev / DSF;
+const skyDir = new THREE.Vector3((ex / W) * 2 - 1, -((skyY / H) * 2 - 1), 0.5).unproject(cam).sub(camPos).normalize();
+const skyElRender = Math.asin(skyDir.dot(upL)) / RAD;
+log(`skyline at the Earth's column: rendered row ${skyY.toFixed(1)} px -> elevation ${skyElRender.toFixed(2)} deg from the camera (mask horizon at the site eye: ${eHor.toFixed(2)} deg); Earth centre ${eEl.toFixed(2)} deg -> gap in the render ${(eEl - skyElRender).toFixed(2)} deg vs timeline ${(eEl - eHor).toFixed(2)} deg`);
+
+// ---------- final render: sky pass, then terrain pass with cascaded real-Sun shadows ----------
+renderer.setClearColor(new THREE.Color("#020305"), 1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.autoClear = false;
+function draw() { csm.update(); renderer.clear(); renderer.render(sky, cam); renderer.render(scene, cam); }
+draw();
+log(`scene drawn ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+
+// ---------- overlay (HTML, crisp) ----------
+const fe = (v, d = 1) => `${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(d)}°`;
+const CALC = `<span class="ev ev-calculation">CALC</span>`;
+const camAz = eAz + YAW;
+const sunLeft = ((camAz - sAz + 540) % 360) - 180;       // degrees to the left of the view axis (positive = left)
+const hfov = (2 * Math.atan(Math.tan((VFOV * RAD) / 2) * (W / H))) / RAD;
+const ov = document.getElementById("ovl");
+const add = (html) => ov.insertAdjacentHTML("beforeend", html);
+const gapPx = skyY - (ey + rPx);
+let g = "";
+// dimension: Earth disc down to the measured skyline
+g += `<path d="M${ex},${ey + rPx + 6}L${ex},${skyY - 3}" stroke="${T.earth}" stroke-width="1.3" stroke-dasharray="3 4"/><path d="M${ex - 7},${skyY}H${ex + 7}" stroke="${T.earth}" stroke-width="1.6"/><path d="M${ex - 4.5},${ey + rPx + 13}L${ex},${ey + rPx + 5}L${ex + 4.5},${ey + rPx + 13}" fill="none" stroke="${T.earth}" stroke-width="1.3"/>`;
+g += `<circle cx="${ex}" cy="${ey}" r="${rPx + 3}" fill="none" stroke="${T.earth}" stroke-opacity=".6" stroke-width="1.1" stroke-dasharray="2 3.5"/>`;
+g += `<path d="M${ex - rPx - 7},${ey}H${ex - rPx - 30}" stroke="${T.earth}" stroke-width="1.3"/>`;
+// Sun arrow on the left edge, at the row of the Sun's elevation on the view's level horizon
+const sunRow = proj(camPos.clone().addScaledVector(toL(dirME(camAz, sEl)), 300))[1];
+g += `<path d="M34,${sunRow}H10" stroke="${T.sun}" stroke-width="2.6"/><path d="M7,${sunRow}l12,-6.5v13z" fill="${T.sun}"/>`;
+document.getElementById("lines").innerHTML = g;
+add(`<div class="h-lab e" style="right:${W - (ex - rPx - 36)}px;top:${ey - 37}px;text-align:right"><b>Earth</b>${(2 * eR).toFixed(2)}° wide, ${(eR / sR).toFixed(1)}× the Sun's disc<span class="m">${(litFrac * 100).toFixed(0)} % lit · ${fe(eEl, 2)} above level · CALC</span></div>`);
+add(`<div class="h-lab e" style="left:${ex + 14}px;top:${(ey + rPx + skyY) / 2 - 19}px"><b>${(eEl - eHor).toFixed(1)}° above the terrain skyline</b><span class="m">real horizon at azimuth ${eAz.toFixed(0)}° · CALC</span></div>`);
+add(`<div class="h-lab s pill" style="left:44px;top:${sunRow - 31}px"><b>Sun, ${Math.abs(sunLeft).toFixed(0)}° to the ${sunLeft > 0 ? "left" : "right"} of this view</b>${fe(sEl, 2)} above the horizon: grazing light, long shadows<span class="m">direction from the site timeline · CALC</span></div>`);
+document.getElementById("how").innerHTML = `<span><b>How to read this:</b> you stand on the peak, camera ${Math.round(LIFT_KM * 1000)} m above it. The blue disc is the Earth where it really hangs in the sky; the gold arrow points to the Sun.</span>`;
+
+const prof36 = profileFromHorizon(hAz, hEl, 36, 0).values, prof9 = profileFromHorizon(hAz, hEl, 9, 0).values;
+document.getElementById("brand").innerHTML = markSVG({ size: 64, box: "tight", theme: "dark", detail: "mid", uid: "hero", profile: { full: prof36, mid: prof9 } }) + `<span class="wm">${BRAND}</span>`;
+
+// horizon strip: the real mask, 0..360 degrees, with this view's field of view; the mark's lower lid is this line
+const SW = 424, SH = 66, lo = tl.horizon.minEl - 0.45, hi = tl.horizon.maxEl + 1.0;
+const sx = (az) => ((((az % 360) + 360) % 360) / 360) * SW, sy = (el) => 6 + (SH - 22) * (1 - (el - lo) / (hi - lo));
+let pts = ""; for (let i = 0; i < hAz.length; i += 2) pts += `${i ? "L" : "M"}${sx(hAz[i]).toFixed(1)},${sy(hEl[i]).toFixed(1)}`;
+const fov0 = camAz - hfov / 2, fov1 = camAz + hfov / 2;
+const strip = `<svg width="${SW}" height="${SH}" viewBox="0 0 ${SW} ${SH}"><path d="${pts}L${SW},${SH - 14}L0,${SH - 14}Z" fill="${T.ground}"/><path d="${pts}" fill="none" stroke="${T.horizon}" stroke-width="1.6" stroke-linejoin="round"/>` +
+  `<rect x="${sx(fov0).toFixed(1)}" y="2" width="${((hfov / 360) * SW).toFixed(1)}" height="${SH - 16}" fill="none" stroke="${T.fgPress}" stroke-width="1.4"/>` +
+  `<circle cx="${sx(eAz).toFixed(1)}" cy="${sy(eEl).toFixed(1)}" r="4" fill="${T.earth}" stroke="${T.plate}" stroke-width="1.2"/>` +
+  `<circle cx="${sx(sAz).toFixed(1)}" cy="${sy(sEl).toFixed(1)}" r="4" fill="${T.sun}" stroke="${T.plate}" stroke-width="1.2"/>` +
+  [0, 90, 180, 270, 360].map((a) => `<path d="M${Math.min(SW - 0.5, Math.max(0.5, sx(a)))},${SH - 14}v4" stroke="${T.control}"/><text x="${Math.min(SW - 1, Math.max(1, sx(a)))}" y="${SH - 1}" fill="${T.muted}" font-size="11" text-anchor="${a === 0 ? "start" : a === 360 ? "end" : "middle"}" class="mono">${a}°</text>`).join("") + `</svg>`;
+const stretch = ((SH - 22) / (hi - lo)) / (SW / 360);          // vertical px per degree / horizontal px per degree
+document.getElementById("card").innerHTML = `<div class="h-k">View from the site · camera ${Math.round(LIFT_KM * 1000)} m above it</div>
+  <div class="h-site">${tl.site.name}</div><div class="h-co">${fmtLat(tl.site.latitude_deg)} · ${fmtLon(tl.site.longitude_deg)} · ${when.toISOString().slice(0, 16).replace("T", " ")} UTC</div>
+  <div class="h-rows"><span class="h-e">Earth, true angular diameter</span><b class="h-e">${(2 * eR).toFixed(2)}°</b><i>${CALC}</i>
+  <span>Earth above the terrain skyline</span><b>${(eEl - eHor).toFixed(1)}°</b><i>${CALC}</i>
+  <span class="h-s">Sun above the horizon</span><b class="h-s">${fe(sEl, 2)}</b><i>${CALC}</i>
+  <span>Sun to Earth, as seen from the site</span><b>${sep.toFixed(0)}°</b><i>${CALC}</i></div>
+  <div class="h-strip"><div class="h-t">Mark's lower lid = this horizon · height ×${stretch.toFixed(0)}</div>${strip}</div>
+  <div class="h-fine">Over 2027 the Earth's elevation here stays between ${fe(eMin)} and ${fe(eMax)}. Line of sight is geometry only, not a radio link.</div>`;
+const sw = (inner) => `<svg width="34" height="14" viewBox="0 0 34 14">${inner}</svg>`;
+document.getElementById("legend").innerHTML = `<div class="h-k">Legend</div>
+  <div class="h-r">${sw(`<path d="M3,7H25" stroke="${T.sun}" stroke-width="2.6"/><path d="M1,7l11,-6v12z" fill="${T.sun}" transform="translate(-1 0)"/>`)}<span>Direction to the real Sun (SPICE)</span></div>
+  <div class="h-r">${sw(`<circle cx="17" cy="7" r="6" fill="${T.earth}"/>`)}<span>Earth at its true angular size</span></div>
+  <div class="h-r">${sw(`<rect x="2" y="2" width="30" height="10" rx="2" fill="${T.ground}" stroke="${T.horizon}"/>`)}<span>Terrain and cast shadows: real LRO LOLA data</span></div>
+  <div class="h-r">${sw(`<circle cx="6" cy="4" r="1.2" fill="${T.fg}"/><circle cx="17" cy="9" r="1" fill="${T.fg}"/><circle cx="28" cy="5" r="1.4" fill="${T.fg}"/>`)}<span>Stars, surface grain, faint shadow fill: ILLUSTRATION</span></div>
+  <div class="h-cr">Terrain: PGDA LOLA 20 m (±4 km around the site) inside LRO LOLA 480 m (75°S to 90°S). Sun and Earth: SPICE geometry from the site timeline.</div>`;
+
+// pins: same numbers as the 2D sheet (1 = the new mark, 2 = the lower lid is the real horizon), 3D-only 8-10
+const sr = ov.getBoundingClientRect();
+const pinAt = (n, x, y) => { add(`<span class="pin" style="left:${x}px;top:${y}px">${n}</span>`); log(`PIN ${n} ${(x / W).toFixed(3)} ${(y / H).toFixed(3)}`); };
+const br = document.getElementById("brand").getBoundingClientRect(), st = document.querySelector("#card .h-strip svg").getBoundingClientRect();
+pinAt(1, br.right + 14 - sr.left, br.top + 8 - sr.top);
+pinAt(2, st.right - sr.left - 8, st.top - sr.top - 2);
+pinAt(8, 400, 298);
+pinAt(9, ex + rPx + 22, ey - rPx - 12);
+pinAt(10, 30, sunRow - 40);
+
+qaText(ov, "3D", { ignore: ".pin" });
+log(`ready ${((performance.now() - t0) / 1000).toFixed(1)} s; Earth on screen (${ex.toFixed(0)}, ${ey.toFixed(0)}) radius ${rPx.toFixed(1)} px; hfov ${hfov.toFixed(1)}; sun ${sunLeft.toFixed(0)} deg left of the axis; camera azimuth ${camAz.toFixed(1)}`);
+requestAnimationFrame(() => { draw(); requestAnimationFrame(() => { window.__READY__ = true; }); });
+</script>
+</body>
+</html>

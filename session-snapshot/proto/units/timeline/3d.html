@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>timeline 3D mock-up — Skyline landscape (Connecting ridge)</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<link rel="stylesheet" href="/units/timeline/cal3d.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage" class="mock-stage"></div>
+<script type="module">
+  import { build3d } from "/units/timeline/cal3d.js";
+  try { await build3d({ site: "connecting-ridge", cursor: "2027-04-29T11:00:00Z" }); }
+  catch (e) { console.error("BUILD3D ERROR " + (e && e.stack || e)); window.__READY__ = true; }
+</script>
+</body>
+</html>

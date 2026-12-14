@@ -1,0 +1,587 @@
+{
+  "mode": "fast",
+  "run": "3",
+  "path": "/",
+  "label": "overview",
+  "watch_ms": 13000,
+  "doc_origin_offset_s": 0,
+  "frames": 30,
+  "frame_times_s": [
+    0,
+    0.978,
+    2.711,
+    3.195,
+    3.211,
+    3.995,
+    5.345,
+    6.145,
+    6.545,
+    6.961,
+    7.328,
+    7.728,
+    8.311,
+    8.678,
+    8.944,
+    9.228,
+    9.494,
+    9.778,
+    10.044,
+    10.328,
+    10.594,
+    10.878,
+    11.144,
+    11.411,
+    11.678,
+    11.944,
+    12.211,
+    12.494,
+    12.761,
+    13.028
+  ],
+  "paints": [
+    [
+      "first-paint",
+      0.98
+    ],
+    [
+      "first-contentful-paint",
+      2.73
+    ]
+  ],
+  "lcp": [
+    [
+      "P",
+      2.73,
+      35532
+    ]
+  ],
+  "long_tasks_s": [
+    [
+      5.27,
+      52
+    ],
+    [
+      5.38,
+      76
+    ],
+    [
+      5.46,
+      681
+    ],
+    [
+      6.14,
+      405
+    ],
+    [
+      6.58,
+      375
+    ],
+    [
+      6.96,
+      361
+    ],
+    [
+      7.34,
+      384
+    ],
+    [
+      7.73,
+      581
+    ],
+    [
+      8.35,
+      291
+    ],
+    [
+      8.64,
+      278
+    ],
+    [
+      8.93,
+      283
+    ],
+    [
+      9.22,
+      276
+    ],
+    [
+      9.49,
+      269
+    ],
+    [
+      9.76,
+      274
+    ],
+    [
+      10.04,
+      277
+    ],
+    [
+      10.32,
+      272
+    ],
+    [
+      10.59,
+      275
+    ],
+    [
+      10.86,
+      268
+    ],
+    [
+      11.13,
+      264
+    ],
+    [
+      11.4,
+      269
+    ],
+    [
+      11.67,
+      274
+    ],
+    [
+      11.94,
+      268
+    ],
+    [
+      12.21,
+      278
+    ],
+    [
+      12.49,
+      269
+    ],
+    [
+      12.76,
+      266
+    ],
+    [
+      13.02,
+      266
+    ]
+  ],
+  "seen_s": {
+    "topbar": 2.67,
+    "intro": 2.67,
+    "globeLoading": 2.67,
+    "hud": 2.67,
+    "health": 3.19,
+    "sitelist": 3.97,
+    "canvas": 5.33,
+    "sunReady": 7.32,
+    "summaryTable": 8.35,
+    "lanesSvg": 8.35,
+    "atcursor": 8.35
+  },
+  "css_animations_max": 0,
+  "css_animation_samples": 34,
+  "picks": {
+    "1": {
+      "frame": 1,
+      "at_s": 0.978
+    },
+    "2": {
+      "frame": 1,
+      "at_s": 0.978
+    },
+    "4": {
+      "frame": 5,
+      "at_s": 3.995
+    },
+    "8": {
+      "frame": 11,
+      "at_s": 7.728
+    },
+    "10": {
+      "frame": 17,
+      "at_s": 9.778
+    },
+    "0.3": {
+      "frame": 0,
+      "at_s": 0
+    }
+  },
+  "net": [
+    {
+      "url": "/",
+      "type": "Document",
+      "status": 200,
+      "mime": "text/html",
+      "start_s": 0.01,
+      "resp_s": 0.16,
+      "end_s": 0.16,
+      "kB": 2.7
+    },
+    {
+      "url": "/_next/static/media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2",
+      "type": "Font",
+      "status": 200,
+      "mime": "font/woff2",
+      "start_s": 0.17,
+      "resp_s": 0.48,
+      "end_s": 0.47,
+      "kB": 48.5
+    },
+    {
+      "url": "/_next/static/media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2",
+      "type": "Font",
+      "status": 200,
+      "mime": "font/woff2",
+      "start_s": 0.17,
+      "resp_s": 0.58,
+      "end_s": 0.57,
+      "kB": 49.9
+    },
+    {
+      "url": "/_next/static/media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2",
+      "type": "Font",
+      "status": 200,
+      "mime": "font/woff2",
+      "start_s": 0.17,
+      "resp_s": 0.87,
+      "end_s": 0.86,
+      "kB": 65.6
+    },
+    {
+      "url": "/_next/static/media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2",
+      "type": "Font",
+      "status": 200,
+      "mime": "font/woff2",
+      "start_s": 0.17,
+      "resp_s": 0.89,
+      "end_s": 0.88,
+      "kB": 62
+    },
+    {
+      "url": "/_next/static/media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2",
+      "type": "Font",
+      "status": 200,
+      "mime": "font/woff2",
+      "start_s": 0.17,
+      "resp_s": 1.47,
+      "end_s": 1.46,
+      "kB": 65.9
+    },
+    {
+      "url": "/_next/static/chunks/2mwsshx8b07_v.css",
+      "type": "Stylesheet",
+      "status": 200,
+      "mime": "text/css",
+      "start_s": 0.17,
+      "resp_s": 0.66,
+      "end_s": 0.86,
+      "kB": 6.8
+    },
+    {
+      "url": "/_next/static/chunks/3y705tc4v-41-.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.17,
+      "resp_s": 1.47,
+      "end_s": 1.47,
+      "kB": 4.2
+    },
+    {
+      "url": "/_next/static/chunks/1k2w3nq2-wg_-.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.17,
+      "resp_s": 1.48,
+      "end_s": 1.47,
+      "kB": 8.7
+    },
+    {
+      "url": "/_next/static/chunks/3b7zaxjchngh_.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.17,
+      "resp_s": 2.57,
+      "end_s": 2.57,
+      "kB": 70.7
+    },
+    {
+      "url": "/_next/static/chunks/3_-scul-bpw8-.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.17,
+      "resp_s": 2.47,
+      "end_s": 2.46,
+      "kB": 43.7
+    },
+    {
+      "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.17,
+      "resp_s": 1.66,
+      "end_s": 1.66,
+      "kB": 4.4
+    },
+    {
+      "url": "/_next/static/chunks/2p0y_qdxq670i.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.17,
+      "resp_s": 2.36,
+      "end_s": 2.36,
+      "kB": 5.4
+    },
+    {
+      "url": "/_next/static/chunks/0fcrt84gk3u-8.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.17,
+      "resp_s": 2.47,
+      "end_s": 2.46,
+      "kB": 10.2
+    },
+    {
+      "url": "/_next/static/chunks/2mvvznii7ubvo.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.17,
+      "resp_s": 2.47,
+      "end_s": 2.46,
+      "kB": 9.4
+    },
+    {
+      "url": "/_next/static/chunks/3akxfrohhhw6_.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 0.17,
+      "resp_s": 2.47,
+      "end_s": 2.46,
+      "kB": 9
+    },
+    {
+      "url": "/_next/static/chunks/1ahceihhd6g_5.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 2.64,
+      "resp_s": 2.76,
+      "end_s": 2.76,
+      "kB": 4.5
+    },
+    {
+      "url": "/_next/static/chunks/2vj9ymld5wbl2.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 2.65,
+      "resp_s": 5.27,
+      "end_s": 5.26,
+      "kB": 243.6
+    },
+    {
+      "url": "/api/health",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "application/json",
+      "start_s": 2.69,
+      "resp_s": 3.19,
+      "end_s": 3.19,
+      "kB": 0.7
+    },
+    {
+      "url": "/api/v1/sites",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "application/json",
+      "start_s": 2.69,
+      "resp_s": 3.77,
+      "end_s": 3.96,
+      "kB": 3.9
+    },
+    {
+      "url": "/api/v1/ephemeris/sun?start_utc=2027-01-01T00%3A00%3A00Z&end_utc=2028-01-01T00%3A00%3A00Z&step_s=3600",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "application/json",
+      "start_s": 2.7,
+      "resp_s": 6.14,
+      "end_s": 6.2,
+      "kB": 235.7
+    },
+    {
+      "url": "/textures/moon/manifest.json",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "application/json",
+      "start_s": 2.7,
+      "resp_s": 3.17,
+      "end_s": 3.17,
+      "kB": 1.2
+    },
+    {
+      "url": "/?_rsc=5CB68i4pnAekjehf",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 2.74,
+      "resp_s": 3.36,
+      "end_s": 3.36,
+      "kB": 0.9
+    },
+    {
+      "url": "/illumination?_rsc=5CB68i4pnAekjehf",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 2.74,
+      "resp_s": 3.56,
+      "end_s": 3.56,
+      "kB": 0.9
+    },
+    {
+      "url": "/terrain?_rsc=5CB68i4pnAekjehf",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 2.74,
+      "resp_s": 3.66,
+      "end_s": 3.66,
+      "kB": 0.9
+    },
+    {
+      "url": "/compare?_rsc=5CB68i4pnAekjehf",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 2.74,
+      "resp_s": 3.76,
+      "end_s": 3.76,
+      "kB": 0.9
+    },
+    {
+      "url": "/data?_rsc=5CB68i4pnAekjehf",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 3.37,
+      "resp_s": 3.98,
+      "end_s": 3.96,
+      "kB": 0.9
+    },
+    {
+      "url": "/?_rsc=8nTjltbQWvg6NcbE",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 3.56,
+      "resp_s": 4.57,
+      "end_s": 4.66,
+      "kB": 1.8
+    },
+    {
+      "url": "/illumination?_rsc=VDzkfJfXbcywfNIJ",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 3.67,
+      "resp_s": 4.56,
+      "end_s": 4.66,
+      "kB": 1.8
+    },
+    {
+      "url": "/terrain?_rsc=llLwi0_ucb4yMQsD",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 3.77,
+      "resp_s": 4.37,
+      "end_s": 4.56,
+      "kB": 1.8
+    },
+    {
+      "url": "/api/v1/sites/91d5b1cd-a013-5587-a197-97254c02e844/timeline?start_utc=2027-01-01T00%3A00%3A00Z&end_utc=2028-01",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "application/json",
+      "start_s": 3.97,
+      "resp_s": 6.96,
+      "end_s": 6.87,
+      "kB": 199.4
+    },
+    {
+      "url": "/compare?_rsc=d6gsQpXOX6Qck2s5",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 3.99,
+      "resp_s": 5.06,
+      "end_s": 5.06,
+      "kB": 1.8
+    },
+    {
+      "url": "/_next/static/chunks/0k3f6jk3_iq9x.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 4.56,
+      "resp_s": 6.14,
+      "end_s": 5.46,
+      "kB": 6.6
+    },
+    {
+      "url": "/data?_rsc=Kzg0MJzQkVU_6FgF",
+      "type": "Fetch",
+      "status": 200,
+      "mime": "text/x-component",
+      "start_s": 4.57,
+      "resp_s": 6.14,
+      "end_s": 5.66,
+      "kB": 1.8
+    },
+    {
+      "url": "/_next/static/chunks/23-1f6o8c13wt.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 4.66,
+      "resp_s": 6.14,
+      "end_s": 5.76,
+      "kB": 4.1
+    },
+    {
+      "url": "/_next/static/chunks/0hrya6l8_jhca.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 5.06,
+      "resp_s": 6.14,
+      "end_s": 5.96,
+      "kB": 5.1
+    },
+    {
+      "url": "/textures/moon/moon-color.jpg",
+      "type": "Image",
+      "status": 200,
+      "mime": "image/jpeg",
+      "start_s": 5.33,
+      "resp_s": 6.14,
+      "end_s": 6.16,
+      "kB": 1745.2
+    },
+    {
+      "url": "/_next/static/chunks/2-jkbfzzzto7t.js",
+      "type": "Script",
+      "status": 200,
+      "mime": "application/javascript",
+      "start_s": 6.56,
+      "resp_s": 6.95,
+      "end_s": 6.68,
+      "kB": 1.7
+    }
+  ]
+}

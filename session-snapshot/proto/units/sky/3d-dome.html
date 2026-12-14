@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sky 3D — the whole sky from outside (planned design)</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<link rel="stylesheet" href="/units/sky/sky.css">
+<link rel="stylesheet" href="/units/sky/sky3d.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage" class="mock-stage s3"></div>
+<script type="module">
+  import { renderDome } from "/units/sky/sky3d-dome.js";
+  await renderDome({ site: "connecting-ridge", win: "year", cursor: "2027-04-15T18:00:00Z" });
+</script>
+</body>
+</html>

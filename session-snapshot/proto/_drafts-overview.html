@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LUNARSEYE - how the pictures get better (first drafts)</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<style>
+  :root { --FH: 760px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05070a; color: #e6eaef; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .page { width: 2400px; padding: 56px 48px 64px; }
+  .eyebrow { font: 500 18px/1 "IBM Plex Mono", monospace; letter-spacing: .14em; color: #8d97a6; text-transform: uppercase; }
+  h1 { margin: 18px 0 14px; font: 600 54px/1.1 "IBM Plex Sans"; letter-spacing: -.02em; max-width: 2100px; }
+  h1 em { font-style: normal; color: #ffd166; }
+  .sub { font: 400 24px/1.45 "IBM Plex Sans"; color: #a9b3c1; max-width: 2000px; margin: 0; }
+  .legend { display: flex; gap: 28px; margin: 26px 0 8px; font: 500 18px/1 "IBM Plex Mono"; letter-spacing: .06em; color: #8d97a6; }
+  .legend b { color: #e6eaef; font-weight: 600; }
+  .row { margin-top: 44px; padding-top: 26px; border-top: 1px solid #1c232d; }
+  .head { display: flex; align-items: baseline; gap: 20px; margin-bottom: 8px; }
+  .num { font: 600 26px/1 "IBM Plex Mono"; color: #ffd166; }
+  .title { font: 600 34px/1.15 "IBM Plex Sans"; letter-spacing: -.01em; }
+  .change { font: 400 22px/1.4 "IBM Plex Sans"; color: #a9b3c1; max-width: 2200px; margin: 0 0 18px 50px; }
+  .change b { color: #e6eaef; font-weight: 500; }
+  .cols { display: grid; grid-template-columns: 400px 960px 880px; gap: 24px; }
+  .cell { position: relative; background: #0b0f14; border: 1px solid #1c232d; border-radius: 14px; padding: 46px 12px 12px; height: var(--FH); display: flex; align-items: flex-start; justify-content: center; overflow: hidden; }
+  .cell img { max-width: 100%; max-height: calc(var(--FH) - 60px); width: auto; height: auto; object-fit: contain; display: block; border-radius: 6px; }
+  .tag { position: absolute; top: 12px; left: 14px; font: 600 15px/1 "IBM Plex Mono"; letter-spacing: .12em; text-transform: uppercase; padding: 6px 9px; border-radius: 6px; border: 1px solid #2a3441; color: #8d97a6; background: #05070a; }
+  .tag.plan { color: #ffd166; border-color: #6b5a2c; }
+  .tag.plan3 { color: #6cc3ff; border-color: #2c5570; }
+  .cell.todo { align-items: center; border-style: dashed; }
+  .todo-t { text-align: center; color: #6b7686; font: 500 24px/1.4 "IBM Plex Sans"; max-width: 560px; }
+  .todo-t small { display: block; margin-top: 10px; font: 400 18px/1.4 "IBM Plex Mono"; letter-spacing: .04em; color: #566070; }
+  .foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid #1c232d; font: 400 21px/1.5 "IBM Plex Sans"; color: #8d97a6; max-width: 2150px; }
+  .foot b { color: #e6eaef; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">LUNARSEYE &middot; how the pictures get better &middot; first drafts</div>
+  <h1>Eight pictures, drawn from the <em>real data</em>: what you see now &rarr; planned in 2D &rarr; planned in 3D</h1>
+  <p class="sub">Every number in the planned pictures comes from the real LUNARSEYE data: 27 candidate sites, 8,761 hourly Sun and Earth samples per site, and the NASA LOLA terrain. Each planned picture states its point in a headline, labels what it draws, and says in plain words how to read it.</p>
+  <div class="legend"><span><b>NOW</b> = screenshot of the live site</span><span><b style="color:#ffd166">PLANNED 2D</b> = new flat drawing</span><span><b style="color:#6cc3ff">PLANNED 3D</b> = new 3D drawing</span><span>click any file for full size</span></div>
+
+  <!-- 1 -->
+  <div class="row">
+    <div class="head"><span class="num">01</span><span class="title">Overview &middot; the Moon and the 27 sites</span></div>
+    <p class="change"><b>Today:</b> a small Moon in a large empty canvas, markers that can sit in the dark, no map grid and no colour key. <b>Planned:</b> a true-scale map of the south pole, every site coloured by its share of 2027 in sunlight, with grid, scale bar, Sun and Earth directions and a ranked list beside it.</p>
+    <div class="cols">
+      <div class="cell"><span class="tag">now</span><img src="/before/overview-crop-globe.png"></div>
+      <div class="cell"><span class="tag plan">planned 2D</span><img src="/out/globe/after-2d.png"></div>
+      <div class="cell todo"><span class="tag plan3">planned 3D</span><div class="todo-t">3D version: a lit Moon you can turn, with the same colours and labels<small>not drawn yet</small></div></div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="row">
+    <div class="head"><span class="num">02</span><span class="title">Terrain &middot; why the Sun disappears</span></div>
+    <p class="change"><b>Today:</b> a 3D terrain scene that is mostly near-black, with pins that carry no names, and the terrain numbers in a bare table. <b>Planned:</b> a height-coloured map with named sites and a zoom, a cross-section toward the Sun that shows which ridge blocks it, and gauges instead of a bare table.</p>
+    <div class="cols">
+      <div class="cell"><span class="tag">now</span><img src="/before/terrain-crop-terrainView.png"></div>
+      <div class="cell"><span class="tag plan">planned 2D</span><img src="/out/terrain/after-2d.png"></div>
+      <div class="cell todo"><span class="tag plan3">planned 3D</span><div class="todo-t">3D version: the terrain lit from the real Sun direction, with named sites and the blocking ridge<small>not drawn yet</small></div></div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="row">
+    <div class="head"><span class="num">03</span><span class="title">Illumination &middot; the sky from the site</span></div>
+    <p class="change"><b>Today:</b> the year view is a bar-code of thousands of hairlines with an unexplained vertical stretch. <b>Planned:</b> one sentence says the point, the Sun's path and the skyline are labelled, the longest dark spell is marked, and the Sun and Earth discs at the cursor are explained in plain words.</p>
+    <div class="cols">
+      <div class="cell"><span class="tag">now</span><img src="/before/illumination-crop-skyChart.png"></div>
+      <div class="cell"><span class="tag plan">planned 2D</span><img src="/out/sky/after-2d.png"></div>
+      <div class="cell todo"><span class="tag plan3">planned 3D</span><div class="todo-t">3D version: a dome of sky with the Sun's and Earth's tracks above the real skyline<small>not drawn yet</small></div></div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="row">
+    <div class="head"><span class="num">04</span><span class="title">Sun &amp; Earth calendar &middot; when is it lit, when is Earth in view</span></div>
+    <p class="change"><b>Today:</b> thin lanes that are hard to read and hard to compare. <b>Planned 2D:</b> a day-by-hour calendar of the whole year with the longest dark spell and the longest Earth gap outlined. <b>Planned 3D:</b> the same year as a landscape &mdash; each hour is a bar, an outage is a trench.</p>
+    <div class="cols">
+      <div class="cell"><span class="tag">now</span><img src="/before/overview-crop-timeline.png"></div>
+      <div class="cell"><span class="tag plan">planned 2D</span><img src="/out/timeline/after-2d.png"></div>
+      <div class="cell"><span class="tag plan3">planned 3D</span><img src="/out/timeline/after-3d.png"></div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="row">
+    <div class="head"><span class="num">05</span><span class="title">Site summary &middot; the one-page answer for a site</span></div>
+    <p class="change"><b>Today:</b> a side panel of bare numbers. <b>Planned:</b> each number comes with its rank among the 27 sites, the flat-ground comparison and a dot plot; phone version drawn too (long picture).</p>
+    <div class="cols">
+      <div class="cell"><span class="tag">now</span><img src="/before/overview-crop-side.png"></div>
+      <div class="cell"><span class="tag plan">planned 2D</span><img src="/out/summary/after-2d.png"></div>
+      <div class="cell todo"><span class="tag plan3">planned 3D</span><div class="todo-t">3D version: the site as a small relief model with its sunlit share shown on it<small>not drawn yet</small></div></div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="row">
+    <div class="head"><span class="num">06</span><span class="title">Compare &middot; which site is best for my mission</span></div>
+    <p class="change"><b>Today:</b> a verdict, then a dense table and a paragraph of scoring rules. <b>Planned:</b> a one-sentence verdict, ranked mission-fit bars for each need, a chart of why the winner wins, and a test of whether the pick holds when the priorities change.</p>
+    <div class="cols">
+      <div class="cell"><span class="tag">now</span><img src="/before/compare-crop-recommendation.png"></div>
+      <div class="cell"><span class="tag plan">planned 2D</span><img src="/out/compare/draft-2d.png"></div>
+      <div class="cell todo"><span class="tag plan3">planned 3D</span><div class="todo-t">3D version: the compared sites side by side on the pole map, with their scores as columns<small>not drawn yet</small></div></div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="row">
+    <div class="head"><span class="num">07</span><span class="title">Data &amp; provenance &middot; where do the numbers come from</span></div>
+    <p class="change"><b>Today:</b> four long text cards. <b>Planned:</b> one diagram that follows a number from the NASA files through LUNARSEYE's calculations to the screen, the trust tags explained with real counts, and four steps to verify a file yourself.</p>
+    <div class="cols">
+      <div class="cell"><span class="tag">now</span><img src="/before/data-desktop-fold.png"></div>
+      <div class="cell"><span class="tag plan">planned 2D</span><img src="/out/data/after-2d.png"></div>
+      <div class="cell todo"><span class="tag plan3">planned 3D</span><div class="todo-t">3D version: the data layers stacked like a cutaway, from the raw file up to the number on screen<small>not drawn yet</small></div></div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="row">
+    <div class="head"><span class="num">08</span><span class="title">Brand &middot; logo, icons, share image</span></div>
+    <p class="change"><b>Today:</b> a light-tile logo on a dark page and a white favicon. <b>Planned 2D:</b> a dark-native eye drawn from the real polar map and skyline, readable at 16 px. <b>Planned 3D:</b> the first-person view from a site, Earth above the real skyline.</p>
+    <div class="cols">
+      <div class="cell"><span class="tag">now</span><div class="todo-t" style="margin-top:80px">logo.png 512 px, light tile<small>see the "before" half of the 2D picture</small></div></div>
+      <div class="cell"><span class="tag plan">planned 2D</span><img src="/out/brand/after-2d.png"></div>
+      <div class="cell"><span class="tag plan3">planned 3D</span><img src="/out/brand/after-3d.png"></div>
+    </div>
+  </div>
+
+  <div class="foot"><b>Status of these drafts.</b> They are pictures for the plan, not code. The checking pass that fixes small label overlaps (visible on the terrain, sky, calendar 3D and brand 3D drawings) was interrupted, and 3D versions exist for 2 of the 8 pictures so far. Sites and numbers: <b>Connecting ridge</b> is the default site on the live app; these drawings use <b>Peak near Shackleton</b> (88.3 % of 2027 in sunlight) because it is the best-lit site. Earth visibility is geometric line of sight only, not a radio link. Site coordinates are map-tile centres, not landing points.</div>
+</div>
+<script>
+  Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => { window.__READY__ = true; });
+</script>
+</body>
+</html>

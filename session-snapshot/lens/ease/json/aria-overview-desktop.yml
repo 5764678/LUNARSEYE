@@ -1,0 +1,237 @@
+- alert
+- banner:
+  - text: LUNARSEYE
+  - navigation "Pages":
+    - link "Overview":
+      - /url: /
+    - link "Illumination & Earth":
+      - /url: /illumination
+    - link "Terrain":
+      - /url: /terrain
+    - link "Compare":
+      - /url: /compare
+    - link "Data":
+      - /url: /data
+  - status "API ready · SPICE kernels and DEM verified"
+- complementary:
+  - heading "Candidate sites" [level=2]
+  - text: 27 cited
+  - paragraph:
+    - text: Coordinates are DEM tile centres from PGDA product 78, not selected landing points.
+    - 'button "Evidence for Catalogue site coordinates: Derived data product"': DERIVED
+  - list:
+    - listitem:
+      - 'button "Connecting ridge demo 89.463°S · 222.510°E Artemis III region (2022): Connecting Ridge" [pressed]'
+    - listitem:
+      - 'button "Malapert massif demo 85.995°S · 359.764°E Artemis III region (2022): Malapert Massif"'
+    - listitem:
+      - 'button "Peak near Shackleton demo 88.811°S · 123.690°E Artemis III region (2022): Peak Near Shackleton"'
+    - listitem:
+      - button "Amundsen 1 83.905°S · 89.535°E"
+    - listitem:
+      - 'button "Amundsen rim 84.229°S · 69.444°E Artemis III region (2022): Amundsen Rim"'
+    - listitem:
+      - button "Cabeus exterior wall 1 86.924°S · 288.435°E"
+    - listitem:
+      - 'button "Connecting ridge extension 89.032°S · 258.001°E Artemis III region (2022): Connecting Ridge Extension"'
+    - listitem:
+      - 'button "Faustini Rim A 87.890°S · 90.000°E Artemis III region (2022): Faustini Rim A"'
+    - listitem:
+      - 'button "Haworth 86.764°S · 337.223°E Artemis III region (2022): Haworth"'
+    - listitem:
+      - button "Idel'son L crater 1 84.540°S · 126.904°E"
+    - listitem:
+      - 'button "Leibnitz beta plateau 85.427°S · 31.743°E Artemis III region (2022): Leibnitz Beta Plateau"'
+    - listitem:
+      - 'button "Leibnitz beta plateau, extended boundaries 85.427°S · 31.743°E Artemis III region (2022): Leibnitz Beta Plateau"'
+    - listitem:
+      - button "Malapert crater 1 84.803°S · 8.387°E"
+    - listitem:
+      - 'button "Nobile rim 1 85.438°S · 37.367°E Artemis III region (2022): Nobile Rim 1"'
+    - listitem:
+      - 'button "Nobile rim 2 83.954°S · 58.822°E Artemis III region (2022): Nobile Rim 2"'
+    - listitem:
+      - button "Shackleton Rim B 89.524°S · 56.310°E"
+    - listitem:
+      - button "Shackleton rim 89.767°S · 188.130°E"
+    - listitem:
+      - button "Shoemaker 87.183°S · 62.835°E"
+    - listitem:
+      - button "Shoemaker Rim A 88.079°S · 11.889°E"
+    - listitem:
+      - button "Shoemaker Rim B 88.383°S · 16.587°E"
+    - listitem:
+      - button "Shoemaker Rim C 88.965°S · 37.235°E"
+    - listitem:
+      - button "Shoemaker Rim D 88.632°S · 74.624°E"
+    - listitem:
+      - button "Shoemaker Rim E 87.946°S · 71.274°E"
+    - listitem:
+      - button "Shoemaker Rim F 87.342°S · 60.255°E"
+    - listitem:
+      - 'button "de Gerlache rim (SL2) 88.230°S · 295.372°E Artemis III region (2022): de Gerlache Rim (1 or 2)"'
+    - listitem:
+      - 'button "de Gerlache rim (Site11) 88.683°S · 292.068°E Artemis III region (2022): de Gerlache Rim (1 or 2)"'
+    - listitem:
+      - 'button "de Gerlache-Kocher massif 85.830°S · 243.678°E Artemis III region (2022): de Gerlache-Kocher Massif"'
+- main:
+  - heading "Overview · Connecting ridge" [level=1]
+  - region "About LUNARSEYE":
+    - paragraph: "Which lunar south-pole sites get sunlight, and can see Earth? LUNARSEYE answers with SPICE geometry and the LOLA terrain, and shows the source, method and limits behind every number: click any CALC DERIVED ASSUMED tag."
+    - paragraph: 1 Pick a cited site (list or globe marker) · 2 press Play or drag the timeline · 3 open the other pages for the horizon, the terrain and a side-by-side.
+    - link "Compare the demo trio":
+      - /url: /compare
+    - link "Sky and horizon at this site":
+      - /url: /illumination
+    - link "Terrain at this site":
+      - /url: /terrain
+  - text: Connecting ridge 89.463°S · 222.510°E Sun sub-solar point 1.01°S · 263.12°E
+  - 'button "Evidence for Sun direction lighting the globe: Model output"': MODEL
+  - text: Surface NASA SVS colour map (visualization only)
+  - 'button "Evidence for Globe colour map: Derived data product"': DERIVED
+  - group: Lit sphere, no terrain shadows
+  - heading "Connecting ridge" [level=2]
+  - text: 89.463°S · 222.510°E
+  - 'button "Evidence for Connecting ridge: coordinates: Derived data product"': DERIVED
+  - paragraph: 2027-01-01 → 2028-01-01 · every 1 h · 8761 samples. Run lengths are ± 1.0 h; ≤ and ≥ mark bounds.
+  - 'table "Sunlight: terrain horizon against flat horizon"':
+    - caption: "Sunlight: terrain horizon against flat horizon"
+    - rowgroup:
+      - 'row "Sunlight Evidence for Sunlight: LUNARSEYE calculation Terrain Flat"':
+        - 'columnheader "Sunlight Evidence for Sunlight: LUNARSEYE calculation"':
+          - text: Sunlight
+          - 'button "Evidence for Sunlight: LUNARSEYE calculation"': CALC
+        - columnheader "Terrain"
+        - columnheader "Flat"
+    - rowgroup:
+      - 'row "Mean visible Sun disc Sunlight: Mean visible Sun disc (terrain horizon): 68.5 %. Show source, method and limits. Sunlight: Mean visible Sun disc (flat horizon): 51.9 %. Show source, method and limits."':
+        - rowheader "Mean visible Sun disc"
+        - 'cell "Sunlight: Mean visible Sun disc (terrain horizon): 68.5 %. Show source, method and limits."':
+          - 'button "Sunlight: Mean visible Sun disc (terrain horizon): 68.5 %. Show source, method and limits."': 68.5 %
+        - 'cell "Sunlight: Mean visible Sun disc (flat horizon): 51.9 %. Show source, method and limits."':
+          - 'button "Sunlight: Mean visible Sun disc (flat horizon): 51.9 %. Show source, method and limits."': 51.9 %
+      - 'row "Time with direct sunlight Sunlight: Time with direct sunlight (terrain horizon): 73.5 %. Show source, method and limits. Sunlight: Time with direct sunlight (flat horizon): 57.3 %. Show source, method and limits."':
+        - rowheader "Time with direct sunlight"
+        - 'cell "Sunlight: Time with direct sunlight (terrain horizon): 73.5 %. Show source, method and limits."':
+          - 'button "Sunlight: Time with direct sunlight (terrain horizon): 73.5 %. Show source, method and limits."': 73.5 %
+        - 'cell "Sunlight: Time with direct sunlight (flat horizon): 57.3 %. Show source, method and limits."':
+          - 'button "Sunlight: Time with direct sunlight (flat horizon): 57.3 %. Show source, method and limits."': 57.3 %
+      - 'row "Longest darkness Sunlight: Longest darkness (terrain horizon): 19.7 d. Show source, method and limits. Sunlight: Longest darkness (flat horizon): 137.5 d. Show source, method and limits."':
+        - rowheader "Longest darkness"
+        - 'cell "Sunlight: Longest darkness (terrain horizon): 19.7 d. Show source, method and limits."':
+          - 'button "Sunlight: Longest darkness (terrain horizon): 19.7 d. Show source, method and limits."': 19.7 d
+        - 'cell "Sunlight: Longest darkness (flat horizon): 137.5 d. Show source, method and limits."':
+          - 'button "Sunlight: Longest darkness (flat horizon): 137.5 d. Show source, method and limits."': 137.5 d
+      - 'row "Longest sunlit run Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. Show source, method and limits. Sunlight: Longest sunlit run (flat horizon): ≥ 139.8 d. Show source, method and limits."':
+        - rowheader "Longest sunlit run"
+        - 'cell "Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. Show source, method and limits."':
+          - 'button "Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. Show source, method and limits."': ≥ 154.5 d
+        - 'cell "Sunlight: Longest sunlit run (flat horizon): ≥ 139.8 d. Show source, method and limits."':
+          - 'button "Sunlight: Longest sunlit run (flat horizon): ≥ 139.8 d. Show source, method and limits."': ≥ 139.8 d
+  - 'table "Earth line of sight: terrain horizon against flat horizon"':
+    - caption: "Earth line of sight: terrain horizon against flat horizon"
+    - rowgroup:
+      - 'row "Earth line of sight Evidence for Earth line of sight: LUNARSEYE calculation Terrain Flat"':
+        - 'columnheader "Earth line of sight Evidence for Earth line of sight: LUNARSEYE calculation"':
+          - text: Earth line of sight
+          - 'button "Evidence for Earth line of sight: LUNARSEYE calculation"': CALC
+        - columnheader "Terrain"
+        - columnheader "Flat"
+    - rowgroup:
+      - 'row "Mean visible Earth disc Earth line of sight: Mean visible Earth disc (terrain horizon): 49.7 %. Show source, method and limits. Earth line of sight: Mean visible Earth disc (flat horizon): 45.2 %. Show source, method and limits."':
+        - rowheader "Mean visible Earth disc"
+        - 'cell "Earth line of sight: Mean visible Earth disc (terrain horizon): 49.7 %. Show source, method and limits."':
+          - 'button "Earth line of sight: Mean visible Earth disc (terrain horizon): 49.7 %. Show source, method and limits."': 49.7 %
+        - 'cell "Earth line of sight: Mean visible Earth disc (flat horizon): 45.2 %. Show source, method and limits."':
+          - 'button "Earth line of sight: Mean visible Earth disc (flat horizon): 45.2 %. Show source, method and limits."': 45.2 %
+      - 'row "Time with Earth in view Earth line of sight: Time with Earth in view (terrain horizon): 54.2 %. Show source, method and limits. Earth line of sight: Time with Earth in view (flat horizon): 49.8 %. Show source, method and limits."':
+        - rowheader "Time with Earth in view"
+        - 'cell "Earth line of sight: Time with Earth in view (terrain horizon): 54.2 %. Show source, method and limits."':
+          - 'button "Earth line of sight: Time with Earth in view (terrain horizon): 54.2 %. Show source, method and limits."': 54.2 %
+        - 'cell "Earth line of sight: Time with Earth in view (flat horizon): 49.8 %. Show source, method and limits."':
+          - 'button "Earth line of sight: Time with Earth in view (flat horizon): 49.8 %. Show source, method and limits."': 49.8 %
+      - 'row "Longest Earth outage Earth line of sight: Longest Earth outage (terrain horizon): 12.7 d. Show source, method and limits. Earth line of sight: Longest Earth outage (flat horizon): 13.8 d. Show source, method and limits."':
+        - rowheader "Longest Earth outage"
+        - 'cell "Earth line of sight: Longest Earth outage (terrain horizon): 12.7 d. Show source, method and limits."':
+          - 'button "Earth line of sight: Longest Earth outage (terrain horizon): 12.7 d. Show source, method and limits."': 12.7 d
+        - 'cell "Earth line of sight: Longest Earth outage (flat horizon): 13.8 d. Show source, method and limits."':
+          - 'button "Earth line of sight: Longest Earth outage (flat horizon): 13.8 d. Show source, method and limits."': 13.8 d
+      - 'row "Longest Earth pass Earth line of sight: Longest Earth pass (terrain horizon): 15.4 d. Show source, method and limits. Earth line of sight: Longest Earth pass (flat horizon): 14.2 d. Show source, method and limits."':
+        - rowheader "Longest Earth pass"
+        - 'cell "Earth line of sight: Longest Earth pass (terrain horizon): 15.4 d. Show source, method and limits."':
+          - 'button "Earth line of sight: Longest Earth pass (terrain horizon): 15.4 d. Show source, method and limits."': 15.4 d
+        - 'cell "Earth line of sight: Longest Earth pass (flat horizon): 14.2 d. Show source, method and limits."':
+          - 'button "Earth line of sight: Longest Earth pass (flat horizon): 14.2 d. Show source, method and limits."': 14.2 d
+  - paragraph: Geometric line of sight only. It does not imply a radio link.
+  - table "Terrain horizon":
+    - caption: Terrain horizon
+    - rowgroup:
+      - 'row "Terrain horizon Evidence for Terrain horizon: LUNARSEYE calculation"':
+        - 'columnheader "Terrain horizon Evidence for Terrain horizon: LUNARSEYE calculation"':
+          - text: Terrain horizon
+          - 'button "Evidence for Terrain horizon: LUNARSEYE calculation"': CALC
+    - rowgroup:
+      - 'row "Horizon elevation, min … max 1440 azimuths, 200 km; 0 truncated Horizon elevation, min … max: −3.36° … 1.29°. Show source, method and limits."':
+        - rowheader "Horizon elevation, min … max 1440 azimuths, 200 km; 0 truncated"
+        - 'cell "Horizon elevation, min … max: −3.36° … 1.29°. Show source, method and limits."':
+          - 'button "Horizon elevation, min … max: −3.36° … 1.29°. Show source, method and limits."': −3.36° … 1.29°
+      - 'row "Surface height at site above the 1737.4 km sphere; eye 2 m above it Surface height at site: 1942 m. Show source, method and limits."':
+        - rowheader "Surface height at site above the 1737.4 km sphere; eye 2 m above it"
+        - 'cell "Surface height at site: 1942 m. Show source, method and limits."':
+          - 'button "Surface height at site: 1942 m. Show source, method and limits."': 1942 m
+  - region "Timeline":
+    - button "Play"
+    - group "Playback rate":
+      - button "1 h/s"
+      - button "6 h/s"
+      - button "1 d/s" [pressed]
+      - button "5 d/s"
+    - text: 2027-01-01 00:00 UTC
+    - group "Analysis window":
+      - button "Year 2027" [pressed]
+      - button "90 days"
+      - button "30 days"
+    - text: "Sun elevation vs terrain horizon at its azimuth Sun disc visible filled: terrain · line: flat Earth elevation vs terrain horizon at its azimuth Earth disc visible filled: terrain · line: flat"
+    - slider "Timeline position":
+      - text: Left and right arrows move one sample, Shift with an arrow, Page Up and Page Down move one day, Home and End jump to the ends of the window.
+      - img
+      - img
+      - img
+      - img
+      - text: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+    - text: At 2027-01-01 00:00 UTC computed sample values (not interpolated)
+    - figure "3° × 3° · az 40.6°":
+      - img "Disc against the terrain horizon"
+      - text: 3° × 3° · az 40.6°
+    - 'heading "Sun Evidence for Sun geometry and visibility: LUNARSEYE calculation" [level=3]':
+      - text: Sun
+      - 'button "Evidence for Sun geometry and visibility: LUNARSEYE calculation"': CALC
+    - term: Azimuth / elevation
+    - definition:
+      - 'button "Sun azimuth and elevation: 40.61° / 1.42°. Show source, method and limits."': 40.61° / 1.42°
+    - term: Terrain horizon at that azimuth
+    - definition:
+      - 'button "Sun: terrain horizon at its azimuth: 0.61°. Show source, method and limits."': 0.61°
+    - term: Visible disc (terrain)
+    - definition:
+      - 'button "Visible Sun disc: 100.0 %. Show source, method and limits."': 100.0 %
+      - text: "flat: 100.0 %"
+    - figure "8° × 8° · az 144.6°":
+      - img "Disc against the terrain horizon"
+      - text: 8° × 8° · az 144.6°
+    - 'heading "Earth Evidence for Earth geometry and visibility: LUNARSEYE calculation" [level=3]':
+      - text: Earth
+      - 'button "Evidence for Earth geometry and visibility: LUNARSEYE calculation"': CALC
+    - term: Azimuth / elevation
+    - definition:
+      - 'button "Earth azimuth and elevation: 144.64° / −6.69°. Show source, method and limits."': 144.64° / −6.69°
+    - term: Terrain horizon at that azimuth
+    - definition:
+      - 'button "Earth: terrain horizon at its azimuth: −0.84°. Show source, method and limits."': −0.84°
+    - term: Visible disc (terrain)
+    - definition:
+      - 'button "Visible Earth disc: 0.0 %. Show source, method and limits."': 0.0 %
+      - text: "flat: 0.0 %"
+    - term: Line of sight
+    - definition: below the horizon
+    - paragraph: The disc drawings illustrate the computed geometry to scale. Quantitative values are the visible disc fractions, computed against the horizon mask.

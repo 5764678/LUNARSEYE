@@ -1,0 +1,1320 @@
+{
+  "url": "https://lunarseye.onrender.com/",
+  "title": "LUNARSEYE — lunar south-pole site analysis",
+  "aria": "- alert\n- banner:\n  - text: LUNARSEYE\n  - navigation \"Pages\":\n    - link \"Overview\":\n      - /url: /\n    - link \"Illumination & Earth\":\n      - /url: /illumination\n    - link \"Terrain\":\n      - /url: /terrain\n    - link \"Compare\":\n      - /url: /compare\n    - link \"Data\":\n      - /url: /data\n  - status \"API ready · SPICE kernels and DEM verified\"\n- complementary:\n  - heading \"Candidate sites\" [level=2]\n  - text: 27 cited\n  - paragraph:\n    - text: Coordinates are DEM tile centres from PGDA product 78, not selected landing points.\n    - 'button \"Evidence for Catalogue site coordinates: Derived data product\"': DERIVED\n  - list:\n    - listitem:\n      - 'button \"Connecting ridge demo 89.463°S · 222.510°E Artemis III region (2022): Connecting Ridge\" [pressed]'\n    - listitem:\n      - 'button \"Malapert massif demo 85.995°S · 359.764°E Artemis III region (2022): Malapert Massif\"'\n    - listitem:\n      - 'button \"Peak near Shackleton demo 88.811°S · 123.690°E Artemis III region (2022): Peak Near Shackleton\"'\n    - listitem:\n      - button \"Amundsen 1 83.905°S · 89.535°E\"\n    - listitem:\n      - 'button \"Amundsen rim 84.229°S · 69.444°E Artemis III region (2022): Amundsen Rim\"'\n    - listitem:\n      - button \"Cabeus exterior wall 1 86.924°S · 288.435°E\"\n    - listitem:\n      - 'button \"Connecting ridge extension 89.032°S · 258.001°E Artemis III region (2022): Connecting Ridge Extension\"'\n    - listitem:\n      - 'button \"Faustini Rim A 87.890°S · 90.000°E Artemis III region (2022): Faustini Rim A\"'\n    - listitem:\n      - 'button \"Haworth 86.764°S · 337.223°E Artemis III region (2022): Haworth\"'\n    - listitem:\n      - button \"Idel'son L crater 1 84.540°S · 126.904°E\"\n    - listitem:\n      - 'button \"Leibnitz beta plateau 85.427°S · 31.743°E Artemis III region (2022): Leibnitz Beta Plateau\"'\n    - listitem:\n      - 'button \"Leibnitz beta plateau, extended boundaries 85.427°S · 31.743°E Artemis III region (2022): Leibnitz Beta Plateau\"'\n    - listitem:\n      - button \"Malapert crater 1 84.803°S · 8.387°E\"\n    - listitem:\n      - 'button \"Nobile rim 1 85.438°S · 37.367°E Artemis III region (2022): Nobile Rim 1\"'\n    - listitem:\n      - 'button \"Nobile rim 2 83.954°S · 58.822°E Artemis III region (2022): Nobile Rim 2\"'\n    - listitem:\n      - button \"Shackleton Rim B 89.524°S · 56.310°E\"\n    - listitem:\n      - button \"Shackleton rim 89.767°S · 188.130°E\"\n    - listitem:\n      - button \"Shoemaker 87.183°S · 62.835°E\"\n    - listitem:\n      - button \"Shoemaker Rim A 88.079°S · 11.889°E\"\n    - listitem:\n      - button \"Shoemaker Rim B 88.383°S · 16.587°E\"\n    - listitem:\n      - button \"Shoemaker Rim C 88.965°S · 37.235°E\"\n    - listitem:\n      - button \"Shoemaker Rim D 88.632°S · 74.624°E\"\n    - listitem:\n      - button \"Shoemaker Rim E 87.946°S · 71.274°E\"\n    - listitem:\n      - button \"Shoemaker Rim F 87.342°S · 60.255°E\"\n    - listitem:\n      - 'button \"de Gerlache rim (SL2) 88.230°S · 295.372°E Artemis III region (2022): de Gerlache Rim (1 or 2)\"'\n    - listitem:\n      - 'button \"de Gerlache rim (Site11) 88.683°S · 292.068°E Artemis III region (2022): de Gerlache Rim (1 or 2)\"'\n    - listitem:\n      - 'button \"de Gerlache-Kocher massif 85.830°S · 243.678°E Artemis III region (2022): de Gerlache-Kocher Massif\"'\n- main:\n  - heading \"Overview · Connecting ridge\" [level=1]\n  - region \"About LUNARSEYE\":\n    - paragraph: \"Which lunar south-pole sites get sunlight, and can see Earth? LUNARSEYE answers with SPICE geometry and the LOLA terrain, and shows the source, method and limits behind every number: click any CALC DERIVED ASSUMED tag.\"\n    - paragraph: 1 Pick a cited site (list or globe marker) · 2 press Play or drag the timeline · 3 open the other pages for the horizon, the terrain and a side-by-side.\n    - link \"Compare the demo trio\":\n      - /url: /compare\n    - link \"Sky and horizon at this site\":\n      - /url: /illumination\n    - link \"Terrain at this site\":\n      - /url: /terrain\n  - text: Connecting ridge 89.463°S · 222.510°E Sun sub-solar point 1.01°S · 263.12°E\n  - 'button \"Evidence for Sun direction lighting the globe: Model output\"': MODEL\n  - text: Surface NASA SVS colour map (visualization only)\n  - 'button \"Evidence for Globe colour map: Derived data product\"': DERIVED\n  - group: Lit sphere, no terrain shadows\n  - heading \"Connecting ridge\" [level=2]\n  - text: 89.463°S · 222.510°E\n  - 'button \"Evidence for Connecting ridge: coordinates: Derived data product\"': DERIVED\n  - paragraph: 2027-01-01 → 2028-01-01 · every 1 h · 8761 samples. Run lengths are ± 1.0 h; ≤ and ≥ mark bounds.\n  - 'table \"Sunlight: terrain horizon against flat horizon\"':\n    - caption: \"Sunlight: terrain horizon against flat horizon\"\n    - rowgroup:\n      - 'row \"Sunlight Evidence for Sunlight: LUNARSEYE calculation Terrain Flat\"':\n        - 'columnheader \"Sunlight Evidence for Sunlight: LUNARSEYE calculation\"':\n          - text: Sunlight\n          - 'button \"Evidence for Sunlight: LUNARSEYE calculation\"': CALC\n        - columnheader \"Terrain\"\n        - columnheader \"Flat\"\n    - rowgroup:\n      - 'row \"Mean visible Sun disc Sunlight: Mean visible Sun disc (terrain horizon): 68.5 %. Show source, method and limits. Sunlight: Mean visible Sun disc (flat horizon): 51.9 %. Show source, method and limits.\"':\n        - rowheader \"Mean visible Sun disc\"\n        - 'cell \"Sunlight: Mean visible Sun disc (terrain horizon): 68.5 %. Show source, method and limits.\"':\n          - 'button \"Sunlight: Mean visible Sun disc (terrain horizon): 68.5 %. Show source, method and limits.\"': 68.5 %\n        - 'cell \"Sunlight: Mean visible Sun disc (flat horizon): 51.9 %. Show source, method and limits.\"':\n          - 'button \"Sunlight: Mean visible Sun disc (flat horizon): 51.9 %. Show source, method and limits.\"': 51.9 %\n      - 'row \"Time with direct sunlight Sunlight: Time with direct sunlight (terrain horizon): 73.5 %. Show source, method and limits. Sunlight: Time with direct sunlight (flat horizon): 57.3 %. Show source, method and limits.\"':\n        - rowheader \"Time with direct sunlight\"\n        - 'cell \"Sunlight: Time with direct sunlight (terrain horizon): 73.5 %. Show source, method and limits.\"':\n          - 'button \"Sunlight: Time with direct sunlight (terrain horizon): 73.5 %. Show source, method and limits.\"': 73.5 %\n        - 'cell \"Sunlight: Time with direct sunlight (flat horizon): 57.3 %. Show source, method and limits.\"':\n          - 'button \"Sunlight: Time with direct sunlight (flat horizon): 57.3 %. Show source, method and limits.\"': 57.3 %\n      - 'row \"Longest darkness Sunlight: Longest darkness (terrain horizon): 19.7 d. Show source, method and limits. Sunlight: Longest darkness (flat horizon): 137.5 d. Show source, method and limits.\"':\n        - rowheader \"Longest darkness\"\n        - 'cell \"Sunlight: Longest darkness (terrain horizon): 19.7 d. Show source, method and limits.\"':\n          - 'button \"Sunlight: Longest darkness (terrain horizon): 19.7 d. Show source, method and limits.\"': 19.7 d\n        - 'cell \"Sunlight: Longest darkness (flat horizon): 137.5 d. Show source, method and limits.\"':\n          - 'button \"Sunlight: Longest darkness (flat horizon): 137.5 d. Show source, method and limits.\"': 137.5 d\n      - 'row \"Longest sunlit run Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. Show source, method and limits. Sunlight: Longest sunlit run (flat horizon): ≥ 139.8 d. Show source, method and limits.\"':\n        - rowheader \"Longest sunlit run\"\n        - 'cell \"Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. Show source, method and limits.\"':\n          - 'button \"Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. Show source, method and limits.\"': ≥ 154.5 d\n        - 'cell \"Sunlight: Longest sunlit run (flat horizon): ≥ 139.8 d. Show source, method and limits.\"':\n          - 'button \"Sunlight: Longest sunlit run (flat horizon): ≥ 139.8 d. Show source, method and limits.\"': ≥ 139.8 d\n  - 'table \"Earth line of sight: terrain horizon against flat horizon\"':\n    - caption: \"Earth line of sight: terrain horizon against flat horizon\"\n    - rowgroup:\n      - 'row \"Earth line of sight Evidence for Earth line of sight: LUNARSEYE calculation Terrain Flat\"':\n        - 'columnheader \"Earth line of sight Evidence for Earth line of sight: LUNARSEYE calculation\"':\n          - text: Earth line of sight\n          - 'button \"Evidence for Earth line of sight: LUNARSEYE calculation\"': CALC\n        - columnheader \"Terrain\"\n        - columnheader \"Flat\"\n    - rowgroup:\n      - 'row \"Mean visible Earth disc Earth line of sight: Mean visible Earth disc (terrain horizon): 49.7 %. Show source, method and limits. Earth line of sight: Mean visible Earth disc (flat horizon): 45.2 %. Show source, method and limits.\"':\n        - rowheader \"Mean visible Earth disc\"\n        - 'cell \"Earth line of sight: Mean visible Earth disc (terrain horizon): 49.7 %. Show source, method and limits.\"':\n          - 'button \"Earth line of sight: Mean visible Earth disc (terrain horizon): 49.7 %. Show source, method and limits.\"': 49.7 %\n        - 'cell \"Earth line of sight: Mean visible Earth disc (flat horizon): 45.2 %. Show source, method and limits.\"':\n          - 'button \"Earth line of sight: Mean visible Earth disc (flat horizon): 45.2 %. Show source, method and limits.\"': 45.2 %\n      - 'row \"Time with Earth in view Earth line of sight: Time with Earth in view (terrain horizon): 54.2 %. Show source, method and limits. Earth line of sight: Time with Earth in view (flat horizon): 49.8 %. Show source, method and limits.\"':\n        - rowheader \"Time with Earth in view\"\n        - 'cell \"Earth line of sight: Time with Earth in view (terrain horizon): 54.2 %. Show source, method and limits.\"':\n          - 'button \"Earth line of sight: Time with Earth in view (terrain horizon): 54.2 %. Show source, method and limits.\"': 54.2 %\n        - 'cell \"Earth line of sight: Time with Earth in view (flat horizon): 49.8 %. Show source, method and limits.\"':\n          - 'button \"Earth line of sight: Time with Earth in view (flat horizon): 49.8 %. Show source, method and limits.\"': 49.8 %\n      - 'row \"Longest Earth outage Earth line of sight: Longest Earth outage (terrain horizon): 12.7 d. Show source, method and limits. Earth line of sight: Longest Earth outage (flat horizon): 13.8 d. Show source, method and limits.\"':\n        - rowheader \"Longest Earth outage\"\n        - 'cell \"Earth line of sight: Longest Earth outage (terrain horizon): 12.7 d. Show source, method and limits.\"':\n          - 'button \"Earth line of sight: Longest Earth outage (terrain horizon): 12.7 d. Show source, method and limits.\"': 12.7 d\n        - 'cell \"Earth line of sight: Longest Earth outage (flat horizon): 13.8 d. Show source, method and limits.\"':\n          - 'button \"Earth line of sight: Longest Earth outage (flat horizon): 13.8 d. Show source, method and limits.\"': 13.8 d\n      - 'row \"Longest Earth pass Earth line of sight: Longest Earth pass (terrain horizon): 15.4 d. Show source, method and limits. Earth line of sight: Longest Earth pass (flat horizon): 14.2 d. Show source, method and limits.\"':\n        - rowheader \"Longest Earth pass\"\n        - 'cell \"Earth line of sight: Longest Earth pass (terrain horizon): 15.4 d. Show source, method and limits.\"':\n          - 'button \"Earth line of sight: Longest Earth pass (terrain horizon): 15.4 d. Show source, method and limits.\"': 15.4 d\n        - 'cell \"Earth line of sight: Longest Earth pass (flat horizon): 14.2 d. Show source, method and limits.\"':\n          - 'button \"Earth line of sight: Longest Earth pass (flat horizon): 14.2 d. Show source, method and limits.\"': 14.2 d\n  - paragraph: Geometric line of sight only. It does not imply a radio link.\n  - table \"Terrain horizon\":\n    - caption: Terrain horizon\n    - rowgroup:\n      - 'row \"Terrain horizon Evidence for Terrain horizon: LUNARSEYE calculation\"':\n        - 'columnheader \"Terrain horizon Evidence for Terrain horizon: LUNARSEYE calculation\"':\n          - text: Terrain horizon\n          - 'button \"Evidence for Terrain horizon: LUNARSEYE calculation\"': CALC\n    - rowgroup:\n      - 'row \"Horizon elevation, min … max 1440 azimuths, 200 km; 0 truncated Horizon elevation, min … max: −3.36° … 1.29°. Show source, method and limits.\"':\n        - rowheader \"Horizon elevation, min … max 1440 azimuths, 200 km; 0 truncated\"\n        - 'cell \"Horizon elevation, min … max: −3.36° … 1.29°. Show source, method and limits.\"':\n          - 'button \"Horizon elevation, min … max: −3.36° … 1.29°. Show source, method and limits.\"': −3.36° … 1.29°\n      - 'row \"Surface height at site above the 1737.4 km sphere; eye 2 m above it Surface height at site: 1942 m. Show source, method and limits.\"':\n        - rowheader \"Surface height at site above the 1737.4 km sphere; eye 2 m above it\"\n        - 'cell \"Surface height at site: 1942 m. Show source, method and limits.\"':\n          - 'button \"Surface height at site: 1942 m. Show source, method and limits.\"': 1942 m\n  - region \"Timeline\":\n    - button \"Play\"\n    - group \"Playback rate\":\n      - button \"1 h/s\"\n      - button \"6 h/s\"\n      - button \"1 d/s\" [pressed]\n      - button \"5 d/s\"\n    - text: 2027-01-01 00:00 UTC\n    - group \"Analysis window\":\n      - button \"Year 2027\" [pressed]\n      - button \"90 days\"\n      - button \"30 days\"\n    - text: \"Sun elevation vs terrain horizon at its azimuth Sun disc visible filled: terrain · line: flat Earth elevation vs terrain horizon at its azimuth Earth disc visible filled: terrain · line: flat\"\n    - slider \"Timeline position\":\n      - text: Left and right arrows move one sample, Shift with an arrow, Page Up and Page Down move one day, Home and End jump to the ends of the window.\n      - img\n      - img\n      - img\n      - img\n      - text: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n    - text: At 2027-01-01 00:00 UTC computed sample values (not interpolated)\n    - figure \"3° × 3° · az 40.6°\":\n      - img \"Disc against the terrain horizon\"\n      - text: 3° × 3° · az 40.6°\n    - 'heading \"Sun Evidence for Sun geometry and visibility: LUNARSEYE calculation\" [level=3]':\n      - text: Sun\n      - 'button \"Evidence for Sun geometry and visibility: LUNARSEYE calculation\"': CALC\n    - term: Azimuth / elevation\n    - definition:\n      - 'button \"Sun azimuth and elevation: 40.61° / 1.42°. Show source, method and limits.\"': 40.61° / 1.42°\n    - term: Terrain horizon at that azimuth\n    - definition:\n      - 'button \"Sun: terrain horizon at its azimuth: 0.61°. Show source, method and limits.\"': 0.61°\n    - term: Visible disc (terrain)\n    - definition:\n      - 'button \"Visible Sun disc: 100.0 %. Show source, method and limits.\"': 100.0 %\n      - text: \"flat: 100.0 %\"\n    - figure \"8° × 8° · az 144.6°\":\n      - img \"Disc against the terrain horizon\"\n      - text: 8° × 8° · az 144.6°\n    - 'heading \"Earth Evidence for Earth geometry and visibility: LUNARSEYE calculation\" [level=3]':\n      - text: Earth\n      - 'button \"Evidence for Earth geometry and visibility: LUNARSEYE calculation\"': CALC\n    - term: Azimuth / elevation\n    - definition:\n      - 'button \"Earth azimuth and elevation: 144.64° / −6.69°. Show source, method and limits.\"': 144.64° / −6.69°\n    - term: Terrain horizon at that azimuth\n    - definition:\n      - 'button \"Earth: terrain horizon at its azimuth: −0.84°. Show source, method and limits.\"': −0.84°\n    - term: Visible disc (terrain)\n    - definition:\n      - 'button \"Visible Earth disc: 0.0 %. Show source, method and limits.\"': 0.0 %\n      - text: \"flat: 0.0 %\"\n    - term: Line of sight\n    - definition: below the horizon\n    - paragraph: The disc drawings illustrate the computed geometry to scale. Quantitative values are the visible disc fractions, computed against the horizon mask.",
+  "structure": {
+    "landmarks": [
+      "header.topbar",
+      "nav[Pages]",
+      "aside.sidebar",
+      "main.main",
+      "section[About LUNARSEYE].intro",
+      "section[Timeline].timeline"
+    ],
+    "headings": [
+      {
+        "level": "H2",
+        "text": "Candidate sites",
+        "srOnly": false
+      },
+      {
+        "level": "H1",
+        "text": "Overview · Connecting ridge",
+        "srOnly": true
+      },
+      {
+        "level": "H2",
+        "text": "Connecting ridge",
+        "srOnly": false
+      },
+      {
+        "level": "H3",
+        "text": "Sun CALC",
+        "srOnly": false
+      },
+      {
+        "level": "H3",
+        "text": "Earth CALC",
+        "srOnly": false
+      }
+    ],
+    "canvases": [
+      {
+        "label": null,
+        "role": null,
+        "tabindex": null,
+        "w": 752,
+        "h": 548,
+        "parent": ""
+      }
+    ],
+    "svgs": [
+      {
+        "label": null,
+        "role": null,
+        "hidden": "true",
+        "cls": "icon",
+        "title": false,
+        "inButton": false
+      },
+      {
+        "label": null,
+        "role": null,
+        "hidden": "true",
+        "cls": "icon",
+        "title": false,
+        "inButton": false
+      },
+      {
+        "label": null,
+        "role": null,
+        "hidden": "true",
+        "cls": "icon chev",
+        "title": false,
+        "inButton": false
+      },
+      {
+        "label": null,
+        "role": null,
+        "hidden": null,
+        "cls": "",
+        "title": false,
+        "inButton": false
+      },
+      {
+        "label": null,
+        "role": null,
+        "hidden": null,
+        "cls": "",
+        "title": false,
+        "inButton": false
+      },
+      {
+        "label": null,
+        "role": null,
+        "hidden": null,
+        "cls": "",
+        "title": false,
+        "inButton": false
+      },
+      {
+        "label": null,
+        "role": null,
+        "hidden": null,
+        "cls": "",
+        "title": false,
+        "inButton": false
+      },
+      {
+        "label": "Disc against the terrain horizon",
+        "role": "img",
+        "hidden": null,
+        "cls": "disk-view",
+        "title": false,
+        "inButton": false
+      },
+      {
+        "label": "Disc against the terrain horizon",
+        "role": "img",
+        "hidden": null,
+        "cls": "disk-view",
+        "title": false,
+        "inButton": false
+      }
+    ],
+    "liveRegions": [
+      {
+        "tag": "div",
+        "role": "status",
+        "live": null,
+        "text": "API ready · SPICE kernels and DEM verified"
+      }
+    ],
+    "skipLink": [],
+    "lang": "en",
+    "scrollContainers": [
+      {
+        "tag": "aside",
+        "cls": "sidebar",
+        "sh": 2147,
+        "ch": 856
+      },
+      {
+        "tag": "main",
+        "cls": "main",
+        "sh": 1336,
+        "ch": 856
+      }
+    ],
+    "docScroll": {
+      "sh": 900,
+      "ch": 900
+    },
+    "focusableCount": 79
+  },
+  "interactive": [
+    {
+      "tag": "a",
+      "role": "",
+      "cls": "",
+      "name": "Overview",
+      "x": 131,
+      "y": 6,
+      "w": 79.8,
+      "h": 32,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "cls": "",
+      "name": "Illumination & Earth",
+      "x": 215,
+      "y": 6,
+      "w": 144.4,
+      "h": 32,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "cls": "",
+      "name": "Terrain",
+      "x": 363,
+      "y": 6,
+      "w": 65.9,
+      "h": 32,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "cls": "",
+      "name": "Compare",
+      "x": 433,
+      "y": 6,
+      "w": 78,
+      "h": 32,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "cls": "",
+      "name": "Data",
+      "x": 515,
+      "y": 6,
+      "w": 51.9,
+      "h": 32,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-derived_product",
+      "name": "Evidence for Catalogue site coordinates: Derived data produc",
+      "x": 12,
+      "y": 117,
+      "w": 65.3,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site-toggle",
+      "name": "Selected site: Connecting ridge89.463°S · 222.510°E",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "visible": false,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Connecting ridge demo 89.463°S · 222.510°E Artemis III regio",
+      "x": 12,
+      "y": 145,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Malapert massif demo 85.995°S · 359.764°E Artemis III region",
+      "x": 12,
+      "y": 224,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Peak near Shackleton demo 88.811°S · 123.690°E Artemis III r",
+      "x": 12,
+      "y": 304,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Amundsen 1 83.905°S · 89.535°E",
+      "x": 12,
+      "y": 401,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Amundsen rim 84.229°S · 69.444°E Artemis III region (2022): ",
+      "x": 12,
+      "y": 461,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Cabeus exterior wall 1 86.924°S · 288.435°E",
+      "x": 12,
+      "y": 541,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Connecting ridge extension 89.032°S · 258.001°E Artemis III ",
+      "x": 12,
+      "y": 601,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Faustini Rim A 87.890°S · 90.000°E Artemis III region (2022)",
+      "x": 12,
+      "y": 698,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Haworth 86.764°S · 337.223°E Artemis III region (2022): Hawo",
+      "x": 12,
+      "y": 778,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Idel'son L crater 1 84.540°S · 126.904°E",
+      "x": 12,
+      "y": 857,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Leibnitz beta plateau 85.427°S · 31.743°E Artemis III region",
+      "x": 12,
+      "y": 917,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Leibnitz beta plateau, extended boundaries 85.427°S · 31.743",
+      "x": 12,
+      "y": 1014,
+      "w": 263,
+      "h": 111.9,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Malapert crater 1 84.803°S · 8.387°E",
+      "x": 12,
+      "y": 1130,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Nobile rim 1 85.438°S · 37.367°E Artemis III region (2022): ",
+      "x": 12,
+      "y": 1191,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Nobile rim 2 83.954°S · 58.822°E Artemis III region (2022): ",
+      "x": 12,
+      "y": 1270,
+      "w": 263,
+      "h": 75.6,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shackleton Rim B 89.524°S · 56.310°E",
+      "x": 12,
+      "y": 1350,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shackleton rim 89.767°S · 188.130°E",
+      "x": 12,
+      "y": 1410,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker 87.183°S · 62.835°E",
+      "x": 12,
+      "y": 1470,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim A 88.079°S · 11.889°E",
+      "x": 12,
+      "y": 1530,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim B 88.383°S · 16.587°E",
+      "x": 12,
+      "y": 1591,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim C 88.965°S · 37.235°E",
+      "x": 12,
+      "y": 1651,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim D 88.632°S · 74.624°E",
+      "x": 12,
+      "y": 1711,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim E 87.946°S · 71.274°E",
+      "x": 12,
+      "y": 1771,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "Shoemaker Rim F 87.342°S · 60.255°E",
+      "x": 12,
+      "y": 1832,
+      "w": 263,
+      "h": 56.2,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "de Gerlache rim (SL2) 88.230°S · 295.372°E Artemis III regio",
+      "x": 12,
+      "y": 1892,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "de Gerlache rim (Site11) 88.683°S · 292.068°E Artemis III re",
+      "x": 12,
+      "y": 1989,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "site",
+      "name": "de Gerlache-Kocher massif 85.830°S · 243.678°E Artemis III r",
+      "x": 12,
+      "y": 2086,
+      "w": 263,
+      "h": 93,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "cls": "btn primary",
+      "name": "Compare the demo trio",
+      "x": 304,
+      "y": 125,
+      "w": 164.3,
+      "h": 32,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "cls": "btn",
+      "name": "Sky and horizon at this site",
+      "x": 476,
+      "y": 125,
+      "w": 185.4,
+      "h": 32,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "cls": "btn",
+      "name": "Terrain at this site",
+      "x": 670,
+      "y": 125,
+      "w": 132.9,
+      "h": 32,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "canvas",
+      "role": "",
+      "cls": "",
+      "name": "",
+      "x": 288,
+      "y": 170,
+      "w": 752,
+      "h": 548.9,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-model",
+      "name": "Evidence for Sun direction lighting the globe: Model output",
+      "x": 524,
+      "y": 210,
+      "w": 51.2,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-derived_product",
+      "name": "Evidence for Globe colour map: Derived data product",
+      "x": 583,
+      "y": 232,
+      "w": 65.3,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "summary",
+      "role": "",
+      "cls": "",
+      "name": "Lit sphere, no terrain shadows",
+      "x": 313,
+      "y": 256,
+      "w": 205.7,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-derived_product",
+      "name": "Evidence for Connecting ridge: coordinates: Derived data pro",
+      "x": 1359,
+      "y": 180,
+      "w": 65.3,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-calculation",
+      "name": "Evidence for Sunlight: LUNARSEYE calculation",
+      "x": 1115,
+      "y": 241,
+      "w": 44.2,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Mean visible Sun disc (terrain horizon): 68.5 %. S",
+      "x": 1294,
+      "y": 274,
+      "w": 46.8,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Mean visible Sun disc (flat horizon): 51.9 %. Show",
+      "x": 1380,
+      "y": 274,
+      "w": 46.1,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Time with direct sunlight (terrain horizon): 73.5 ",
+      "x": 1294,
+      "y": 303,
+      "w": 46.8,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Time with direct sunlight (flat horizon): 57.3 %. ",
+      "x": 1380,
+      "y": 303,
+      "w": 46.1,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Longest darkness (terrain horizon): 19.7 d. Show s",
+      "x": 1298,
+      "y": 332,
+      "w": 42.2,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Longest darkness (flat horizon): 137.5 d. Show sou",
+      "x": 1377,
+      "y": 332,
+      "w": 49.4,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Longest sunlit run (terrain horizon): ≥ 154.5 d. S",
+      "x": 1280,
+      "y": 361,
+      "w": 60.8,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sunlight: Longest sunlit run (flat horizon): ≥ 139.8 d. Show",
+      "x": 1366,
+      "y": 361,
+      "w": 60.2,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-calculation",
+      "name": "Evidence for Earth line of sight: LUNARSEYE calculation",
+      "x": 1171,
+      "y": 401,
+      "w": 44.2,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Mean visible Earth disc (terrain horizo",
+      "x": 1309,
+      "y": 434,
+      "w": 46.8,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Mean visible Earth disc (flat horizon):",
+      "x": 1380,
+      "y": 434,
+      "w": 46.1,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Time with Earth in view (terrain horizo",
+      "x": 1309,
+      "y": 463,
+      "w": 46.8,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Time with Earth in view (flat horizon):",
+      "x": 1380,
+      "y": 463,
+      "w": 46.1,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Longest Earth outage (terrain horizon):",
+      "x": 1314,
+      "y": 492,
+      "w": 42.2,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Longest Earth outage (flat horizon): 13",
+      "x": 1384,
+      "y": 492,
+      "w": 41.5,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Longest Earth pass (terrain horizon): 1",
+      "x": 1314,
+      "y": 521,
+      "w": 42.2,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth line of sight: Longest Earth pass (flat horizon): 14.2",
+      "x": 1384,
+      "y": 521,
+      "w": 41.5,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-calculation",
+      "name": "Evidence for Terrain horizon: LUNARSEYE calculation",
+      "x": 1156,
+      "y": 590,
+      "w": 44.2,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Horizon elevation, min … max: −3.36° … 1.29°. Show source, m",
+      "x": 1330,
+      "y": 629,
+      "w": 96,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Surface height at site: 1942 m. Show source, method and limi",
+      "x": 1376,
+      "y": 670,
+      "w": 49.8,
+      "h": 24,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "btn primary",
+      "name": "Play",
+      "x": 304,
+      "y": 732,
+      "w": 92,
+      "h": 32,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "1 h/s",
+      "x": 411,
+      "y": 734,
+      "w": 54.3,
+      "h": 28,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "6 h/s",
+      "x": 467,
+      "y": 734,
+      "w": 54.3,
+      "h": 28,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "1 d/s",
+      "x": 524,
+      "y": 734,
+      "w": 54.4,
+      "h": 28,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "5 d/s",
+      "x": 580,
+      "y": 734,
+      "w": 54.4,
+      "h": 28,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "Year 2027",
+      "x": 1191,
+      "y": 734,
+      "w": 84.9,
+      "h": 28,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "90 days",
+      "x": 1278,
+      "y": 734,
+      "w": 70.4,
+      "h": 28,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "",
+      "name": "30 days",
+      "x": 1351,
+      "y": 734,
+      "w": 70.4,
+      "h": 28,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "div",
+      "role": "slider",
+      "cls": "track",
+      "name": "Timeline position",
+      "x": 524,
+      "y": 777,
+      "w": 900,
+      "h": 316,
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-calculation",
+      "name": "Evidence for Sun geometry and visibility: LUNARSEYE calculat",
+      "x": 514,
+      "y": 1145,
+      "w": 44.2,
+      "h": 24,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sun azimuth and elevation: 40.61° / 1.42°. Show source, meth",
+      "x": 671,
+      "y": 1174,
+      "w": 89,
+      "h": 24,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Sun: terrain horizon at its azimuth: 0.61°. Show source, met",
+      "x": 671,
+      "y": 1202,
+      "w": 37,
+      "h": 24,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Visible Sun disc: 100.0 %. Show source, method and limits.",
+      "x": 671,
+      "y": 1230,
+      "w": 53.9,
+      "h": 24,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "ev ev-calculation",
+      "name": "Evidence for Earth geometry and visibility: LUNARSEYE calcul",
+      "x": 1075,
+      "y": 1145,
+      "w": 44.2,
+      "h": 24,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth azimuth and elevation: 144.64° / −6.69°. Show source, ",
+      "x": 1222,
+      "y": 1174,
+      "w": 104.6,
+      "h": 24,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Earth: terrain horizon at its azimuth: −0.84°. Show source, ",
+      "x": 1222,
+      "y": 1202,
+      "w": 44.8,
+      "h": 24,
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "cls": "inspect",
+      "name": "Visible Earth disc: 0.0 %. Show source, method and limits.",
+      "x": 1222,
+      "y": 1230,
+      "w": 38.3,
+      "h": 24,
+      "visible": true,
+      "inViewport": false
+    }
+  ],
+  "logs": {
+    "console": [
+      "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "warning: [.WebGL-0x3d24003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "warning: [.WebGL-0x3d24003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "warning: [.WebGL-0x3d24003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "warning: [.WebGL-0x3d24003c3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "failed": [],
+    "http": [],
+    "requests": [
+      {
+        "t": 1797128975149,
+        "url": "https://lunarseye.onrender.com/",
+        "type": "document"
+      },
+      {
+        "t": 1797128975586,
+        "url": "https://lunarseye.onrender.com/_next/static/media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2",
+        "type": "font"
+      },
+      {
+        "t": 1797128975586,
+        "url": "https://lunarseye.onrender.com/_next/static/media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2",
+        "type": "font"
+      },
+      {
+        "t": 1797128975586,
+        "url": "https://lunarseye.onrender.com/_next/static/media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2",
+        "type": "font"
+      },
+      {
+        "t": 1797128975586,
+        "url": "https://lunarseye.onrender.com/_next/static/media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2",
+        "type": "font"
+      },
+      {
+        "t": 1797128975586,
+        "url": "https://lunarseye.onrender.com/_next/static/media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2",
+        "type": "font"
+      },
+      {
+        "t": 1797128975589,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/2mwsshx8b07_v.css",
+        "type": "stylesheet"
+      },
+      {
+        "t": 1797128975589,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/3y705tc4v-41-.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128975589,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/1k2w3nq2-wg_-.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128975589,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/3b7zaxjchngh_.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128975589,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/3_-scul-bpw8-.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128975589,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128975589,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/2p0y_qdxq670i.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128975589,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/0fcrt84gk3u-8.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128975589,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/2mvvznii7ubvo.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128975589,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/3akxfrohhhw6_.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128976195,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/1ahceihhd6g_5.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128976195,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/2vj9ymld5wbl2.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128976217,
+        "url": "https://lunarseye.onrender.com/api/health",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128976218,
+        "url": "https://lunarseye.onrender.com/api/v1/sites",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128976218,
+        "url": "https://lunarseye.onrender.com/api/v1/ephemeris/sun?start_utc=2027-01-01T00%3A00%3A00Z&end_utc=2028-01-01T00%3A00%3A00Z&step_s=3600",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128976218,
+        "url": "https://lunarseye.onrender.com/textures/moon/manifest.json",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128976221,
+        "url": "https://lunarseye.onrender.com/?_rsc=5CB68i4pnAekjehf",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128976221,
+        "url": "https://lunarseye.onrender.com/illumination?_rsc=5CB68i4pnAekjehf",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128976221,
+        "url": "https://lunarseye.onrender.com/terrain?_rsc=5CB68i4pnAekjehf",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128976221,
+        "url": "https://lunarseye.onrender.com/compare?_rsc=5CB68i4pnAekjehf",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128976446,
+        "url": "https://lunarseye.onrender.com/data?_rsc=5CB68i4pnAekjehf",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128976694,
+        "url": "https://lunarseye.onrender.com/?_rsc=8nTjltbQWvg6NcbE",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128976695,
+        "url": "https://lunarseye.onrender.com/textures/moon/moon-color.jpg",
+        "type": "image"
+      },
+      {
+        "t": 1797128976751,
+        "url": "https://lunarseye.onrender.com/illumination?_rsc=VDzkfJfXbcywfNIJ",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128977913,
+        "url": "https://lunarseye.onrender.com/terrain?_rsc=llLwi0_ucb4yMQsD",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128977916,
+        "url": "https://lunarseye.onrender.com/compare?_rsc=d6gsQpXOX6Qck2s5",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128977916,
+        "url": "https://lunarseye.onrender.com/data?_rsc=Kzg0MJzQkVU_6FgF",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128977918,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/23-1f6o8c13wt.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128978705,
+        "url": "https://lunarseye.onrender.com/api/v1/sites/91d5b1cd-a013-5587-a197-97254c02e844/timeline?start_utc=2027-01-01T00%3A00%3A00Z&end_utc=2028-01-01T00%3A00%3A00Z&step_s=3600",
+        "type": "fetch"
+      },
+      {
+        "t": 1797128978708,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/0hrya6l8_jhca.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128978710,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/0k3f6jk3_iq9x.js",
+        "type": "script"
+      },
+      {
+        "t": 1797128978711,
+        "url": "https://lunarseye.onrender.com/_next/static/chunks/2-jkbfzzzto7t.js",
+        "type": "script"
+      }
+    ]
+  }
+}

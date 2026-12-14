@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>harness self-test</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 14px/1.4 var(--font-sans); }
+  #stage { position: relative; width: 1500px; height: 760px; }
+  canvas, svg { position: absolute; left: 20px; top: 20px; }
+  #log { position: absolute; left: 790px; top: 20px; width: 690px; font: 12px/1.5 var(--font-mono); white-space: pre-wrap; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage"><div id="log"></div></div>
+<script src="/vendor/d3/dist/d3.min.js"></script>
+<script type="module">
+import { loadScene, paintGrid, RAMPS, polarFromEquirect } from "/shared/terrain.js";
+import { loadSites, loadSun, loadSiteStats, loadTimeline, runsOf, longest, dailyBins, fmtDate } from "/shared/data.js";
+import { latLonToMap, fmtLat } from "/shared/geo.js";
+
+const log = (...a) => { document.getElementById("log").textContent += a.join(" ") + "\n"; console.log(a.join(" ")); };
+const t0 = performance.now();
+const grid = await loadScene();
+const sites = await loadSites();
+const sun = await loadSun("year");
+const stats = await loadSiteStats();
+log(`grid ${grid.n}x${grid.n}, spacing ${grid.spacing.toFixed(1)} m, h ${grid.hMin}..${grid.hMax} m; sites ${sites.length}; sun samples ${sun.n}; stats for ${stats.size} sites`);
+
+// 1) sanity: scene height at the three demo sites vs API surface heights (timeline observer.surface_height_m)
+for (const key of ["shackleton", "malapert", "connecting-ridge"]) {
+  const tl = await loadTimeline(key, "30d");
+  const [x, y] = latLonToMap(tl.site.latitude_deg, tl.site.longitude_deg);
+  const hg = grid.heightAtMap(x, y);
+  log(`${tl.site.name}: scene height ${hg === null ? "outside grid" : hg.toFixed(0) + " m"}  vs API surface_height ${tl.observer.surface_height_m.toFixed(0)} m`);
+}
+
+// 2) real illumination with cast shadows at 2027-01-01T00:00Z
+const t1 = performance.now();
+const s = sun.at(Date.UTC(2027, 0, 1));
+const ill = grid.illuminate(s.dir);
+let litCount = 0; for (const v of ill.lit) litCount += v;
+log(`illuminate(): ${((performance.now() - t1) / 1000).toFixed(1)} s, lit cells ${(100 * litCount / ill.lit.length).toFixed(1)} %  sun dir ${s.dir.map((v) => v.toFixed(3))}`);
+
+// 3) draw: left = hillshade + real sunlit overlay with sites; right = contour test
+const size = 740;
+const hs = grid.hillshade({ azDeg: 315, altDeg: 35, exag: 3 });
+const base = paintGrid(grid, (i) => { const v = hs[i]; const c = RAMPS.grey(0.12 + 0.88 * v); return ill.lit[i] ? [c[0] * 1.0 + 28, c[1] * 0.97 + 22, c[2] * 0.85 + 4] : [c[0] * 0.45, c[1] * 0.5, c[2] * 0.6]; }, size / grid.n);
+base.style.cssText = `left:20px;top:20px;width:${size}px;height:${size}px`;
+document.getElementById("stage").appendChild(base);
+const svg = d3.select("#stage").append("svg").attr("width", size).attr("height", size);
+const px = (mx, my) => [((mx + grid.half) / (2 * grid.half)) * size, ((grid.half - my) / (2 * grid.half)) * size];
+const contours = grid.contourPaths(d3.range(-4000, 7001, 1000), (c, r) => [(c / (grid.n - 1)) * size, (r / (grid.n - 1)) * size]);
+svg.selectAll("path.k").data(contours).join("path").attr("d", (d) => d.d).attr("fill", "none").attr("stroke", "#ffffff").attr("stroke-opacity", 0.22).attr("stroke-width", 0.6);
+for (const st of sites) {
+  const [x, y] = px(st.x, st.y);
+  if (x < 0 || y < 0 || x > size || y > size) continue;
+  svg.append("circle").attr("cx", x).attr("cy", y).attr("r", st.demo ? 6 : 3.5).attr("fill", st.demo ? "#fff" : "#c3cbd6").attr("stroke", "#000");
+  if (st.demo) svg.append("text").attr("x", x + 9).attr("y", y + 4).attr("fill", "#fff").attr("font-size", 12).text(st.name);
+}
+// pole cross
+const [cx, cy] = px(0, 0);
+svg.append("path").attr("d", `M${cx - 8},${cy}H${cx + 8}M${cx},${cy - 8}V${cy + 8}`).attr("stroke", "#ffd166").attr("stroke-width", 1.5);
+
+// 4) polar projection of the NASA colour map (all sites reachable to -80°)
+const t2 = performance.now();
+const pol = await polarFromEquirect({ latMinDeg: -80, sizePx: 700 });
+log(`polarFromEquirect(): ${((performance.now() - t2) / 1000).toFixed(1)} s`);
+pol.canvas.style.cssText = `left:790px;top:420px;width:340px;height:340px`;
+document.getElementById("stage").appendChild(pol.canvas);
+const svg2 = d3.select("#stage").append("svg").style("left", "790px").style("top", "420px").attr("width", 340).attr("height", 340);
+for (const st of sites) {
+  const x = ((st.x + pol.halfM) / (2 * pol.halfM)) * 340, y = ((pol.halfM - st.y) / (2 * pol.halfM)) * 340;
+  svg2.append("circle").attr("cx", x).attr("cy", y).attr("r", st.demo ? 4 : 2.2).attr("fill", st.demo ? "#ffd166" : "#fff").attr("stroke", "#000").attr("stroke-width", 0.6);
+}
+
+// 5) timeline helpers
+const tl = await loadTimeline("shackleton", "year");
+const dark = runsOf(tl, (i) => tl.sun.vis[i] === 0);
+const d = longest(dark);
+log(`Shackleton-peak: longest dark run ${d.n} h = ${(d.n / 24).toFixed(1)} d (${fmtDate(d.startMs)} - ${fmtDate(d.endMs)}); API says longest_hidden_s ${(tl.sun.summary.terrain.longest_hidden_s / 86400).toFixed(1)} d`);
+const days = dailyBins(tl, tl.sun);
+log(`daily bins ${days.length}; first ${days[0].iso} lit ${days[0].hoursLit} h; mean hours/day ${(days.reduce((a, b) => a + b.hoursLit, 0) / days.length).toFixed(1)}`);
+const st = stats.get(tl.site.id);
+log(`stats cell: sun_illuminated_fraction ${st.sun_illuminated_fraction}, earth_visible_fraction ${st.earth_visible_fraction}`);
+log(`total ${(performance.now() - t0) / 1000 | 0} s`);
+window.__READY__ = true;
+</script>
+</body>
+</html>

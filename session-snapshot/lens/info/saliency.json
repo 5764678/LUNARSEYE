@@ -1,0 +1,198 @@
+{
+ "overview": [
+  {
+   "block": "nav",
+   "area_pct": 4.9,
+   "light_pct": 1.0,
+   "contrast_pct": 2.4
+  },
+  {
+   "block": "site list (sidebar)",
+   "area_pct": 19.0,
+   "light_pct": 5.9,
+   "contrast_pct": 14.1
+  },
+  {
+   "block": "intro + 3 buttons",
+   "area_pct": 11.2,
+   "light_pct": 8.1,
+   "contrast_pct": 19.5
+  },
+  {
+   "block": "globe + HUD",
+   "area_pct": 31.9,
+   "light_pct": 65.7,
+   "contrast_pct": 22.7
+  },
+  {
+   "block": "summary tables",
+   "area_pct": 17.0,
+   "light_pct": 5.3,
+   "contrast_pct": 15.8
+  },
+  {
+   "block": "time controls",
+   "area_pct": 5.0,
+   "light_pct": 3.6,
+   "contrast_pct": 8.0
+  },
+  {
+   "block": "lanes (1.3 of 4)",
+   "area_pct": 11.0,
+   "light_pct": 10.5,
+   "contrast_pct": 17.5
+  }
+ ],
+ "illumination": [
+  {
+   "block": "nav",
+   "area_pct": 4.9,
+   "light_pct": 4.4,
+   "contrast_pct": 4.6
+  },
+  {
+   "block": "site list (sidebar)",
+   "area_pct": 19.0,
+   "light_pct": 22.6,
+   "contrast_pct": 27.2
+  },
+  {
+   "block": "page title",
+   "area_pct": 4.4,
+   "light_pct": 5.1,
+   "contrast_pct": 7.9
+  },
+  {
+   "block": "sky chart",
+   "area_pct": 32.4,
+   "light_pct": 27.3,
+   "contrast_pct": 14.0
+  },
+  {
+   "block": "legend + caption",
+   "area_pct": 5.0,
+   "light_pct": 5.0,
+   "contrast_pct": 6.4
+  },
+  {
+   "block": "time controls",
+   "area_pct": 4.8,
+   "light_pct": 14.5,
+   "contrast_pct": 14.4
+  },
+  {
+   "block": "Sunlight / Earth tables",
+   "area_pct": 28.1,
+   "light_pct": 20.8,
+   "contrast_pct": 24.1
+  }
+ ],
+ "terrain": [
+  {
+   "block": "nav",
+   "area_pct": 4.9,
+   "light_pct": 3.6,
+   "contrast_pct": 3.5
+  },
+  {
+   "block": "site list (sidebar)",
+   "area_pct": 19.0,
+   "light_pct": 21.5,
+   "contrast_pct": 23.4
+  },
+  {
+   "block": "3D scene (+HUD, +toggle)",
+   "area_pct": 46.0,
+   "light_pct": 44.4,
+   "contrast_pct": 42.2
+  },
+  {
+   "block": "time controls",
+   "area_pct": 5.3,
+   "light_pct": 13.1,
+   "contrast_pct": 12.8
+  },
+  {
+   "block": "terrain table",
+   "area_pct": 12.3,
+   "light_pct": 10.5,
+   "contrast_pct": 12.1
+  },
+  {
+   "block": "assumptions form",
+   "area_pct": 12.3,
+   "light_pct": 6.9,
+   "contrast_pct": 5.6
+  }
+ ],
+ "compare": [
+  {
+   "block": "nav",
+   "area_pct": 4.9,
+   "light_pct": 4.2,
+   "contrast_pct": 4.0
+  },
+  {
+   "block": "title + window switch",
+   "area_pct": 10.4,
+   "light_pct": 5.8,
+   "contrast_pct": 7.1
+  },
+  {
+   "block": "mission questions",
+   "area_pct": 34.0,
+   "light_pct": 31.6,
+   "contrast_pct": 30.9
+  },
+  {
+   "block": "sites chips",
+   "area_pct": 20.9,
+   "light_pct": 26.1,
+   "contrast_pct": 22.2
+  },
+  {
+   "block": "recommendation",
+   "area_pct": 27.1,
+   "light_pct": 31.9,
+   "contrast_pct": 35.1
+  }
+ ],
+ "data": [
+  {
+   "block": "nav",
+   "area_pct": 4.9,
+   "light_pct": 4.0,
+   "contrast_pct": 3.4
+  },
+  {
+   "block": "title",
+   "area_pct": 5.8,
+   "light_pct": 3.2,
+   "contrast_pct": 4.3
+  },
+  {
+   "block": "dataset card 1",
+   "area_pct": 19.1,
+   "light_pct": 22.6,
+   "contrast_pct": 22.5
+  },
+  {
+   "block": "dataset card 2",
+   "area_pct": 19.3,
+   "light_pct": 21.9,
+   "contrast_pct": 21.9
+  },
+  {
+   "block": "dataset card 3",
+   "area_pct": 17.1,
+   "light_pct": 20.8,
+   "contrast_pct": 20.8
+  },
+  {
+   "block": "dataset card 4",
+   "area_pct": 19.1,
+   "light_pct": 25.0,
+   "contrast_pct": 24.7
+  }
+ ]
+}

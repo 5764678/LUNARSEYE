@@ -1,0 +1,24 @@
+[playtest2 +0.0s] do: Open /terrain directly (cold cache).
+[playtest2 +10.8s] measure: Terrain: seconds until canvas exists / until the 'Reading a window of the PGDA...' placeholder text is gone
+[playtest2 +18.1s] step: Terrain after load (first look) -> /tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-01-T0-terrain-fold.png
+[playtest2 +20.4s] measure: Pins detected outside HUD/toggle
+[playtest2 +28.4s] measure: Terrain: hover then click a pin (not a chip this time)
+[playtest2 +28.8s] measure: Number of text inputs on Terrain
+[playtest2 +31.3s] step: Before typing a slope limit -> /tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-05-T3-threshold-before.png
+[playtest2 +33.1s] measure: Type 5 into 'Max slope': ms until a verdict is on screen
+[playtest2 +34.3s] step: After typing a slope limit of 5 degrees -> /tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-06-T3-threshold-after.png
+[playtest2 +34.4s] measure: Inventory (Terrain, scrolled)
+[playtest2 +36.8s] measure: Click 'Compare': ms until recommendation card exists (client nav)
+[playtest2 +37.7s] step: Compare first look -> /tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-07-D0-compare.png
+[playtest2 +37.7s] measure: The answer to 'where would you land?' on Compare
+[playtest2 +37.7s] measure: Inventory (Compare)
+[playtest2 +37.7s] measure: Mission questions as written on the page
+[playtest2 +38.0s] measure: Set question #3 to Critical: ms until the recommendation block changed
+[playtest2 +38.6s] step: Recommendation after 'ground = critical' -> /tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-08-D1-after-ground-critical.png
+[playtest2 +39.2s] measure: Also set question #1 to Not needed: ms and new pick
+[playtest2 +39.8s] step: Recommendation after 'sunlight not needed' -> /tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-09-D2-after-sun-not-needed.png
+[playtest2 +41.3s] measure: Untick one of three compared sites: ms until the table has 2 columns
+[playtest2 +43.8s] measure: Inventory (Compare, after play)
+[playtest2 +45.8s] step: Data page -> /tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest2-10-E0-data.png
+[playtest2 +45.8s] measure: Inventory (Data)
+[playtest2 +45.8s] done: playtest2 finished

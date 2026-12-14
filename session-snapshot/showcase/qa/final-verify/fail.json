@@ -1,0 +1,384 @@
+[
+ {
+  "case": "apod503",
+  "vp": "1440x900-dark",
+  "appConsoleMsgs": [],
+  "browserNetworkLogs": 1,
+  "netLogSample": [
+   "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "reqFails": 0,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 2,
+   "img": 0
+  },
+  "h1": true,
+  "broken": 0,
+  "status": "Data status: Partly live. Show sources",
+  "cards": [
+   {
+    "id": "apod-title",
+    "prov": "Reference",
+    "h": 1031
+   },
+   {
+    "id": "neo-label",
+    "prov": "Live · just now",
+    "h": 539
+   },
+   {
+    "id": "iss-label",
+    "prov": "Live · just now",
+    "h": 472
+   },
+   {
+    "id": "rover-label",
+    "prov": "Computed + reference",
+    "h": 558
+   }
+  ],
+  "overflowX": 0,
+  "apodText": "APOD REFERENCE IMAGE REFERENCE The Helix Nebula: Unraveling at the Seams The Helix Nebula is the gas-and-dust shell of a dying star that once resembled our Sun, about 650 light-years away in Aquarius. Ultraviolet light from GALEX glows blue, while Spitzer's in",
+  "apodImgOk": {
+   "src": "http://127.0.0.1:4871/img/apod-fallback.jpg",
+   "w": 1920
+  }
+ },
+ {
+  "case": "apod503",
+  "vp": "390x844-light",
+  "appConsoleMsgs": [],
+  "browserNetworkLogs": 1,
+  "netLogSample": [
+   "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "reqFails": 0,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 2,
+   "img": 0
+  },
+  "h1": true,
+  "broken": 0,
+  "status": "Data status: Partly live. Show sources",
+  "cards": [
+   {
+    "id": "apod-title",
+    "prov": "Reference",
+    "h": 544
+   },
+   {
+    "id": "neo-label",
+    "prov": "Live · just now",
+    "h": 525
+   },
+   {
+    "id": "iss-label",
+    "prov": "Live · just now",
+    "h": 427
+   },
+   {
+    "id": "rover-label",
+    "prov": "Computed + reference",
+    "h": 1129
+   }
+  ],
+  "overflowX": 0,
+  "apodText": "APOD REFERENCE IMAGE REFERENCE The Helix Nebula: Unraveling at the Seams The Helix Nebula is the gas-and-dust shell of a dying star that once resembled our Sun, about 650 light-years away in Aquarius. Ultraviolet light from GALEX glows blue, while Spitzer's in",
+  "apodImgOk": {
+   "src": "http://127.0.0.1:4871/img/apod-fallback.jpg",
+   "w": 1920
+  }
+ },
+ {
+  "case": "issBlocked",
+  "vp": "1440x900-dark",
+  "appConsoleMsgs": [],
+  "browserNetworkLogs": 2,
+  "netLogSample": [
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "reqFails": 2,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "img": 1
+  },
+  "h1": true,
+  "broken": 0,
+  "status": "Data status: Partly live. Show sources",
+  "cards": [
+   {
+    "id": "apod-title",
+    "prov": "Live · just now",
+    "h": 1031
+   },
+   {
+    "id": "neo-label",
+    "prov": "Live · just now",
+    "h": 539
+   },
+   {
+    "id": "iss-label",
+    "prov": "Modelled",
+    "h": 472
+   },
+   {
+    "id": "rover-label",
+    "prov": "Computed + reference",
+    "h": 558
+   }
+  ],
+  "overflowX": 0,
+  "apodText": "APOD 13 DEC 2026 LIVE · JUST NOW Mocked Nebula In Narrowband Light A mocked Astronomy Picture of the Day used by the test harness. Real APOD explanations run to several hundred words and are plain text with no markup, so the card clamps them to three lines and",
+  "apodImgOk": {
+   "src": "http://127.0.0.1:4871/img/apod-fallback.jpg",
+   "w": 1920
+  }
+ },
+ {
+  "case": "issBlocked",
+  "vp": "390x844-light",
+  "appConsoleMsgs": [],
+  "browserNetworkLogs": 2,
+  "netLogSample": [
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "reqFails": 2,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "img": 1
+  },
+  "h1": true,
+  "broken": 0,
+  "status": "Data status: Partly live. Show sources",
+  "cards": [
+   {
+    "id": "apod-title",
+    "prov": "Live · just now",
+    "h": 544
+   },
+   {
+    "id": "neo-label",
+    "prov": "Live · just now",
+    "h": 525
+   },
+   {
+    "id": "iss-label",
+    "prov": "Modelled",
+    "h": 428
+   },
+   {
+    "id": "rover-label",
+    "prov": "Computed + reference",
+    "h": 1129
+   }
+  ],
+  "overflowX": 0,
+  "apodText": "APOD 13 DEC 2026 LIVE · JUST NOW Mocked Nebula In Narrowband Light A mocked Astronomy Picture of the Day used by the test harness. Real APOD explanations run to several hundred words and are plain text with no markup, so the card clamps them to three lines and",
+  "apodImgOk": {
+   "src": "http://127.0.0.1:4871/img/apod-fallback.jpg",
+   "w": 1920
+  }
+ },
+ {
+  "case": "apod503+issBlocked",
+  "vp": "1440x900-dark",
+  "appConsoleMsgs": [],
+  "browserNetworkLogs": 3,
+  "netLogSample": [
+   "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "reqFails": 2,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "img": 0
+  },
+  "h1": true,
+  "broken": 0,
+  "status": "Data status: Partly live. Show sources",
+  "cards": [
+   {
+    "id": "apod-title",
+    "prov": "Reference",
+    "h": 1031
+   },
+   {
+    "id": "neo-label",
+    "prov": "Live · just now",
+    "h": 539
+   },
+   {
+    "id": "iss-label",
+    "prov": "Modelled",
+    "h": 472
+   },
+   {
+    "id": "rover-label",
+    "prov": "Computed + reference",
+    "h": 558
+   }
+  ],
+  "overflowX": 0,
+  "apodText": "APOD REFERENCE IMAGE REFERENCE The Helix Nebula: Unraveling at the Seams The Helix Nebula is the gas-and-dust shell of a dying star that once resembled our Sun, about 650 light-years away in Aquarius. Ultraviolet light from GALEX glows blue, while Spitzer's in",
+  "apodImgOk": {
+   "src": "http://127.0.0.1:4871/img/apod-fallback.jpg",
+   "w": 1920
+  }
+ },
+ {
+  "case": "apod503+issBlocked",
+  "vp": "390x844-light",
+  "appConsoleMsgs": [],
+  "browserNetworkLogs": 3,
+  "netLogSample": [
+   "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "reqFails": 2,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "img": 0
+  },
+  "h1": true,
+  "broken": 0,
+  "status": "Data status: Partly live. Show sources",
+  "cards": [
+   {
+    "id": "apod-title",
+    "prov": "Reference",
+    "h": 544
+   },
+   {
+    "id": "neo-label",
+    "prov": "Live · just now",
+    "h": 525
+   },
+   {
+    "id": "iss-label",
+    "prov": "Modelled",
+    "h": 428
+   },
+   {
+    "id": "rover-label",
+    "prov": "Computed + reference",
+    "h": 1129
+   }
+  ],
+  "overflowX": 0,
+  "apodText": "APOD REFERENCE IMAGE REFERENCE The Helix Nebula: Unraveling at the Seams The Helix Nebula is the gas-and-dust shell of a dying star that once resembled our Sun, about 650 light-years away in Aquarius. Ultraviolet light from GALEX glows blue, while Spitzer's in",
+  "apodImgOk": {
+   "src": "http://127.0.0.1:4871/img/apod-fallback.jpg",
+   "w": 1920
+  }
+ },
+ {
+  "case": "allDown",
+  "vp": "1440x900-dark",
+  "appConsoleMsgs": [],
+  "browserNetworkLogs": 4,
+  "netLogSample": [
+   "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "reqFails": 2,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "img": 0
+  },
+  "h1": true,
+  "broken": 0,
+  "status": "Data status: Reference. Show sources",
+  "cards": [
+   {
+    "id": "apod-title",
+    "prov": "Reference",
+    "h": 1031
+   },
+   {
+    "id": "neo-label",
+    "prov": "Reference",
+    "h": 539
+   },
+   {
+    "id": "iss-label",
+    "prov": "Modelled",
+    "h": 472
+   },
+   {
+    "id": "rover-label",
+    "prov": "Computed + reference",
+    "h": 558
+   }
+  ],
+  "overflowX": 0,
+  "apodText": "APOD REFERENCE IMAGE REFERENCE The Helix Nebula: Unraveling at the Seams The Helix Nebula is the gas-and-dust shell of a dying star that once resembled our Sun, about 650 light-years away in Aquarius. Ultraviolet light from GALEX glows blue, while Spitzer's in",
+  "apodImgOk": {
+   "src": "http://127.0.0.1:4871/img/apod-fallback.jpg",
+   "w": 1920
+  }
+ },
+ {
+  "case": "allDown",
+  "vp": "390x844-light",
+  "appConsoleMsgs": [],
+  "browserNetworkLogs": 4,
+  "netLogSample": [
+   "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "reqFails": 2,
+  "counts": {
+   "apod": 1,
+   "neo": 1,
+   "iss": 0,
+   "img": 0
+  },
+  "h1": true,
+  "broken": 0,
+  "status": "Data status: Reference. Show sources",
+  "cards": [
+   {
+    "id": "apod-title",
+    "prov": "Reference",
+    "h": 544
+   },
+   {
+    "id": "neo-label",
+    "prov": "Reference",
+    "h": 525
+   },
+   {
+    "id": "iss-label",
+    "prov": "Modelled",
+    "h": 428
+   },
+   {
+    "id": "rover-label",
+    "prov": "Computed + reference",
+    "h": 1129
+   }
+  ],
+  "overflowX": 0,
+  "apodText": "APOD REFERENCE IMAGE REFERENCE The Helix Nebula: Unraveling at the Seams The Helix Nebula is the gas-and-dust shell of a dying star that once resembled our Sun, about 650 light-years away in Aquarius. Ultraviolet light from GALEX glows blue, while Spitzer's in",
+  "apodImgOk": {
+   "src": "http://127.0.0.1:4871/img/apod-fallback.jpg",
+   "w": 1920
+  }
+ }
+]

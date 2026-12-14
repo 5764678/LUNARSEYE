@@ -1,0 +1,18 @@
+import { chromium, newPage, PREVIEW, sleep, scrollToEl } from './lib.mjs'
+const browser = await chromium.launch()
+const { context, page, logs } = await newPage(browser, { width: 1440, height: 900 })
+await page.goto(PREVIEW, { waitUntil: 'load' })
+await sleep(1500)
+await scrollToEl(page, 'orbit', 0.5)
+await sleep(1500)
+const s = (tag) => page.evaluate((tag) => { const q = window.__qa.snap(); return `${tag}: requested ${q.requested} cancelled ${q.cancelled} pendingEngine ${q.pendingEngine} clear ${q.clear} mq ${matchMedia('(prefers-reduced-motion: reduce)').matches}` }, tag)
+console.log(await s('before'))
+await page.emulateMedia({ reducedMotion: 'reduce' }); await sleep(500)
+console.log(await s('reduce'))
+await page.emulateMedia({ reducedMotion: 'no-preference' }); await sleep(500)
+console.log(await s('no-preference'))
+// does a theme toggle / mission change wake it?
+await page.evaluate(() => document.querySelector('[role="switch"]').click()); await sleep(800)
+console.log(await s('after theme toggle'))
+console.log('console:', logs.filter((l) => !/ERR_INTERNET|Failed to load/.test(l)))
+await browser.close()

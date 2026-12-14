@@ -1,0 +1,763 @@
+{
+ "prose_overview": {
+  "lines": 10,
+  "sentences": 14,
+  "words": 171,
+  "words_per_sentence": 12.2,
+  "syll_per_word": 1.57,
+  "fk_grade": 7.7,
+  "flesch_ease": 61.4,
+  "complex_share": 12.9,
+  "longest_sentence_words": 29
+ },
+ "prose_illumination": {
+  "lines": 6,
+  "sentences": 11,
+  "words": 140,
+  "words_per_sentence": 12.7,
+  "syll_per_word": 1.6,
+  "fk_grade": 8.3,
+  "flesch_ease": 58.6,
+  "complex_share": 15.0,
+  "longest_sentence_words": 25
+ },
+ "prose_terrain": {
+  "lines": 5,
+  "sentences": 8,
+  "words": 77,
+  "words_per_sentence": 9.6,
+  "syll_per_word": 1.78,
+  "fk_grade": 9.2,
+  "flesch_ease": 46.5,
+  "complex_share": 18.2,
+  "longest_sentence_words": 22
+ },
+ "prose_compare": {
+  "lines": 25,
+  "sentences": 48,
+  "words": 598,
+  "words_per_sentence": 12.5,
+  "syll_per_word": 1.48,
+  "fk_grade": 6.7,
+  "flesch_ease": 69.0,
+  "complex_share": 11.4,
+  "longest_sentence_words": 36
+ },
+ "prose_data": {
+  "lines": 18,
+  "sentences": 26,
+  "words": 323,
+  "words_per_sentence": 12.4,
+  "syll_per_word": 2.15,
+  "fk_grade": 14.6,
+  "flesch_ease": 12.5,
+  "complex_share": 29.7,
+  "longest_sentence_words": 36
+ },
+ "prose_ui_4pages": {
+  "lines": 46,
+  "sentences": 81,
+  "words": 986,
+  "words_per_sentence": 12.2,
+  "syll_per_word": 1.54,
+  "fk_grade": 7.3,
+  "flesch_ease": 64.5,
+  "complex_share": 12.7,
+  "longest_sentence_words": 36
+ },
+ "ui_line_grade_median": 8.0,
+ "ui_lines_grade_ge_12_share": 8.7,
+ "ui_lines_grade_ge_16_share": 0.0,
+ "worst_lines": [
+  {
+   "grade": 15.6,
+   "words": 8,
+   "text": "Surface NASA SVS colour map (visualization only) DERIVED"
+  },
+  {
+   "grade": 12.8,
+   "words": 9,
+   "text": "No truncated azimuths: every ray stayed inside DEM coverage"
+  },
+  {
+   "grade": 12.3,
+   "words": 21,
+   "text": "Landing safety (important, 33 % of the score): 69.2/100, behind Malapert massif (70.5/100); slope 3.7\u00b0 at the site and 4.9\u00b0 at the footprint's 95th percentile, roughness "
+  },
+  {
+   "grade": 12.3,
+   "words": 20,
+   "text": "Malapert massif \u00b7 Best or tied on 1 of 9 directed metrics; worst on sunlight and darkness, Earth visibility and longest sunlit period."
+  },
+  {
+   "grade": 11.8,
+   "words": 35,
+   "text": "Which lunar south-pole sites get sunlight, and can see Earth? LUNARSEYE answers with SPICE geometry and the LOLA terrain, and shows the source, method and limits behind e"
+  },
+  {
+   "grade": 11.6,
+   "words": 25,
+   "text": "\u201c\u2265\u201d marks a window that touches the edge of the analysis period: it started before or continues after it, so its duration is a lower bound."
+  },
+  {
+   "grade": 11.6,
+   "words": 25,
+   "text": "\u201c\u2265\u201d marks a window that touches the edge of the analysis period: it started before or continues after it, so its duration is a lower bound."
+  },
+  {
+   "grade": 11.3,
+   "words": 26,
+   "text": "1 Pick a cited site (list or globe marker) \u00b7 2 press Play or drag the timeline \u00b7 3 open the other pages for the horizon, the terrain and a side-by-side."
+  }
+ ],
+ "evidence_text": {
+  "unique_evidence_objects": 11,
+  "unique_strings": 33,
+  "sentences": 48,
+  "words": 971,
+  "words_per_sentence": 20.2,
+  "syll_per_word": 1.8,
+  "fk_grade": 13.5,
+  "flesch_ease": 34.1,
+  "complex_share": 21.4,
+  "longest_sentence_words": 43
+ },
+ "evidence_kinds_in_api": {
+  "calculation": 6,
+  "model": 3,
+  "derived_product": 1,
+  "assumption": 1
+ },
+ "number_formats": {
+  "pct_space_before_sign  '73.5 %'": {
+   "overview": 16,
+   "illumination": 12,
+   "terrain": 0,
+   "compare": 18,
+   "data": 0
+  },
+  "pct_no_space '73.5%'": {
+   "overview": 0,
+   "illumination": 0,
+   "terrain": 0,
+   "compare": 0,
+   "data": 0
+  },
+  "deg_no_space '1.42\u00b0'": {
+   "overview": 20,
+   "illumination": 16,
+   "terrain": 0,
+   "compare": 17,
+   "data": 0
+  },
+  "deg_with_space '5.45 \u00b0'": {
+   "overview": 0,
+   "illumination": 0,
+   "terrain": 4,
+   "compare": 0,
+   "data": 0
+  },
+  "coord_hemisphere '89.463\u00b0S'": {
+   "overview": 60,
+   "illumination": 56,
+   "terrain": 56,
+   "compare": 3,
+   "data": 0
+  },
+  "coord_signed_lat  '\u221289.46\u00b0 / 222.51\u00b0E'": {
+   "overview": 0,
+   "illumination": 0,
+   "terrain": 0,
+   "compare": 3,
+   "data": 0
+  },
+  "dur_days '19.7 d'": {
+   "overview": 10,
+   "illumination": 34,
+   "terrain": 2,
+   "compare": 11,
+   "data": 0
+  },
+  "dur_hours '27.0 h'": {
+   "overview": 4,
+   "illumination": 8,
+   "terrain": 2,
+   "compare": 0,
+   "data": 0
+  },
+  "word_days '90 days'": {
+   "overview": 2,
+   "illumination": 2,
+   "terrain": 2,
+   "compare": 2,
+   "data": 0
+  },
+  "rate '1 h/s' '1 d/s'": {
+   "overview": 4,
+   "illumination": 4,
+   "terrain": 4,
+   "compare": 0,
+   "data": 0
+  },
+  "lower_bound '\u2265 154.5 d'": {
+   "overview": 3,
+   "illumination": 7,
+   "terrain": 0,
+   "compare": 2,
+   "data": 0
+  },
+  "upper_bound '\u2264 '": {
+   "overview": 1,
+   "illumination": 1,
+   "terrain": 0,
+   "compare": 0,
+   "data": 0
+  },
+  "plus_minus '\u00b1'": {
+   "overview": 1,
+   "illumination": 2,
+   "terrain": 1,
+   "compare": 0,
+   "data": 0
+  },
+  "arrow '\u2192'": {
+   "overview": 1,
+   "illumination": 1,
+   "terrain": 0,
+   "compare": 0,
+   "data": 0
+  },
+  "ellipsis_range '\u2026'": {
+   "overview": 2,
+   "illumination": 0,
+   "terrain": 5,
+   "compare": 0,
+   "data": 0
+  },
+  "iso_datetime '2027-01-01 00:00'": {
+   "overview": 2,
+   "illumination": 56,
+   "terrain": 1,
+   "compare": 0,
+   "data": 0
+  },
+  "iso_date '2027-01-01'": {
+   "overview": 2,
+   "illumination": 2,
+   "terrain": 0,
+   "compare": 0,
+   "data": 0
+  },
+  "UTC_word": {
+   "overview": 2,
+   "illumination": 6,
+   "terrain": 1,
+   "compare": 0,
+   "data": 0
+  },
+  "month_tick 'Jan'": {
+   "overview": 12,
+   "illumination": 0,
+   "terrain": 0,
+   "compare": 0,
+   "data": 0
+  },
+  "score '71.3 / 100' (spaced)": {
+   "overview": 0,
+   "illumination": 0,
+   "terrain": 0,
+   "compare": 1,
+   "data": 0
+  },
+  "score '71.3/100' (tight)": {
+   "overview": 0,
+   "illumination": 0,
+   "terrain": 0,
+   "compare": 6,
+   "data": 0
+  },
+  "metres '1942 m'": {
+   "overview": 2,
+   "illumination": 1,
+   "terrain": 11,
+   "compare": 18,
+   "data": 3
+  },
+  "km '200 km'": {
+   "overview": 2,
+   "illumination": 1,
+   "terrain": 2,
+   "compare": 0,
+   "data": 0
+  },
+  "thousands_sep_comma": {
+   "overview": 0,
+   "illumination": 0,
+   "terrain": 0,
+   "compare": 0,
+   "data": 0
+  },
+  "bare_4plus_digits (no sep, excl. years/dates)": {
+   "overview": 19,
+   "illumination": 17,
+   "terrain": 20,
+   "compare": 4,
+   "data": 2
+  },
+  "minus_unicode '\u2212'": {
+   "overview": 5,
+   "illumination": 5,
+   "terrain": 0,
+   "compare": 6,
+   "data": 0
+  },
+  "minus_hyphen '-5'": {
+   "overview": 0,
+   "illumination": 0,
+   "terrain": 0,
+   "compare": 0,
+   "data": 0
+  },
+  "dim_cross '3\u00b0 \u00d7 3\u00b0' '14\u00d714'": {
+   "overview": 0,
+   "illumination": 0,
+   "terrain": 1,
+   "compare": 0,
+   "data": 0
+  },
+  "per_sec_unit 'm/pixel'": {
+   "overview": 0,
+   "illumination": 0,
+   "terrain": 1,
+   "compare": 0,
+   "data": 3
+  }
+ },
+ "decimals_by_unit": {
+  "\u00b0": {
+   "3": 170,
+   "2": 32,
+   "1": 8,
+   "0": 28
+  },
+  "h": {
+   "0": 8,
+   "1": 6
+  },
+  "%": {
+   "1": 36,
+   "0": 10
+  },
+  "d": {
+   "1": 51,
+   "0": 6
+  },
+  "km": {
+   "0": 3,
+   "1": 2
+  },
+  "m": {
+   "0": 29,
+   "1": 2,
+   "2": 2,
+   "3": 3
+  }
+ },
+ "chips": {
+  "overview:desktop": {
+   "chip_tags": {
+    "DERIVED": 4,
+    "CALC": 6,
+    "ASSUMED": 1,
+    "MODEL": 1
+   },
+   "chip_total": 12,
+   "inspectable_numbers": 24,
+   "chip_buttons_with_title": 9,
+   "chip_font_px": [
+    11
+   ]
+  },
+  "overview:phone": {
+   "chip_tags": {
+    "DERIVED": 4,
+    "CALC": 6,
+    "ASSUMED": 1,
+    "MODEL": 1
+   },
+   "chip_total": 12,
+   "inspectable_numbers": 24,
+   "chip_buttons_with_title": 9,
+   "chip_font_px": [
+    11
+   ]
+  },
+  "illumination:desktop": {
+   "chip_tags": {
+    "DERIVED": 1,
+    "CALC": 5,
+    "MODEL": 2
+   },
+   "chip_total": 8,
+   "inspectable_numbers": 20,
+   "chip_buttons_with_title": 8,
+   "chip_font_px": [
+    11
+   ]
+  },
+  "illumination:phone": {
+   "chip_tags": {
+    "DERIVED": 1,
+    "CALC": 5,
+    "MODEL": 2
+   },
+   "chip_total": 8,
+   "inspectable_numbers": 20,
+   "chip_buttons_with_title": 8,
+   "chip_font_px": [
+    11
+   ]
+  },
+  "terrain:desktop": {
+   "chip_tags": {
+    "DERIVED": 1,
+    "CALC": 1
+   },
+   "chip_total": 2,
+   "inspectable_numbers": 7,
+   "chip_buttons_with_title": 2,
+   "chip_font_px": [
+    11
+   ]
+  },
+  "terrain:phone": {
+   "chip_tags": {
+    "DERIVED": 1,
+    "CALC": 1
+   },
+   "chip_total": 2,
+   "inspectable_numbers": 7,
+   "chip_buttons_with_title": 2,
+   "chip_font_px": [
+    11
+   ]
+  },
+  "compare:desktop": {
+   "chip_tags": {
+    "ASSUMED": 1
+   },
+   "chip_total": 1,
+   "inspectable_numbers": 39,
+   "chip_buttons_with_title": 1,
+   "chip_font_px": [
+    11
+   ]
+  },
+  "compare:phone": {
+   "chip_tags": {
+    "ASSUMED": 1
+   },
+   "chip_total": 1,
+   "inspectable_numbers": 39,
+   "chip_buttons_with_title": 1,
+   "chip_font_px": [
+    11
+   ]
+  },
+  "data:desktop": {
+   "chip_tags": {},
+   "chip_total": 0,
+   "inspectable_numbers": 0,
+   "chip_buttons_with_title": 0,
+   "chip_font_px": []
+  },
+  "data:phone": {
+   "chip_tags": {},
+   "chip_total": 0,
+   "inspectable_numbers": 0,
+   "chip_buttons_with_title": 0,
+   "chip_font_px": []
+  }
+ },
+ "fold": {
+  "overview:desktop": {
+   "text_nodes": 181,
+   "words": 521,
+   "numerals": 90,
+   "distinct_font_px": 5,
+   "min_font_px": 11,
+   "font_px_hist": {
+    "11": 17,
+    "12": 81,
+    "13": 79,
+    "15": 2,
+    "18": 2
+   },
+   "buttons_links_inputs": 52,
+   "canvases": 1
+  },
+  "overview:phone": {
+   "text_nodes": 53,
+   "words": 183,
+   "numerals": 11,
+   "distinct_font_px": 5,
+   "min_font_px": 11,
+   "font_px_hist": {
+    "11": 6,
+    "12": 21,
+    "13": 23,
+    "15": 1,
+    "18": 2
+   },
+   "buttons_links_inputs": 13,
+   "canvases": 1
+  },
+  "illumination:desktop": {
+   "text_nodes": 172,
+   "words": 399,
+   "numerals": 98,
+   "distinct_font_px": 5,
+   "min_font_px": 11,
+   "font_px_hist": {
+    "11": 28,
+    "12": 79,
+    "13": 59,
+    "15": 4,
+    "18": 2
+   },
+   "buttons_links_inputs": 51,
+   "canvases": 0
+  },
+  "illumination:phone": {
+   "text_nodes": 54,
+   "words": 137,
+   "numerals": 22,
+   "distinct_font_px": 5,
+   "min_font_px": 11,
+   "font_px_hist": {
+    "11": 13,
+    "12": 22,
+    "13": 15,
+    "15": 2,
+    "18": 2
+   },
+   "buttons_links_inputs": 15,
+   "canvases": 0
+  },
+  "terrain:desktop": {
+   "text_nodes": 142,
+   "words": 339,
+   "numerals": 72,
+   "distinct_font_px": 5,
+   "min_font_px": 11,
+   "font_px_hist": {
+    "11": 7,
+    "12": 75,
+    "13": 54,
+    "15": 4,
+    "18": 2
+   },
+   "buttons_links_inputs": 39,
+   "canvases": 0
+  },
+  "terrain:phone": {
+   "text_nodes": 49,
+   "words": 103,
+   "numerals": 19,
+   "distinct_font_px": 5,
+   "min_font_px": 11,
+   "font_px_hist": {
+    "11": 3,
+    "12": 16,
+    "13": 27,
+    "15": 1,
+    "18": 2
+   },
+   "buttons_links_inputs": 16,
+   "canvases": 0
+  },
+  "compare:desktop": {
+   "text_nodes": 95,
+   "words": 455,
+   "numerals": 43,
+   "distinct_font_px": 6,
+   "min_font_px": 11,
+   "font_px_hist": {
+    "11": 5,
+    "12": 24,
+    "13": 59,
+    "15": 5,
+    "18": 1,
+    "22": 1
+   },
+   "buttons_links_inputs": 25,
+   "canvases": 0
+  },
+  "compare:phone": {
+   "text_nodes": 38,
+   "words": 188,
+   "numerals": 4,
+   "distinct_font_px": 4,
+   "min_font_px": 12,
+   "font_px_hist": {
+    "12": 9,
+    "13": 27,
+    "15": 1,
+    "18": 1
+   },
+   "buttons_links_inputs": 20,
+   "canvases": 0
+  },
+  "data:desktop": {
+   "text_nodes": 155,
+   "words": 888,
+   "numerals": 290,
+   "distinct_font_px": 4,
+   "min_font_px": 12,
+   "font_px_hist": {
+    "12": 96,
+    "13": 54,
+    "15": 4,
+    "18": 1
+   },
+   "buttons_links_inputs": 13,
+   "canvases": 0
+  },
+  "data:phone": {
+   "text_nodes": 63,
+   "words": 381,
+   "numerals": 95,
+   "distinct_font_px": 4,
+   "min_font_px": 12,
+   "font_px_hist": {
+    "12": 33,
+    "13": 27,
+    "15": 2,
+    "18": 1
+   },
+   "buttons_links_inputs": 9,
+   "canvases": 0
+  }
+ },
+ "font_hist": {
+  "overview:desktop": {
+   "total_nodes": 324,
+   "hist": {
+    "11": 49,
+    "12": 152,
+    "13": 119,
+    "15": 2,
+    "18": 2
+   },
+   "lt12": 49,
+   "lt13": 201
+  },
+  "overview:phone": {
+   "total_nodes": 186,
+   "hist": {
+    "11": 44,
+    "12": 45,
+    "13": 93,
+    "15": 2,
+    "18": 2
+   },
+   "lt12": 44,
+   "lt13": 89
+  },
+  "illumination:desktop": {
+   "total_nodes": 360,
+   "hist": {
+    "11": 30,
+    "12": 246,
+    "13": 76,
+    "15": 6,
+    "18": 2
+   },
+   "lt12": 30,
+   "lt13": 276
+  },
+  "illumination:phone": {
+   "total_nodes": 214,
+   "hist": {
+    "11": 17,
+    "12": 139,
+    "13": 50,
+    "15": 6,
+    "18": 2
+   },
+   "lt12": 17,
+   "lt13": 156
+  },
+  "terrain:desktop": {
+   "total_nodes": 237,
+   "hist": {
+    "11": 7,
+    "12": 153,
+    "13": 71,
+    "15": 4,
+    "18": 2
+   },
+   "lt12": 7,
+   "lt13": 160
+  },
+  "terrain:phone": {
+   "total_nodes": 101,
+   "hist": {
+    "11": 4,
+    "12": 46,
+    "13": 45,
+    "15": 4,
+    "18": 2
+   },
+   "lt12": 4,
+   "lt13": 50
+  },
+  "compare:desktop": {
+   "total_nodes": 273,
+   "hist": {
+    "11": 6,
+    "12": 99,
+    "13": 159,
+    "15": 7,
+    "18": 1,
+    "22": 1
+   },
+   "lt12": 6,
+   "lt13": 105
+  },
+  "compare:phone": {
+   "total_nodes": 271,
+   "hist": {
+    "11": 6,
+    "12": 98,
+    "13": 158,
+    "15": 7,
+    "18": 2
+   },
+   "lt12": 6,
+   "lt13": 104
+  },
+  "data:desktop": {
+   "total_nodes": 160,
+   "hist": {
+    "12": 101,
+    "13": 54,
+    "15": 4,
+    "18": 1
+   },
+   "lt12": 0,
+   "lt13": 101
+  },
+  "data:phone": {
+   "total_nodes": 158,
+   "hist": {
+    "12": 100,
+    "13": 53,
+    "15": 4,
+    "18": 1
+   },
+   "lt12": 0,
+   "lt13": 100
+  }
+ }
+}

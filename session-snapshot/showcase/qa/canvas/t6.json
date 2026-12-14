@@ -1,0 +1,74 @@
+[
+ {
+  "label": "DEV orbit stage 2 (canvas running)",
+  "seconds": 10,
+  "engineFrames": 601,
+  "totalKB": 6165.7,
+  "KBperSec": 616.6,
+  "bytesPerFrame": 10505,
+  "top": [
+   "2020.0 KB  render @ canvas/engine.ts:672",
+   "443.7 KB  ReactElement @ deps/react_jsx-dev-runtime.js?v=f4e951cc:564",
+   "312.6 KB  dot @ canvas/engine.ts:443",
+   "298.4 KB  replace @ :0",
+   "263.9 KB  workLoopSync @ deps/chunk-2OPA2FKV.js?v=678ff024:19133",
+   "140.6 KB  kepler @ canvas/engine.ts:123",
+   "98.1 KB  stageWeight @ lib/stages.ts:7",
+   "92.6 KB  window.requestAnimationFrame @ :18"
+  ]
+ },
+ {
+  "label": "DEV bento (canvas paused)",
+  "seconds": 10,
+  "engineFrames": 0,
+  "totalKB": 3221.5,
+  "KBperSec": 322.2,
+  "bytesPerFrame": null,
+  "top": [
+   "440.4 KB  ReactElement @ deps/react_jsx-dev-runtime.js?v=f4e951cc:564",
+   "275.4 KB  workLoopSync @ deps/chunk-2OPA2FKV.js?v=678ff024:19133",
+   "110.0 KB  process @ deps/framer-motion.js?v=ae467450:389",
+   "87.9 KB  updateWorkInProgressHook @ deps/chunk-2OPA2FKV.js?v=678ff024:11652",
+   "84.3 KB  FiberNode @ deps/chunk-2OPA2FKV.js?v=678ff024:20180",
+   "81.4 KB  jsxDEV @ deps/react_jsx-dev-runtime.js?v=f4e951cc:603",
+   "68.0 KB  ReactElement @ deps/chunk-LAW7KZJ6.js?v=678ff024:477",
+   "66.9 KB  toLowerCase @ :0"
+  ]
+ },
+ {
+  "label": "PROD orbit stage 2 (canvas running)",
+  "seconds": 10,
+  "engineFrames": 603,
+  "totalKB": 3882.9,
+  "KBperSec": 388.3,
+  "bytesPerFrame": 6594,
+  "top": [
+   "2054.9 KB  vr @ assets/index-BtbJszDY.js:48",
+   "312.1 KB  sn @ assets/index-BtbJszDY.js:48",
+   "141.6 KB  BC @ assets/index-BtbJszDY.js:48",
+   "101.8 KB  get @ :0",
+   "87.4 KB  (anon) @ assets/index-BtbJszDY.js:48",
+   "86.7 KB  q0 @ assets/index-BtbJszDY.js:17",
+   "81.6 KB  replace @ :0",
+   "76.7 KB  window.requestAnimationFrame @ :18"
+  ]
+ },
+ {
+  "label": "PROD bento (canvas paused)",
+  "seconds": 10,
+  "engineFrames": 0,
+  "totalKB": 1091,
+  "KBperSec": 109.1,
+  "bytesPerFrame": null,
+  "top": [
+   "96.0 KB  (anon) @ assets/index-BtbJszDY.js:48",
+   "95.5 KB  q0 @ assets/index-BtbJszDY.js:17",
+   "92.1 KB  process @ assets/index-BtbJszDY.js:48",
+   "61.2 KB  Ck @ assets/index-BtbJszDY.js:48",
+   "50.1 KB  Wt @ assets/index-BtbJszDY.js:38",
+   "47.8 KB  next @ :0",
+   "25.1 KB  isEnabled @ assets/index-BtbJszDY.js:48",
+   "23.7 KB  get @ :0"
+  ]
+ }
+]

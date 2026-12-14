@@ -1,0 +1,115 @@
+{
+ "reduced-1440-dark": {
+  "sticky": false,
+  "cards": 3,
+  "callouts": 0,
+  "heroOpacity": "1",
+  "mq": true,
+  "transitionDurSample": "1e-05s",
+  "canvasStaticOverTime": true,
+  "orbitAnchorTop": 64,
+  "tab2Selected": "Perseverance",
+  "panelOps": [
+   0,
+   0.97,
+   0
+  ],
+  "logs": [
+   "warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+  ]
+ },
+ "reduced-1440-light": {
+  "sticky": false,
+  "cards": 3,
+  "callouts": 0,
+  "heroOpacity": "1",
+  "mq": true,
+  "transitionDurSample": "1e-05s",
+  "canvasStaticOverTime": true,
+  "orbitAnchorTop": 64,
+  "tab2Selected": "Perseverance",
+  "panelOps": [
+   0,
+   0.97,
+   0
+  ],
+  "logs": [
+   "warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+  ]
+ },
+ "reduced-390-dark": {
+  "sticky": false,
+  "cards": 3,
+  "callouts": 0,
+  "heroOpacity": "1",
+  "mq": true,
+  "transitionDurSample": "1e-05s",
+  "canvasStaticOverTime": true,
+  "orbitAnchorTop": 64,
+  "tab2Selected": "Perseverance",
+  "panelOps": [
+   0,
+   0.96,
+   0
+  ],
+  "logs": [
+   "warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+  ]
+ },
+ "reduced-390-light": {
+  "sticky": false,
+  "cards": 3,
+  "callouts": 0,
+  "heroOpacity": "1",
+  "mq": true,
+  "transitionDurSample": "1e-05s",
+  "canvasStaticOverTime": true,
+  "orbitAnchorTop": 64,
+  "tab2Selected": "Perseverance",
+  "panelOps": [
+   0,
+   0.97,
+   0
+  ],
+  "logs": [
+   "warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+  ]
+ },
+ "flip": {
+  "reduceSticky": false,
+  "reduceCards": 3,
+  "backSticky": true,
+  "stages": [
+   {
+    "p": 0.18,
+    "ops": [
+     1,
+     0,
+     0
+    ],
+    "canvasAnimating": true
+   },
+   {
+    "p": 0.51,
+    "ops": [
+     0,
+     1,
+     0
+    ],
+    "canvasAnimating": true
+   },
+   {
+    "p": 0.835,
+    "ops": [
+     0,
+     0,
+     1
+    ],
+    "canvasAnimating": true
+   }
+  ],
+  "logs": [
+   "warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+  ]
+ }
+}

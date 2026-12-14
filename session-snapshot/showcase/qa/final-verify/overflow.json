@@ -1,0 +1,298 @@
+[
+ {
+  "reduced": false,
+  "vp": "320x568",
+  "theme": "dark",
+  "samples": 22,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "320x568",
+  "theme": "light",
+  "samples": 22,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "360x640",
+  "theme": "dark",
+  "samples": 20,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "360x640",
+  "theme": "light",
+  "samples": 20,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "390x844",
+  "theme": "dark",
+  "samples": 17,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "390x844",
+  "theme": "light",
+  "samples": 17,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "768x1024",
+  "theme": "dark",
+  "samples": 14,
+  "maxOver": 0,
+  "edgeElems": [
+   "div.absolute inset-0 -z-10 scale-1"
+  ],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "768x1024",
+  "theme": "light",
+  "samples": 14,
+  "maxOver": 0,
+  "edgeElems": [
+   "div.absolute inset-0 -z-10 scale-1"
+  ],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "1024x768",
+  "theme": "dark",
+  "samples": 15,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "1024x768",
+  "theme": "light",
+  "samples": 15,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "1366x768",
+  "theme": "dark",
+  "samples": 15,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "1366x768",
+  "theme": "light",
+  "samples": 15,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "1440x900",
+  "theme": "dark",
+  "samples": 14,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "1440x900",
+  "theme": "light",
+  "samples": 14,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "1920x1080",
+  "theme": "dark",
+  "samples": 13,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": false,
+  "vp": "1920x1080",
+  "theme": "light",
+  "samples": 13,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "320x568",
+  "theme": "dark",
+  "samples": 24,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "320x568",
+  "theme": "light",
+  "samples": 24,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "360x640",
+  "theme": "dark",
+  "samples": 20,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "360x640",
+  "theme": "light",
+  "samples": 20,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "390x844",
+  "theme": "dark",
+  "samples": 16,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "390x844",
+  "theme": "light",
+  "samples": 16,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "768x1024",
+  "theme": "dark",
+  "samples": 11,
+  "maxOver": 0,
+  "edgeElems": [
+   "div.absolute inset-0 -z-10 scale-1"
+  ],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "768x1024",
+  "theme": "light",
+  "samples": 11,
+  "maxOver": 0,
+  "edgeElems": [
+   "div.absolute inset-0 -z-10 scale-1"
+  ],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "1024x768",
+  "theme": "dark",
+  "samples": 12,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "1024x768",
+  "theme": "light",
+  "samples": 12,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "1366x768",
+  "theme": "dark",
+  "samples": 12,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "1366x768",
+  "theme": "light",
+  "samples": 12,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "1440x900",
+  "theme": "dark",
+  "samples": 11,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "1440x900",
+  "theme": "light",
+  "samples": 11,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "1920x1080",
+  "theme": "dark",
+  "samples": 10,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ },
+ {
+  "reduced": true,
+  "vp": "1920x1080",
+  "theme": "light",
+  "samples": 10,
+  "maxOver": 0,
+  "edgeElems": [],
+  "appLogs": []
+ }
+]

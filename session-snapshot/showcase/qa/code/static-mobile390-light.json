@@ -1,0 +1,159 @@
+{
+ "name": "mobile390",
+ "theme": "light",
+ "logs": [
+  "requestfailed: https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY&thumbs=true net::ERR_FAILED",
+  "error: Failed to load resource: net::ERR_FAILED",
+  "requestfailed: https://api.nasa.gov/neo/rest/v1/feed?start_date=2026-12-14&end_date=2026-12-14&api_key=DEMO_KEY net::ERR_FAILED",
+  "error: Failed to load resource: net::ERR_FAILED",
+  "requestfailed: http://api.open-notify.org/iss-now.json net::ERR_FAILED",
+  "error: Failed to load resource: net::ERR_FAILED",
+  "requestfailed: https://api.wheretheiss.at/v1/satellites/25544 net::ERR_FAILED",
+  "error: Failed to load resource: net::ERR_FAILED"
+ ],
+ "axe": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": [
+     {
+      "t": "#neo-label",
+      "s": "Fix any of the following: |   Element has insufficient color contrast of 1.56 (foreground color: #ccccce, background color: #fcfcfc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "t": "article[aria-labelledby=\"neo-label\"] > .mb-6.gap-4.justify-between > .gap-1\\.5.whitespace-nowrap.inline-flex",
+      "s": "Fix any of the following: |   Element has insufficient color contrast of 1.56 (foreground color: #ccccce, background color: #fcfcfc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "t": "article[aria-labelledby=\"neo-label\"] > .mb-2.micro",
+      "s": "Fix any of the following: |   Element has insufficient color contrast of 1.56 (foreground color: #ccccce, background color: #fcfcfc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "t": "article[aria-labelledby=\"neo-label\"] > .mb-2.micro > .term",
+      "s": "Fix any of the following: |   Element has insufficient color contrast of 1.56 (foreground color: #ccccce, background color: #fcfcfc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "t": ".gap-3.items-baseline.text-fg > .text-\\[1\\.0625rem\\].text-fg-2",
+      "s": "Fix any of the following: |   Element has insufficient color contrast of 1.56 (foreground color: #ccccce, background color: #fcfcfc, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
+     },
+     {
+      "t": ".max-w-\\[30ch\\]",
+      "s": "Fix any of the following: |   Element has insufficient color contrast of 1.56 (foreground color: #ccccce, background color: #fcfcfc, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+     }
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 11,
+    "nodes": [
+     ".tracking-tight.whitespace-nowrap.text-\\[0\\.9375rem\\]",
+     ".font-normal",
+     ".p-6.sm\\:p-8.gap-4 > .\\!text-white\\/85"
+    ]
+   }
+  ]
+ },
+ "structure": {
+  "dupIds": [],
+  "badLabelledby": [
+   "button[aria-controls=section-menu] inline-flex min-h-11 min-w-11 items-cent"
+  ],
+  "headings": [
+   "h1: Telemetry at the Edge of Space.",
+   "h2: Three stages of space telemetry",
+   "h3: Deep Space Network & Telemetry Latency",
+   "h3: Solar Wind & Magnetosphere Flux",
+   "h3: Near-Earth Asteroid Trajectory Tracking",
+   "h2: Deep Space Network & Telemetry Latency [aria-hidden]",
+   "h2: Solar Wind & Magnetosphere Flux [aria-hidden]",
+   "h2: Near-Earth Asteroid Trajectory Tracking [aria-hidden]",
+   "h2: The numbers behind the orbit.",
+   "h3: APOD",
+   "h4: The Helix Nebula: Unraveling at the Seams",
+   "h3: Near-Earth objects",
+   "h3: ISS orbital telemetry",
+   "h3: Mars · Perseverance rover",
+   "h2: Choose a mission",
+   "h3: International Space Station",
+   "h3: Perseverance rover",
+   "h3: James Webb Space Telescope"
+  ],
+  "landmarks": [
+   "header",
+   "nav \"Primary\"",
+   "main",
+   "section lb=hero-title",
+   "section lb=orbit-title",
+   "section lb=telemetry-title",
+   "article lb=apod-title",
+   "article lb=neo-label",
+   "article lb=iss-label",
+   "article lb=rover-label",
+   "section lb=missions-title",
+   "footer",
+   "nav \"Footer\""
+  ],
+  "ariaHiddenFocusable": [],
+  "imgs": [
+   {
+    "src": "img/apod-fallback.jpg",
+    "alt": "The Helix Nebula, the glowing gas shell of a dying star, shown in ultraviolet and infrared light as a blue and white eye-shaped ring with a magenta center against a dark, star-filled sky.",
+    "w": 1920
+   }
+  ],
+  "buttonsNoName": [],
+  "labelInName": [
+   "aria-label=\"orbital telemetry, back to the top\" visible=\"orbital / telemetry\""
+  ],
+  "tabindexPositive": 0,
+  "lang": "en"
+ },
+ "targets": [
+  {
+   "el": "a.inline-flex min-h-11 items-cen \"About this image(opens in a \"",
+   "w": 117.7,
+   "h": 42.7,
+   "inline": false
+  },
+  {
+   "el": "button.term \"UTC\"",
+   "w": 23.7,
+   "h": 15.1,
+   "inline": true
+  },
+  {
+   "el": "button.term \"NEOs\"",
+   "w": 38.5,
+   "h": 20,
+   "inline": true
+  },
+  {
+   "el": "button.term \"LD\"",
+   "w": 21.2,
+   "h": 24.7,
+   "inline": false
+  },
+  {
+   "el": "button.term \"PHA\"",
+   "w": 26.1,
+   "h": 17.3,
+   "inline": true
+  },
+  {
+   "el": "button.term \"LEO\"",
+   "w": 21,
+   "h": 15.1,
+   "inline": true
+  },
+  {
+   "el": "button.term \"Sol\"",
+   "w": 23.7,
+   "h": 15.1,
+   "inline": true
+  }
+ ]
+}

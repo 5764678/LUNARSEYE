@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUNARSEYE improvement plan</title>
+<meta name="claude:search" content="A visual plan for making the pictures and infographics of a lunar south-pole site-analysis web app clearer. For each picture it shows the live app today next to a planned 2D and a planned 3D version, drawn from the app's real terrain, Sun and Earth data, with numbered notes. Looks like a dark design-review gallery; also a before-and-after mock-up board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* One visual world: the product's own dark theme. Layout idea: sticky unit index, one section per picture, Now / 2D / 3D switch over one large image. */
+:root {
+  color-scheme: dark;
+  --bg: #05070a; --panel: #0b0f14; --raised: #10151c; --plate: #020305;
+  --fg: #e6eaef; --hot: #f4f7fa; --muted: #8d97a6; --line: #1c232d; --line2: #2a3441; --ctl: #667180;
+  --sun: #ffd166; --earth: #6cc3ff;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.5 var(--sans); }
+a { color: inherit; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px 64px; }
+header.top { padding: 40px 0 24px; border-bottom: 1px solid var(--line2); display: grid; gap: 14px; }
+.kicker { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font: 600 clamp(28px, 4.4vw, 46px)/1.1 var(--sans); color: var(--hot); text-wrap: balance; letter-spacing: -.01em; }
+.lede { margin: 0; max-width: 68ch; color: var(--fg); font-size: 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 6px; font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--ctl); color: var(--hot); background: var(--panel); }
+.tag.now { border-style: dashed; color: var(--muted); }
+.poster { margin: 24px 0 0; }
+.poster button { display: block; width: 100%; padding: 0; border: 1px solid var(--line2); border-radius: 10px; background: var(--plate); cursor: zoom-in; overflow: hidden; }
+.poster img { display: block; width: 100%; height: auto; }
+.poster figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.sheets { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.sheets button { font: 500 14px/1 var(--sans); color: var(--hot); background: var(--panel); border: 1px solid var(--ctl); border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+.sheets button:hover, .sheets button:focus-visible { background: var(--raised); outline: 2px solid var(--hot); outline-offset: 2px; }
+nav.index { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); margin: 0 -20px; padding: 10px 20px; display: flex; gap: 8px; overflow-x: auto; }
+nav.index a { flex: none; text-decoration: none; font: 500 14px/1 var(--sans); color: var(--muted); border: 1px solid var(--line2); border-radius: 999px; padding: 8px 12px; }
+nav.index a:hover, nav.index a:focus-visible { color: var(--hot); border-color: var(--ctl); outline: none; }
+section.unit { padding: 40px 0 8px; border-bottom: 1px solid var(--line); scroll-margin-top: 52px; }
+.unit .head { display: grid; gap: 6px; margin-bottom: 16px; }
+.unit .num { font: 600 13px/1 var(--mono); letter-spacing: .12em; color: var(--muted); }
+.unit h2 { margin: 0; font: 600 28px/1.15 var(--sans); color: var(--hot); text-wrap: balance; }
+.unit .one { margin: 0; max-width: 72ch; color: var(--fg); font-size: 17px; }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--ctl); border-radius: 8px; margin-bottom: 12px; }
+.seg button { font: 500 14px/1 var(--sans); color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 10px 14px; cursor: pointer; min-height: 40px; }
+.seg button[aria-pressed="true"] { background: var(--raised); color: var(--hot); box-shadow: inset 0 0 0 1px var(--hot); }
+.seg button:focus-visible { outline: 2px solid var(--hot); outline-offset: 1px; }
+.stage { position: relative; border: 1px solid var(--line2); border-radius: 10px; background: var(--plate); overflow: hidden; }
+.stage .imgs { position: relative; display: grid; gap: 8px; justify-items: center; }
+.stage .box { position: relative; width: 100%; line-height: 0; }
+.stage img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.pin { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--hot); color: #05070a; font: 700 13px/26px var(--mono); text-align: center; box-shadow: 0 0 0 2px #05070a, 0 0 0 3px rgb(244 247 250 / .55); pointer-events: none; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 18px; }
+@media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line2); border-radius: 10px; padding: 16px 18px; }
+.panel h3 { margin: 0 0 10px; font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+ol.steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+ol.steps .n { width: 28px; height: 28px; border-radius: 50%; background: var(--hot); color: #05070a; font: 700 14px/28px var(--mono); text-align: center; box-shadow: 0 0 0 2px #05070a, 0 0 0 3px rgb(244 247 250 / .5); }
+ol.steps b { display: block; font-weight: 600; color: var(--hot); }
+ol.steps span { color: var(--muted); font-size: 15px; }
+ul.dots { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ul.dots li { position: relative; padding-left: 18px; color: var(--muted); font-size: 15px; }
+ul.dots li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--ctl); }
+details { margin-top: 16px; }
+summary { cursor: pointer; color: var(--muted); font: 500 14px/1.4 var(--sans); padding: 6px 0; }
+summary:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip { display: inline-flex; padding: 4px 9px; border: 1px solid var(--ctl); border-radius: 999px; font: 500 12px/1 var(--mono); color: var(--hot); }
+.chip.dash { border-style: dashed; color: var(--muted); }
+footer.foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line2); color: var(--muted); font-size: 14px; max-width: 90ch; }
+.lb { position: fixed; inset: 0; z-index: 100; background: rgb(2 3 5 / .96); display: none; overflow: auto; padding: 16px; }
+.lb[open] { display: block; }
+.lb img { display: block; margin: 0 auto; max-width: none; width: min(100%, 2400px); height: auto; }
+.lb .close { position: fixed; top: 12px; right: 16px; z-index: 101; font: 600 14px/1 var(--sans); color: var(--hot); background: var(--raised); border: 1px solid var(--ctl); border-radius: 8px; padding: 12px 16px; cursor: pointer; }
+.lb .close:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.empty { padding: 40px 16px; color: var(--muted); text-align: center; font: 500 14px var(--mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">Plan only · nothing in the app has changed</div>
+    <h1>How the pictures and infographics will get better</h1>
+    <p class="lede">Each picture below is shown as it is today, then as a planned 2D version (fast to read) and a planned 3D version (explore). Every planned picture is drawn from the app's real terrain, Sun and Earth data.</p>
+    <div class="legend"><span class="tag now">Now · live app</span><span class="tag">Planned · 2D</span><span class="tag">Planned · 3D</span></div>
+    <figure class="poster" id="poster" style="display:none"><button type="button" aria-label="Open the whole plan, full size"><img alt="The whole plan on one page: every picture now, planned 2D and planned 3D"></button><figcaption>The whole plan on one page. Tap to open full size.</figcaption></figure>
+    <div class="sheets" id="sheets"></div>
+  </header>
+  <nav class="index" id="index" aria-label="Pictures"></nav>
+  <main id="main"></main>
+  <footer class="foot">PLANNED DESIGN. Every planned picture is rendered from the app's real data (LOLA terrain, computed Sun and Earth geometry, the saved API responses). Illustrative parts are labelled on the pictures. This is a plan, not the live app. Earth visibility is geometric line of sight only, not a radio link. Site coordinates are DEM tile centres, not landing points. Moon imagery: NASA / LRO / SVS where shown.</footer>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Picture, full size"><button class="close" type="button" id="lbclose">Close</button><img id="lbimg" alt=""></div>
+<script>
+const D = {"units": [{"id": "_demo1", "title": "Layout test unit", "one": "This is only a layout test of the board compositor with placeholder images.", "problems": ["Placeholder problem one that wraps onto a second line to test the layout", "Placeholder problem two", "Placeholder problem three"], "now": [{"src": "img/_demo1-now1.jpg", "w": 1504, "h": 1098}], "d2": {"src": "img/_demo1-2d.jpg", "w": 1500, "h": 760}, "d3": {"src": "img/_demo1-3d.jpg", "w": 1400, "h": 800}, "phone": null, "i2": [{"n": 1, "title": "First improvement", "text": "One plain sentence that explains it.", "pin": {"x": 0.4, "y": 0.3}}, {"n": 2, "title": "Second improvement", "text": "Another plain sentence about the change.", "pin": {"x": 0.7, "y": 0.6}}], "i3": [{"n": 1, "title": "3D thing", "text": "What the 3D adds in a sentence.", "pin": {"x": 0.5, "y": 0.5}}], "data": ["timeline-shackleton-year.json: sun.vis"], "honesty": ["Shading is an illustration"], "impl": {"files_to_change": ["apps/web/src/features/x.tsx"], "new_components": ["Foo"], "new_data_needed": ["none"], "effort": "M", "risks": ["none"]}}], "boards": {"overview": {"src": "img/board-overview.jpg", "w": 2400, "h": 1533}, "p2d": {"src": "img/board-p2d.jpg", "w": 2400, "h": 1235}, "p3d": {"src": "img/board-p3d.jpg", "w": 2400, "h": 1237}}};
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v); } for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k)); return e; };
+const lb = $("#lb"), lbimg = $("#lbimg");
+function openLB(src, alt) { lbimg.src = src; lbimg.alt = alt || ""; lb.setAttribute("open", ""); lb.scrollTop = 0; $("#lbclose").focus(); }
+function closeLB() { lb.removeAttribute("open"); }
+$("#lbclose").addEventListener("click", closeLB);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLB(); });
+lb.addEventListener("click", (e) => { if (e.target === lb) closeLB(); });
+
+// poster + sheets
+if (D.boards.overview) { const f = $("#poster"); f.style.display = ""; $("img", f).src = D.boards.overview.src; $("button", f).addEventListener("click", () => openLB(D.boards.overview.src, "The whole plan")); }
+for (const [k, label] of [["p2d", "All planned 2D pictures"], ["p3d", "All planned 3D pictures"]]) if (D.boards[k]) $("#sheets").append(el("button", { type: "button", onclick: () => openLB(D.boards[k].src, label) }, label));
+
+const nav = $("#index"), main = $("#main");
+D.units.forEach((u, k) => {
+  const id = "u-" + u.id;
+  nav.append(el("a", { href: "#" + id }, String(k + 1).padStart(2, "0") + " " + u.title));
+  const views = [["now", "Now"], ["2d", "Planned 2D"], ["3d", "Planned 3D"]].filter(([v]) => v === "now" ? u.now.length : u[v === "2d" ? "d2" : "d3"]);
+  let view = views.some(([v]) => v === "2d") ? "2d" : views[0][0];
+  const stage = el("div", { class: "stage" }), notes = el("div", { class: "cols" });
+  const seg = el("div", { class: "seg", role: "group", "aria-label": "Version of this picture" });
+  function render() {
+    seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === view)));
+    stage.replaceChildren(); notes.replaceChildren();
+    const imgs = el("div", { class: "imgs" }); stage.append(imgs);
+    const list = view === "2d" ? u.i2 : view === "3d" ? u.i3 : [];
+    const pics = view === "now" ? u.now : [view === "2d" ? u.d2 : u.d3];
+    pics.forEach((p, i) => {
+      const box = el("div", { class: "box" }, el("img", { src: p.src, width: p.w, height: p.h, alt: u.title + " — " + (view === "now" ? "live app today" : "planned " + view.toUpperCase()), loading: i ? "lazy" : "eager", onclick: () => openLB(p.src, u.title) }));
+      if (view !== "now") list.forEach((it) => it.pin && box.append(el("i", { class: "pin", style: `left:${it.pin.x * 100}%;top:${it.pin.y * 100}%` }, String(it.n))));
+      imgs.append(box);
+    });
+    if (view === "now") notes.append(el("div", { class: "panel" }, el("h3", {}, "What is hard to read today"), el("ul", { class: "dots" }, u.problems.map((t) => el("li", {}, t)))));
+    else {
+      notes.append(el("div", { class: "panel" }, el("h3", {}, "What changes (" + view.toUpperCase() + ")"), el("ol", { class: "steps" }, list.map((it) => el("li", {}, el("span", { class: "n" }, String(it.n)), el("div", {}, el("b", {}, it.title), el("span", {}, it.text)))))));
+      const im = u.impl || {};
+      notes.append(el("div", { class: "panel" }, el("h3", {}, "How to build it"),
+        el("div", { class: "chips" }, im.effort ? el("span", { class: "chip" }, "effort " + im.effort) : null, ...(im.new_data_needed || []).slice(0, 1).map((t) => el("span", { class: "chip dash" }, "new data: " + t))),
+        (im.files_to_change || []).length ? el("ul", { class: "dots" }, im.files_to_change.slice(0, 5).map((t) => el("li", {}, t))) : null,
+        (u.honesty || []).length ? el("details", {}, el("summary", {}, "Honest labels on this picture"), el("ul", { class: "dots" }, u.honesty.map((t) => el("li", {}, t)))) : null,
+        (u.data || []).length ? el("details", {}, el("summary", {}, "Real data behind it"), el("ul", { class: "dots" }, u.data.map((t) => el("li", {}, t)))) : null));
+    }
+    if (view === "2d" && u.phone) notes.append(el("div", { class: "panel" }, el("h3", {}, "On a phone"), el("img", { src: u.phone.src, alt: u.title + " on a phone", style: "max-width:280px;width:100%;height:auto;border:1px solid var(--line2);border-radius:8px;cursor:zoom-in", loading: "lazy", onclick: () => openLB(u.phone.src, u.title + " on a phone") })));
+  }
+  views.forEach(([v, label]) => seg.append(el("button", { type: "button", "data-v": v, "aria-pressed": "false", onclick: () => { view = v; render(); } }, label)));
+  main.append(el("section", { class: "unit", id }, el("div", { class: "head" }, el("div", { class: "num" }, String(k + 1).padStart(2, "0") + " / " + String(D.units.length).padStart(2, "0")), el("h2", {}, u.title), el("p", { class: "one" }, u.one)), seg, stage, notes));
+  render();
+});
+</script>
+</body>
+</html>

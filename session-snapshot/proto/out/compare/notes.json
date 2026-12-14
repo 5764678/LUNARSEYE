@@ -1,0 +1,242 @@
+{
+ "unit": "compare",
+ "title": "Compare sites: who wins, why, and what it costs",
+ "one_line": "Three candidate sites ranked on one 0-100 mission-fit scale, with the gap explained measure by measure, a robustness check, and what the winner gives up.",
+ "before": [
+  "/before/compare-crop-recommendation.png",
+  "/before/compare-desktop-full.png"
+ ],
+ "problems_in_current": [
+  "The recommendation is paragraphs plus a matrix of raw numbers: no picture shows how close the sites are.",
+  "You cannot see why #1 beats #2: the points per measure are buried in text.",
+  "Robustness (6 of 6 priority changes hold) and trade-offs are text only.",
+  "No map shows where the compared sites are on the pole.",
+  "Sun and Earth availability over the year is not drawn, only summarised as one number.",
+  "The 27-site catalogue is hard to scan against the three chosen."
+ ],
+ "improvements_2d": [
+  {
+   "n": 1,
+   "title": "Plain-language headline",
+   "text": "Headline computed from the data: who wins, the share of 2027 in sunlight, and the one trade-off that matters.",
+   "pin": {
+    "x": 0.0099,
+    "y": 0.0366
+   }
+  },
+  {
+   "n": 2,
+   "title": "Mission-fit ladder",
+   "text": "Each site's 0-100 score is drawn as a bar split into its 8 weighted measures (gold sunlight, blue Earth, grey landing safety), with the % share of the 100 points printed under each measure name.",
+   "pin": {
+    "x": 0.3972,
+    "y": 0.1783
+   }
+  },
+  {
+   "n": 3,
+   "title": "Year strips under each bar",
+   "text": "One cell is one UTC day of Sun and of Earth in view, with the longest dark spell and longest Earth gap boxed and dated.",
+   "pin": {
+    "x": 0.5061,
+    "y": 0.2509
+   }
+  },
+  {
+   "n": 4,
+   "title": "Why #1 beats #2",
+   "text": "A waterfall of the 13.2-point gap, one row per measure, headed 'values: Peak near Shackleton vs Connecting ridge' and 'points'.",
+   "pin": {
+    "x": 0.3551,
+    "y": 0.4716
+   }
+  },
+  {
+   "n": 5,
+   "title": "Does the pick hold",
+   "text": "6 of 6 one-step priority changes keep the same winner; a caution-style note shows that another 9-site batch holds in only 4 of 6 and names the changes that flip it.",
+   "pin": {
+    "x": 0.6586,
+    "y": 0.6937
+   }
+  },
+  {
+   "n": 6,
+   "title": "What it gives up",
+   "text": "The real trade-offs of the pick, with numbers and lower bounds marked.",
+   "pin": {
+    "x": 0.6552,
+    "y": 0.8454
+   }
+  },
+  {
+   "n": 7,
+   "title": "Measures table with neutral best/worst marks",
+   "text": "Best of the three is a filled up-triangle and worst an outlined down-triangle in neutral grey (a rank, not a pass or fail; red and green stay reserved for limits); lower bounds are orange.",
+   "pin": {
+    "x": 0.2036,
+    "y": 0.6986
+   }
+  },
+  {
+   "n": 8,
+   "title": "Strips placing the 3 sites among all 27",
+   "text": "Rank badges sit on the strip, are spread sideways when values coincide and are tied to their true value by a thin leader, so no badge spills into the next row or onto the end labels.",
+   "pin": {
+    "x": 0.5182,
+    "y": 0.6986
+   }
+  },
+  {
+   "n": 9,
+   "title": "South-pole map",
+   "text": "Where the 3 sites sit with distance from the pole, plus direct labels for the #2, #3 and #4 sites of all 27; graticule labels dodge the dots.",
+   "pin": {
+    "x": 0.8175,
+    "y": 0.2302
+   }
+  },
+  {
+   "n": 10,
+   "title": "All 27 sites ranked",
+   "text": "Every catalogue site on the same fixed scale with each score split by need.",
+   "pin": {
+    "x": 0.6592,
+    "y": 0.4069
+   }
+  },
+  {
+   "n": 11,
+   "title": "Caveats kept on the page",
+   "text": "Assumed weights, geometric-only Earth visibility, DEM tile centres and what is not modelled stay visible.",
+   "pin": {
+    "x": 0.0211,
+    "y": 0.9345
+   }
+  }
+ ],
+ "improvements_3d": [
+  {
+   "n": 1,
+   "title": "Headline",
+   "text": "The tallest pillar is the winner, 71.3 points, 13.2 ahead of the runner-up; and it really is the highest pillar on screen.",
+   "pin": {
+    "x": 0.0171,
+    "y": 0.0562
+   }
+  },
+  {
+   "n": 2,
+   "title": "Stacked pillars",
+   "text": "Pillar height is the score; blocks are the points per need (gold sunlight, blue Earth, grey landing safety) and each block carries its need score /100; the camera angle is searched in code so the top score is also the highest pillar top on screen.",
+   "pin": {
+    "x": 0.4331,
+    "y": 0.4094
+   }
+  },
+  {
+   "n": 4,
+   "title": "Gap bracket",
+   "text": "The winner's pillar with a ring at the runner-up's level and a bracket for the +13.2 gap.",
+   "pin": {
+    "x": 0.36,
+    "y": 0.2597
+   }
+  },
+  {
+   "n": 5,
+   "title": "Does the pick hold",
+   "text": "6 of 6 priority changes keep the same winner.",
+   "pin": {
+    "x": 0.3935,
+    "y": 0.8079
+   }
+  },
+  {
+   "n": 6,
+   "title": "What it gives up",
+   "text": "Landing safety, roughness and the lower-bound sunlit stretch, with numbers; the minus icon on the winner's grey block marks the give-up.",
+   "pin": {
+    "x": 0.7016,
+    "y": 0.8079
+   }
+  },
+  {
+   "n": 9,
+   "title": "Real south-pole terrain",
+   "text": "LOLA terrain with latitude rings and compass labels as the map under the pillars.",
+   "pin": {
+    "x": 0.5714,
+    "y": 0.7465
+   }
+  },
+  {
+   "n": 10,
+   "title": "Dim pillars with value tags",
+   "text": "The other 24 catalogue sites on the same scale, each with its score on top; three of them out-score Connecting ridge and are named.",
+   "pin": {
+    "x": 0.5111,
+    "y": 0.5482
+   }
+  },
+  {
+   "n": 11,
+   "title": "Caveat strip",
+   "text": "Assumed weights, tile-centre coordinates and geometric Earth visibility.",
+   "pin": {
+    "x": 0.0365,
+    "y": 0.9802
+   }
+  },
+  {
+   "n": 12,
+   "title": "White rings = the winner's height",
+   "text": "Every compared pillar carries a ring and a translucent ghost up to the winner's level, and its card says how many points it falls short.",
+   "pin": {
+    "x": 0.4923,
+    "y": 0.2744
+   }
+  }
+ ],
+ "data_used": [
+  "compare-demo-trio.json: summary.recommendation (ranking, needs, scales, robustness, tradeoffs, margin, confidence), site values",
+  "compare-all-0.json, compare-all-1.json, compare-all-2.json: 9 sites each, pooled to 27 on identical fixed scales",
+  "sites.json: names and coordinates",
+  "timeline-shackleton-year.json, timeline-malapert-year.json, timeline-connecting-ridge-year.json: daily sun/Earth runs",
+  "ldem-wide-480m.json/.i16: real LOLA terrain for the 3D map"
+ ],
+ "honesty": [
+  "Weights and reference scales are ASSUMED, not mission requirements.",
+  "Earth visibility is geometric line of sight only, not a radio link.",
+  "Coordinates are DEM tile centres, not landing points.",
+  "Terrain hill-shading and the 3D relief x2 are illustrations, not measurements; both carry an ILLUSTRATION chip.",
+  "3D pillar height is mission-fit points, not terrain height; every pillar stands on one flat base with a thin stem to its real ground point, so equal scores are equal heights.",
+  "3D view angle (azimuth 152 deg) and elevation 14 deg orthographic are presentation choices: the azimuth is found by a search over the data so that no other site's pillar top is drawn higher on screen than the winner's.",
+  "The 27-site ranking pools three 9-site batches; the code checks that all four responses share identical needs, weights and scales.",
+  "The 'for contrast' robustness note is taken from compare-all-2.json (4 of 6 tests hold, two named flips)."
+ ],
+ "implementation": {
+  "files_to_change": [
+   "apps/web/src/features/compare/compare.tsx"
+  ],
+  "new_components": [
+   "MissionFitLadder",
+   "YearStrips",
+   "GapWaterfall",
+   "MeasureMatrix with 27-site strips",
+   "PoleMiniMap",
+   "RankingList27",
+   "DecisionLandscape3D (three.js)"
+  ],
+  "new_data_needed": [
+   "none for the 3 sites; a 27-site ranking needs the three 9-site compare calls pooled client-side or one 27-site call"
+  ],
+  "effort": "L",
+  "risks": [
+   "27-site ranking is new beyond the live page",
+   "3D terrain performance on weak GPUs",
+   "scales are assumptions and must stay labelled"
+  ]
+ },
+ "notes_for_composer": "2D is 1408 x about 1693 css px (render at dsf 2, --full); 3D is 1400 x 860. No pins are drawn in the PNGs; pin coordinates are fractions of the image. Numbering is shared between 2D and 3D (1 headline, 2 ladder/pillars, 4 why #1 beats #2, 5 holds, 6 gives up, 9 map/terrain, 10 all-27, 11 caveats; 3D-only 12 = white rings). The 2D page is taller than the 1200 px guideline because it carries ten data panels."
+}

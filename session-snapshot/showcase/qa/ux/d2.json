@@ -1,0 +1,238 @@
+{
+ "springLag": {
+  "jumpToOpacity95_ms": 334,
+  "settle_ms": 334
+ },
+ "dwell": {
+  "mouseWheelReading": {
+   "desc": "100px notch every 180ms, from hero top to telemetry",
+   "totalPx": 3100,
+   "finalY": 3100,
+   "ms_opacity_ge_0_9": [
+    516,
+    500,
+    500
+   ],
+   "ms_opacity_ge_0_5": [
+    750,
+    700,
+    700
+   ],
+   "maxOpacity": [
+    1,
+    1,
+    1
+   ]
+  },
+  "mouseWheelFast": {
+   "desc": "100px notch every 60ms (fast spin)",
+   "totalPx": 3100,
+   "finalY": 3100,
+   "ms_opacity_ge_0_9": [
+    300,
+    200,
+    350
+   ],
+   "ms_opacity_ge_0_5": [
+    433,
+    300,
+    483
+   ],
+   "maxOpacity": [
+    1,
+    1,
+    1
+   ]
+  },
+  "trackpadFlick": {
+   "desc": "decaying 16ms wheel events, 120px start, 0.94 decay (~1900px total)",
+   "totalPx": 1984,
+   "finalY": 1984,
+   "ms_opacity_ge_0_9": [
+    300,
+    600,
+    0
+   ],
+   "ms_opacity_ge_0_5": [
+    433,
+    833,
+    2233
+   ],
+   "maxOpacity": [
+    1,
+    1,
+    0.9
+   ]
+  },
+  "trackpadFlickHard": {
+   "desc": "decaying, 260px start, 0.95 decay (~5000px total)",
+   "totalPx": 5181,
+   "finalY": 5181,
+   "ms_opacity_ge_0_9": [
+    134,
+    100,
+    350
+   ],
+   "ms_opacity_ge_0_5": [
+    184,
+    150,
+    466
+   ],
+   "maxOpacity": [
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "nav": {
+  "0->#orbit": {
+   "y": 768,
+   "secTop": 0,
+   "ops": [
+    0,
+    0,
+    0
+   ],
+   "travelPx": 768,
+   "ms": 581
+  },
+  "0->#telemetry": {
+   "y": 3008,
+   "secTop": 64,
+   "ops": [
+    0,
+    0,
+    0
+   ],
+   "travelPx": 3008,
+   "ms": 1133
+  },
+  "0->#missions": {
+   "y": 5029,
+   "secTop": 64,
+   "ops": [
+    0,
+    0,
+    0
+   ],
+   "travelPx": 5029,
+   "ms": 1356
+  },
+  "4000->#mission": {
+   "y": 0,
+   "secTop": 0,
+   "ops": [
+    0,
+    0,
+    0
+   ],
+   "travelPx": 4000,
+   "ms": 1218
+  },
+  "5400->#telemetry": {
+   "y": 3008,
+   "secTop": 64,
+   "ops": [
+    0,
+    0,
+    0
+   ],
+   "travelPx": 2392,
+   "ms": 959
+  },
+  "5400->#orbit": {
+   "y": 768,
+   "secTop": 0,
+   "ops": [
+    0,
+    0,
+    0
+   ],
+   "travelPx": 4632,
+   "ms": 1359
+  }
+ },
+ "activeNavState": [
+  {
+   "t": "Overview",
+   "aria": null,
+   "color": "rgb(134, 134, 139)"
+  },
+  {
+   "t": "Orbit",
+   "aria": null,
+   "color": "rgb(134, 134, 139)"
+  },
+  {
+   "t": "Telemetry",
+   "aria": null,
+   "color": "rgb(134, 134, 139)"
+  },
+  {
+   "t": "Missions",
+   "aria": null,
+   "color": "rgb(134, 134, 139)"
+  }
+ ],
+ "space": [
+  [
+   1344,
+   0,
+   0,
+   0
+  ],
+  [
+   2016,
+   0,
+   0,
+   0.81
+  ],
+  [
+   2688,
+   0,
+   0,
+   0
+  ],
+  [
+   3360,
+   0,
+   0,
+   0
+  ],
+  [
+   4032,
+   0,
+   0,
+   0
+  ],
+  [
+   4704,
+   0,
+   0,
+   0
+  ],
+  [
+   5376,
+   0,
+   0,
+   0
+  ],
+  [
+   5568,
+   0,
+   0,
+   0
+  ]
+ ],
+ "frames": {
+  "n": 522,
+  "p50": 16.7,
+  "p95": 33.4,
+  "p99": 50.1,
+  "max": 100,
+  "over20": 108,
+  "over34": 24,
+  "longtasks": 3
+ }
+}

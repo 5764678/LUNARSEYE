@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>summary — planned at-a-glance side panel (2D), Connecting ridge</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<link rel="stylesheet" href="/units/summary/panel.css">
+<script src="/vendor/d3/dist/d3.min.js"></script>
+</head>
+<body>
+<div id="stage" class="mock-stage panel"></div>
+<script type="module">
+  import { buildPanel, collectPins } from "/units/summary/panel.js";
+  const root = document.getElementById("stage");
+  try {
+    const P = await buildPanel(root);
+    const pins = collectPins(root, [
+      [1, '[data-pin="verdict"]', 14, 14, "Plain-language verdict computed from ranks"],
+      [2, '[data-pin="ring"]', 6, 6, "Big number + ring gauge with the flat-Moon tick and the +pts change"],
+      [3, '[data-pin="barcode"]', 10, 26, "Year barcode, longest dark spell outlined with dates"],
+      [4, '[data-pin="strip"]', 10, 20, "Dot strip vs the other 26 sites + rank pill"],
+      [5, '[data-pin="cmp-table"]', 10, 14, "Terrain vs flat Moon: defined, dumbbell rows, change chips, ranks"],
+      [6, '[data-pin="sky"]', 40, 40, "The sky from the site: skyline + every hour of Sun and Earth"],
+      [7, '[data-pin="footmap"]', 8, 8, "Footprint map of 20 m cells and the 50 m ring"],
+      [8, '[data-pin="win"]', 14, 14, "Dark spells and the next 30 days"],
+      [9, '[data-pin="foot"]', 14, 14, "Rank rule, honesty notes, evidence legend"],
+      [10, '[data-pin="joint"]', 10, 12, "Sun and Earth together / neither"],
+    ]);
+    pins.forEach((p) => console.log("PIN " + JSON.stringify(p)));
+    console.log("SECTIONS " + JSON.stringify([...root.children].map((c) => { const r = c.getBoundingClientRect(), R = root.getBoundingClientRect(); return [(c.className.split(" ")[0] || c.tagName), Math.round(r.top - R.top), Math.round(r.bottom - R.top)]; })));
+    console.log("SIZE " + root.getBoundingClientRect().width + "x" + root.getBoundingClientRect().height);
+    { const tt = root.innerText.replace(/\u00a0/g, " ").replace(/\n+/g, " | "); for (let i = 0; i < tt.length; i += 400) console.log("TEXT " + tt.slice(i, i + 400)); }
+    console.log("QA " + (P.qa.length ? "\n  " + P.qa.join("\n  ") : "clean"));
+  } catch (e) { console.error("build failed", e.stack || e); }
+  window.__READY__ = true;
+</script>
+</body>
+</html>

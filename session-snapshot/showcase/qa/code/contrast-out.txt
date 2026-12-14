@@ -1,0 +1,48 @@
+| Theme | Pair | Ratio | Needs | Result |
+|---|---|---|---|---|
+| dark | Headline / body text on page | 19.29:1 | 4.5:1 | pass |
+| dark | Headline text on card | 17.70:1 | 4.5:1 | pass |
+| dark | Secondary text on page | 5.80:1 | 4.5:1 | pass |
+| dark | Secondary text on card | 5.32:1 | 4.5:1 | pass |
+| dark | Secondary text on glass header (over page) | 5.08:1 | 4.5:1 | pass |
+| dark | Secondary text on glass header (over card colour) | 4.89:1 | 4.5:1 | pass |
+| dark | Primary text on glass header | 16.90:1 | 4.5:1 | pass |
+| dark | Secondary text on segmented track (page) | 5.17:1 | 4.5:1 | pass |
+| dark | Selected tab text on active pill | 10.42:1 | 4.5:1 | pass |
+| dark | Text on popover | 15.63:1 | 4.5:1 | pass |
+| dark | Link text on page | 6.96:1 | 4.5:1 | pass |
+| dark | Link text on card | 6.39:1 | 4.5:1 | pass |
+| dark | Amber status text on page | 10.22:1 | 4.5:1 | pass |
+| dark | Amber status text on card | 9.38:1 | 4.5:1 | pass |
+| dark | Live dot (graphic) on card | 9.53:1 | 3:1 | pass |
+| dark | Partial dot (graphic) on card | 9.38:1 | 3:1 | pass |
+| dark | Focus ring on page | 6.96:1 | 3:1 | pass |
+| dark | Focus ring on card | 6.39:1 | 3:1 | pass |
+| dark | Cobalt accent (graphic) on page | 4.47:1 | 3:1 | pass |
+| dark | Canvas wireframe at peak alpha on page | 4.97:1 | 3:1 | pass |
+| dark | Canvas accent trajectory at peak alpha | 6.30:1 | 3:1 | pass |
+| dark | Canvas amber trajectory at peak alpha | 8.30:1 | 3:1 | pass |
+| light | Headline / body text on page | 16.83:1 | 4.5:1 | pass |
+| light | Headline text on card | 15.46:1 | 4.5:1 | pass |
+| light | Secondary text on page | 5.07:1 | 4.5:1 | pass |
+| light | Secondary text on card | 4.66:1 | 4.5:1 | pass |
+| light | Secondary text on glass header (over page) | 5.07:1 | 4.5:1 | pass |
+| light | Secondary text on glass header (over card colour) | 4.99:1 | 4.5:1 | pass |
+| light | Primary text on glass header | 16.83:1 | 4.5:1 | pass |
+| light | Secondary text on segmented track (page) | 4.53:1 | 4.5:1 | pass |
+| light | Selected tab text on active pill | 16.83:1 | 4.5:1 | pass |
+| light | Text on popover | 16.83:1 | 4.5:1 | pass |
+| light | Link text on page | 5.57:1 | 4.5:1 | pass |
+| light | Link text on card | 5.11:1 | 4.5:1 | pass |
+| light | Amber status text on page | 5.09:1 | 4.5:1 | pass |
+| light | Amber status text on card | 4.67:1 | 4.5:1 | pass |
+| light | Live dot (graphic) on card | 4.06:1 | 3:1 | pass |
+| light | Partial dot (graphic) on card | 4.67:1 | 3:1 | pass |
+| light | Focus ring on page | 4.70:1 | 3:1 | pass |
+| light | Focus ring on card | 4.31:1 | 3:1 | pass |
+| light | Cobalt accent (graphic) on page | 4.70:1 | 3:1 | pass |
+| light | Canvas wireframe at peak alpha on page | 4.74:1 | 3:1 | pass |
+| light | Canvas accent trajectory at peak alpha | 5.06:1 | 3:1 | pass |
+| light | Canvas amber trajectory at peak alpha | 4.04:1 | 3:1 | pass |
+| both | White caption on a pure-white image pixel under the 72% scrim (worst case) | 9.29:1 | 4.5:1 | pass |
+| both | White badge text on a pure-white image pixel under the 60% chip (worst case) | 5.74:1 | 4.5:1 | pass |

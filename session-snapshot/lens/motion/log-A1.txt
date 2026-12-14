@@ -1,0 +1,59 @@
+LUNARSEYE motion measurement  2026-12-13T04:41:30.322Z  target https://lunarseye.onrender.com  viewport 1440x900 dpr 1 desktop  repeat 3  load 0.86 1.19 0.67 (4 cores)
+chromium 158.0.8127.88
+
+## idle
+  idle / #1: app rAF 3.79/s, draws 216.2/s, GPU cpu 1, main busy 100.7%
+  idle /illumination #1: app rAF 0/s, draws 0/s, GPU cpu 0.001, main busy 0%
+  idle /terrain #1: app rAF 4.09/s, draws 172/s, GPU cpu 0.845, main busy 100.9%
+  idle /compare #1: app rAF 0/s, draws 0/s, GPU cpu 0, main busy 0%
+  idle /data #1: app rAF 0/s, draws 0/s, GPU cpu 0, main busy 0%
+  idle / #2: app rAF 3.8/s, draws 216.5/s, GPU cpu 0.978, main busy 100.3%
+  idle /illumination #2: app rAF 0/s, draws 0/s, GPU cpu 0.001, main busy 0%
+  idle /terrain #2: app rAF 3.6/s, draws 151.1/s, GPU cpu 0.721, main busy 100.7%
+  idle /compare #2: app rAF 0/s, draws 0/s, GPU cpu 0, main busy 0%
+  idle /data #2: app rAF 0/s, draws 0/s, GPU cpu 0.001, main busy 0%
+  idle / #3: app rAF 3.7/s, draws 210.8/s, GPU cpu 0.978, main busy 101.2%
+  idle /illumination #3: app rAF 0/s, draws 0/s, GPU cpu 0, main busy 0%
+  idle /terrain #3: app rAF 4.6/s, draws 193.1/s, GPU cpu 0.909, main busy 99.5%
+
+## load
+  load #1: {"canvasInDom":1419,"firstGlDraw":2240,"sitesListed":3592,"lanesInDom":5952} paints [["first-paint",376],["first-contentful-paint",860]] CLS(raw) 0.005
+  load #2: {"canvasInDom":1148,"sitesListed":1149,"firstGlDraw":1931,"lanesInDom":5878} paints [["first-paint",388],["first-contentful-paint",604]] CLS(raw) 0.005
+
+## reduced
+  reduced-motion #1: matchMedia=true; idle draws 153.8/s (same loop), drag cam samples 12 (damping still active)
+  reduced-motion #2: matchMedia=true; idle draws 188/s (same loop), drag cam samples 17 (damping still active)
+
+## offscreen
+  offscreen #1: draws/s visible 193.7 vs scrolled-out 205.2 (canvas in viewport: false); canvas [["390x420","780x840","x2.00"]] dpr 3
+  offscreen #2: draws/s visible 205.1 vs scrolled-out 205.1 (canvas in viewport: false); canvas [["390x420","780x840","x2.00"]] dpr 3
+
+## dpr
+  dpr 2: devicePixelRatio 2; canvas 752x549 css -> 1504x1097 px (x2.00)
+  dpr 3: devicePixelRatio 3; canvas 752x549 css -> 1504x1097 px (x2.00)
+
+=== MEDIAN (min..max) over repeats; software GL on a shared VM: compare rows with each other, not with real hardware ===
+scenario     | page                             | cpu | n | app rAF/s      | rAF dt p95 ms  | >33ms %        | JS ms/frame p50 | longtasks   | LoAF max ms | layout/frame      | recalc/frame      | main busy %    | main cpu % | GPU cpu s/s       | draws/frame | draws/s        | tris/frame      | CLS                 
+-------------+----------------------------------+-----+---+----------------+----------------+----------------+-----------------+-------------+-------------+-------------------+-------------------+----------------+------------+-------------------+-------------+----------------+-----------------+---------------------
+idle         | /                                | 1x  | 3 | 3.8 (3.7..3.8) | -              | -              | 0.6 (0.6..0.7)  | 38 (37..39) | 0 (0..0)    | 0.00 (0.00..0.00) | 0.00 (0.00..0.00) | 101 (100..101) | 1 (1..1)   | 0.98 (0.98..1.00) | 57 (57..57) | 216 (211..217) | 60 (60..60)k    | 0.000 (0.000..0.000)
+idle         | /illumination                    | 1x  | 3 | 0.0 (0.0..0.0) | -              | -              | -               | 0 (0..0)    | 0 (0..0)    | -                 | -                 | 0 (0..0)       | 0 (0..0)   | 0.00 (0.00..0.00) | 0 (0..0)    | 0 (0..0)       | 0 (0..0)k       | 0.000 (0.000..0.000)
+idle         | /terrain                         | 1x  | 3 | 4.1 (3.6..4.6) | -              | -              | 0.8 (0.8..0.9)  | 41 (36..46) | 0 (0..0)    | 0.00 (0.00..0.00) | 0.00 (0.00..0.00) | 101 (100..101) | 1 (1..1)   | 0.84 (0.72..0.91) | 42 (42..42) | 172 (151..193) | 592 (592..592)k | 0.000 (0.000..0.000)
+idle         | /compare                         | 1x  | 2 | 0.0 (0.0..0.0) | -              | -              | -               | 0 (0..0)    | 0 (0..0)    | -                 | -                 | 0 (0..0)       | 0 (0..0)   | 0.00 (0.00..0.00) | 0 (0..0)    | 0 (0..0)       | 0 (0..0)k       | 0.000 (0.000..0.000)
+idle         | /data                            | 1x  | 2 | 0.0 (0.0..0.0) | -              | -              | -               | 0 (0..0)    | 0 (0..0)    | -                 | -                 | 0 (0..0)       | 0 (0..0)   | 0.00 (0.00..0.00) | 0 (0..0)    | 0 (0..0)       | 0 (0..0)k       | 0.000 (0.000..0.000)
+reduced-idle | /                                | 1x  | 2 | 3.0 (2.7..3.3) | -              | -              | 0.7 (0.7..0.7)  | 30 (27..33) | 0 (0..0)    | 0.00 (0.00..0.00) | 0.00 (0.00..0.00) | 100 (100..101) | 0 (0..1)   | 0.80 (0.70..0.90) | 57 (57..57) | 171 (154..188) | 60 (60..60)k    | 0.000 (0.000..0.000)
+reduced-drag | /                                | 1x  | 2 | 3.3 (2.9..3.6) | 496 (400..592) | 100 (100..100) | 0.7 (0.7..0.8)  | 19 (16..22) | 0 (0..0)    | 0.00 (0.00..0.00) | 0.00 (0.00..0.00) | 108 (106..111) | 1 (1..1)   | 0.84 (0.74..0.95) | 57 (57..57) | 186 (166..207) | 60 (60..60)k    | 0.000 (0.000..0.000)
+offscreen    | phone globe visible              | 1x  | 2 | 3.5 (3.4..3.6) | -              | -              | 0.6 (0.5..0.7)  | 18 (17..18) | 0 (0..0)    | 0.00 (0.00..0.00) | 0.00 (0.00..0.00) | 103 (102..104) | 1 (1..1)   | 1.02 (1.01..1.02) | 57 (57..57) | 199 (194..205) | 60 (60..60)k    | 0.000 (0.000..0.000)
+offscreen    | phone globe scrolled out of view | 1x  | 2 | 3.6 (3.6..3.6) | -              | -              | 0.5 (0.5..0.5)  | 18 (18..18) | 0 (0..0)    | 0.00 (0.00..0.00) | 0.00 (0.00..0.00) | 102 (101..104) | 1 (1..1)   | 1.01 (1.00..1.02) | 57 (57..57) | 205 (205..205) | 60 (60..60)k    | 0.000 (0.000..0.000)
+
+=== TRACED PASS (Chrome tracing event counts in the window) ===
+scenario | page          | wall s | Paint | Layout | UpdateLayoutTree | BeginFrame | DrawFrame | Commit | FireAnimationFrame
+---------+---------------+--------+-------+--------+------------------+------------+-----------+--------+-------------------
+idle     | /             | 10.28  | 0     | 0      | 0                | 606        | 36        | 72     | 37                
+idle     | /illumination | 10.01  | 0     | 0      | 0                | 0          | 0         | 0      | 0                 
+idle     | /terrain      | 10.01  | 0     | 0      | 0                | 612        | 39        | 78     | 39                
+idle     | /compare      | 10.02  | 0     | 0      | 0                | 0          | 0         | 0      | 0                 
+idle     | /data         | 10.01  | 0     | 0      | 0                | 0          | 0         | 0      | 0                 
+
+raw windows -> run-A1.json
+
+CAVEAT: software GL (SwiftShader) on a shared VM; absolute fps and frame times are not what users see. Use per-frame structure and relative cost.

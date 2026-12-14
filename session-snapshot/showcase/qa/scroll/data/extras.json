@@ -1,0 +1,440 @@
+{
+ "reduced": [
+  {
+   "vp": "1366x768",
+   "sticky": false,
+   "docW": 1366,
+   "vw": 1366,
+   "cards": 3,
+   "overlap": false,
+   "clipped": false,
+   "secH": 1073,
+   "anchor": {
+    "sectionTop": 0,
+    "headerBottom": 56,
+    "headingTop": 127.6
+   }
+  },
+  {
+   "vp": "768x1024",
+   "sticky": false,
+   "docW": 768,
+   "vw": 768,
+   "cards": 3,
+   "overlap": false,
+   "clipped": false,
+   "secH": 1332,
+   "anchor": {
+    "sectionTop": 0,
+    "headerBottom": 56,
+    "headingTop": 127.6
+   }
+  },
+  {
+   "vp": "360x640",
+   "sticky": false,
+   "docW": 360,
+   "vw": 360,
+   "cards": 3,
+   "overlap": false,
+   "clipped": false,
+   "secH": 2261,
+   "anchor": {
+    "sectionTop": 0,
+    "headerBottom": 56,
+    "headingTop": 127.6
+   }
+  },
+  {
+   "vp": "844x390",
+   "sticky": false,
+   "docW": 844,
+   "vw": 844,
+   "cards": 3,
+   "overlap": false,
+   "clipped": false,
+   "secH": 1247,
+   "anchor": {
+    "sectionTop": 0,
+    "headerBottom": 56,
+    "headingTop": 127.6
+   }
+  }
+ ],
+ "reloadMid": [
+  {
+   "ms": 100,
+   "sy": 0,
+   "c": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "ms": 300,
+   "sy": 0,
+   "c": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "ms": 600,
+   "sy": 0,
+   "c": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "ms": 1000,
+   "sy": 0,
+   "c": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "ms": 1600,
+   "sy": 0,
+   "c": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "ms": 2500,
+   "sy": 0,
+   "c": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "tab-1366x768": [
+  {
+   "el": "#main",
+   "top": 12,
+   "bottom": 59,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "#mission",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "#mission",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "#orbit",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "#telemetry",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "#missions",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "Data status: Reference. Show sources",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "Light mode",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "#orbit",
+   "top": 704,
+   "bottom": 748,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "#telemetry",
+   "top": 397,
+   "bottom": 441,
+   "opacity": 0,
+   "scrollY": 431,
+   "progress": -0.219
+  },
+  {
+   "el": "https://science.nasa.gov/photojournal/th",
+   "top": 2869,
+   "bottom": 2911,
+   "opacity": 1,
+   "scrollY": 1636,
+   "progress": 0.565
+  },
+  {
+   "el": "BUTTON",
+   "top": 778,
+   "bottom": 793,
+   "opacity": 1,
+   "scrollY": 2922,
+   "progress": 1.402
+  },
+  {
+   "el": "BUTTON",
+   "top": 395,
+   "bottom": 416,
+   "opacity": 1,
+   "scrollY": 3397,
+   "progress": 1.712
+  },
+  {
+   "el": "BUTTON",
+   "top": 489,
+   "bottom": 515,
+   "opacity": 1,
+   "scrollY": 3444,
+   "progress": 1.742
+  },
+  {
+   "el": "BUTTON",
+   "top": 575,
+   "bottom": 593,
+   "opacity": 1,
+   "scrollY": 3444,
+   "progress": 1.742
+  },
+  {
+   "el": "BUTTON",
+   "top": 557,
+   "bottom": 572,
+   "opacity": 1,
+   "scrollY": 3883,
+   "progress": 2.028
+  }
+ ],
+ "tab-390x844": [
+  {
+   "el": "#main",
+   "top": 12,
+   "bottom": 59,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "#mission",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "Data status: Reference. Show sources",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "Light mode",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "Open section menu",
+   "top": 6,
+   "bottom": 50,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "#orbit",
+   "top": 780,
+   "bottom": 824,
+   "opacity": 1,
+   "scrollY": 0,
+   "progress": -0.5
+  },
+  {
+   "el": "#telemetry",
+   "top": 444,
+   "bottom": 488,
+   "opacity": 0,
+   "scrollY": 460,
+   "progress": -0.227
+  },
+  {
+   "el": "https://science.nasa.gov/photojournal/th",
+   "top": 2785,
+   "bottom": 2828,
+   "opacity": 1,
+   "scrollY": 1477,
+   "progress": 0.375
+  },
+  {
+   "el": "BUTTON",
+   "top": 1578,
+   "bottom": 1593,
+   "opacity": 1,
+   "scrollY": 2845,
+   "progress": 1.185
+  },
+  {
+   "el": "BUTTON",
+   "top": 645,
+   "bottom": 665,
+   "opacity": 1,
+   "scrollY": 3865,
+   "progress": 1.79
+  },
+  {
+   "el": "BUTTON",
+   "top": 536,
+   "bottom": 561,
+   "opacity": 1,
+   "scrollY": 4096,
+   "progress": 1.927
+  },
+  {
+   "el": "BUTTON",
+   "top": 627,
+   "bottom": 644,
+   "opacity": 1,
+   "scrollY": 4102,
+   "progress": 1.93
+  },
+  {
+   "el": "BUTTON",
+   "top": 467,
+   "bottom": 483,
+   "opacity": 1,
+   "scrollY": 4619,
+   "progress": 2.236
+  },
+  {
+   "el": "BUTTON",
+   "top": 630,
+   "bottom": 645,
+   "opacity": 1,
+   "scrollY": 4684,
+   "progress": 2.275
+  },
+  {
+   "el": "BUTTON",
+   "top": 1129,
+   "bottom": 1173,
+   "opacity": 1,
+   "scrollY": 5881,
+   "progress": 2.984
+  },
+  {
+   "el": "https://api.nasa.gov/",
+   "top": 532,
+   "bottom": 576,
+   "opacity": 1,
+   "scrollY": 6624,
+   "progress": 3.424
+  }
+ ],
+ "fixdry-1366x768": {
+  "current": {
+   "progress": 0,
+   "stageTop": 0,
+   "callouts": [
+    0,
+    0,
+    0
+   ]
+  },
+  "fixed": {
+   "progress": 0.125,
+   "stageTop": 0,
+   "callouts": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "fixdry-360x640": {
+  "current": {
+   "progress": 0,
+   "stageTop": 0,
+   "callouts": [
+    0,
+    0,
+    0
+   ]
+  },
+  "fixed": {
+   "progress": 0.125,
+   "stageTop": 0,
+   "callouts": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "fixdry-844x390": {
+  "current": {
+   "progress": 0,
+   "stageTop": 0,
+   "callouts": [
+    0,
+    0,
+    0
+   ]
+  },
+  "fixed": {
+   "progress": 0.126,
+   "stageTop": 0,
+   "callouts": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

@@ -1,0 +1,689 @@
+[
+  {
+    "t": 0,
+    "kind": "do",
+    "text": "Type https://lunarseye.onrender.com/ and press Enter in a fresh browser (cold cache). I know nothing about lunar south-pole sites."
+  },
+  {
+    "t": 7.84,
+    "kind": "measure",
+    "text": "Numbers (summary table) visible",
+    "s_after_enter": 7.84
+  },
+  {
+    "t": 11.19,
+    "kind": "step",
+    "text": "First full look, nothing touched yet",
+    "acted_at": 9.34,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest-01-A0-landed.png"
+  },
+  {
+    "t": 11.46,
+    "kind": "measure",
+    "text": "CSS facts for the whole stylesheet set",
+    "css": {
+      "sheets": 1,
+      "rules": 354,
+      "keyframes": 0,
+      "rules_with_transition": 0,
+      "rules_with_animation": 0,
+      "reduced_motion_media": 0,
+      "hover_rules": 13,
+      "scroll_behavior_smooth": 0
+    }
+  },
+  {
+    "t": 11.74,
+    "kind": "measure",
+    "text": "Inventory of what is on the first screen",
+    "inv": {
+      "in_fold": {
+        "buttons": 43,
+        "links": 8,
+        "sliders": 1,
+        "canvases": 1,
+        "inputs": 0,
+        "details": 1
+      },
+      "whole_page": {
+        "buttons": 69,
+        "links": 8,
+        "sliders": 1,
+        "canvases": 1,
+        "inputs": 0,
+        "title_attrs": 10
+      },
+      "cursor_styles_in_fold": {
+        "pointer": 95,
+        "ew-resize": 11
+      },
+      "elements_with_nonzero_transition": 0,
+      "running_css_animations": 0
+    }
+  },
+  {
+    "t": 12.01,
+    "kind": "measure",
+    "text": "Hint text for the globe: is it visible?",
+    "details_open": false,
+    "hint_text_exists": true,
+    "hint_visible_when_closed": true
+  },
+  {
+    "t": 12.29,
+    "kind": "measure",
+    "text": "Globe box",
+    "G": {
+      "x": 288,
+      "y": 169.53125,
+      "width": 752,
+      "height": 548.921875
+    }
+  },
+  {
+    "t": 23.61,
+    "kind": "measure",
+    "text": "Hover the globe: cursor style and pixel change",
+    "cursor": {
+      "tag": "CANVAS",
+      "cls": "",
+      "cursor": "auto",
+      "title": null
+    },
+    "mean_abs_diff": 0,
+    "pct_changed": 0
+  },
+  {
+    "t": 24.15,
+    "kind": "measure",
+    "text": "Markers detected in the globe picture",
+    "n_detected": 35,
+    "isolated_target": {
+      "x": 589.3,
+      "y": 585.2,
+      "area": 31,
+      "selected": false,
+      "halo_dark": 1,
+      "nearest_neighbour_px": 48.9
+    }
+  },
+  {
+    "t": 30.68,
+    "kind": "measure",
+    "text": "Hover directly on a marker: cursor style and pixel change vs plain hover",
+    "cursor": {
+      "tag": "CANVAS",
+      "cls": "",
+      "cursor": "auto",
+      "title": null
+    },
+    "mean_abs_diff": 0,
+    "pct_changed": 0
+  },
+  {
+    "t": 41.98,
+    "kind": "measure",
+    "text": "Click a marker: feedback timings and camera behaviour",
+    "site_before": "Connecting ridge",
+    "site_after": "Idel'son L crater 1",
+    "ms_until_hud_name_changed": 1928,
+    "side_column_during_wait": "Computing Idel'son L crater 1…",
+    "ms_until_numbers_shown": 4243,
+    "cluster_shift_px": 21.7,
+    "n_markers_before": 35,
+    "n_markers_after": 36,
+    "mean_abs_diff": 52.197,
+    "pct_changed": 62.617
+  },
+  {
+    "t": 63.57,
+    "kind": "measure",
+    "text": "Drag the globe 224 px then let go: did it rotate, and does it keep gliding (inertia)?",
+    "rotated": {
+      "mean_abs_diff": 31.122,
+      "pct_changed": 39.13
+    },
+    "keeps_moving_after_release_A_to_B": {
+      "mean_abs_diff": 4.015,
+      "pct_changed": 4.806
+    },
+    "raf_during_drag": {
+      "rAF_callbacks": 47,
+      "dur_ms": 13040,
+      "rAF_per_s": 3.6,
+      "median_gap_ms": 283.3,
+      "p95_gap_ms": 316.7,
+      "max_gap_ms": 316.7
+    },
+    "longtasks_during_drag": {
+      "count": 68,
+      "total_ms": 17611,
+      "max_ms": 332
+    }
+  },
+  {
+    "t": 68.92,
+    "kind": "measure",
+    "text": "Scroll-wheel zoom in 4 notches",
+    "mean_abs_diff": 7.514,
+    "pct_changed": 8.027
+  },
+  {
+    "t": 71.08,
+    "kind": "do",
+    "text": "Press Play (default rate 1 d/s)",
+    "epoch_before": "2027-01-01 00:00 UTC"
+  },
+  {
+    "t": 80.39,
+    "kind": "measure",
+    "text": "Play at 1 d/s",
+    "epoch_after": "2027-01-08 03:11 UTC",
+    "wall_s": 9.09,
+    "sim_days_per_wall_s": 0.78,
+    "raf_during_play": {
+      "rAF_callbacks": 31,
+      "dur_ms": 6294,
+      "rAF_per_s": 4.9,
+      "median_gap_ms": 200,
+      "p95_gap_ms": 216.7,
+      "max_gap_ms": 216.7
+    },
+    "longtasks_during_play": {
+      "count": 35,
+      "total_ms": 7018,
+      "max_ms": 219
+    },
+    "full_year_would_take_s_at_this_rate": 465
+  },
+  {
+    "t": 80.62,
+    "kind": "measure",
+    "text": "Does the globe change while playing? (pixel change in globe region between 1 s and 2 s frames)",
+    "mean_abs_diff": 2.624,
+    "pct_changed": 3.372
+  },
+  {
+    "t": 85.91,
+    "kind": "measure",
+    "text": "Play at 5 d/s (fastest preset)",
+    "epoch_before": "2027-01-12 08:47 UTC",
+    "epoch_after": "2027-01-28 06:46 UTC",
+    "wall_s": 3.18,
+    "sim_days_per_wall_s": 5.01,
+    "full_year_would_take_s": 73
+  },
+  {
+    "t": 86.83,
+    "kind": "step",
+    "text": "Watching Play at 5 d/s",
+    "acted_at": 85.91,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest-14-A7-play-5ds.png"
+  },
+  {
+    "t": 98.05,
+    "kind": "measure",
+    "text": "Hover across the lanes without pressing: cursor and pixel change",
+    "cursor": {
+      "tag": "svg",
+      "cls": "",
+      "cursor": "ew-resize",
+      "title": null
+    },
+    "mean_abs_diff": 0,
+    "pct_changed": 0
+  },
+  {
+    "t": 115.13,
+    "kind": "step",
+    "text": "Scrubbed the timeline from 20% to 80% in ~0.4 s",
+    "acted_at": 113.86,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest-17-A8-scrubbed.png"
+  },
+  {
+    "t": 115.32,
+    "kind": "measure",
+    "text": "Scrub across the lanes",
+    "epoch_before": "2027-02-10 06:45 UTC",
+    "epoch_after": "2027-10-20 00:00 UTC",
+    "raf_during_scrub": {
+      "rAF_callbacks": 69,
+      "dur_ms": 14246,
+      "rAF_per_s": 4.8,
+      "median_gap_ms": 200,
+      "p95_gap_ms": 233.4,
+      "max_gap_ms": 250
+    },
+    "longtasks_during_scrub": {
+      "count": 80,
+      "total_ms": 16152,
+      "max_ms": 261
+    }
+  },
+  {
+    "t": 116.36,
+    "kind": "measure",
+    "text": "Keyboard on the focused timeline slider",
+    "start": "2027-10-20 00:00 UTC",
+    "after_2x_ArrowRight": "2027-10-20 02:00 UTC",
+    "after_PageUp": "2027-10-21 02:00 UTC"
+  },
+  {
+    "t": 121.28,
+    "kind": "step",
+    "text": "Clicked a number: a modal dialog opens over the page",
+    "acted_at": 119.64,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest-18-A9-evidence-modal.png"
+  },
+  {
+    "t": 121.28,
+    "kind": "measure",
+    "text": "Evidence dialog size and length",
+    "w": 520,
+    "h": 900,
+    "words": 597,
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  {
+    "t": 125.59,
+    "kind": "measure",
+    "text": "Switch window to 30 days: time until lanes redrawn",
+    "ms": 3597
+  },
+  {
+    "t": 127.25,
+    "kind": "step",
+    "text": "30-day window",
+    "acted_at": 125.59,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest-19-A10-30days.png"
+  },
+  {
+    "t": 135.31,
+    "kind": "measure",
+    "text": "Hover a site row: instant colour change, no transition",
+    "bg_before": "rgba(0, 0, 0, 0)",
+    "bg_after_60ms": "rgb(22, 29, 39)",
+    "transition_duration": "0s"
+  },
+  {
+    "t": 145.18,
+    "kind": "measure",
+    "text": "Click a site in the list: time until numbers + camera behaviour",
+    "site": "Malapert massif",
+    "ms_until_numbers_shown": 4574,
+    "cluster_shift_px": 122.3
+  },
+  {
+    "t": 152.65,
+    "kind": "measure",
+    "text": "Click 'Illumination & Earth': time until sky chart drawn (client-side navigation)",
+    "ms": 4748
+  },
+  {
+    "t": 153.49,
+    "kind": "step",
+    "text": "Illumination page, first look",
+    "acted_at": 153.45,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest-22-B0-illumination.png"
+  },
+  {
+    "t": 153.49,
+    "kind": "measure",
+    "text": "Inventory (Illumination)",
+    "inv": {
+      "in_fold": {
+        "buttons": 46,
+        "links": 5,
+        "sliders": 0,
+        "canvases": 0,
+        "inputs": 0,
+        "details": 0
+      },
+      "whole_page": {
+        "buttons": 64,
+        "links": 5,
+        "sliders": 0,
+        "canvases": 0,
+        "inputs": 0,
+        "title_attrs": 9
+      },
+      "cursor_styles_in_fold": {
+        "pointer": 89
+      },
+      "elements_with_nonzero_transition": 0,
+      "running_css_animations": 0
+    }
+  },
+  {
+    "t": 154.8,
+    "kind": "measure",
+    "text": "Hover and click on the sky chart: cursor, pixel change, does a click move time?",
+    "cursor": {
+      "tag": "svg",
+      "cls": "sky-chart",
+      "cursor": "auto",
+      "title": null
+    },
+    "mean_abs_diff": 0,
+    "pct_changed": 0,
+    "epoch_before_click": "2027-01-01 00:00 UTC",
+    "epoch_after_click": "2027-01-01 00:00 UTC"
+  },
+  {
+    "t": 161.9,
+    "kind": "step",
+    "text": "Play on the sky chart (5 d/s): the dots move",
+    "acted_at": 161.84,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest-25-B2-play.png"
+  },
+  {
+    "t": 162.15,
+    "kind": "measure",
+    "text": "Sun dot position sampled every 200 ms while playing at 5 d/s",
+    "samples": [
+      [
+        200,
+        765.4,
+        "2027-01-01 22:40"
+      ],
+      [
+        400,
+        730.6,
+        "2027-01-02 22:40"
+      ],
+      [
+        603,
+        695.8,
+        "2027-01-03 22:40"
+      ],
+      [
+        800,
+        660.9,
+        "2027-01-04 22:40"
+      ],
+      [
+        1000,
+        625.9,
+        "2027-01-05 22:40"
+      ],
+      [
+        1200,
+        591,
+        "2027-01-06 22:40"
+      ],
+      [
+        1400,
+        556,
+        "2027-01-07 22:40"
+      ],
+      [
+        1600,
+        521,
+        "2027-01-08 22:40"
+      ],
+      [
+        1800,
+        486,
+        "2027-01-09 22:40"
+      ],
+      [
+        2000,
+        451.1,
+        "2027-01-10 22:40"
+      ],
+      [
+        2200,
+        416.2,
+        "2027-01-11 22:40"
+      ],
+      [
+        2400,
+        381.3,
+        "2027-01-12 22:39"
+      ],
+      [
+        2600,
+        346.5,
+        "2027-01-13 22:39"
+      ],
+      [
+        2800,
+        311.7,
+        "2027-01-14 22:40"
+      ],
+      [
+        3000,
+        276.9,
+        "2027-01-15 22:39"
+      ],
+      [
+        3200,
+        242.2,
+        "2027-01-16 22:40"
+      ],
+      [
+        3400,
+        207.4,
+        "2027-01-17 22:40"
+      ],
+      [
+        3600,
+        172.6,
+        "2027-01-18 22:40"
+      ],
+      [
+        3800,
+        137.7,
+        "2027-01-19 22:39"
+      ],
+      [
+        4000,
+        102.9,
+        "2027-01-20 22:39"
+      ],
+      [
+        4200,
+        68,
+        "2027-01-21 22:39"
+      ],
+      [
+        4400,
+        1065.2,
+        "2027-01-22 22:39"
+      ],
+      [
+        4600,
+        1030.3,
+        "2027-01-23 22:39"
+      ],
+      [
+        4800,
+        995.5,
+        "2027-01-24 22:39"
+      ],
+      [
+        5000,
+        960.7,
+        "2027-01-25 22:38"
+      ],
+      [
+        5200,
+        925.9,
+        "2027-01-26 22:39"
+      ],
+      [
+        5400,
+        891.1,
+        "2027-01-27 22:38"
+      ],
+      [
+        5601,
+        856.3,
+        "2027-01-28 22:38"
+      ],
+      [
+        5800,
+        821.5,
+        "2027-01-29 22:39"
+      ],
+      [
+        6000,
+        786.7,
+        "2027-01-30 22:38"
+      ],
+      [
+        6200,
+        751.9,
+        "2027-01-31 22:38"
+      ],
+      [
+        6400,
+        717.1,
+        "2027-02-01 22:38"
+      ],
+      [
+        6600,
+        682.2,
+        "2027-02-02 22:38"
+      ],
+      [
+        6800,
+        647.2,
+        "2027-02-03 22:38"
+      ],
+      [
+        7000,
+        612.2,
+        "2027-02-04 22:38"
+      ]
+    ],
+    "max_single_step_px": 997,
+    "chart_width_px": 1086
+  },
+  {
+    "t": 170.01,
+    "kind": "measure",
+    "text": "Click 'Terrain': time until the 3D canvas exists",
+    "ms": 7867
+  },
+  {
+    "t": 176.04,
+    "kind": "measure",
+    "text": "Main-thread long tasks during Terrain load (first 6+ s)",
+    "count": 29,
+    "total_ms": 6001,
+    "max_ms": 488
+  },
+  {
+    "t": 177.47,
+    "kind": "step",
+    "text": "Terrain page after load",
+    "acted_at": 176.04,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest-26-C0-terrain.png"
+  },
+  {
+    "t": 177.68,
+    "kind": "measure",
+    "text": "Inventory (Terrain)",
+    "inv": {
+      "in_fold": {
+        "buttons": 34,
+        "links": 5,
+        "sliders": 0,
+        "canvases": 1,
+        "inputs": 3,
+        "details": 1
+      },
+      "whole_page": {
+        "buttons": 52,
+        "links": 5,
+        "sliders": 0,
+        "canvases": 1,
+        "inputs": 3,
+        "title_attrs": 5
+      },
+      "cursor_styles_in_fold": {
+        "pointer": 83
+      },
+      "elements_with_nonzero_transition": 0,
+      "running_css_animations": 0
+    }
+  },
+  {
+    "t": 193.91,
+    "kind": "measure",
+    "text": "Terrain: drag to orbit then release: rotated? keeps gliding?",
+    "rotated": {
+      "mean_abs_diff": 4.294,
+      "pct_changed": 4.412
+    },
+    "keeps_moving_after_release": {
+      "mean_abs_diff": 2.889,
+      "pct_changed": 4.831
+    }
+  },
+  {
+    "t": 199,
+    "kind": "measure",
+    "text": "Click 'relief 4x': main-thread stall (mesh rebuild) and frame gaps",
+    "rAF_callbacks": 22,
+    "dur_ms": 4665,
+    "rAF_per_s": 4.7,
+    "median_gap_ms": 183.3,
+    "p95_gap_ms": 350.1,
+    "max_gap_ms": 366.6,
+    "longtasks": {
+      "count": 25,
+      "total_ms": 4854,
+      "max_ms": 366
+    }
+  },
+  {
+    "t": 200.4,
+    "kind": "step",
+    "text": "Relief 4x applied",
+    "acted_at": 199,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest-30-C2-relief4x.png"
+  },
+  {
+    "t": 204.84,
+    "kind": "measure",
+    "text": "Pins detected in the terrain picture",
+    "n": 19
+  },
+  {
+    "t": 212.64,
+    "kind": "measure",
+    "text": "Terrain: hover then click a pin",
+    "cursor_on_pin": {
+      "tag": "BUTTON",
+      "cls": "ev ev-derived_product",
+      "cursor": "pointer",
+      "title": "Derived data product: show source, method and limits"
+    },
+    "hud_before": "South-pole terrain ±125 km, LOLA 240 m DERIVED\nLight SPICE S",
+    "hud_after": "South-pole terrain ±125 km, LOLA 240 m DERIVED\nLight SPICE S",
+    "mean_abs_diff": 14.854,
+    "pct_changed": 27.698
+  },
+  {
+    "t": 219.7,
+    "kind": "step",
+    "text": "Typed 5 into the slope limit: results flag instantly",
+    "acted_at": 218.16,
+    "css_animations_running": 0,
+    "shot": "/tmp/claude-0/s/394161030896/scratchpad/lens/fun/shots/playtest-34-C4-threshold.png"
+  }
+]

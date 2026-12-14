@@ -1,0 +1,39 @@
+/* units/sky/sky-phone.css — the phone (390 px) version: a "sky dial" instead of the wide panorama. Product tokens only. */
+#stage.ph { width: 390px; padding: 12px 12px 14px; background: var(--panel); }
+.ph .planned-chip { top: 6px; right: 6px; font-size: 9.5px; padding: 4px 6px; }
+.ph .p-title { display: flex; align-items: center; gap: 8px; margin: 0 80px 6px 0; font: 600 15px/1.2 var(--font-sans); }
+.ph .p-sub { margin: 0 0 8px; font: 400 13px/1.35 var(--font-sans); color: var(--muted); }
+.ph .p-head { margin: 0; font: 600 18px/1.3 var(--font-sans); letter-spacing: -0.005em; }
+.ph .p-head .n { font-family: var(--font-mono); font-weight: 600; letter-spacing: -0.02em; }
+.ph .p-head .sun { color: var(--sun); } .ph .p-head .ground { color: var(--horizon); } .ph .p-head .earth { color: var(--earth); }
+.ph .p-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 8px; }
+.ph .segmented button { min-block-size: 32px; font-size: 13px; padding-inline: 10px; }
+.ph .p-epoch { font: 500 13px/1 var(--font-mono); color: var(--muted); }
+.ph .p-dial { display: flex; justify-content: center; background: var(--plate); border-radius: 8px; padding: 6px 0 4px; }
+.ph .p-dial svg { display: block; }
+.ph .howto { margin-top: 8px; font-size: 13px; line-height: 1.42; padding: 8px 10px; }
+.ph .howto ul { list-style: none; margin: 5px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
+.ph .howto li { display: flex; align-items: center; gap: 6px; color: var(--fg); font-size: 13px; line-height: 1.25; }
+.ph .p-read { margin-top: 8px; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--panel-raised); font: 500 13px/1.55 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.ph .p-read .rt { display: flex; justify-content: space-between; font: 600 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ph .p-read .rt b { color: var(--fg-hot); text-transform: none; letter-spacing: .02em; font-size: 13px; }
+.ph .p-read em { font-style: normal; color: var(--fg); }
+.ph .p-read b.k { display: inline-block; min-width: 46px; font-weight: 700; }
+.ph .p-card { margin-top: 8px; padding: 9px 10px; background: var(--panel-raised); border: 1px solid var(--line); border-radius: 8px; }
+.ph .p-card .dh { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font: 600 13.5px/1.2 var(--font-sans); margin-bottom: 6px; }
+.ph .p-card .dh .kick { flex-basis: 100%; font: 600 12px/1.2 var(--font-mono); letter-spacing: 0; text-transform: uppercase; color: var(--muted); }
+.ph .p-card .body { display: flex; gap: 10px; align-items: flex-start; }
+.ph .p-card .body > svg { flex: none; border-radius: 6px; }
+.ph .p-card .big { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.ph .p-card .big .num { font: 600 34px/1 var(--font-mono); letter-spacing: -0.03em; }
+.ph .p-card .big .num small { font: 500 16px/1 var(--font-sans); margin-left: 2px; letter-spacing: 0; }
+.ph .p-card .big .cap { font: 400 13px/1.2 var(--font-sans); color: var(--muted); white-space: normal; }
+.ph .p-card p { margin: 5px 0 0; font-size: 13px; line-height: 1.38; color: var(--fg); }
+.ph .p-card p.dim { color: var(--muted); }
+.ph .p-card b { font-weight: 600; }
+.ph .sk-share { margin-top: 8px; }
+.ph .sk-share .sharehead { display: flex; align-items: center; gap: 8px; font: 600 13px/1.2 var(--font-sans); color: var(--muted); margin: 0; }
+.ph .sk-share .bar { margin-top: 5px; }
+.ph .p-foot { margin: 9px 0 0; font-size: 13px; line-height: 1.42; color: var(--muted); }
+.ph .p-foot b { color: var(--fg); font-weight: 600; }
+.ph .illus-inline { display: inline-block; margin-right: 5px; padding: 2px 5px; border-radius: 3px; font: 600 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; border: 1px dashed var(--caution); color: var(--caution); vertical-align: 1px; }

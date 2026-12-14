@@ -1,0 +1,113 @@
+{
+ "reloadMidTrack": {
+  "y": 0,
+  "ops": [
+   0,
+   0,
+   0
+  ]
+ },
+ "desktop": {
+  "left": {
+   "headerLogo": 152,
+   "bentoH2": 152,
+   "footerH": 152,
+   "calloutTitleHidden": null,
+   "missionCopy": 152,
+   "missionStat": 152
+  },
+  "stage1Big": "24+hours",
+  "terms": [
+   "Telemetry",
+   "UTC",
+   "NEOs",
+   "LD",
+   "PHA",
+   "LEO",
+   "Sol",
+   "Inclination",
+   "Sol length",
+   "L2",
+   "Distance from Earth"
+  ],
+  "termUnderline": {
+   "color": "rgb(41, 151, 255)",
+   "style": "dotted",
+   "line": "underline",
+   "thickness": "1.5px"
+  },
+  "roverInstrumentLines": [
+   "Mastcam-Z Zoomable colour cameras on the mast Active: imaging on sol 2066",
+   "SuperCam Laser and camera that read rock chemistry from a distance Active: no anomaly repo",
+   "PIXL X-ray mapper of rock chemistry, on the arm Active: X-ray tube past planned life",
+   "SHERLOC Ultraviolet scanner that hunts for organic matter, on the arm Active: dust cover s",
+   "MEDA Weather station: wind, temperature, pressure and dust Active: no anomaly reported",
+   "RIMFAX Ground-penetrating radar that images layers below the surface Active: no anomaly re",
+   "MOXIE Experiment that made oxygen from Martian carbon dioxide Retired: final run 7 Aug 202"
+  ],
+  "roverTempLabel": "Jezero air temperature, Apr 2021 range",
+  "stageTitles": [
+   "Deep Space Network & Telemetry Latency",
+   "Solar Wind & Magnetosphere Flux",
+   "Near-Earth Asteroid Trajectory Tracking"
+  ],
+  "neoCountLeft": {
+   "label": 860,
+   "count": null
+  },
+  "panelGhost": {
+   "dipMinOfMaxOpacity": 0.03,
+   "framesWithTwoPanelsAbove0_1": 0,
+   "durationMs": 0,
+   "maxSecondPanelOpacity": 0.02
+  }
+ },
+ "statusTimeline": [
+  [
+   110,
+   "Data status: Connecting. Show sources"
+  ],
+  [
+   189,
+   "Data status: Live. Show sources"
+  ]
+ ],
+ "issDigits": {
+  "bursts": 0,
+  "totalMs": 0,
+  "windowMs": 20000,
+  "mutations": 0
+ },
+ "mobile": {
+  "issHeader": null,
+  "roverHeader": null,
+  "neoHeader": null,
+  "captionPx": "12px",
+  "microPx": "12px",
+  "hoverRules": {
+   "unconditioned": 0,
+   "insideHoverMedia": 0
+  },
+  "menuText": "UTC 04:33:39 Overview Orbit Telemetry Missions",
+  "menuItemSizes": [
+   "222x48",
+   "222x48",
+   "222x48",
+   "222x48"
+  ],
+  "smallTargets": [
+   "button[Go to stage 01 of 03] 48x25",
+   "button[Go to stage 02 of 03] 48x25",
+   "button[Go to stage 03 of 03] 48x25",
+   "button[Telemetry] 80x25",
+   "a[apod.nasa.gov(opens in a] 105x43",
+   "button[UTC] 24x15",
+   "button[NEOs] 39x20",
+   "button[LD] 21x25",
+   "button[PHA] 26x17",
+   "button[LEO] 21x15",
+   "button[Sol] 24x15",
+   "button[Inclination] 90x16"
+  ]
+ }
+}

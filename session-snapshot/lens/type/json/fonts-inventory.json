@@ -1,0 +1,656 @@
+{
+ "pages": {
+  "overview": {
+   "info": {
+    "faces": [
+     {
+      "family": "plexSans",
+      "weight": "400",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "loaded",
+      "display": "swap",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexSans",
+      "weight": "500",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "loaded",
+      "display": "swap",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexSans",
+      "weight": "600",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "loaded",
+      "display": "swap",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexSans Fallback",
+      "weight": "normal",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "unloaded",
+      "display": "auto",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexMono",
+      "weight": "400",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "loaded",
+      "display": "swap",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexMono",
+      "weight": "600",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "loaded",
+      "display": "swap",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexMono Fallback",
+      "weight": "normal",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "unloaded",
+      "display": "auto",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     }
+    ],
+    "rules": [
+     "@font-face { font-family: plexSans; src: url(\"../media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2\") format(\"woff2\"); font-display: swap; font-weight: 400; font-style: normal; }",
+     "@font-face { font-family: plexSans; src: url(\"../media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2\") format(\"woff2\"); font-display: swap; font-weight: 500; font-style: normal; }",
+     "@font-face { font-family: plexSans; src: url(\"../media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2\") format(\"woff2\"); font-display: swap; font-weight: 600; font-style: normal; }",
+     "@font-face { font-family: \"plexSans Fallback\"; src: local(\"Arial\"); ascent-override: 101.35%; descent-override: 27.19%; line-gap-override: 0%; size-adjust: 101.13%; }",
+     "@font-face { font-family: plexMono; src: url(\"../media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2\") format(\"woff2\"); font-display: swap; font-weight: 400; font-style: normal; }",
+     "@font-face { font-family: plexMono; src: url(\"../media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2\") format(\"woff2\"); font-display: swap; font-weight: 600; font-style: normal; }",
+     "@font-face { font-family: \"plexMono Fallback\"; src: local(\"Arial\"); ascent-override: 77.95%; descent-override: 20.91%; line-gap-override: 0%; size-adjust: 131.49%; }"
+    ],
+    "preload": [
+     {
+      "rel": "preload",
+      "as": "font",
+      "href": "/_next/static/media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2",
+      "type": "font/woff2",
+      "crossorigin": ""
+     },
+     {
+      "rel": "preload",
+      "as": "font",
+      "href": "/_next/static/media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2",
+      "type": "font/woff2",
+      "crossorigin": ""
+     },
+     {
+      "rel": "preload",
+      "as": "font",
+      "href": "/_next/static/media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2",
+      "type": "font/woff2",
+      "crossorigin": ""
+     },
+     {
+      "rel": "preload",
+      "as": "font",
+      "href": "/_next/static/media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2",
+      "type": "font/woff2",
+      "crossorigin": ""
+     },
+     {
+      "rel": "preload",
+      "as": "font",
+      "href": "/_next/static/media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2",
+      "type": "font/woff2",
+      "crossorigin": ""
+     },
+     {
+      "rel": "preload",
+      "as": "script",
+      "href": "/_next/static/chunks/3y705tc4v-41-.js",
+      "type": "",
+      "crossorigin": null
+     }
+    ],
+    "res": [
+     {
+      "name": "/_next/static/media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2",
+      "initiator": "link",
+      "transferSize": 49548,
+      "encodedBodySize": 49248,
+      "decodedBodySize": 49248,
+      "start": 344,
+      "end": 655,
+      "dur": 311,
+      "priority": "non-blocking"
+     },
+     {
+      "name": "/_next/static/media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2",
+      "initiator": "link",
+      "transferSize": 50900,
+      "encodedBodySize": 50600,
+      "decodedBodySize": 50600,
+      "start": 344,
+      "end": 696,
+      "dur": 352,
+      "priority": "non-blocking"
+     },
+     {
+      "name": "/_next/static/media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2",
+      "initiator": "link",
+      "transferSize": 67040,
+      "encodedBodySize": 66740,
+      "decodedBodySize": 66740,
+      "start": 344,
+      "end": 890,
+      "dur": 546,
+      "priority": "non-blocking"
+     },
+     {
+      "name": "/_next/static/media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2",
+      "initiator": "link",
+      "transferSize": 63320,
+      "encodedBodySize": 63020,
+      "decodedBodySize": 63020,
+      "start": 344,
+      "end": 706,
+      "dur": 362,
+      "priority": "non-blocking"
+     },
+     {
+      "name": "/_next/static/media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2",
+      "initiator": "link",
+      "transferSize": 67360,
+      "encodedBodySize": 67060,
+      "decodedBodySize": 67060,
+      "start": 344,
+      "end": 780,
+      "dur": 436,
+      "priority": "non-blocking"
+     }
+    ],
+    "paints": [
+     [
+      "first-paint",
+      580
+     ],
+     [
+      "first-contentful-paint",
+      1248
+     ]
+    ],
+    "nav": {
+     "dcl": 476,
+     "load": 3814,
+     "ttfb": 336
+    },
+    "htmlClass": "RaVgbW_variable w30NKq_variable",
+    "fontSans": "\"plexSans\", \"plexSans Fallback\"",
+    "fontMono": "\"plexMono\", \"plexMono Fallback\""
+   },
+   "fontResponses": [
+    {
+     "url": "/_next/static/media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2",
+     "status": 200,
+     "headers": {
+      "content-type": "font/woff2",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-length": "49248",
+      "etag": "W/\"c060-1a1da8dcea8\""
+     }
+    },
+    {
+     "url": "/_next/static/media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2",
+     "status": 200,
+     "headers": {
+      "content-type": "font/woff2",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-length": "50600",
+      "etag": "W/\"c5a8-1a1da8dcea8\""
+     }
+    },
+    {
+     "url": "/_next/static/media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2",
+     "status": 200,
+     "headers": {
+      "content-type": "font/woff2",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-length": "63020",
+      "etag": "W/\"f62c-1a1da8dcea8\""
+     }
+    },
+    {
+     "url": "/_next/static/media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2",
+     "status": 200,
+     "headers": {
+      "content-type": "font/woff2",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-length": "67060",
+      "etag": "W/\"105f4-1a1da8dcea8\""
+     }
+    },
+    {
+     "url": "/_next/static/media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2",
+     "status": 200,
+     "headers": {
+      "content-type": "font/woff2",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-length": "66740",
+      "etag": "W/\"104b4-1a1da8dcea8\""
+     }
+    }
+   ],
+   "assetCount": 38,
+   "cssJs": [
+    {
+     "url": "/_next/static/chunks/2mwsshx8b07_v.css",
+     "type": "text/css; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/3_-scul-bpw8-.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/3b7zaxjchngh_.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/3y705tc4v-41-.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/1k2w3nq2-wg_-.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/2p0y_qdxq670i.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/0fcrt84gk3u-8.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/2mvvznii7ubvo.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/3akxfrohhhw6_.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/1ahceihhd6g_5.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/23-1f6o8c13wt.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/0k3f6jk3_iq9x.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/0hrya6l8_jhca.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/2vj9ymld5wbl2.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/2-jkbfzzzto7t.js",
+     "type": "application/javascript; charset=UTF-8"
+    }
+   ]
+  },
+  "compare": {
+   "info": {
+    "faces": [
+     {
+      "family": "plexSans",
+      "weight": "400",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "loaded",
+      "display": "swap",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexSans",
+      "weight": "500",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "loaded",
+      "display": "swap",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexSans",
+      "weight": "600",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "loaded",
+      "display": "swap",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexSans Fallback",
+      "weight": "normal",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "unloaded",
+      "display": "auto",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexMono",
+      "weight": "400",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "loaded",
+      "display": "swap",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexMono",
+      "weight": "600",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "loaded",
+      "display": "swap",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     },
+     {
+      "family": "plexMono Fallback",
+      "weight": "normal",
+      "style": "normal",
+      "stretch": "normal",
+      "status": "unloaded",
+      "display": "auto",
+      "unicodeRange": "U+0-10FFFF",
+      "variant": "normal",
+      "featureSettings": "normal"
+     }
+    ],
+    "rules": [
+     "@font-face { font-family: plexSans; src: url(\"../media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2\") format(\"woff2\"); font-display: swap; font-weight: 400; font-style: normal; }",
+     "@font-face { font-family: plexSans; src: url(\"../media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2\") format(\"woff2\"); font-display: swap; font-weight: 500; font-style: normal; }",
+     "@font-face { font-family: plexSans; src: url(\"../media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2\") format(\"woff2\"); font-display: swap; font-weight: 600; font-style: normal; }",
+     "@font-face { font-family: \"plexSans Fallback\"; src: local(\"Arial\"); ascent-override: 101.35%; descent-override: 27.19%; line-gap-override: 0%; size-adjust: 101.13%; }",
+     "@font-face { font-family: plexMono; src: url(\"../media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2\") format(\"woff2\"); font-display: swap; font-weight: 400; font-style: normal; }",
+     "@font-face { font-family: plexMono; src: url(\"../media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2\") format(\"woff2\"); font-display: swap; font-weight: 600; font-style: normal; }",
+     "@font-face { font-family: \"plexMono Fallback\"; src: local(\"Arial\"); ascent-override: 77.95%; descent-override: 20.91%; line-gap-override: 0%; size-adjust: 131.49%; }"
+    ],
+    "preload": [
+     {
+      "rel": "preload",
+      "as": "font",
+      "href": "/_next/static/media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2",
+      "type": "font/woff2",
+      "crossorigin": ""
+     },
+     {
+      "rel": "preload",
+      "as": "font",
+      "href": "/_next/static/media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2",
+      "type": "font/woff2",
+      "crossorigin": ""
+     },
+     {
+      "rel": "preload",
+      "as": "font",
+      "href": "/_next/static/media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2",
+      "type": "font/woff2",
+      "crossorigin": ""
+     },
+     {
+      "rel": "preload",
+      "as": "font",
+      "href": "/_next/static/media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2",
+      "type": "font/woff2",
+      "crossorigin": ""
+     },
+     {
+      "rel": "preload",
+      "as": "font",
+      "href": "/_next/static/media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2",
+      "type": "font/woff2",
+      "crossorigin": ""
+     },
+     {
+      "rel": "preload",
+      "as": "script",
+      "href": "/_next/static/chunks/3y705tc4v-41-.js",
+      "type": "",
+      "crossorigin": null
+     }
+    ],
+    "res": [
+     {
+      "name": "/_next/static/media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2",
+      "initiator": "link",
+      "transferSize": 49548,
+      "encodedBodySize": 49248,
+      "decodedBodySize": 49248,
+      "start": 105,
+      "end": 222,
+      "dur": 117,
+      "priority": "non-blocking"
+     },
+     {
+      "name": "/_next/static/media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2",
+      "initiator": "link",
+      "transferSize": 63320,
+      "encodedBodySize": 63020,
+      "decodedBodySize": 63020,
+      "start": 105,
+      "end": 322,
+      "dur": 217,
+      "priority": "non-blocking"
+     },
+     {
+      "name": "/_next/static/media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2",
+      "initiator": "link",
+      "transferSize": 67040,
+      "encodedBodySize": 66740,
+      "decodedBodySize": 66740,
+      "start": 105,
+      "end": 349,
+      "dur": 244,
+      "priority": "non-blocking"
+     },
+     {
+      "name": "/_next/static/media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2",
+      "initiator": "link",
+      "transferSize": 67360,
+      "encodedBodySize": 67060,
+      "decodedBodySize": 67060,
+      "start": 105,
+      "end": 374,
+      "dur": 269,
+      "priority": "non-blocking"
+     },
+     {
+      "name": "/_next/static/media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2",
+      "initiator": "link",
+      "transferSize": 50900,
+      "encodedBodySize": 50600,
+      "decodedBodySize": 50600,
+      "start": 105,
+      "end": 531,
+      "dur": 426,
+      "priority": "non-blocking"
+     }
+    ],
+    "paints": [
+     [
+      "first-paint",
+      560
+     ],
+     [
+      "first-contentful-paint",
+      632
+     ]
+    ],
+    "nav": {
+     "dcl": 430,
+     "load": 588,
+     "ttfb": 98
+    },
+    "htmlClass": "RaVgbW_variable w30NKq_variable",
+    "fontSans": "\"plexSans\", \"plexSans Fallback\"",
+    "fontMono": "\"plexMono\", \"plexMono Fallback\""
+   },
+   "fontResponses": [
+    {
+     "url": "/_next/static/media/IBMPlexMono_Regular-s.p.09u63wo58kris.woff2",
+     "status": 200,
+     "headers": {
+      "content-type": "font/woff2",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-length": "49248",
+      "etag": "W/\"c060-1a1da8dcea8\""
+     }
+    },
+    {
+     "url": "/_next/static/media/IBMPlexSans_Regular-s.p.2e_-c_m03txvi.woff2",
+     "status": 200,
+     "headers": {
+      "content-type": "font/woff2",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-length": "63020",
+      "etag": "W/\"f62c-1a1da8dcea8\""
+     }
+    },
+    {
+     "url": "/_next/static/media/IBMPlexSans_Medium-s.p.3n25cgfiu6qss.woff2",
+     "status": 200,
+     "headers": {
+      "content-type": "font/woff2",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-length": "66740",
+      "etag": "W/\"104b4-1a1da8dcea8\""
+     }
+    },
+    {
+     "url": "/_next/static/media/IBMPlexSans_SemiBold-s.p.2sutjpuns2xc5.woff2",
+     "status": 200,
+     "headers": {
+      "content-type": "font/woff2",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-length": "67060",
+      "etag": "W/\"105f4-1a1da8dcea8\""
+     }
+    },
+    {
+     "url": "/_next/static/media/IBMPlexMono_SemiBold-s.p.0kw3lk8pemvk6.woff2",
+     "status": 200,
+     "headers": {
+      "content-type": "font/woff2",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-length": "50600",
+      "etag": "W/\"c5a8-1a1da8dcea8\""
+     }
+    }
+   ],
+   "assetCount": 33,
+   "cssJs": [
+    {
+     "url": "/_next/static/chunks/3y705tc4v-41-.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/2mwsshx8b07_v.css",
+     "type": "text/css; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/1k2w3nq2-wg_-.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/3b7zaxjchngh_.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/3_-scul-bpw8-.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/2p0y_qdxq670i.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/0fcrt84gk3u-8.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/0hrya6l8_jhca.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/2mvvznii7ubvo.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/3akxfrohhhw6_.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/23-1f6o8c13wt.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/0k3f6jk3_iq9x.js",
+     "type": "application/javascript; charset=UTF-8"
+    },
+    {
+     "url": "/_next/static/chunks/2-jkbfzzzto7t.js",
+     "type": "application/javascript; charset=UTF-8"
+    }
+   ]
+  }
+ }
+}

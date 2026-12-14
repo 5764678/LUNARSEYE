@@ -1,0 +1,2393 @@
+{
+ "meta": {
+  "base": "https://lunarseye.onrender.com",
+  "opt": {
+   "only": [
+    "idle",
+    "load",
+    "dpr",
+    "offscreen",
+    "reduced"
+   ],
+   "repeat": 3,
+   "throttle": 0,
+   "idle": 10,
+   "win": 5,
+   "pages": [
+    "/",
+    "/illumination",
+    "/terrain",
+    "/compare",
+    "/data"
+   ],
+   "viewport": [
+    1440,
+    900
+   ],
+   "mobile": false,
+   "dpr": 1,
+   "gl": "soft",
+   "trace": true,
+   "nodraw": false,
+   "json": "run-A1.json",
+   "out": "/tmp/claude-0/s/394161030896/scratchpad/lens/motion"
+  },
+  "when": "2026-12-13T04:49:02.067Z",
+  "load": [
+   3.59,
+   3.85,
+   2.24
+  ],
+  "cores": 4
+ },
+ "windows": [
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 10.28,
+   "appFrames": 39,
+   "appFps": 3.79,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.5999999999767169,
+    "p95": 1.2999999999417924,
+    "max": 5.400000000023283,
+    "total": 29.699999999720603
+   },
+   "longTasks": 39,
+   "longTaskMs": 10897,
+   "longTaskMax": 300,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 28.8,
+   "taskMs": 10352,
+   "mainBusyPct": 100.7,
+   "mainCpuPct": 0.6,
+   "scriptPct": 0.3,
+   "heapDeltaMB": 0.97,
+   "nodes": 880,
+   "cpuRenderer": 0.017,
+   "cpuGpu": 1,
+   "cpuBrowser": 0,
+   "glDraws": 2223,
+   "glDrawsPerS": 216.2,
+   "glFramesWithDraw": 39,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 39
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 1.27,
+   "traced": {
+    "Paint": 0,
+    "Layout": 0,
+    "UpdateLayoutTree": 0,
+    "BeginFrame": 606,
+    "DrawFrame": 36,
+    "Commit": 72,
+    "FireAnimationFrame": 37,
+    "DroppedFrame": 568,
+    "PrePaint": 37
+   },
+   "extra": {
+    "loadMs": 10262,
+    "scene": {
+     "gls": [
+      {
+       "type": "webgl2",
+       "attrs": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+       },
+       "maxTex": 8192,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "cssW": 752,
+       "cssH": 549,
+       "w": 752,
+       "h": 548,
+       "ratioX": 1
+      }
+     ],
+     "textures": [
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 3698
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 3698
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 3698
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 3698
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 3698
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 3698
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 3698
+      },
+      {
+       "w": 4096,
+       "h": 2048,
+       "fmt": 35907,
+       "levels": 13,
+       "storage": true,
+       "t": 5639
+      }
+     ],
+     "programs": 3,
+     "framebuffers": 3,
+     "renderbuffers": [],
+     "devicePixelRatio": 1,
+     "bootDrawMs": 3793,
+     "reducedMotion": false,
+     "visibility": "visible"
+    }
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/illumination",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 0,
+   "appFps": 0,
+   "sampler": null,
+   "jsMsPerFrame": null,
+   "longTasks": 0,
+   "longTaskMs": 0,
+   "longTaskMax": 0,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 0,
+   "taskMs": 2.3,
+   "mainBusyPct": 0,
+   "mainCpuPct": 0,
+   "scriptPct": 0,
+   "heapDeltaMB": 0,
+   "nodes": 922,
+   "cpuRenderer": 0,
+   "cpuGpu": 0.001,
+   "cpuBrowser": 0.001,
+   "glDraws": 0,
+   "glDrawsPerS": 0,
+   "glFramesWithDraw": 0,
+   "drawsPerFrame": 0,
+   "trisPerFrame": 0,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 0,
+   "bigDraws": {},
+   "mutations": 0,
+   "mutPerFrame": null,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": null,
+   "recalcPerFrame": null,
+   "load": 1.79,
+   "traced": {
+    "Paint": 0,
+    "Layout": 0,
+    "UpdateLayoutTree": 0,
+    "BeginFrame": 0,
+    "DrawFrame": 0,
+    "Commit": 0,
+    "FireAnimationFrame": 0,
+    "DroppedFrame": 0,
+    "PrePaint": 0
+   },
+   "extra": {
+    "loadMs": 6486,
+    "scene": {
+     "gls": [],
+     "textures": [],
+     "programs": 0,
+     "framebuffers": 0,
+     "renderbuffers": [],
+     "devicePixelRatio": 1,
+     "bootDrawMs": null,
+     "reducedMotion": false,
+     "visibility": "visible"
+    }
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/terrain",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 41,
+   "appFps": 4.09,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.8000000000465661,
+    "p95": 3.800000000046566,
+    "max": 25.5,
+    "total": 73.60000000009313
+   },
+   "longTasks": 41,
+   "longTaskMs": 10802,
+   "longTaskMax": 433,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 70,
+   "taskMs": 10098.9,
+   "mainBusyPct": 100.9,
+   "mainCpuPct": 0.8,
+   "scriptPct": 0.7,
+   "heapDeltaMB": 1.51,
+   "nodes": 598,
+   "cpuRenderer": 0.016,
+   "cpuGpu": 0.845,
+   "cpuBrowser": 0.001,
+   "glDraws": 1722,
+   "glDrawsPerS": 172,
+   "glFramesWithDraw": 41,
+   "drawsPerFrame": 42,
+   "trisPerFrame": 592276,
+   "fbPassesPerFrame": 1,
+   "clearsPerFrame": 2,
+   "bigDraws": {
+    "880134": 82
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 3.08,
+   "traced": {
+    "Paint": 0,
+    "Layout": 0,
+    "UpdateLayoutTree": 0,
+    "BeginFrame": 612,
+    "DrawFrame": 39,
+    "Commit": 78,
+    "FireAnimationFrame": 39,
+    "DroppedFrame": 587,
+    "PrePaint": 39
+   },
+   "extra": {
+    "loadMs": 10245,
+    "scene": {
+     "gls": [
+      {
+       "type": "webgl2",
+       "attrs": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+       },
+       "maxTex": 8192,
+       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+       "cssW": 1152,
+       "cssH": 519,
+       "w": 1152,
+       "h": 519,
+       "ratioX": 1
+      }
+     ],
+     "textures": [
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 6670
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 6670
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 6670
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 6670
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 6670
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 6670
+      },
+      {
+       "w": 1,
+       "h": 1,
+       "fmt": 6408,
+       "t": 6670
+      },
+      {
+       "w": 4096,
+       "h": 4096,
+       "fmt": 32856,
+       "t": 6846
+      },
+      {
+       "w": 4096,
+       "h": 4096,
+       "fmt": 33190,
+       "levels": 1,
+       "storage": true,
+       "t": 6847
+      },
+      {
+       "w": 16,
+       "h": 16,
+       "fmt": 33327,
+       "levels": 1,
+       "storage": true,
+       "t": 7020
+      }
+     ],
+     "programs": 4,
+     "framebuffers": 4,
+     "renderbuffers": [],
+     "devicePixelRatio": 1,
+     "bootDrawMs": 6994,
+     "reducedMotion": false,
+     "visibility": "visible"
+    }
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/compare",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 10.02,
+   "appFrames": 0,
+   "appFps": 0,
+   "sampler": null,
+   "jsMsPerFrame": null,
+   "longTasks": 0,
+   "longTaskMs": 0,
+   "longTaskMax": 0,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 0,
+   "taskMs": 1.3,
+   "mainBusyPct": 0,
+   "mainCpuPct": 0,
+   "scriptPct": 0,
+   "heapDeltaMB": 0,
+   "nodes": 922,
+   "cpuRenderer": 0,
+   "cpuGpu": 0,
+   "cpuBrowser": 0.001,
+   "glDraws": 0,
+   "glDrawsPerS": 0,
+   "glFramesWithDraw": 0,
+   "drawsPerFrame": 0,
+   "trisPerFrame": 0,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 0,
+   "bigDraws": {},
+   "mutations": 0,
+   "mutPerFrame": null,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": null,
+   "recalcPerFrame": null,
+   "load": 3.44,
+   "traced": {
+    "Paint": 0,
+    "Layout": 0,
+    "UpdateLayoutTree": 0,
+    "BeginFrame": 0,
+    "DrawFrame": 0,
+    "Commit": 0,
+    "FireAnimationFrame": 0,
+    "DroppedFrame": 0,
+    "PrePaint": 0
+   },
+   "extra": {
+    "loadMs": 8272,
+    "scene": {
+     "gls": [],
+     "textures": [],
+     "programs": 0,
+     "framebuffers": 0,
+     "renderbuffers": [],
+     "devicePixelRatio": 1,
+     "bootDrawMs": null,
+     "reducedMotion": false,
+     "visibility": "visible"
+    }
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/data",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 0,
+   "appFps": 0,
+   "sampler": null,
+   "jsMsPerFrame": null,
+   "longTasks": 0,
+   "longTaskMs": 0,
+   "longTaskMax": 0,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 0,
+   "taskMs": 0.8,
+   "mainBusyPct": 0,
+   "mainCpuPct": 0,
+   "scriptPct": 0,
+   "heapDeltaMB": 0,
+   "nodes": 453,
+   "cpuRenderer": 0,
+   "cpuGpu": 0,
+   "cpuBrowser": 0.001,
+   "glDraws": 0,
+   "glDrawsPerS": 0,
+   "glFramesWithDraw": 0,
+   "drawsPerFrame": 0,
+   "trisPerFrame": 0,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 0,
+   "bigDraws": {},
+   "mutations": 0,
+   "mutPerFrame": null,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": null,
+   "recalcPerFrame": null,
+   "load": 3.89,
+   "traced": {
+    "Paint": 0,
+    "Layout": 0,
+    "UpdateLayoutTree": 0,
+    "BeginFrame": 0,
+    "DrawFrame": 0,
+    "Commit": 0,
+    "FireAnimationFrame": 0,
+    "DroppedFrame": 0,
+    "PrePaint": 0
+   },
+   "extra": {
+    "loadMs": 5687,
+    "scene": {
+     "gls": [],
+     "textures": [],
+     "programs": 0,
+     "framebuffers": 0,
+     "renderbuffers": [],
+     "devicePixelRatio": 1,
+     "bootDrawMs": null,
+     "reducedMotion": false,
+     "visibility": "visible"
+    }
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/",
+   "rep": 1,
+   "throttle": 1,
+   "wallS": 10,
+   "appFrames": 38,
+   "appFps": 3.8,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.5999999999767169,
+    "p95": 1.4600000000093127,
+    "max": 2.400000000023283,
+    "total": 28.599999999743886
+   },
+   "longTasks": 38,
+   "longTaskMs": 10583,
+   "longTaskMax": 303,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 28.5,
+   "taskMs": 10030.8,
+   "mainBusyPct": 100.3,
+   "mainCpuPct": 0.5,
+   "scriptPct": 0.3,
+   "heapDeltaMB": 0.98,
+   "nodes": 880,
+   "cpuRenderer": 0.011,
+   "cpuGpu": 0.978,
+   "cpuBrowser": 0,
+   "glDraws": 2166,
+   "glDrawsPerS": 216.5,
+   "glFramesWithDraw": 38,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 38
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 3.91,
+   "traced": null,
+   "extra": {
+    "loadMs": 12269
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/illumination",
+   "rep": 1,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 0,
+   "appFps": 0,
+   "sampler": null,
+   "jsMsPerFrame": null,
+   "longTasks": 0,
+   "longTaskMs": 0,
+   "longTaskMax": 0,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 0,
+   "taskMs": 0.3,
+   "mainBusyPct": 0,
+   "mainCpuPct": 0,
+   "scriptPct": 0,
+   "heapDeltaMB": 0,
+   "nodes": 974,
+   "cpuRenderer": 0,
+   "cpuGpu": 0.001,
+   "cpuBrowser": 0,
+   "glDraws": 0,
+   "glDrawsPerS": 0,
+   "glFramesWithDraw": 0,
+   "drawsPerFrame": 0,
+   "trisPerFrame": 0,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 0,
+   "bigDraws": {},
+   "mutations": 0,
+   "mutPerFrame": null,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": null,
+   "recalcPerFrame": null,
+   "load": 4.25,
+   "traced": null,
+   "extra": {
+    "loadMs": 10079
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/terrain",
+   "rep": 1,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 36,
+   "appFps": 3.6,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.8000000000465661,
+    "p95": 5.799999999930151,
+    "max": 5.800000000046566,
+    "total": 64.60000000020955
+   },
+   "longTasks": 36,
+   "longTaskMs": 10384,
+   "longTaskMax": 475,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 60.9,
+   "taskMs": 10080.9,
+   "mainBusyPct": 100.7,
+   "mainCpuPct": 0.7,
+   "scriptPct": 0.6,
+   "heapDeltaMB": 1.5,
+   "nodes": 598,
+   "cpuRenderer": 0.013,
+   "cpuGpu": 0.721,
+   "cpuBrowser": 0,
+   "glDraws": 1512,
+   "glDrawsPerS": 151.1,
+   "glFramesWithDraw": 36,
+   "drawsPerFrame": 42,
+   "trisPerFrame": 592276,
+   "fbPassesPerFrame": 1,
+   "clearsPerFrame": 2,
+   "bigDraws": {
+    "880134": 72
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 5.72,
+   "traced": null,
+   "extra": {
+    "loadMs": 12629
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/compare",
+   "rep": 1,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 0,
+   "appFps": 0,
+   "sampler": null,
+   "jsMsPerFrame": null,
+   "longTasks": 0,
+   "longTaskMs": 0,
+   "longTaskMax": 0,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 0,
+   "taskMs": 1,
+   "mainBusyPct": 0,
+   "mainCpuPct": 0,
+   "scriptPct": 0,
+   "heapDeltaMB": 0,
+   "nodes": 876,
+   "cpuRenderer": 0,
+   "cpuGpu": 0,
+   "cpuBrowser": 0,
+   "glDraws": 0,
+   "glDrawsPerS": 0,
+   "glFramesWithDraw": 0,
+   "drawsPerFrame": 0,
+   "trisPerFrame": 0,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 0,
+   "bigDraws": {},
+   "mutations": 0,
+   "mutPerFrame": null,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": null,
+   "recalcPerFrame": null,
+   "load": 5.95,
+   "traced": null,
+   "extra": {
+    "loadMs": 5637
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/data",
+   "rep": 1,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 0,
+   "appFps": 0,
+   "sampler": null,
+   "jsMsPerFrame": null,
+   "longTasks": 0,
+   "longTaskMs": 0,
+   "longTaskMax": 0,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 0,
+   "taskMs": 1.7,
+   "mainBusyPct": 0,
+   "mainCpuPct": 0,
+   "scriptPct": 0,
+   "heapDeltaMB": 0,
+   "nodes": 499,
+   "cpuRenderer": 0,
+   "cpuGpu": 0.001,
+   "cpuBrowser": 0,
+   "glDraws": 0,
+   "glDrawsPerS": 0,
+   "glFramesWithDraw": 0,
+   "drawsPerFrame": 0,
+   "trisPerFrame": 0,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 0,
+   "bigDraws": {},
+   "mutations": 0,
+   "mutPerFrame": null,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": null,
+   "recalcPerFrame": null,
+   "load": 5.25,
+   "traced": null,
+   "extra": {
+    "loadMs": 5369
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/",
+   "rep": 2,
+   "throttle": 1,
+   "wallS": 10,
+   "appFrames": 37,
+   "appFps": 3.7,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.6999999999534339,
+    "p95": 1.699999999999998,
+    "max": 2.300000000046566,
+    "total": 30.59999999962747
+   },
+   "longTasks": 37,
+   "longTaskMs": 10374,
+   "longTaskMax": 322,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 36.6,
+   "taskMs": 10121.9,
+   "mainBusyPct": 101.2,
+   "mainCpuPct": 0.6,
+   "scriptPct": 0.4,
+   "heapDeltaMB": 0.97,
+   "nodes": 880,
+   "cpuRenderer": 0.012,
+   "cpuGpu": 0.978,
+   "cpuBrowser": 0,
+   "glDraws": 2109,
+   "glDrawsPerS": 210.8,
+   "glFramesWithDraw": 37,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 37
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 5.63,
+   "traced": null,
+   "extra": {
+    "loadMs": 9187
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/illumination",
+   "rep": 2,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 0,
+   "appFps": 0,
+   "sampler": null,
+   "jsMsPerFrame": null,
+   "longTasks": 0,
+   "longTaskMs": 0,
+   "longTaskMax": 0,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 0,
+   "taskMs": 0.6,
+   "mainBusyPct": 0,
+   "mainCpuPct": 0,
+   "scriptPct": 0,
+   "heapDeltaMB": 0,
+   "nodes": 948,
+   "cpuRenderer": 0.001,
+   "cpuGpu": 0,
+   "cpuBrowser": 0,
+   "glDraws": 0,
+   "glDrawsPerS": 0,
+   "glFramesWithDraw": 0,
+   "drawsPerFrame": 0,
+   "trisPerFrame": 0,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 0,
+   "bigDraws": {},
+   "mutations": 0,
+   "mutPerFrame": null,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": null,
+   "recalcPerFrame": null,
+   "load": 5.15,
+   "traced": null,
+   "extra": {
+    "loadMs": 6355
+   }
+  },
+  {
+   "scenario": "idle",
+   "label": "",
+   "page": "/terrain",
+   "rep": 2,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 46,
+   "appFps": 4.6,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.8999999999068677,
+    "p95": 4.2999999999883585,
+    "max": 6.100000000093132,
+    "total": 63.399999999208376
+   },
+   "longTasks": 46,
+   "longTaskMs": 10134,
+   "longTaskMax": 396,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 66.3,
+   "taskMs": 9959.1,
+   "mainBusyPct": 99.5,
+   "mainCpuPct": 0.9,
+   "scriptPct": 0.7,
+   "heapDeltaMB": 1.9,
+   "nodes": 598,
+   "cpuRenderer": 0.015,
+   "cpuGpu": 0.909,
+   "cpuBrowser": 0,
+   "glDraws": 1932,
+   "glDrawsPerS": 193.1,
+   "glFramesWithDraw": 46,
+   "drawsPerFrame": 42,
+   "trisPerFrame": 592276,
+   "fbPassesPerFrame": 1,
+   "clearsPerFrame": 2,
+   "bigDraws": {
+    "880134": 92
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 4.75,
+   "traced": null,
+   "extra": {
+    "loadMs": 11695
+   }
+  },
+  {
+   "scenario": "load",
+   "page": "/",
+   "rep": 0,
+   "marks": {
+    "canvasInDom": 1419,
+    "firstGlDraw": 2240,
+    "sitesListed": 3592,
+    "lanesInDom": 5952
+   },
+   "cls": 0,
+   "scene": {
+    "gls": [
+     {
+      "type": "webgl2",
+      "attrs": {
+       "alpha": true,
+       "antialias": true,
+       "depth": true,
+       "desynchronized": false,
+       "failIfMajorPerformanceCaveat": false,
+       "powerPreference": "high-performance",
+       "premultipliedAlpha": true,
+       "preserveDrawingBuffer": false,
+       "stencil": false,
+       "xrCompatible": false
+      },
+      "maxTex": 8192,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "cssW": 752,
+      "cssH": 549,
+      "w": 752,
+      "h": 548,
+      "ratioX": 1
+     }
+    ],
+    "textures": [
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1459
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1459
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1459
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1459
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1459
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1459
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1459
+     },
+     {
+      "w": 4096,
+      "h": 2048,
+      "fmt": 35907,
+      "levels": 13,
+      "storage": true,
+      "t": 3628
+     }
+    ],
+    "programs": 4,
+    "framebuffers": 3,
+    "renderbuffers": [],
+    "devicePixelRatio": 1,
+    "bootDrawMs": 1536,
+    "reducedMotion": false,
+    "visibility": "visible"
+   },
+   "ls": [
+    0.00013000289854198818,
+    0.000339851519633059,
+    0.0003435731738683127,
+    0.0037312789351851847
+   ],
+   "paints": [
+    [
+     "first-paint",
+     376
+    ],
+    [
+     "first-contentful-paint",
+     860
+    ]
+   ],
+   "nav": {
+    "dcl": 259,
+    "load": 775,
+    "ttfb": 131
+   }
+  },
+  {
+   "scenario": "load",
+   "page": "/",
+   "rep": 1,
+   "marks": {
+    "canvasInDom": 1148,
+    "sitesListed": 1149,
+    "firstGlDraw": 1931,
+    "lanesInDom": 5878
+   },
+   "cls": 0,
+   "scene": {
+    "gls": [
+     {
+      "type": "webgl2",
+      "attrs": {
+       "alpha": true,
+       "antialias": true,
+       "depth": true,
+       "desynchronized": false,
+       "failIfMajorPerformanceCaveat": false,
+       "powerPreference": "high-performance",
+       "premultipliedAlpha": true,
+       "preserveDrawingBuffer": false,
+       "stencil": false,
+       "xrCompatible": false
+      },
+      "maxTex": 8192,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "cssW": 752,
+      "cssH": 549,
+      "w": 752,
+      "h": 548,
+      "ratioX": 1
+     }
+    ],
+    "textures": [
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1186
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1186
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1186
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1186
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1186
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1186
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1186
+     },
+     {
+      "w": 4096,
+      "h": 2048,
+      "fmt": 35907,
+      "levels": 13,
+      "storage": true,
+      "t": 3084
+     }
+    ],
+    "programs": 3,
+    "framebuffers": 3,
+    "renderbuffers": [],
+    "devicePixelRatio": 1,
+    "bootDrawMs": 1265,
+    "reducedMotion": false,
+    "visibility": "visible"
+   },
+   "ls": [
+    0.000339851519633059,
+    0.00013000289854198818,
+    0.0003435731738683127,
+    0.0037312789351851847
+   ],
+   "paints": [
+    [
+     "first-paint",
+     388
+    ],
+    [
+     "first-contentful-paint",
+     604
+    ]
+   ],
+   "nav": {
+    "dcl": 309,
+    "load": 546,
+    "ttfb": 120
+   }
+  },
+  {
+   "scenario": "reduced-idle",
+   "label": "",
+   "page": "/",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 27,
+   "appFps": 2.7,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.7000000001862645,
+    "p95": 3.489999999967403,
+    "max": 6.199999999953434,
+    "total": 33.799999999580905
+   },
+   "longTasks": 27,
+   "longTaskMs": 10521,
+   "longTaskMax": 535,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 31.6,
+   "taskMs": 9964.8,
+   "mainBusyPct": 99.6,
+   "mainCpuPct": 0.4,
+   "scriptPct": 0.3,
+   "heapDeltaMB": 0.66,
+   "nodes": 882,
+   "cpuRenderer": 0.009,
+   "cpuGpu": 0.696,
+   "cpuBrowser": 0,
+   "glDraws": 1539,
+   "glDrawsPerS": 153.8,
+   "glFramesWithDraw": 27,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 27
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 4.73,
+   "traced": null,
+   "extra": {
+    "reducedMotionMatches": true
+   }
+  },
+  {
+   "scenario": "reduced-drag",
+   "label": "",
+   "page": "/",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 5.49,
+   "appFrames": 16,
+   "appFps": 2.91,
+   "sampler": {
+    "n": 15,
+    "p50": 366.7000000000007,
+    "p95": 591.6599999999983,
+    "p99": 638.2520000000007,
+    "max": 649.9000000000015,
+    "over16": 15,
+    "over33": 15,
+    "over50": 15
+   },
+   "jsMsPerFrame": {
+    "p50": 0.7999999999301508,
+    "p95": 5.449999999953434,
+    "max": 7.699999999953434,
+    "total": 32.299999999813735
+   },
+   "longTasks": 16,
+   "longTaskMs": 6330,
+   "longTaskMax": 644,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 47.2,
+   "taskMs": 6099.4,
+   "mainBusyPct": 111,
+   "mainCpuPct": 0.7,
+   "scriptPct": 0.9,
+   "heapDeltaMB": -9.8,
+   "nodes": 859,
+   "cpuRenderer": 0.02,
+   "cpuGpu": 0.741,
+   "cpuBrowser": 0.002,
+   "glDraws": 912,
+   "glDrawsPerS": 166,
+   "glFramesWithDraw": 16,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 16
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": {
+    "n": 3,
+    "p50": 332.69999999995343,
+    "p95": 536.730000000121,
+    "max": 559.4000000001397
+   },
+   "events": {
+    "n": 17,
+    "maxDur": 576,
+    "maxInputDelay": 292.39999999990687
+   },
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 5.6,
+   "traced": null,
+   "extra": null,
+   "_cam": [
+    [
+     30566.600000000093,
+     -0.12800639867782593,
+     -0.9848077297210693,
+     0.11733734607696533,
+     2.2030205726623535
+    ],
+    [
+     31035,
+     -0.12800639867782593,
+     -0.9848077297210693,
+     0.11733733862638474,
+     2.2030205726623535
+    ],
+    [
+     31419,
+     -0.12800639867782593,
+     -0.9848077297210693,
+     0.11733733862638474,
+     2.2030205726623535
+    ],
+    [
+     31982.399999999907,
+     -0.13318730890750885,
+     -0.9848077297210693,
+     0.1114218533039093,
+     2.2030205726623535
+    ],
+    [
+     32363.300000000047,
+     -0.13549330830574036,
+     -0.9848077297210693,
+     0.10860594362020493,
+     2.2030205726623535
+    ],
+    [
+     32851.89999999991,
+     -0.13762889802455902,
+     -0.9848077297210693,
+     0.10588662326335907,
+     2.2030205726623535
+    ],
+    [
+     33314.69999999995,
+     -0.13960717618465424,
+     -0.9848077297210693,
+     0.10326436161994934,
+     2.2030205726623535
+    ],
+    [
+     33710.39999999991,
+     -0.1414402723312378,
+     -0.9848077297210693,
+     0.10073897242546082,
+     2.2030205726623535
+    ],
+    [
+     34087,
+     -0.14313940703868866,
+     -0.9848077297210693,
+     0.0983097106218338,
+     2.2030205726623535
+    ],
+    [
+     34400.30000000005,
+     -0.14471496641635895,
+     -0.9848077297210693,
+     0.0959753543138504,
+     2.2030205726623535
+    ],
+    [
+     34846.69999999995,
+     -0.14617648720741272,
+     -0.9848077297210693,
+     0.09373433142900467,
+     2.2030205726623535
+    ],
+    [
+     35493.89999999991,
+     -0.14753279089927673,
+     -0.9848077297210693,
+     0.09158473461866379,
+     2.2030205726623535
+    ]
+   ],
+   "_frames": [
+    [
+     29356.2,
+     3.5
+    ],
+    [
+     29639.5,
+     0.7000000001862645
+    ],
+    [
+     29939.5,
+     0.6999999999534339
+    ],
+    [
+     30222.8,
+     0.5
+    ],
+    [
+     30556.1,
+     1.6000000000931323
+    ],
+    [
+     31022.8,
+     0.6999999999534339
+    ],
+    [
+     31389.4,
+     0.8999999999068677
+    ],
+    [
+     31956.1,
+     0.39999999990686774
+    ],
+    [
+     32322.8,
+     0.6000000000931323
+    ],
+    [
+     32839.4,
+     0.7999999998137355
+    ],
+    [
+     33306,
+     0.8000000000465661
+    ],
+    [
+     33706.1,
+     4
+    ],
+    [
+     34072.7,
+     7.699999999953434
+    ],
+    [
+     34389.3,
+     0.6000000000931323
+    ],
+    [
+     34822.7,
+     4.099999999860302
+    ],
+    [
+     35472.6,
+     4.699999999953434
+    ]
+   ],
+   "_samples": [
+    29356.2,
+    29639.5,
+    29939.5,
+    30222.8,
+    30556.1,
+    31022.8,
+    31389.4,
+    31956.1,
+    32322.8,
+    32839.4,
+    33306,
+    33706.1,
+    34072.7,
+    34389.3,
+    34822.7,
+    35472.6
+   ]
+  },
+  {
+   "scenario": "reduced-idle",
+   "label": "",
+   "page": "/",
+   "rep": 1,
+   "throttle": 1,
+   "wallS": 10.01,
+   "appFrames": 33,
+   "appFps": 3.3,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.6999999999534339,
+    "p95": 2.460000000055876,
+    "max": 6.199999999953434,
+    "total": 32.99999999976717
+   },
+   "longTasks": 33,
+   "longTaskMs": 10816,
+   "longTaskMax": 502,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 34.9,
+   "taskMs": 10087,
+   "mainBusyPct": 100.8,
+   "mainCpuPct": 0.5,
+   "scriptPct": 0.3,
+   "heapDeltaMB": 0.82,
+   "nodes": 882,
+   "cpuRenderer": 0.012,
+   "cpuGpu": 0.898,
+   "cpuBrowser": 0,
+   "glDraws": 1881,
+   "glDrawsPerS": 188,
+   "glFramesWithDraw": 33,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 33
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 5.25,
+   "traced": null,
+   "extra": {
+    "reducedMotionMatches": true
+   }
+  },
+  {
+   "scenario": "reduced-drag",
+   "label": "",
+   "page": "/",
+   "rep": 1,
+   "throttle": 1,
+   "wallS": 6.06,
+   "appFrames": 22,
+   "appFps": 3.63,
+   "sampler": {
+    "n": 21,
+    "p50": 300,
+    "p95": 399.8999999999978,
+    "p99": 399.97999999999956,
+    "max": 400,
+    "over16": 21,
+    "over33": 21,
+    "over50": 21
+   },
+   "jsMsPerFrame": {
+    "p50": 0.6999999999534339,
+    "p95": 4.59000000009546,
+    "max": 4.7999999998137355,
+    "total": 27.899999999208376
+   },
+   "longTasks": 22,
+   "longTaskMs": 7045,
+   "longTaskMax": 395,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 37.2,
+   "taskMs": 6399.2,
+   "mainBusyPct": 105.6,
+   "mainCpuPct": 0.8,
+   "scriptPct": 0.6,
+   "heapDeltaMB": -7.34,
+   "nodes": 859,
+   "cpuRenderer": 0.02,
+   "cpuGpu": 0.949,
+   "cpuBrowser": 0.002,
+   "glDraws": 1254,
+   "glDrawsPerS": 206.9,
+   "glFramesWithDraw": 22,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 22
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": {
+    "n": 4,
+    "p50": 288.4999999998836,
+    "p95": 297.80000000015133,
+    "max": 298.70000000018626
+   },
+   "events": {
+    "n": 17,
+    "maxDur": 648,
+    "maxInputDelay": 310.4000000001397
+   },
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 5.15,
+   "traced": null,
+   "extra": null,
+   "_cam": [
+    [
+     27341.90000000014,
+     -0.12800639867782593,
+     -0.9848077297210693,
+     0.11733734607696533,
+     2.2030205726623535
+    ],
+    [
+     27650.100000000093,
+     -0.12800639867782593,
+     -0.9848077297210693,
+     0.11733733862638474,
+     2.2030205726623535
+    ],
+    [
+     27935.699999999953,
+     -0.12800639867782593,
+     -0.9848077297210693,
+     0.11733733862638474,
+     2.2030205726623535
+    ],
+    [
+     28219.699999999953,
+     -0.1322612166404724,
+     -0.9848077297210693,
+     0.11251959204673767,
+     2.2030205726623535
+    ],
+    [
+     28509.600000000093,
+     -0.13416944444179535,
+     -0.9848077297210693,
+     0.1102372482419014,
+     2.2030205726623535
+    ],
+    [
+     28806.600000000093,
+     -0.13594578206539154,
+     -0.9848077297210693,
+     0.10803904384374619,
+     2.2030205726623535
+    ],
+    [
+     29102.600000000093,
+     -0.14281371235847473,
+     -0.9848077297210693,
+     0.0987822562456131,
+     2.2030205726623535
+    ],
+    [
+     29406.699999999953,
+     -0.14578105509281158,
+     -0.9848077297210693,
+     0.09434814751148224,
+     2.2030205726623535
+    ],
+    [
+     29727.600000000093,
+     -0.1484726071357727,
+     -0.9848077297210693,
+     0.09005317836999893,
+     2.2030205726623535
+    ],
+    [
+     30063.100000000093,
+     -0.15091243386268616,
+     -0.9848077297210693,
+     0.08590183407068253,
+     2.2030205726623535
+    ],
+    [
+     30366.40000000014,
+     -0.15312282741069794,
+     -0.9848077297210693,
+     0.0818968191742897,
+     2.2030205726623535
+    ],
+    [
+     30687.800000000047,
+     -0.15512429177761078,
+     -0.9848077297210693,
+     0.07803937792778015,
+     2.2030205726623535
+    ],
+    [
+     31093.5,
+     -0.1569357067346573,
+     -0.9848077297210693,
+     0.07432949542999268,
+     2.2030205726623535
+    ],
+    [
+     31479.699999999953,
+     -0.1585744023323059,
+     -0.9848077297210693,
+     0.0707661509513855,
+     2.2030205726623535
+    ],
+    [
+     31823.90000000014,
+     -0.1600562483072281,
+     -0.9848077297210693,
+     0.06734751909971237,
+     2.2030205726623535
+    ],
+    [
+     32187.40000000014,
+     -0.16139574348926544,
+     -0.9848077297210693,
+     0.06407106667757034,
+     2.2030205726623535
+    ],
+    [
+     32575.300000000047,
+     -0.1626061648130417,
+     -0.9848077297210693,
+     0.06093375384807587,
+     2.2030205726623535
+    ]
+   ],
+   "_frames": [
+    [
+     25850.7,
+     0.5999999998603016
+    ],
+    [
+     26150.7,
+     0.6999999999534339
+    ],
+    [
+     26450.6,
+     0.5999999998603016
+    ],
+    [
+     26750.7,
+     0.5
+    ],
+    [
+     27050.6,
+     0.5999999998603016
+    ],
+    [
+     27334,
+     0.8999999999068677
+    ],
+    [
+     27634,
+     4.600000000093132
+    ],
+    [
+     27917.3,
+     0.5
+    ],
+    [
+     28217.3,
+     0.5999999998603016
+    ],
+    [
+     28500.6,
+     0.5
+    ],
+    [
+     28800.6,
+     0.7000000001862645
+    ],
+    [
+     29083.9,
+     1.0999999998603016
+    ],
+    [
+     29400.6,
+     0.6999999999534339
+    ],
+    [
+     29717.2,
+     1.1999999999534339
+    ],
+    [
+     30050.5,
+     0.6000000000931323
+    ],
+    [
+     30350.5,
+     1.3999999999068677
+    ],
+    [
+     30667.2,
+     0.5
+    ],
+    [
+     31067.1,
+     1
+    ],
+    [
+     31467.1,
+     0.8000000000465661
+    ],
+    [
+     31817.1,
+     0.5999999998603016
+    ],
+    [
+     32183.8,
+     4.400000000139698
+    ],
+    [
+     32567.1,
+     4.7999999998137355
+    ]
+   ],
+   "_samples": [
+    25850.7,
+    26150.7,
+    26450.6,
+    26750.7,
+    27050.6,
+    27334,
+    27634,
+    27917.3,
+    28217.3,
+    28500.6,
+    28800.6,
+    29083.9,
+    29400.6,
+    29717.2,
+    30050.5,
+    30350.5,
+    30667.2,
+    31067.1,
+    31467.1,
+    31817.1,
+    32183.8,
+    32567.1
+   ]
+  },
+  {
+   "scenario": "offscreen",
+   "label": "",
+   "page": "phone globe visible",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 5,
+   "appFrames": 17,
+   "appFps": 3.4,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.6999999999534339,
+    "p95": 1.9199999999254942,
+    "max": 2,
+    "total": 13.49999999976717
+   },
+   "longTasks": 17,
+   "longTaskMs": 5486,
+   "longTaskMax": 338,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 13.3,
+   "taskMs": 5182.6,
+   "mainBusyPct": 103.6,
+   "mainCpuPct": 0.7,
+   "scriptPct": 0.3,
+   "heapDeltaMB": 0.42,
+   "nodes": 882,
+   "cpuRenderer": 0.016,
+   "cpuGpu": 1.02,
+   "cpuBrowser": 0,
+   "glDraws": 969,
+   "glDrawsPerS": 193.7,
+   "glFramesWithDraw": 17,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 17
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 5.16,
+   "traced": null,
+   "extra": null
+  },
+  {
+   "scenario": "offscreen",
+   "label": "",
+   "page": "phone globe scrolled out of view",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 5,
+   "appFrames": 18,
+   "appFps": 3.6,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.5,
+    "p95": 1.1750000000931315,
+    "max": 1.6000000000931323,
+    "total": 11.199999999953434
+   },
+   "longTasks": 18,
+   "longTaskMs": 5853,
+   "longTaskMax": 360,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 10.8,
+   "taskMs": 5176.2,
+   "mainBusyPct": 103.5,
+   "mainCpuPct": 0.6,
+   "scriptPct": 0.2,
+   "heapDeltaMB": -5.63,
+   "nodes": 882,
+   "cpuRenderer": 0.012,
+   "cpuGpu": 1.016,
+   "cpuBrowser": 0,
+   "glDraws": 1026,
+   "glDrawsPerS": 205.2,
+   "glFramesWithDraw": 18,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 18
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 5.23,
+   "traced": null,
+   "extra": {
+    "canvasInViewport": false
+   }
+  },
+  {
+   "scenario": "offscreen",
+   "label": "",
+   "page": "phone globe visible",
+   "rep": 1,
+   "throttle": 1,
+   "wallS": 5,
+   "appFrames": 18,
+   "appFps": 3.6,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.5,
+    "p95": 0.9150000001187435,
+    "max": 1,
+    "total": 10.000000000465661
+   },
+   "longTasks": 18,
+   "longTaskMs": 5706,
+   "longTaskMax": 324,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 8.9,
+   "taskMs": 5079.4,
+   "mainBusyPct": 101.5,
+   "mainCpuPct": 0.6,
+   "scriptPct": 0.2,
+   "heapDeltaMB": 0.42,
+   "nodes": 882,
+   "cpuRenderer": 0.012,
+   "cpuGpu": 1.012,
+   "cpuBrowser": 0,
+   "glDraws": 1026,
+   "glDrawsPerS": 205.1,
+   "glFramesWithDraw": 18,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 18
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 5.27,
+   "traced": null,
+   "extra": null
+  },
+  {
+   "scenario": "offscreen",
+   "label": "",
+   "page": "phone globe scrolled out of view",
+   "rep": 1,
+   "throttle": 1,
+   "wallS": 5,
+   "appFrames": 18,
+   "appFps": 3.6,
+   "sampler": null,
+   "jsMsPerFrame": {
+    "p50": 0.5,
+    "p95": 0.7050000000861464,
+    "max": 1.3000000000465661,
+    "total": 9.700000000186265
+   },
+   "longTasks": 18,
+   "longTaskMs": 5671,
+   "longTaskMax": 327,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 9.5,
+   "taskMs": 5046,
+   "mainBusyPct": 100.9,
+   "mainCpuPct": 0.6,
+   "scriptPct": 0.2,
+   "heapDeltaMB": 0.42,
+   "nodes": 882,
+   "cpuRenderer": 0.012,
+   "cpuGpu": 1,
+   "cpuBrowser": 0,
+   "glDraws": 1026,
+   "glDrawsPerS": 205.1,
+   "glFramesWithDraw": 18,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 18
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": null,
+   "events": null,
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 5.01,
+   "traced": null,
+   "extra": {
+    "canvasInViewport": false
+   }
+  },
+  {
+   "scenario": "dpr",
+   "page": "/",
+   "dpr": 2,
+   "scene": {
+    "gls": [
+     {
+      "type": "webgl2",
+      "attrs": {
+       "alpha": true,
+       "antialias": true,
+       "depth": true,
+       "desynchronized": false,
+       "failIfMajorPerformanceCaveat": false,
+       "powerPreference": "high-performance",
+       "premultipliedAlpha": true,
+       "preserveDrawingBuffer": false,
+       "stencil": false,
+       "xrCompatible": false
+      },
+      "maxTex": 8192,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "cssW": 752,
+      "cssH": 549,
+      "w": 1504,
+      "h": 1097,
+      "ratioX": 2
+     }
+    ],
+    "textures": [
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1370
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1370
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1370
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1370
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1370
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1370
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1370
+     },
+     {
+      "w": 4096,
+      "h": 2048,
+      "fmt": 35907,
+      "levels": 13,
+      "storage": true,
+      "t": 6796
+     }
+    ],
+    "programs": 4,
+    "framebuffers": 3,
+    "renderbuffers": [],
+    "devicePixelRatio": 2,
+    "bootDrawMs": 1485,
+    "reducedMotion": false,
+    "visibility": "visible"
+   }
+  },
+  {
+   "scenario": "dpr",
+   "page": "/",
+   "dpr": 3,
+   "scene": {
+    "gls": [
+     {
+      "type": "webgl2",
+      "attrs": {
+       "alpha": true,
+       "antialias": true,
+       "depth": true,
+       "desynchronized": false,
+       "failIfMajorPerformanceCaveat": false,
+       "powerPreference": "high-performance",
+       "premultipliedAlpha": true,
+       "preserveDrawingBuffer": false,
+       "stencil": false,
+       "xrCompatible": false
+      },
+      "maxTex": 8192,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "cssW": 752,
+      "cssH": 549,
+      "w": 1504,
+      "h": 1097,
+      "ratioX": 2
+     }
+    ],
+    "textures": [
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1342
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1342
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1342
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1342
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1342
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1342
+     },
+     {
+      "w": 1,
+      "h": 1,
+      "fmt": 6408,
+      "t": 1342
+     },
+     {
+      "w": 4096,
+      "h": 2048,
+      "fmt": 35907,
+      "levels": 13,
+      "storage": true,
+      "t": 6602
+     }
+    ],
+    "programs": 3,
+    "framebuffers": 3,
+    "renderbuffers": [],
+    "devicePixelRatio": 3,
+    "bootDrawMs": 1469,
+    "reducedMotion": false,
+    "visibility": "visible"
+   }
+  }
+ ]
+}

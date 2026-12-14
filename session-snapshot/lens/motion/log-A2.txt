@@ -1,0 +1,29 @@
+LUNARSEYE motion measurement  2026-12-13T04:49:02.268Z  target https://lunarseye.onrender.com  viewport 1440x900 dpr 1 desktop  repeat 3  load 3.59 3.85 2.24 (4 cores)
+chromium 158.0.8127.88
+
+## drag
+  drag #1: app fps 4.29, rAF p95 283.4 ms, JS/frame p50 0.5 ms, cam samples 21
+  drag #2: app fps 4.21, rAF p95 316.7 ms, JS/frame p50 0.7 ms, cam samples 20
+  drag #3: app fps 4.34, rAF p95 283.4 ms, JS/frame p50 0.6 ms, cam samples 21
+
+## wheel
+  wheel #1: cam samples 3
+  wheel #2: cam samples 3
+
+## scrub
+  scrub #1: app fps 3.84, JS/frame p50 0.7 ms, layouts/frame 0.33, commit latency p50 280.7 ms
+  scrub #2: app fps 4.05, JS/frame p50 0.5 ms, layouts/frame 0.3, commit latency p50 269.5 ms
+  scrub #3: app fps 3.71, JS/frame p50 0.6 ms, layouts/frame 0.32, commit latency p50 279.6 ms
+
+## play
+  play / #1: app fps 3.55, JS/frame p50 0.7 ms, layouts/frame 0.78, recalc/frame 0.83, mut/frame 15.88
+  play / #2: app fps 3.53, JS/frame p50 0.9 ms, layouts/frame 0.77, recalc/frame 0.82, mut/frame 15.62
+  play / #3: app fps 3.43, JS/frame p50 0.7 ms, layouts/frame 0.77, recalc/frame 0.82, mut/frame 15.51
+  play /illumination #1: app fps 59.27, JS/frame p50 0.1 ms, layouts/frame 1.01, recalc/frame 0.42, mut/frame 3.01
+  play /illumination #2: app fps 59.32, JS/frame p50 0.0 ms, layouts/frame 1.01, recalc/frame 0.42, mut/frame 3.02
+  play /illumination #3: app fps 59.03, JS/frame p50 0.0 ms, layouts/frame 1.01, recalc/frame 0.42, mut/frame 3.02
+  play /terrain #1: app fps 3.3, JS/frame p50 0.9 ms, layouts/frame 0.79, recalc/frame 0.16, mut/frame 6.5
+  play /terrain #2: app fps 4.83, JS/frame p50 0.7 ms, layouts/frame 0.8, recalc/frame 0.13, mut/frame 6.57
+  play /terrain #3: app fps 4.85, JS/frame p50 0.6 ms, layouts/frame 0.82, recalc/frame 0.13, mut/frame 6.76
+
+## drag with CPU throttling 4x

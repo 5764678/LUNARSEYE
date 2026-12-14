@@ -1,0 +1,4201 @@
+{
+  "overview": {
+    "path": "/",
+    "readyMs": 10629,
+    "structure": {
+      "title": "LUNARSEYE — lunar south-pole site analysis",
+      "lang": "en",
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "landmarks": [
+        "header",
+        "nav[Pages]",
+        "aside",
+        "main",
+        "section[About LUNARSEYE]",
+        "section[Timeline]"
+      ],
+      "headings": [
+        {
+          "level": "H2",
+          "text": "Candidate sites",
+          "srOnly": false
+        },
+        {
+          "level": "H1",
+          "text": "Overview · Connecting ridge",
+          "srOnly": true
+        },
+        {
+          "level": "H2",
+          "text": "Connecting ridge",
+          "srOnly": false
+        },
+        {
+          "level": "H3",
+          "text": "Sun CALC",
+          "srOnly": false
+        },
+        {
+          "level": "H3",
+          "text": "Earth CALC",
+          "srOnly": false
+        }
+      ],
+      "canvases": [
+        {
+          "ariaLabel": null,
+          "role": null,
+          "tabindex": null,
+          "w": 752,
+          "h": 548,
+          "touchAction": "auto",
+          "wrapperTouchAction": "auto",
+          "fallbackText": ""
+        }
+      ],
+      "svgsNotInButtons": [
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon chev",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": null,
+          "cls": "",
+          "hasTitle": false,
+          "w": 898,
+          "h": 84
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": null,
+          "cls": "",
+          "hasTitle": false,
+          "w": 898,
+          "h": 52
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": null,
+          "cls": "",
+          "hasTitle": false,
+          "w": 898,
+          "h": 84
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": null,
+          "cls": "",
+          "hasTitle": false,
+          "w": 898,
+          "h": 52
+        },
+        {
+          "label": "Disc against the terrain horizon",
+          "role": "img",
+          "hidden": null,
+          "cls": "disk-view",
+          "hasTitle": false,
+          "w": 150,
+          "h": 150
+        },
+        {
+          "label": "Disc against the terrain horizon",
+          "role": "img",
+          "hidden": null,
+          "cls": "disk-view",
+          "hasTitle": false,
+          "w": 150,
+          "h": 150
+        }
+      ],
+      "liveRegions": [
+        {
+          "tag": "next-route-announcer",
+          "role": null,
+          "live": null,
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "role": "status",
+          "live": null,
+          "text": "API ready · SPICE kernels and DEM verified"
+        }
+      ],
+      "skipLinks": [],
+      "tables": [
+        {
+          "caption": "Sunlight: terrain horizon against flat horizon",
+          "rows": 5,
+          "hasTh": true,
+          "scopeTh": 17
+        },
+        {
+          "caption": "Earth line of sight: terrain horizon against flat horizon",
+          "rows": 5,
+          "hasTh": true,
+          "scopeTh": 17
+        },
+        {
+          "caption": "Terrain horizon",
+          "rows": 3,
+          "hasTh": true,
+          "scopeTh": 17
+        }
+      ],
+      "inputs": [],
+      "titleAttrs": 10,
+      "titleAttrSamples": [
+        "div:API ready · SPICE kernels and DEM verified",
+        "button:Derived data product: show source, method and limi",
+        "button:Model output: show source, method and limits",
+        "button:Derived data product: show source, method and limi",
+        "button:Derived data product: show source, method and limi",
+        "button:LUNARSEYE calculation: show source, method and lim"
+      ],
+      "brandIsLink": false,
+      "brandTag": "div",
+      "scrollContainers": [
+        {
+          "tag": "aside",
+          "cls": "sidebar",
+          "scrollH": 2147,
+          "clientH": 856
+        },
+        {
+          "tag": "main",
+          "cls": "main",
+          "scrollH": 1336,
+          "clientH": 856
+        }
+      ],
+      "docScroll": {
+        "sh": 900,
+        "ch": 900
+      },
+      "focusableCount": 78,
+      "focusableBeforeMain": 33,
+      "focusableBeforeSlider": 69,
+      "focusableBeforePlay": 61,
+      "stickyFixed": [
+        "dialog.drawer:fixed"
+      ],
+      "docTextChars": 4472,
+      "nextAnnouncer": ""
+    },
+    "interactiveInViewport": 54,
+    "interactiveInViewportByRegion": {
+      "header": 5,
+      "aside": 11,
+      "main": 38
+    },
+    "desktopSizes": {
+      "total": 79,
+      "lt24": 0,
+      "lt32": 41,
+      "lt44": 50
+    },
+    "viewportText": {
+      "chars": 2806,
+      "words": 521,
+      "hist": {
+        "11": 84,
+        "12": 1330,
+        "13": 1335,
+        "15": 31,
+        "18": 26
+      },
+      "shareLt12": 3,
+      "shareLt13": 50.4,
+      "shareLt14": 98,
+      "text": "LUNARSEYE | Overview | Illumination | & Earth | Terrain | Compare | Data | API ready | · SPICE kernels and DEM verified | Candidate sites | 27 | cited | Coordinates are DEM tile centres from PGDA product 78, | not selected landing points | . | DERIVED | Connecting ridge | demo | 89.463°S | · | 222.510°E | Artemis III region (2022): | Connecting Ridge | Malapert massif | demo | 85.995°S | · | 359.764°E | Artemis III region (2022): | Malapert Massif | Peak near Shackleton | demo | 88.811°S | · | 123.690°E | Artemis III region (2022): | Peak Near Shackleton | Amundsen 1 | 83.905°S | · | 89.535°E | Amundsen rim | 84.229°S | · | 69.444°E | Artemis III region (2022): | Amundsen Rim | Cabeus exterior wall 1 | 86.924°S | · | 288.435°E | Connecting ridge extension | 89.032°S | · | 258.001°E | Artemis III region (2022): | Connecting Ridge Extension | Faustini Rim A | 87.890°S | · | 90.000°E | Artemis III region (2022): | Faustini Rim A | Haworth | 86.764°S | · | 337.223°E | Artemis III region (2022): | Haworth | Idel'son L crater 1 | 84.540°S | · | 126.904°E | Overview | · Connecting ridge | Which lunar south-pole sites get sunlight, and can see Earth? | LUNARSEYE | answers with SPICE geomet"
+    },
+    "ax": {
+      "roles": {
+        "RootWebArea": 1,
+        "generic": 27,
+        "banner": 1,
+        "complementary": 1,
+        "main": 1,
+        "alert": 1,
+        "navigation": 1,
+        "status": 1,
+        "heading": 5,
+        "StaticText": 318,
+        "paragraph": 6,
+        "region": 2,
+        "button": 68,
+        "table": 3,
+        "link": 8,
+        "InlineTextBox": 331,
+        "list": 1,
+        "caption": 3,
+        "rowgroup": 3,
+        "row": 13,
+        "group": 3,
+        "slider": 1,
+        "figure": 2,
+        "DescriptionList": 2,
+        "listitem": 27,
+        "rowheader": 10,
+        "cell": 18,
+        "image": 6,
+        "Figcaption": 2,
+        "term": 7,
+        "definition": 7,
+        "DisclosureTriangle": 1,
+        "columnheader": 7
+      },
+      "unnamedByRole": {
+        "figure": 2
+      },
+      "nodeCount": 1027
+    },
+    "interactiveSample": [
+      {
+        "t": "a",
+        "c": "",
+        "n": "Overview",
+        "w": 79.8,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Illumination & Earth",
+        "w": 144.4,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Terrain",
+        "w": 65.9,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Compare",
+        "w": 78,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Data",
+        "w": 51.9,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Catalogue site coordinates:",
+        "w": 65.3,
+        "h": 24,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Connecting ridge demo 89.463°S · 222.510",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Malapert massif demo 85.995°S · 359.764°",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Peak near Shackleton demo 88.811°S · 123",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Amundsen 1 83.905°S · 89.535°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Amundsen rim 84.229°S · 69.444°E Artemis",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Cabeus exterior wall 1 86.924°S · 288.43",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Connecting ridge extension 89.032°S · 25",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Faustini Rim A 87.890°S · 90.000°E Artem",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Haworth 86.764°S · 337.223°E Artemis III",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Idel'son L crater 1 84.540°S · 126.904°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Leibnitz beta plateau 85.427°S · 31.743°",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Leibnitz beta plateau, extended boundari",
+        "w": 263,
+        "h": 111.9,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Malapert crater 1 84.803°S · 8.387°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Nobile rim 1 85.438°S · 37.367°E Artemis",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Nobile rim 2 83.954°S · 58.822°E Artemis",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shackleton Rim B 89.524°S · 56.310°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shackleton rim 89.767°S · 188.130°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker 87.183°S · 62.835°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim A 88.079°S · 11.889°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim B 88.383°S · 16.587°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim C 88.965°S · 37.235°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim D 88.632°S · 74.624°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim E 87.946°S · 71.274°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim F 87.342°S · 60.255°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "de Gerlache rim (SL2) 88.230°S · 295.372",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "de Gerlache rim (Site11) 88.683°S · 292.",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "de Gerlache-Kocher massif 85.830°S · 243",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "a",
+        "c": "btn",
+        "n": "Compare the demo trio",
+        "w": 164.3,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "btn",
+        "n": "Sky and horizon at this site",
+        "w": 185.4,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "btn",
+        "n": "Terrain at this site",
+        "w": 132.9,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "canvas",
+        "c": "",
+        "n": "",
+        "w": 752,
+        "h": 548.9,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Sun direction lighting the ",
+        "w": 51.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Globe colour map: Derived d",
+        "w": 65.3,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "summary",
+        "c": "",
+        "n": "Lit sphere, no terrain shadows",
+        "w": 205.7,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Connecting ridge: coordinat",
+        "w": 65.3,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Sunlight: LUNARSEYE calcula",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Mean visible Sun disc (terrain",
+        "w": 46.8,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Mean visible Sun disc (flat ho",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Time with direct sunlight (ter",
+        "w": 46.8,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Time with direct sunlight (fla",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Longest darkness (terrain hori",
+        "w": 42.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Longest darkness (flat horizon",
+        "w": 49.4,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Longest sunlit run (terrain ho",
+        "w": 60.8,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Longest sunlit run (flat horiz",
+        "w": 60.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Earth line of sight: LUNARS",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Mean visible Earth ",
+        "w": 46.8,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Mean visible Earth ",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Time with Earth in ",
+        "w": 46.8,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Time with Earth in ",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Longest Earth outag",
+        "w": 42.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Longest Earth outag",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Longest Earth pass ",
+        "w": 42.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Longest Earth pass ",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Terrain horizon: LUNARSEYE ",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Horizon elevation, min … max: −3.36° … 1",
+        "w": 96,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Surface height at site: 1942 m. Show sou",
+        "w": 49.8,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "btn",
+        "n": "Play",
+        "w": 92,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "1 h/s",
+        "w": 54.3,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "6 h/s",
+        "w": 54.3,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "1 d/s",
+        "w": 54.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "5 d/s",
+        "w": 54.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Year 2027",
+        "w": 84.9,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "90 days",
+        "w": 70.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "30 days",
+        "w": 70.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "div",
+        "c": "track",
+        "n": "Timeline position",
+        "w": 900,
+        "h": 316,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Sun geometry and visibility",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun azimuth and elevation: 40.61° / 1.42",
+        "w": 89,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: terrain horizon at its azimuth: 0.6",
+        "w": 37,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Visible Sun disc: 100.0 %. Show source, ",
+        "w": 53.9,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Earth geometry and visibili",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth azimuth and elevation: 144.64° / −",
+        "w": 104.6,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth: terrain horizon at its azimuth: −",
+        "w": 44.8,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Visible Earth disc: 0.0 %. Show source, ",
+        "w": 38.3,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      }
+    ]
+  },
+  "illumination": {
+    "path": "/illumination",
+    "readyMs": 4056,
+    "structure": {
+      "title": "LUNARSEYE — lunar south-pole site analysis",
+      "lang": "en",
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "landmarks": [
+        "header",
+        "nav[Pages]",
+        "aside",
+        "main"
+      ],
+      "headings": [
+        {
+          "level": "H2",
+          "text": "Candidate sites",
+          "srOnly": false
+        },
+        {
+          "level": "H1",
+          "text": "Illumination & Earth · Connecting ridge",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "Sky from the site CALC",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "Sunlight CALC",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "Earth line of sight CALC",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "Sunlit windows CALC",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "Earth-visible windows CALC",
+          "srOnly": false
+        }
+      ],
+      "canvases": [],
+      "svgsNotInButtons": [
+        {
+          "label": "Sky chart: terrain skyline with Sun and Earth tracks",
+          "role": "img",
+          "hidden": null,
+          "cls": "sky-chart",
+          "hasTitle": false,
+          "w": 1086,
+          "h": 326
+        }
+      ],
+      "liveRegions": [
+        {
+          "tag": "next-route-announcer",
+          "role": null,
+          "live": null,
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "role": "status",
+          "live": null,
+          "text": "API ready · SPICE kernels and DEM verified"
+        }
+      ],
+      "skipLinks": [],
+      "tables": [
+        {
+          "caption": null,
+          "rows": 6,
+          "hasTh": true,
+          "scopeTh": 22
+        },
+        {
+          "caption": null,
+          "rows": 6,
+          "hasTh": true,
+          "scopeTh": 22
+        },
+        {
+          "caption": null,
+          "rows": 14,
+          "hasTh": true,
+          "scopeTh": 22
+        },
+        {
+          "caption": null,
+          "rows": 15,
+          "hasTh": true,
+          "scopeTh": 22
+        }
+      ],
+      "inputs": [],
+      "titleAttrs": 9,
+      "titleAttrSamples": [
+        "div:API ready · SPICE kernels and DEM verified",
+        "button:Derived data product: show source, method and limi",
+        "button:LUNARSEYE calculation: show source, method and lim",
+        "button:Model output: show source, method and limits",
+        "button:Model output: show source, method and limits",
+        "button:LUNARSEYE calculation: show source, method and lim"
+      ],
+      "brandIsLink": false,
+      "brandTag": "div",
+      "scrollContainers": [
+        {
+          "tag": "aside",
+          "cls": "sidebar",
+          "scrollH": 2147,
+          "clientH": 856
+        },
+        {
+          "tag": "main",
+          "cls": "main",
+          "scrollH": 1375,
+          "clientH": 856
+        }
+      ],
+      "docScroll": {
+        "sh": 900,
+        "ch": 900
+      },
+      "focusableCount": 68,
+      "focusableBeforeMain": 33,
+      "focusableBeforeSlider": -1,
+      "focusableBeforePlay": 36,
+      "stickyFixed": [
+        "dialog.drawer:fixed"
+      ],
+      "docTextChars": 4866,
+      "nextAnnouncer": ""
+    },
+    "interactiveInViewport": 51,
+    "interactiveInViewportByRegion": {
+      "header": 5,
+      "aside": 11,
+      "main": 35
+    },
+    "desktopSizes": {
+      "total": 68,
+      "lt24": 0,
+      "lt32": 35,
+      "lt44": 41
+    },
+    "viewportText": {
+      "chars": 2098,
+      "words": 399,
+      "hist": {
+        "11": 87,
+        "12": 1281,
+        "13": 633,
+        "15": 59,
+        "18": 38
+      },
+      "shareLt12": 4.1,
+      "shareLt13": 65.2,
+      "shareLt14": 95.4,
+      "text": "LUNARSEYE | Overview | Illumination | & Earth | Terrain | Compare | Data | API ready | · SPICE kernels and DEM verified | Candidate sites | 27 | cited | Coordinates are DEM tile centres from PGDA product 78, | not selected landing points | . | DERIVED | Connecting ridge | demo | 89.463°S | · | 222.510°E | Artemis III region (2022): | Connecting Ridge | Malapert massif | demo | 85.995°S | · | 359.764°E | Artemis III region (2022): | Malapert Massif | Peak near Shackleton | demo | 88.811°S | · | 123.690°E | Artemis III region (2022): | Peak Near Shackleton | Amundsen 1 | 83.905°S | · | 89.535°E | Amundsen rim | 84.229°S | · | 69.444°E | Artemis III region (2022): | Amundsen Rim | Cabeus exterior wall 1 | 86.924°S | · | 288.435°E | Connecting ridge extension | 89.032°S | · | 258.001°E | Artemis III region (2022): | Connecting Ridge Extension | Faustini Rim A | 87.890°S | · | 90.000°E | Artemis III region (2022): | Faustini Rim A | Haworth | 86.764°S | · | 337.223°E | Artemis III region (2022): | Haworth | Idel'son L crater 1 | 84.540°S | · | 126.904°E | Illumination & Earth | · Connecting ridge | 89.463°S | · | 222.510°E | Sky from the site | CALC | dots: positions at | 2027-01-01 00:"
+    },
+    "ax": {
+      "roles": {
+        "RootWebArea": 1,
+        "generic": 28,
+        "banner": 1,
+        "complementary": 1,
+        "main": 1,
+        "alert": 1,
+        "navigation": 1,
+        "status": 1,
+        "heading": 7,
+        "StaticText": 362,
+        "paragraph": 5,
+        "image": 1,
+        "list": 2,
+        "button": 63,
+        "group": 2,
+        "table": 4,
+        "link": 5,
+        "InlineTextBox": 374,
+        "listitem": 31,
+        "rowgroup": 4,
+        "row": 41,
+        "rowheader": 10,
+        "cell": 101,
+        "columnheader": 12
+      },
+      "unnamedByRole": {
+        "table": 4
+      },
+      "nodeCount": 1164
+    },
+    "interactiveSample": [
+      {
+        "t": "a",
+        "c": "",
+        "n": "Overview",
+        "w": 79.8,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Illumination & Earth",
+        "w": 144.4,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Terrain",
+        "w": 65.9,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Compare",
+        "w": 78,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Data",
+        "w": 51.9,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Catalogue site coordinates:",
+        "w": 65.3,
+        "h": 24,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Connecting ridge demo 89.463°S · 222.510",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Malapert massif demo 85.995°S · 359.764°",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Peak near Shackleton demo 88.811°S · 123",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Amundsen 1 83.905°S · 89.535°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Amundsen rim 84.229°S · 69.444°E Artemis",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Cabeus exterior wall 1 86.924°S · 288.43",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Connecting ridge extension 89.032°S · 25",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Faustini Rim A 87.890°S · 90.000°E Artem",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Haworth 86.764°S · 337.223°E Artemis III",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Idel'son L crater 1 84.540°S · 126.904°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Leibnitz beta plateau 85.427°S · 31.743°",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Leibnitz beta plateau, extended boundari",
+        "w": 263,
+        "h": 111.9,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Malapert crater 1 84.803°S · 8.387°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Nobile rim 1 85.438°S · 37.367°E Artemis",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Nobile rim 2 83.954°S · 58.822°E Artemis",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shackleton Rim B 89.524°S · 56.310°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shackleton rim 89.767°S · 188.130°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker 87.183°S · 62.835°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim A 88.079°S · 11.889°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim B 88.383°S · 16.587°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim C 88.965°S · 37.235°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim D 88.632°S · 74.624°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim E 87.946°S · 71.274°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim F 87.342°S · 60.255°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "de Gerlache rim (SL2) 88.230°S · 295.372",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "de Gerlache rim (Site11) 88.683°S · 292.",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "de Gerlache-Kocher massif 85.830°S · 243",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Terrain skyline: LUNARSEYE ",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Sun azimuth and elevation: ",
+        "w": 51.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Earth azimuth and elevation",
+        "w": 51.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "btn",
+        "n": "Play",
+        "w": 92,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "1 h/s",
+        "w": 54.3,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "6 h/s",
+        "w": 54.3,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "1 d/s",
+        "w": 54.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "5 d/s",
+        "w": 54.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Year 2027",
+        "w": 84.9,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "90 days",
+        "w": 70.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "30 days",
+        "w": 70.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Sunlight: LUNARSEYE calcula",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Mean visible disc (terrain hor",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Mean visible disc (astronomica",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Time with direct sunlight (ter",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Time with direct sunlight (ast",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Time with the whole disc visib",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Time with the whole disc visib",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Longest sunlit run (terrain ho",
+        "w": 60.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Longest sunlit run (astronomic",
+        "w": 60.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Longest darkness (terrain hori",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sunlight: Longest darkness (astronomical",
+        "w": 49.4,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Earth line of sight: LUNARS",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Mean visible disc (",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Mean visible disc (",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Time with Earth in ",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Time with Earth in ",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Time with the whole",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Time with the whole",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Longest Earth pass ",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Longest Earth pass ",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Longest Earth outag",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth line of sight: Longest Earth outag",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Sunlit windows: LUNARSEYE c",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Earth-visible windows: LUNA",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      }
+    ]
+  },
+  "terrain": {
+    "path": "/terrain",
+    "readyMs": 11166,
+    "structure": {
+      "title": "LUNARSEYE — lunar south-pole site analysis",
+      "lang": "en",
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "landmarks": [
+        "header",
+        "nav[Pages]",
+        "aside",
+        "main"
+      ],
+      "headings": [
+        {
+          "level": "H2",
+          "text": "Candidate sites",
+          "srOnly": false
+        },
+        {
+          "level": "H1",
+          "text": "Terrain · Connecting ridge",
+          "srOnly": true
+        },
+        {
+          "level": "H2",
+          "text": "Terrain at Connecting ridge CALC",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "Your assumptions",
+          "srOnly": false
+        }
+      ],
+      "canvases": [
+        {
+          "ariaLabel": null,
+          "role": null,
+          "tabindex": null,
+          "w": 1152,
+          "h": 519,
+          "touchAction": "auto",
+          "wrapperTouchAction": "auto",
+          "fallbackText": ""
+        }
+      ],
+      "svgsNotInButtons": [
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon chev",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        }
+      ],
+      "liveRegions": [
+        {
+          "tag": "next-route-announcer",
+          "role": null,
+          "live": null,
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "role": "status",
+          "live": null,
+          "text": "API ready · SPICE kernels and DEM verified"
+        }
+      ],
+      "skipLinks": [],
+      "tables": [
+        {
+          "caption": "Terrain at the site",
+          "rows": 7,
+          "hasTh": true,
+          "scopeTh": 7
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "labelled": true
+        },
+        {
+          "type": "text",
+          "labelled": true
+        },
+        {
+          "type": "text",
+          "labelled": true
+        }
+      ],
+      "titleAttrs": 5,
+      "titleAttrSamples": [
+        "div:API ready · SPICE kernels and DEM verified",
+        "button:Derived data product: show source, method and limi",
+        "button:Derived data product: show source, method and limi",
+        "button:Model output: show source, method and limits",
+        "button:LUNARSEYE calculation: show source, method and lim"
+      ],
+      "brandIsLink": false,
+      "brandTag": "div",
+      "scrollContainers": [
+        {
+          "tag": "aside",
+          "cls": "sidebar",
+          "scrollH": 2147,
+          "clientH": 856
+        },
+        {
+          "tag": "main",
+          "cls": "main",
+          "scrollH": 973,
+          "clientH": 856
+        }
+      ],
+      "docScroll": {
+        "sh": 900,
+        "ch": 900
+      },
+      "focusableCount": 60,
+      "focusableBeforeMain": 33,
+      "focusableBeforeSlider": -1,
+      "focusableBeforePlay": 41,
+      "stickyFixed": [
+        "dialog.drawer:fixed"
+      ],
+      "docTextChars": 3144,
+      "nextAnnouncer": ""
+    },
+    "interactiveInViewport": 44,
+    "interactiveInViewportByRegion": {
+      "header": 5,
+      "aside": 11,
+      "main": 28
+    },
+    "desktopSizes": {
+      "total": 61,
+      "lt24": 0,
+      "lt32": 24,
+      "lt44": 33
+    },
+    "viewportText": {
+      "chars": 1920,
+      "words": 338,
+      "hist": {
+        "11": 35,
+        "12": 1259,
+        "13": 544,
+        "15": 57,
+        "18": 25
+      },
+      "shareLt12": 1.8,
+      "shareLt13": 67.4,
+      "shareLt14": 95.7,
+      "text": "LUNARSEYE | Overview | Illumination | & Earth | Terrain | Compare | Data | API ready | · SPICE kernels and DEM verified | Candidate sites | 27 | cited | Coordinates are DEM tile centres from PGDA product 78, | not selected landing points | . | DERIVED | Connecting ridge | demo | 89.463°S | · | 222.510°E | Artemis III region (2022): | Connecting Ridge | Malapert massif | demo | 85.995°S | · | 359.764°E | Artemis III region (2022): | Malapert Massif | Peak near Shackleton | demo | 88.811°S | · | 123.690°E | Artemis III region (2022): | Peak Near Shackleton | Amundsen 1 | 83.905°S | · | 89.535°E | Amundsen rim | 84.229°S | · | 69.444°E | Artemis III region (2022): | Amundsen Rim | Cabeus exterior wall 1 | 86.924°S | · | 288.435°E | Connecting ridge extension | 89.032°S | · | 258.001°E | Artemis III region (2022): | Connecting Ridge Extension | Faustini Rim A | 87.890°S | · | 90.000°E | Artemis III region (2022): | Faustini Rim A | Haworth | 86.764°S | · | 337.223°E | Artemis III region (2022): | Haworth | Idel'son L crater 1 | 84.540°S | · | 126.904°E | Terrain | · Connecting ridge | South-pole terrain | ±125 km, LOLA 240 m | DERIVED | Light | SPICE Sun direction | MODEL | Connecting "
+    },
+    "ax": {
+      "roles": {
+        "RootWebArea": 1,
+        "generic": 18,
+        "banner": 1,
+        "complementary": 1,
+        "main": 1,
+        "alert": 1,
+        "navigation": 1,
+        "status": 1,
+        "heading": 4,
+        "StaticText": 242,
+        "paragraph": 4,
+        "button": 51,
+        "group": 4,
+        "table": 1,
+        "LabelText": 3,
+        "textbox": 3,
+        "link": 5,
+        "InlineTextBox": 257,
+        "list": 1,
+        "caption": 1,
+        "row": 7,
+        "listitem": 27,
+        "rowheader": 7,
+        "cell": 14,
+        "DisclosureTriangle": 1
+      },
+      "unnamedByRole": {},
+      "nodeCount": 761
+    },
+    "interactiveSample": [
+      {
+        "t": "a",
+        "c": "",
+        "n": "Overview",
+        "w": 79.8,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Illumination & Earth",
+        "w": 144.4,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Terrain",
+        "w": 65.9,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Compare",
+        "w": 78,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Data",
+        "w": 51.9,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Catalogue site coordinates:",
+        "w": 65.3,
+        "h": 24,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Connecting ridge demo 89.463°S · 222.510",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Malapert massif demo 85.995°S · 359.764°",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Peak near Shackleton demo 88.811°S · 123",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Amundsen 1 83.905°S · 89.535°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Amundsen rim 84.229°S · 69.444°E Artemis",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Cabeus exterior wall 1 86.924°S · 288.43",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Connecting ridge extension 89.032°S · 25",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Faustini Rim A 87.890°S · 90.000°E Artem",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Haworth 86.764°S · 337.223°E Artemis III",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Idel'son L crater 1 84.540°S · 126.904°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Leibnitz beta plateau 85.427°S · 31.743°",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Leibnitz beta plateau, extended boundari",
+        "w": 263,
+        "h": 111.9,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Malapert crater 1 84.803°S · 8.387°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Nobile rim 1 85.438°S · 37.367°E Artemis",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Nobile rim 2 83.954°S · 58.822°E Artemis",
+        "w": 263,
+        "h": 75.6,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shackleton Rim B 89.524°S · 56.310°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shackleton rim 89.767°S · 188.130°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker 87.183°S · 62.835°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim A 88.079°S · 11.889°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim B 88.383°S · 16.587°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim C 88.965°S · 37.235°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim D 88.632°S · 74.624°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim E 87.946°S · 71.274°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "Shoemaker Rim F 87.342°S · 60.255°E",
+        "w": 263,
+        "h": 56.2,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "de Gerlache rim (SL2) 88.230°S · 295.372",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "de Gerlache rim (Site11) 88.683°S · 292.",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "site",
+        "n": "de Gerlache-Kocher massif 85.830°S · 243",
+        "w": 263,
+        "h": 93,
+        "r": "aside",
+        "vp": false
+      },
+      {
+        "t": "canvas",
+        "c": "",
+        "n": "",
+        "w": 1152,
+        "h": 519,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for South-pole terrain mesh: De",
+        "w": 65.3,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Sun direction lighting the ",
+        "w": 51.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun azimuth and elevation: 1.42°. Show s",
+        "w": 34.5,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Visible Sun disc (terrain horizon): 100.",
+        "w": 50,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "summary",
+        "c": "",
+        "n": "Illustration, not a measurement",
+        "w": 214.7,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "relief 1×",
+        "w": 73.6,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "relief 2×",
+        "w": 73.6,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "relief 4×",
+        "w": 73.6,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "btn",
+        "n": "Play",
+        "w": 92,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "1 h/s",
+        "w": 54.3,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "6 h/s",
+        "w": 54.3,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "1 d/s",
+        "w": 54.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "5 d/s",
+        "w": 54.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Year 2027",
+        "w": 84.9,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "90 days",
+        "w": 70.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "30 days",
+        "w": 70.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Terrain analysis: LUNARSEYE",
+        "w": 44.2,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Height at site: 1944.8 m. Show source, m",
+        "w": 61,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Slope at site: 5.45 °. Show source, meth",
+        "w": 40.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Footprint slope, mean: 5.42 °. Show sour",
+        "w": 40.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Footprint slope, 95th percentile: 7.31 °",
+        "w": 40.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Footprint slope, max: 7.83 °. Show sourc",
+        "w": 40.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Roughness (RMS about best-fit plane): 0.",
+        "w": 45.4,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Footprint height range: 1940.2 … 1947.4 ",
+        "w": 120.1,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 165.3,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 165.3,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 165.3,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      }
+    ]
+  },
+  "compare": {
+    "path": "/compare",
+    "readyMs": 3092,
+    "structure": {
+      "title": "LUNARSEYE — lunar south-pole site analysis",
+      "lang": "en",
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "landmarks": [
+        "header",
+        "nav[Pages]",
+        "main"
+      ],
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Compare sites",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "What does this mission need?",
+          "srOnly": false
+        },
+        {
+          "level": "H3",
+          "text": "Hard limits (optional)",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "Sites to compare",
+          "srOnly": false
+        },
+        {
+          "level": "H3",
+          "text": "Why",
+          "srOnly": false
+        },
+        {
+          "level": "H3",
+          "text": "What it gives up",
+          "srOnly": false
+        },
+        {
+          "level": "H3",
+          "text": "All compared sites",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "Measures",
+          "srOnly": false
+        },
+        {
+          "level": "H3",
+          "text": "Assumptions",
+          "srOnly": false
+        }
+      ],
+      "canvases": [],
+      "svgsNotInButtons": [
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 12,
+          "h": 12
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 12,
+          "h": 12
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 12,
+          "h": 12
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "label": null,
+          "role": null,
+          "hidden": "true",
+          "cls": "icon",
+          "hasTitle": false,
+          "w": 14,
+          "h": 14
+        }
+      ],
+      "liveRegions": [
+        {
+          "tag": "next-route-announcer",
+          "role": null,
+          "live": null,
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "role": "status",
+          "live": null,
+          "text": "API ready · SPICE kernels and DEM verified"
+        }
+      ],
+      "skipLinks": [],
+      "tables": [
+        {
+          "caption": null,
+          "rows": 4,
+          "hasTh": true,
+          "scopeTh": 16
+        },
+        {
+          "caption": null,
+          "rows": 14,
+          "hasTh": true,
+          "scopeTh": 16
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "labelled": true
+        },
+        {
+          "type": "text",
+          "labelled": true
+        },
+        {
+          "type": "text",
+          "labelled": true
+        },
+        {
+          "type": "text",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        },
+        {
+          "type": "checkbox",
+          "labelled": true
+        }
+      ],
+      "titleAttrs": 46,
+      "titleAttrSamples": [
+        "div:API ready · SPICE kernels and DEM verified",
+        "button:Assumption: show source, method and limits",
+        "th:LDEM_75S_240M height at the site above the 1 737 4",
+        "td:No universal direction: height matters only relati",
+        "th:Horn slope on PGDA 20 m, with its baseline.",
+        "td:Gentler slopes are safer for landing and surface o"
+      ],
+      "brandIsLink": false,
+      "brandTag": "div",
+      "scrollContainers": [
+        {
+          "tag": "main",
+          "cls": "main",
+          "scrollH": 2131,
+          "clientH": 856
+        }
+      ],
+      "docScroll": {
+        "sh": 900,
+        "ch": 900
+      },
+      "focusableCount": 91,
+      "focusableBeforeMain": 5,
+      "focusableBeforeSlider": -1,
+      "focusableBeforePlay": -1,
+      "stickyFixed": [
+        "th.:sticky",
+        "th.:sticky",
+        "th.:sticky",
+        "th.:sticky",
+        "th.:sticky",
+        "th.:sticky",
+        "th.:sticky",
+        "th.:sticky"
+      ],
+      "docTextChars": 6305,
+      "nextAnnouncer": ""
+    },
+    "interactiveInViewport": 52,
+    "interactiveInViewportByRegion": {
+      "header": 5,
+      "main": 47
+    },
+    "desktopSizes": {
+      "total": 91,
+      "lt24": 3,
+      "lt32": 82,
+      "lt44": 91
+    },
+    "viewportText": {
+      "chars": 2584,
+      "words": 455,
+      "hist": {
+        "11": 29,
+        "12": 834,
+        "13": 1518,
+        "15": 170,
+        "18": 13,
+        "22": 20
+      },
+      "shareLt12": 1.1,
+      "shareLt13": 33.4,
+      "shareLt14": 92.1,
+      "text": "LUNARSEYE | Overview | Illumination | & Earth | Terrain | Compare | Data | API ready | · SPICE kernels and DEM verified | Compare sites | Up to | 10 | cited sites, same window. Say what the mission needs and get one recommended site, with a number and its evidence in every cell. | Year 2027 | 90 days | 30 days | What does this mission need? | Starting point: every need counts as Important, no limits. Change any answer to override. | How much does the mission depend on sunlight? | Solar only: critical. Solar with storage for the dark: important. Nuclear: not needed. | Not needed | Nice to have | Important | Critical | How much does it depend on a direct line of sight to Earth? | Direct-to-Earth only: critical. A relay orbiter covers the gaps: not needed. | Not needed | Nice to have | Important | Critical | How much does it need gentle, smooth ground? | Rover or crew moving around: critical. Lander with hazard avoidance: nice to have. | Not needed | Nice to have | Important | Critical | Hard limits (optional) | A site that breaks a limit is excluded and listed with the reason. It is never just scored lower. Leave a field empty for no limit. | Steepest slope the lander can handle | ° "
+    },
+    "ax": {
+      "roles": {
+        "RootWebArea": 1,
+        "generic": 50,
+        "banner": 1,
+        "main": 1,
+        "alert": 1,
+        "navigation": 1,
+        "status": 1,
+        "heading": 9,
+        "StaticText": 274,
+        "group": 4,
+        "paragraph": 7,
+        "LabelText": 31,
+        "list": 5,
+        "button": 55,
+        "link": 5,
+        "InlineTextBox": 282,
+        "textbox": 4,
+        "listitem": 36,
+        "table": 2,
+        "ListMarker": 9,
+        "rowgroup": 2,
+        "row": 18,
+        "checkbox": 27,
+        "cell": 67,
+        "rowheader": 16,
+        "columnheader": 11
+      },
+      "unnamedByRole": {
+        "table": 2
+      },
+      "nodeCount": 1041
+    },
+    "interactiveSample": [
+      {
+        "t": "a",
+        "c": "",
+        "n": "Overview",
+        "w": 79.8,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Illumination & Earth",
+        "w": 144.4,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Terrain",
+        "w": 65.9,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Compare",
+        "w": 78,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Data",
+        "w": 51.9,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Year 2027",
+        "w": 84.9,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "90 days",
+        "w": 70.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "30 days",
+        "w": 70.4,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Not needed",
+        "w": 93,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Nice to have",
+        "w": 97,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Important",
+        "w": 85.1,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Critical",
+        "w": 66.3,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Not needed",
+        "w": 93,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Nice to have",
+        "w": 97,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Important",
+        "w": 85.1,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Critical",
+        "w": 66.3,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Not needed",
+        "w": 93,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Nice to have",
+        "w": 97,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Important",
+        "w": 85.1,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "",
+        "n": "Critical",
+        "w": 66.3,
+        "h": 28,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 320.9,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 301.4,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 301.4,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 301.4,
+        "h": 32,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 201,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 196,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 228.6,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 121.7,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 133.3,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 177.5,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 206.3,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 131.2,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 98.1,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 153.6,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 169.9,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 299.9,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 148.6,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 119.3,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 119.3,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 150.7,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 135.6,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 114.2,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 151.6,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 151.7,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 151.3,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 152,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 150.8,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 150.5,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 174.3,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 190.5,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "input",
+        "c": "",
+        "n": "",
+        "w": 206,
+        "h": 26,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "ev",
+        "n": "Evidence for Mission-fit score: Assumpti",
+        "w": 65.3,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Height · Connecting ridge: 1942 m. Show ",
+        "w": 49.6,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Height · Malapert massif: 4786 m. Show s",
+        "w": 49.6,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Height · Peak near Shackleton: 1639 m. S",
+        "w": 49.6,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Slope at site · Connecting ridge: 5.45°.",
+        "w": 37,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Slope at site · Malapert massif: 4.56°. ",
+        "w": 37,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Slope at site · Peak near Shackleton: 3.",
+        "w": 37,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Slope p95 (footprint) · Connecting ridge",
+        "w": 37,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Slope p95 (footprint) · Malapert massif:",
+        "w": 37,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Slope p95 (footprint) · Peak near Shackl",
+        "w": 37,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Roughness · Connecting ridge: 0.448 m. S",
+        "w": 53.2,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Roughness · Malapert massif: 0.384 m. Sh",
+        "w": 53.2,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Roughness · Peak near Shackleton: 0.518 ",
+        "w": 53.2,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Horizon min · Connecting ridge: −3.36°. ",
+        "w": 44.8,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Horizon min · Malapert massif: −4.83°. S",
+        "w": 44.8,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Horizon min · Peak near Shackleton: −3.1",
+        "w": 44.8,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Horizon max · Connecting ridge: 1.29°. S",
+        "w": 37,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Horizon max · Malapert massif: 4.60°. Sh",
+        "w": 37,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Horizon max · Peak near Shackleton: 0.01",
+        "w": 37,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Truncated azimuths · Connecting ridge: 0",
+        "w": 11.8,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Truncated azimuths · Malapert massif: 0.",
+        "w": 11.8,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Truncated azimuths · Peak near Shackleto",
+        "w": 11.8,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: mean visible disk · Connecting ridg",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: mean visible disk · Malapert massif",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: mean visible disk · Peak near Shack",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: illuminated · Connecting ridge: 73.",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: illuminated · Malapert massif: 46.4",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: illuminated · Peak near Shackleton:",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: longest darkness · Connecting ridge",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: longest darkness · Malapert massif:",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: longest darkness · Peak near Shackl",
+        "w": 33.8,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: longest sunlit period · Connecting ",
+        "w": 60.2,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: longest sunlit period · Malapert ma",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Sun: longest sunlit period · Peak near S",
+        "w": 60.2,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth: visible · Connecting ridge: 54.2 ",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth: visible · Malapert massif: 50.7 %",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth: visible · Peak near Shackleton: 6",
+        "w": 46.1,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth: longest outage · Connecting ridge",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth: longest outage · Malapert massif:",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      },
+      {
+        "t": "button",
+        "c": "inspect",
+        "n": "Earth: longest outage · Peak near Shackl",
+        "w": 41.5,
+        "h": 24,
+        "r": "main",
+        "vp": false
+      }
+    ]
+  },
+  "data": {
+    "path": "/data",
+    "readyMs": 2346,
+    "structure": {
+      "title": "LUNARSEYE — lunar south-pole site analysis",
+      "lang": "en",
+      "viewportMeta": "width=device-width, initial-scale=1",
+      "landmarks": [
+        "header",
+        "nav[Pages]",
+        "main",
+        "section[LOLA GDR south-polar stereographic DEM, 75°S–90°S, 240 m/pixel]",
+        "section[NAIF SPICE generic kernel set for lunar surface geometry]",
+        "section[NASA SVS CGI Moon Kit — global color map (visualization only)]",
+        "section[PGDA LOLA south-pole DEM, 80°S–90°S, 20 m/pixel (LDEM_80S_20MPP_ADJ)]"
+      ],
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Data sources",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "LOLA GDR south-polar stereographic DEM, 75°S–90°S, 240 m/pixel",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "NAIF SPICE generic kernel set for lunar surface geometry",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "NASA SVS CGI Moon Kit — global color map (visualization only)",
+          "srOnly": false
+        },
+        {
+          "level": "H2",
+          "text": "PGDA LOLA south-pole DEM, 80°S–90°S, 20 m/pixel (LDEM_80S_20MPP_ADJ)",
+          "srOnly": false
+        }
+      ],
+      "canvases": [],
+      "svgsNotInButtons": [],
+      "liveRegions": [
+        {
+          "tag": "next-route-announcer",
+          "role": null,
+          "live": null,
+          "text": ""
+        },
+        {
+          "tag": "div",
+          "role": "status",
+          "live": null,
+          "text": "API ready · SPICE kernels and DEM verified"
+        }
+      ],
+      "skipLinks": [],
+      "tables": [
+        {
+          "caption": null,
+          "rows": 5,
+          "hasTh": true,
+          "scopeTh": 9
+        },
+        {
+          "caption": null,
+          "rows": 11,
+          "hasTh": true,
+          "scopeTh": 9
+        },
+        {
+          "caption": null,
+          "rows": 3,
+          "hasTh": true,
+          "scopeTh": 9
+        },
+        {
+          "caption": null,
+          "rows": 3,
+          "hasTh": true,
+          "scopeTh": 9
+        }
+      ],
+      "inputs": [],
+      "titleAttrs": 1,
+      "titleAttrSamples": [
+        "div:API ready · SPICE kernels and DEM verified"
+      ],
+      "brandIsLink": false,
+      "brandTag": "div",
+      "scrollContainers": [],
+      "docScroll": {
+        "sh": 900,
+        "ch": 900
+      },
+      "focusableCount": 13,
+      "focusableBeforeMain": 5,
+      "focusableBeforeSlider": -1,
+      "focusableBeforePlay": -1,
+      "stickyFixed": [
+        "dialog.drawer:fixed"
+      ],
+      "docTextChars": 2666,
+      "nextAnnouncer": ""
+    },
+    "interactiveInViewport": 13,
+    "interactiveInViewportByRegion": {
+      "header": 5,
+      "main": 8
+    },
+    "desktopSizes": {
+      "total": 13,
+      "lt24": 4,
+      "lt32": 8,
+      "lt44": 13
+    },
+    "viewportText": {
+      "chars": 6652,
+      "words": 888,
+      "hist": {
+        "12": 4837,
+        "13": 1556,
+        "15": 247,
+        "18": 12
+      },
+      "shareLt12": 0,
+      "shareLt13": 72.7,
+      "shareLt14": 96.1,
+      "text": "LUNARSEYE | Overview | Illumination | & Earth | Terrain | Compare | Data | API ready | · SPICE kernels and DEM verified | Data sources | Every number in | LUNARSEYE | traces to one of these. Acquired files are SHA-256 checked. | LOLA GDR south-polar stereographic DEM, 75°S–90°S, 240 m/pixel | Acquired and verified locally | Regional context topography of the lunar south-polar region from the Lunar Orbiter Laser Altimeter Gridded Data Record. The first terrain product for ingestion development; site-scale analysis requires the higher-resolution products listed in docs/DATA_SOURCES.md. | NASA Planetary Data System — Geosciences Node | · | terrain | · | lola-ldem-75s-240m | · | source page | NASA PDS archive data, publicly available. Cite the instrument paper and the PDS data set. | Files, SHA-256 hashes, citation and notes ( | 2 | file | s | ) | Cite: | Smith, D. E., et al. (2010). The Lunar Orbiter Laser Altimeter Investigation on the Lunar Reconnaissance Orbiter Mission. Space Science Reviews, 150, 209–241. doi:10.1007/s11214-009-9512-y. Data set: LRO-L-LOLA-4-GDR-V1.0, NASA Planetary Data System (use the exact data set citation from the PDS product page). | Required by: | terrain,"
+    },
+    "ax": {
+      "roles": {
+        "RootWebArea": 1,
+        "generic": 3,
+        "banner": 1,
+        "main": 1,
+        "alert": 1,
+        "navigation": 1,
+        "status": 1,
+        "heading": 5,
+        "StaticText": 79,
+        "region": 4,
+        "link": 9,
+        "InlineTextBox": 82,
+        "paragraph": 12,
+        "group": 4,
+        "DisclosureTriangle": 4
+      },
+      "unnamedByRole": {},
+      "nodeCount": 243
+    },
+    "interactiveSample": [
+      {
+        "t": "a",
+        "c": "",
+        "n": "Overview",
+        "w": 79.8,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Illumination & Earth",
+        "w": 144.4,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Terrain",
+        "w": 65.9,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Compare",
+        "w": 78,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "Data",
+        "w": 51.9,
+        "h": 32,
+        "r": "header",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "source page",
+        "w": 65.3,
+        "h": 15,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "summary",
+        "c": "",
+        "n": "Files, SHA-256 hashes, citation and note",
+        "w": 1374,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "source page",
+        "w": 65.3,
+        "h": 15,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "summary",
+        "c": "",
+        "n": "Files, SHA-256 hashes, citation and note",
+        "w": 1374,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "source page",
+        "w": 65.3,
+        "h": 15,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "summary",
+        "c": "",
+        "n": "Files, SHA-256 hashes, citation and note",
+        "w": 1374,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "a",
+        "c": "",
+        "n": "source page",
+        "w": 65.3,
+        "h": 15,
+        "r": "main",
+        "vp": true
+      },
+      {
+        "t": "summary",
+        "c": "",
+        "n": "Files, SHA-256 hashes, citation and note",
+        "w": 1374,
+        "h": 24,
+        "r": "main",
+        "vp": true
+      }
+    ]
+  },
+  "_logs": {
+    "console": [],
+    "failed": [],
+    "http": [],
+    "requests": 175
+  }
+}

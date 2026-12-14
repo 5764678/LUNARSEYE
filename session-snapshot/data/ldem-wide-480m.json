@@ -1,0 +1,12 @@
+{
+ "kind": "ldem-wide",
+ "grid_size": 1906,
+ "spacing_m": 480.0,
+ "half_extent_m": 457200.0,
+ "dtype": "int16 little-endian metres above the 1737.4 km sphere (rounded to 1 m)",
+ "layout": "row-major; row 0 = top edge = map y = +half_extent; col 0 = left edge = map x = -half_extent; map x toward 90E, map y toward 0E; samples are cell centres; 2x2 block mean of LOLA LDEM_75S_240M",
+ "source": "LOLA GDR LDEM_75S_240M (NASA PDS Geosciences Node). SHA-256 of the source image pinned in the LUNARSEYE manifest: d031efe2611b17dfbf3c158f5e15dc04cd5719349dcbf6384bb21fd97697c490",
+ "coverage": "75S to 90S",
+ "hmin": -7757.0,
+ "hmax": 7014.0
+}

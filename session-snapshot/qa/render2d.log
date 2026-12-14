@@ -1,0 +1,31 @@
+[log] horizon Peak near Shackleton min -3.1419 max 0.0064 rot 260 n sites 27 lat -89.7668 -83.9046 rho80/85/88 km 304.0 151.7 60.7
+[log] PIN 1 0.434 0.054
+[log] PIN 3 0.047 0.301
+[log] PIN 4 0.047 0.403
+[log] PIN 5 0.047 0.582
+[log] PIN 6 0.047 0.642
+[log] PIN 7 0.047 0.761
+[log] PIN 2 0.827 0.153
+[log] stage size 1152 3259.96875
+[log] page 1152 3260 stage top 0
+[log] 2D: 259 text boxes; overlaps 0; clipped 0; outside 0; text-on-visual 1
+[log] 2D!! TEXT-ON-VISUAL "✕" runs into <svg class=""> (7x11 px)
+[log] 2D small 10.5px planned-chip x1 e.g. "Planned design"
+[log] 2D small 11.0px kicker x7 e.g. "Brand · logo, icons and share image"
+[log] 2D small 11.0px kicker pk x6 e.g. "After · planned mark"
+[log] 2D small 11.0px ev ev-calculation x1 e.g. "CALC"
+[log] 2D small 11.0px ev ev-derived_product x1 e.g. "DERIVED"
+[log] 2D small 11.0px kicker cap x1 e.g. "dark tile · full cut"
+[log] 2D small 12.0px cap2 x1 e.g. "0°E up · 90°E right · true map scale"
+[log] 2D small 12.0px x x3 e.g. "✕"
+[log] 2D small 12.0px tk x7 e.g. "--fg"
+[log] 2D small 11.0px rl x1 e.g. "Today"
+[log] 2D small 11.0px tag x16 e.g. "true size"
+[log] 2D small 11.0px rl new x1 e.g. "Planned"
+[log] 2D small 11.0px lbl x4 e.g. "dark browser · today"
+[log] 2D small 11.5px tg x1 e.g. "lunar south-pole site analysis"
+[log] 2D small 11.0px xs x4 e.g. "x"
+[log] 2D small 11.5px t x10 e.g. "16 px"
+[log] 2D small 11.5px host x2 e.g. "lunarseye.onrender.com"
+[log] 2D small 12.0px DT x5 e.g. "File"
+rendered out/brand/after-2d.png in 1.5 s

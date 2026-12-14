@@ -1,0 +1,43 @@
+{
+ "geo": {
+  "vh": 768,
+  "doc": 6336,
+  "hero": 768,
+  "orbitTop": 768,
+  "orbitH": 2304,
+  "teleTop": 3072,
+  "teleH": 2021,
+  "missTop": 5093,
+  "missH": 768,
+  "footer": 475,
+  "paint": [
+   [
+    "first-paint",
+    64
+   ],
+   [
+    "first-contentful-paint",
+    160
+   ]
+  ],
+  "dcl": 61,
+  "load": 62
+ },
+ "marks": {
+  "hero0": 0,
+  "hero40": 300,
+  "hero80": 600,
+  "track0": 768,
+  "s1in": 891,
+  "s1hold": 1060,
+  "s1out": 1229,
+  "gap1": 1321,
+  "s2hold": 1582,
+  "s3hold": 2104,
+  "trackEnd": 2304,
+  "tele": 3016,
+  "tele2": 3772,
+  "tele3": 4472,
+  "miss": 5093
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "unit": "brand",
+ "title": "Brand: logo, favicon and share image",
+ "one_line": "One vector mark drawn from the real polar map, cut three ways so it still reads in a 16 px tab, plus a branded share image and a first-person hero of the same horizon.",
+ "before": [
+  "/before/overview-desktop-fold.png",
+  "/assets/brand-logo-before.png",
+  "/assets/brand-icon-before.png",
+  "/assets/brand-apple-icon-before.png"
+ ],
+ "problems_in_current": [
+  "A light tile in a dark UI: logo.png sits on a --fg-hot square, 17.9 : 1 against the top bar, the brightest object on the page.",
+  "Flat raster, one size: a single 512 x 512 PNG (70.2 KB); every smaller size is a blur-down of the same art.",
+  "The favicon is a white tile: 80 % of the opaque pixels in icon.png (256 x 256, 24.4 KB) are near-white.",
+  "Navy and amber ink in the mark are not design tokens.",
+  "Two spellings of the name: the live site says LUNARSEYE, the newest code constant says LUNAREYES.",
+  "No share image: the page metadata has a title and a description only, so a pasted link shows nothing branded."
+ ],
+ "improvements_2d": [
+  {
+   "n": 1,
+   "title": "Dark-native vector mark",
+   "text": "The mark is inline SVG in the app's own colours, so it sits straight on the top bar with no white tile.",
+   "pin": {
+    "x": 0.434,
+    "y": 0.054
+   }
+  },
+  {
+   "n": 2,
+   "title": "Mark drawn from the real polar map",
+   "text": "The iris reaches 80 degrees S, the ring is 85 degrees S, the pupil is everything poleward of 88 degrees S, the 27 dots are the cited sites and the lower lid is the real horizon of the Peak near Shackleton.",
+   "pin": {
+    "x": 0.827,
+    "y": 0.153
+   }
+  },
+  {
+   "n": 3,
+   "title": "Neutral chrome, the Sun's gold as the only brand colour",
+   "text": "Dark, light and one-colour versions with a short list of don'ts: no blue crescent, no stretching, not on gold.",
+   "pin": {
+    "x": 0.047,
+    "y": 0.301
+   }
+  },
+  {
+   "n": 4,
+   "title": "Three optical cuts and an icon ladder at real pixels",
+   "text": "Tiny, mid and full cuts are shown at 16, 32, 48, 180 and 512 px, today against planned, so a tab shows a readable eye instead of mush.",
+   "pin": {
+    "x": 0.047,
+    "y": 0.403
+   }
+  },
+  {
+   "n": 5,
+   "title": "Favicon in real browser tabs",
+   "text": "Dark and light browser tabs, today and planned, carry the page title from brand.ts.",
+   "pin": {
+    "x": 0.047,
+    "y": 0.582
+   }
+  },
+  {
+   "n": 6,
+   "title": "Wordmark lockups, clear space and minimum sizes",
+   "text": "The same IBM Plex wordmark and the app's own tagline; clear space is one iris radius and below 16 px wide the wordmark is used alone.",
+   "pin": {
+    "x": 0.047,
+    "y": 0.642
+   }
+  },
+  {
+   "n": 7,
+   "title": "A share image for pasted links",
+   "text": "A 1200 x 630 image with the polar Moon, the 27 sites as gold dots, the wordmark and the tagline, tested down to 120 px wide.",
+   "pin": {
+    "x": 0.047,
+    "y": 0.761
+   }
+  }
+ ],
+ "improvements_3d": [
+  {
+   "n": 1,
+   "title": "The same mark and wordmark in the corner",
+   "text": "The hero carries the planned eye and wordmark from the same SVG, discreetly top left.",
+   "pin": {
+    "x": 0.167,
+    "y": 0.025
+   }
+  },
+  {
+   "n": 2,
+   "title": "The horizon strip is the mark's lower lid",
+   "text": "The strip draws the real horizon of the Peak near Shackleton all the way round (height x8) and marks the field of view, the Earth and the Sun on it.",
+   "pin": {
+    "x": 0.324,
+    "y": 0.831
+   }
+  },
+  {
+   "n": 8,
+   "title": "First-person view from the site on real terrain",
+   "text": "LRO LOLA terrain with a 20 m near field, lit by the real Sun with cast shadows, seen from 250 m above the Peak near Shackleton.",
+   "pin": {
+    "x": 0.286,
+    "y": 0.347
+   }
+  },
+  {
+   "n": 9,
+   "title": "The Earth at its true angular size above the real skyline",
+   "text": "The Earth is 1.97 degrees wide, 48 % lit and 2.7 degrees above the terrain skyline on 2027-10-22 13:00 UTC.",
+   "pin": {
+    "x": 0.751,
+    "y": 0.209
+   }
+  },
+  {
+   "n": 10,
+   "title": "Direction to the Sun",
+   "text": "The Sun is 78 degrees to the left of the view and 0.51 degrees above the horizon: grazing light and long shadows.",
+   "pin": {
+    "x": 0.021,
+    "y": 0.206
+   }
+  }
+ ],
+ "data_used": [
+  "sites (loadSites): id, name, lat, lon of the 27 sites -> dot positions and the 83.9 to 89.8 degrees S range",
+  "site timeline Peak near Shackleton, 30 d (loadTimeline): horizon az/el (1440 azimuths, -3.14 to +0.01 degrees) -> the mark's lower lid and the strip; Earth and Sun az/el/radius, Earth illuminated fraction -> the 3D numbers",
+  "site stats for all sites (loadSiteStats): sun_illuminated_fraction -> dot colours and '4 to 88 %'",
+  "Sun year (loadSun, sun-year.json): sub-solar point 263.1 degrees E at 2027-01-01 00:00 UTC -> the light in the share image; Sun direction check in 3D (0.001 degrees)",
+  "LRO LOLA 480 m south-polar grid (loadWide) and the NASA SVS colour map (polarFromEquirect) -> the Moon in the share image and the coarse 3D terrain",
+  "PGDA LOLA 20 m Shackleton tile, 400 x 400 (assets/brand-dem20-shackleton-4km.f32) -> the 3D near field",
+  "repo files: apps/web/src/shared/brand.ts (BRAND, TAGLINE), app/layout.tsx (description), app/icon.png, app/apple-icon.png, public/logo.png -> the before picture and the page strings"
+ ],
+ "honesty": [
+  "ILLUSTRATION: stars, surface grain, albedo mottling, the Earth's blue-only texture and a faint non-physical fill light in shadows; the 3D legend says so.",
+  "The 3D camera is 250 m above the site (an illustration); timeline numbers are for a 2 m eye, so the rendered Earth-to-skyline gap is 2.81 degrees against 2.68 degrees in the timeline.",
+  "The horizon strip is stretched x8 vertically and the skyline inside the 2D mark has a stylised height; azimuth spacing is real.",
+  "Site dots are DEM tile centres, not landing points. Earth visibility is geometric line of sight only, not a radio link.",
+  "The share image exposure is boosted (labelled in the image); the Moon colour is the NASA SVS colour map shaded with the real Sun of 2027-01-01 00:00 UTC.",
+  "Browser tabs and the chat link card in the 2D sheet are generic ILLUSTRATION. The PLANNED DESIGN chip is plan-only and is not part of the shipped share image.",
+  "The 20 m near-field tile covers only 4 km around the site (a larger PGDA download was refused by the proxy); beyond it the terrain is the 480 m LOLA grid.",
+  "Name: the plan follows the BRAND constant LUNAREYES from the newest code; the live snapshot still says LUNARSEYE."
+ ],
+ "implementation": {
+  "files_to_change": [
+   "apps/web/src/shared/brand.ts (the one name constant)",
+   "apps/web/src/app/layout.tsx (metadata: openGraph and twitter image)",
+   "apps/web/src/app/icon.png and apple-icon.png (planned cuts, or an SVG icon)",
+   "apps/web/public/logo.png (remove)",
+   "apps/web/src/app/shell.tsx and globals.css (drop the light brand tile, use the inline mark)"
+  ],
+  "new_components": [
+   "BrandMark inline SVG (props: size, theme, detail tiny/mid/full, optional horizon profile and site dots)",
+   "app/opengraph-image.png and twitter-image.png",
+   "optional pre-rendered hero image (not live WebGL)"
+  ],
+  "new_data_needed": [
+   "none"
+  ],
+  "effort": "M",
+  "risks": [
+   "Decide the name spelling (LUNARSEYE live, LUNAREYES in code) before the share image ships.",
+   "Check the 16 px cut in real tabs at 100 % and 200 % zoom.",
+   "The hero is a pre-rendered picture: live WebGL would need the 20 m tile and cascaded shadow maps."
+  ]
+ },
+ "notes_for_composer": "2D sheet is 1152 css px wide at 2x (2304 px). The share image is its own file (out/brand/share-1200x630.png) and is embedded in section 7 of the 2D sheet; the 3D hero is 1400 x 860 css px at 2x (2800 x 1720). Pins 1 and 2 are shared by 2D and 3D, 3D adds 8 to 10. Brand is exempt from the hero-site rule: the mark's lower lid is the real horizon of the Peak near Shackleton. No phone image was asked for."
+}

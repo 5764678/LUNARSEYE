@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>terrain 3D mock-up: lit relief of the ground around Connecting ridge</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<script>window.addEventListener("error", () => { window.__READY__ = true; });</script>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<script src="/vendor/d3/dist/d3.min.js"></script>
+<style>
+  html, body { margin: 0; background: #020305; height: auto; min-height: 0; }
+  #stage { width: 1400px; height: 860px; background: #0a0e13; }
+  #glwrap { position: absolute; left: 0; top: 0; }
+  #ov { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .abs { position: absolute; }
+  .card3 { position: absolute; background: rgb(8 11 15 / .88); border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 11px; font: 400 13px/1.35 var(--font-sans); color: var(--fg); }
+  .card3 h4 { margin: 0 0 5px; font: 600 13px/1.2 var(--font-sans); color: var(--fg-press); }
+  .hrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .keyrow { display: flex; gap: 12px; align-items: center; font: 400 13px/1.25 var(--font-sans); color: var(--fg); margin-top: 5px; white-space: nowrap; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--control-line); vertical-align: -3px; margin-right: 5px; }
+  .dotk { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -2px; margin-right: 5px; box-sizing: border-box; }
+  .halo { paint-order: stroke; stroke: rgba(2,3,5,.92); stroke-width: 3.4px; stroke-linejoin: round; }
+  svg text { font-family: var(--font-sans); } svg .mono { font-family: var(--font-mono); }
+  .big { font: 600 26px/1 var(--font-mono); letter-spacing: -0.02em; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font: 400 12px/1.35 var(--font-sans); padding: 4px 9px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--fg); background: rgb(11 15 20 / .92); max-width: 690px; }
+  .chip b { font-weight: 600; } .chip i { font: 400 11px/1 var(--font-mono); color: var(--muted); font-style: normal; margin-left: 4px; }
+</style>
+</head>
+<body>
+<div id="stage" class="mock-stage" style="width:1400px;height:860px">
+  <div id="glwrap"></div>
+  <svg id="ov" width="1400" height="860"></svg>
+  <span class="planned-chip" id="planned">Planned design</span>
+</div>
+<script type="module">
+import { THREE, makeRenderer, renderStill, terrainGeometry, addSun } from "/shared/three-kit.js";
+import { RAMPS } from "/shared/terrain.js";
+import { mapToLocalKm, dirToLocal, fmtLat, fmtLon, R, RAD } from "/shared/geo.js";
+import { loadAll, f0, f1, f2, sgn1, fdate, fdt, fdtShort, mergeCoincident } from "./common.js";
+
+await Promise.all(['400 13px "IBM Plex Sans"', '500 13px "IBM Plex Sans"', '600 13px "IBM Plex Sans"', '600 12px "IBM Plex Sans"', '400 11px "IBM Plex Mono"', '600 11px "IBM Plex Mono"', '600 26px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
+const t0 = performance.now();
+const C = await loadAll();
+console.log("data+illumination ms", Math.round(performance.now() - t0));
+const { grid: g, site, P } = C;
+const Q = new URLSearchParams(location.search), qn = (k, d) => (Q.has(k) ? Number(Q.get(k)) : d);
+const W = 1400, H = 860, EX = qn("ex", 2), STEP = 2, BARE = Q.has("bare"), RELIEF = Q.get("mode") === "relief";   // ?mode=relief: fixed relief lamp (not the Sun), no cast shadows
+const stage = document.getElementById("stage"), ov = document.getElementById("ov");
+const mctx = document.createElement("canvas").getContext("2d");
+const tw = (text, font) => { mctx.font = font; return mctx.measureText(text).width; };
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+// ================= numbers used in the words (all computed) =================
+const spellDays = C.spellHours / 24, flatDays = C.flatHiddenS / 86400;
+const spellStart = fdate(C.spell.startMs), spellEnd = fdate(C.spell.endMs);
+const litPct = (C.litFrac * 100).toFixed(1);
+const nIn = C.sites.filter((s) => s.inScene), nOut = C.sites.filter((s) => !s.inScene);
+const nLit = nIn.filter((s) => s.lit).length;
+console.log("instant", fdt(C.instantMs), "az", C.az.toFixed(2), "el", C.el.toFixed(3), "skyline", C.hEl.toFixed(3), "gap", C.gap.toFixed(2), "lit", litPct, "% sites in/out", nIn.length, nOut.length, "lit sites", nLit);
+console.log("B1", C.B1 && [(C.B1.s / 1000).toFixed(2), C.B1.h.toFixed(0)], "B2", C.B2 && [(C.B2.s / 1000).toFixed(2), C.B2.h.toFixed(0)], "RIM", C.RIM && [(C.RIM.s / 1000).toFixed(2), C.RIM.h.toFixed(0)], "SKY", [(C.SKY.s / 1000).toFixed(2), C.SKY.h.toFixed(0), C.SKY.eps.toFixed(3)], "spell h", C.spellHours, "flat d", flatDays.toFixed(2));
+
+// ================= renderer + scene =================
+const renderer = makeRenderer({ width: W, height: H, dsf: 2, background: "#0a0e13", shadows: true });
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = qn("exp", 1.3);
+document.getElementById("glwrap").appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+
+// height tint: one mapping for mesh, legend and gauges (same as the 2D)
+const H0 = g.hMin, H1 = g.hMax, T0 = 0.13;
+const tOf = (h) => T0 + (1 - T0) * ((h - H0) / (H1 - H0));
+const lin = (c) => c.map((v) => Math.pow(Math.max(0, v) / 255, 2.2) * 255);
+const geo = terrainGeometry(g, { exag: EX, step: STEP, colorFn: (i) => lin(RAMPS.umber(tOf(g.h[i]))) });
+const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
+
+// side walls so the square reads as a block (the data edge), coloured by the same ramp, fading to dark
+{
+  const m = Math.floor((g.n - 1) / STEP) + 1, edge = [];
+  for (let c = 0; c < m; c++) edge.push([0, c]);
+  for (let r = 1; r < m; r++) edge.push([r, m - 1]);
+  for (let c = m - 2; c >= 0; c--) edge.push([m - 1, c]);
+  for (let r = m - 2; r > 0; r--) edge.push([r, 0]);
+  edge.push(edge[0]);
+  const hBase = g.hMin - 2200, pos = [], col = [], idx = [];
+  edge.forEach(([rr, cc], k) => {
+    const r = Math.min(g.n - 1, rr * STEP), c = Math.min(g.n - 1, cc * STEP), [x, y] = g.xy(r, c), h = g.h[r * g.n + c];
+    pos.push(...mapToLocalKm(x, y, h * EX), ...mapToLocalKm(x, y, hBase * EX));
+    const a = lin(RAMPS.umber(tOf(h))).map((v) => (v / 255) * 0.5), b = [0.006, 0.006, 0.007];
+    col.push(...a, ...b);
+    if (k < edge.length - 1) { const i = k * 2; idx.push(i, i + 1, i + 2, i + 2, i + 1, i + 3); }
+  });
+  const wg = new THREE.BufferGeometry();
+  wg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); wg.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); wg.setIndex(idx);
+  scene.add(new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+  // faint outline of the data edge
+  const ol = edge.map(([rr, cc]) => { const r = Math.min(g.n - 1, rr * STEP), c = Math.min(g.n - 1, cc * STEP), [x, y] = g.xy(r, c); return new THREE.Vector3(...mapToLocalKm(x, y, g.h[r * g.n + c] * EX + 40)); });
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ol), new THREE.LineBasicMaterial({ color: 0xe6eaef, transparent: true, opacity: 0.55 })));
+}
+
+// contour lines draped on the surface: every 1 km (neutral), slightly stronger every 2 km
+{
+  const levels = d3.range(-5000, 7001, 1000);
+  const sets = d3.contours().size([g.n, g.n]).thresholds(levels)(g.h);
+  const a = [], b = [];
+  for (const mp of sets) {
+    const dst = mp.value % 2000 === 0 ? b : a;
+    for (const poly of mp.coordinates) for (const ring of poly) {
+      let prev = null;
+      for (let k = 0; k < ring.length; k += 2) {
+        const [cx, cy] = ring[k], [x, y] = g.xy(cy - 0.5, cx - 0.5), p = mapToLocalKm(x, y, (mp.value + 35) * EX);
+        if (prev) dst.push(...prev, ...p);
+        prev = p;
+      }
+    }
+  }
+  for (const [arr, op] of [[a, 0.22], [b, 0.46]]) {
+    const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(arr, 3));
+    scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xdfe4ea, transparent: true, opacity: op })));
+  }
+}
+
+// latitude rings 89..86 deg S (neutral, dotted) draped at the terrain height
+const ringPts = {};
+for (const lat of [-89, -88, -87, -86]) {
+  const rho = 2 * R * Math.tan(((90 + lat) * RAD) / 2), pts = [], arr = [];
+  for (let d = 0; d <= 360; d += 1) {
+    const mx = rho * Math.sin(d * RAD), my = rho * Math.cos(d * RAD), h = g.heightAtMap(mx, my);
+    if (h === null) continue;
+    const p = mapToLocalKm(mx, my, h * EX + 90); arr.push(new THREE.Vector3(...p)); pts.push({ d, p });
+  }
+  const lg = new THREE.BufferGeometry().setFromPoints(arr);
+  const line = new THREE.Line(lg, new THREE.LineDashedMaterial({ color: 0xc3cbd6, transparent: true, opacity: 0.5, dashSize: 0.9, gapSize: 1.1 }));
+  line.computeLineDistances(); scene.add(line); ringPts[lat] = pts;
+}
+
+// ================= lights: the REAL Sun (cast shadows) + a soft neutral fill so shadow stays readable =================
+const sunDirLocal = dirToLocal(C.sunNow.dir);
+scene.add(new THREE.HemisphereLight(0xd9d9d9, 0x6a5f54, qn("fill", 1.7)));
+if (RELIEF) {   // illustration light: a lamp 40 deg above the horizon on the Sun's side of the sky, no shadows, so no ground is lost in black
+  const hz = Math.hypot(sunDirLocal[0], sunDirLocal[2]) || 1, ce = Math.cos(40 * RAD), lamp = new THREE.DirectionalLight(0xfff1d6, qn("lamp", 2.8));
+  lamp.position.set((sunDirLocal[0] / hz) * ce * 400, Math.sin(40 * RAD) * 400, (sunDirLocal[2] / hz) * ce * 400); scene.add(lamp);
+} else addSun(scene, C.sunNow.dir, { reachKm: 190, intensity: qn("sun", 10), shadowSize: 4096, color: 0xffe2a0 });
+
+// ================= the Sun ray from the site (real azimuth/elevation), drawn with the same exaggeration as the ground =================
+const eye = [site.x, site.y, C.hDem + 2];
+const sEnd = Math.min((C.RIM ? C.RIM.s : 40000) + 3000, 60000);
+const rayPts = [new THREE.Vector3(...mapToLocalKm(eye[0], eye[1], eye[2] * EX))];
+for (let j = 0; j < P.s.length && P.s[j] <= sEnd; j++) rayPts.push(new THREE.Vector3(...mapToLocalKm(P.mx[j], P.my[j], C.ray[j] * EX)));
+{
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rayPts), rayPts.length * 2, 0.17, 6, false), new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.82, depthWrite: false, toneMapped: false }));
+  tube.renderOrder = 5; scene.add(tube);
+  const dl = new THREE.Line(new THREE.BufferGeometry().setFromPoints(rayPts), new THREE.LineDashedMaterial({ color: 0xffd166, transparent: true, opacity: 0.6, dashSize: 0.9, gapSize: 0.7, depthTest: false, toneMapped: false }));
+  dl.computeLineDistances(); dl.renderOrder = 6; scene.add(dl);
+}
+
+// translucent curtain under the ray: air between the ground and the ray; it closes up where the ground reaches the ray (A beside the site, B at the far rim)
+{
+  const pos = [], idx = [], jEnd = P.s.findIndex((s2) => s2 > sEnd);
+  const jj = jEnd < 0 ? P.s.length : jEnd;
+  for (let j = 0; j < jj; j++) {
+    const top = C.ray[j], bot = Math.min(P.h[j], top);
+    pos.push(...mapToLocalKm(P.mx[j], P.my[j], top * EX), ...mapToLocalKm(P.mx[j], P.my[j], bot * EX));
+    if (j > 0) { const i = j * 2; idx.push(i - 2, i - 1, i, i, i - 1, i + 1); }
+  }
+  const cg = new THREE.BufferGeometry(); cg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); cg.setIndex(idx);
+  const curtain = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+  curtain.renderOrder = 4; scene.add(curtain);
+  // the ray's footprint on the ground (where the profile in the 2D cross-section was taken)
+  const gt = []; for (let j = 0; j < jj; j++) gt.push(new THREE.Vector3(...mapToLocalKm(P.mx[j], P.my[j], P.h[j] * EX + 45)));
+  const gl = new THREE.Line(new THREE.BufferGeometry().setFromPoints(gt), new THREE.LineBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.85, toneMapped: false })); gl.renderOrder = 4; scene.add(gl);
+}
+
+// ================= camera: side-on to the Sun ray (the ray runs to the LEFT), oblique ~33 deg =================
+const grnd = (x, y) => (g.heightAtMap(x, y) ?? 0) * EX;
+const PSI = qn("psi", 0), DH = qn("dh", 155), ELEV = qn("elev", 37), TR = qn("tr", -8), TF = qn("tf", 16);
+// local frame: X = map y, Z = map x; "left" of the view = the Sun ray  =>  view dir (vx, vz) = (-ray.x_map, ray.y_map) (rotated by PSI)
+let vx = -C.mdir[0], vz = C.mdir[1];
+{ const c = Math.cos(PSI * RAD), s = Math.sin(PSI * RAD); const nx = vx * c - vz * s, nz = vx * s + vz * c; vx = nx; vz = nz; }
+const T = new THREE.Vector3(...mapToLocalKm(site.x, site.y, grnd(site.x, site.y)));
+const camera = new THREE.PerspectiveCamera(30, W / H, 5, 2000);
+camera.position.set(T.x - vx * DH, T.y + DH * Math.tan(ELEV * RAD), T.z - vz * DH);
+camera.up.set(0, 1, 0);
+camera.lookAt(T.x + vx * TF + -vz * TR, T.y - 4, T.z + vz * TF + vx * TR);
+camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+const proj = (p) => { const q = new THREE.Vector3(p[0], p[1], p[2]).project(camera); return [(q.x * 0.5 + 0.5) * W, (-q.y * 0.5 + 0.5) * H, q.z]; };
+const rc = new THREE.Raycaster();
+const hidden = (p) => { const P3 = new THREE.Vector3(...p), d = P3.clone().sub(camera.position), L = d.length(); rc.set(camera.position, d.normalize()); rc.far = L; const hit = rc.intersectObject(mesh, false)[0]; return !!hit && hit.distance < L - 1.2; };
+
+// ================= cards (built first so their real rectangles can be reserved for the labels) =================
+const ui = document.createElement("div"); ui.id = "ui"; stage.appendChild(ui);
+const scrim = document.createElement("div"); scrim.style.cssText = "position:absolute;left:0;top:0;width:1400px;height:150px;background:linear-gradient(180deg,rgba(7,10,14,.94),rgba(7,10,14,.78) 55%,rgba(7,10,14,0));pointer-events:none"; stage.insertBefore(scrim, ov);
+const kick = `TERRAIN · ${site.name.toUpperCase()} · ${fmtLat(site.lat)} ${fmtLon(site.lon)} · 3D`;
+const earthTxt = C.earth.los === "below_geometric_horizon" ? "below the horizon" : C.earth.los === "terrain_obstructed" ? "behind terrain" : "in line of sight";
+// scale bar: a round length that fits 130 px at the site's distance
+const kmPx = (() => { const a = proj(mapToLocalKm(site.x, site.y, grnd(site.x, site.y))); const rm = [vx, -vz]; const b = proj(mapToLocalKm(site.x + rm[0] * 10000, site.y + rm[1] * 10000, grnd(site.x, site.y))); return Math.hypot(b[0] - a[0], b[1] - a[1]) / 10; })();
+const SBKM = [20, 10, 5, 2].find((k) => k * kmPx <= 130) || 2;
+console.log("px per km at the site", kmPx.toFixed(2), "scale bar km", SBKM);
+ui.innerHTML = `
+<div id="title" class="abs" style="left:18px;top:12px;width:960px">
+  <div class="kicker">${kick}</div>
+  <h1 class="headline" style="font-size:21px;line-height:30px;margin:6px 0 2px;white-space:nowrap"><span class="terrain">Connecting ridge</span> loses <span class="sun">the Sun</span> for up to <span class="big sun">${spellDays.toFixed(1).replace(".", "<span style=\"margin:0 -.17em\">.</span>")}</span> days (${spellStart} → ${spellEnd} 2027) <span class="ev ev-calculation" style="margin-left:4px">CALC</span></h1>
+  <div style="font:400 13px/1.4 var(--font-sans);color:var(--muted);white-space:nowrap">Relief height ×${EX} · shown: <b style="color:var(--fg-press)">${fdt(C.instantMs)}</b>, mid-spell · the Sun is <b style="color:var(--fg-press)">${f1(-C.el)}° below the flat horizon</b> · ${RELIEF ? `light: <b style="color:var(--fg-press)">relief lamp, not the Sun</b>` : `<b style="color:var(--fg-press)">${litPct} %</b> of this ${f0((2 * g.half) / 1000)} km square is in sunlight`}</div>
+</div>
+<div id="legend" class="card3" style="left:1030px;top:44px;width:356px">
+  <div class="hrow"><h4 style="margin:0">Height above the reference sphere</h4><span class="ev ev-derived_product">DERIVED</span></div>
+  <svg id="ramp" width="334" height="52" style="display:block;margin:4px 0 0"></svg>
+  ${RELIEF ? `<div class="keyrow"><span><span class="sw" style="background:linear-gradient(90deg,#3a2c20,#b08968)"></span>shading: fixed lamp, 40° up</span><span class="ev ev-assumption">ILLUSTRATION</span></div>` : `<div class="keyrow"><span><span class="sw" style="background:#9a7448"></span>sunlit ${litPct} %</span><span><span class="sw" style="background:#2c2218"></span>in shadow ${(100 - C.litFrac * 100).toFixed(1)} %</span><span class="ev ev-calculation">CALC</span></div>`}
+  <div class="keyrow"><span><span class="dotk" style="background:var(--sun);border:1px solid #020305"></span>site in sunlight (${nLit})</span><span><span class="dotk" style="background:#0b0f14;border:1.7px solid #c3cbd6"></span>site in shadow (${nIn.length - nLit})</span></div>
+  <div class="keyrow"><span><svg width="26" height="8" style="vertical-align:0"><line x1="0" y1="4" x2="26" y2="4" stroke="#ffd166" stroke-width="3"/></svg> ray toward the Sun, real azimuth and elevation</span></div>
+  <div style="margin-top:7px;font-size:12.5px;line-height:1.4;color:var(--muted)">${RELIEF ? `<b style="color:var(--fg-press)">Light:</b> a fixed lamp 40° above the horizon, <b>not the Sun</b>: no cast shadows, so no ground is lost in black. Pin colour and the gold ray still use the real Sun at ${fdtShort(C.instantMs)} UTC. Contours every 1 km.` : `<b style="color:var(--fg-press)">Light:</b> the real Sun at ${fdtShort(C.instantMs)} UTC with cast shadows, plus a soft neutral fill so shadow stays readable. Contours every 1 km.`}<br><b style="color:var(--fg-press)">Mesh</b> 480 m from the 240 m LOLA DEM (live app: 653 m). Pins are not to scale.</div>
+  <div style="margin-top:7px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)"><svg id="sbar" width="132" height="16"></svg><span id="sbtxt" class="mono"></span></div>
+</div>
+<div id="howto" class="howto abs" style="left:18px;bottom:16px;width:372px;background:rgb(8 11 15 / .92);font-size:13px;line-height:1.38"><span><b>How to read this</b> Brown = height. The gold ray leaves the pin toward the Sun, which sits <b>${f1(-C.el)}° below</b> the horizon. The ground right beside the pin <b>(A)</b> is already above the ray; farther out the far rim <b>(B)</b> would stop it too.</span></div>
+<div id="chips" class="abs chips" style="left:404px;bottom:16px;width:690px"></div>
+<div id="loccard" class="card3" style="left:1118px;top:504px;width:268px;height:176px;padding:6px"><svg id="loc" width="256" height="164"></svg></div>
+<div id="compcard" class="card3" style="left:1118px;top:690px;width:268px;height:154px;padding:6px"><svg id="comp" width="262" height="142"></svg></div>`;
+{
+  const s = d3.select("#ramp"), lg = s.append("defs").append("linearGradient").attr("id", "rg").attr("x1", 0).attr("x2", 1);
+  for (let i = 0; i <= 14; i++) { const h = H0 + (i / 14) * (H1 - H0), c = RAMPS.umber(tOf(h)).map(Math.round); lg.append("stop").attr("offset", i / 14).attr("stop-color", `rgb(${c})`); }
+  s.append("rect").attr("x", 2).attr("y", 2).attr("width", 330).attr("height", 11).attr("rx", 2).attr("fill", "url(#rg)").attr("stroke", "#667180").attr("stroke-width", 0.8);
+  const xs = d3.scaleLinear().domain([H0, H1]).range([2, 332]);
+  for (const vv of [-4000, -2000, 0, 2000, 4000, 6000]) { s.append("line").attr("x1", xs(vv)).attr("x2", xs(vv)).attr("y1", 13).attr("y2", 17).attr("stroke", "#8d97a6"); s.append("text").attr("class", "mono").attr("x", xs(vv)).attr("y", 30).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#c3cbd6").text((vv < 0 ? "−" : vv > 0 ? "+" : "") + Math.abs(vv).toLocaleString("en-US")); }
+  s.append("text").attr("class", "mono").attr("x", 2).attr("y", 46).attr("font-size", 11).attr("fill", "#8d97a6").text(`lowest ${f0(H0)} m`); s.append("text").attr("class", "mono").attr("x", 332).attr("y", 46).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text(`highest +${f0(H1)} m`);
+  const wpx = SBKM * kmPx, sb = d3.select("#sbar");
+  sb.append("rect").attr("x", 1).attr("y", 5).attr("width", wpx / 2).attr("height", 5).attr("fill", "#020305").attr("stroke", "#e6eaef").attr("stroke-width", 0.8);
+  sb.append("rect").attr("x", 1 + wpx / 2).attr("y", 5).attr("width", wpx / 2).attr("height", 5).attr("fill", "#e6eaef").attr("stroke", "#e6eaef").attr("stroke-width", 0.8);
+  d3.select("#sbtxt").text(`${SBKM} km at the site`);
+}
+const halo = (extra) => `class="halo ${extra || ""}"`;
+const dirPx = (dx, dy) => { const a = proj(mapToLocalKm(site.x, site.y, grnd(site.x, site.y))), b = proj(mapToLocalKm(site.x + dx * 8000, site.y + dy * 8000, grnd(site.x, site.y))); const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+const dN = dirPx(0, 1), dE = dirPx(1, 0), dS = dirPx(C.mdir[0], C.mdir[1]);
+const arrow = (cx, cy, d, len, col, label) => { const x = cx + d[0] * len, y = cy + d[1] * len, a = Math.atan2(d[1], d[0]); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="2.4"/><path d="M${x},${y}l${-8 * Math.cos(a - 0.45)},${-8 * Math.sin(a - 0.45)}l${8 * Math.cos(a - 0.45) - 8 * Math.cos(a + 0.45)},${8 * Math.sin(a - 0.45) - 8 * Math.sin(a + 0.45)}z" fill="${col}"/><text x="${cx + d[0] * (len + 9)}" y="${cy + d[1] * (len + 9) + 4}" ${halo("mono")} font-size="12" font-weight="600" fill="${col}" text-anchor="${d[0] < -0.3 ? "end" : d[0] > 0.3 ? "start" : "middle"}">${label}</text>`; };
+{
+  const cx = 80, cy = 72, s = d3.select("#comp");
+  s.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 56).attr("fill", "#05070a").attr("stroke", "#2a3441");
+  s.node().insertAdjacentHTML("beforeend", arrow(cx, cy, dN, 36, "#c3cbd6", "0°E") + arrow(cx, cy, dE, 36, "#c3cbd6", "90°E") + arrow(cx, cy, dS, 40, "#ffd166", "Sun"));
+  const tx = 152; let ty = 16;
+  for (const [t, o] of [["Compass", { w: 600, f: "#e6eaef", s: 12.5, m: 0 }], ["0°E is map up,", { f: "#8d97a6", s: 11.5, m: 0 }], ["90°E is map right", { f: "#8d97a6", s: 11.5, m: 0 }], ["(no north here)", { f: "#8d97a6", s: 11.5, m: 0 }], [`Sun az ${f1(C.az)}°`, { f: "#ffd166", s: 12, m: 1, gap: 8 }], [`el ${f1(C.el)}°`, { f: "#ffd166", s: 12, m: 1 }], [`Earth ${f1(C.earth.el)}°`, { f: "#6cc3ff", s: 12, m: 1, gap: 6 }], [earthTxt, { f: "#6cc3ff", s: 11.5, m: 0 }]]) {
+    ty += o.gap || 0; s.append("text").attr("class", o.m ? "mono" : null).attr("x", tx).attr("y", ty).attr("font-size", o.s).attr("font-weight", o.w || 400).attr("fill", o.f).text(t); ty += 15.5;
+  }
+}
+
+
+// ---- locator: where is this camera? (map orientation: 0°E up, 90°E right) ----
+{
+  const s = d3.select("#loc"), SC = 0.34, cx = 70, cy = 92, X = (k) => cx + k * SC, Y = (k) => cy - k * SC;
+  s.append("defs").append("clipPath").attr("id", "locclip").append("rect").attr("x", 0).attr("y", 22).attr("width", 140).attr("height", 140);
+  s.append("rect").attr("x", 0).attr("y", 22).attr("width", 140).attr("height", 140).attr("rx", 4).attr("fill", "#05070a").attr("stroke", "#1c232d");
+  const gl = s.append("g").attr("clip-path", "url(#locclip)");
+  for (const lat of [-89, -88, -87, -86]) gl.append("circle").attr("cx", cx).attr("cy", cy).attr("r", (2 * R * Math.tan(((90 + lat) * RAD) / 2) / 1000) * SC).attr("fill", "none").attr("stroke", "#2a3441").attr("stroke-dasharray", "2 3");
+  gl.append("rect").attr("x", X(-125)).attr("y", Y(125)).attr("width", 250 * SC).attr("height", 250 * SC).attr("fill", "#0b0f14").attr("fill-opacity", 0.9).attr("stroke", "#8d97a6").attr("stroke-dasharray", "4 3");
+  const ring = [], N = 14;
+  for (let k = 0; k < 4 * N; k++) { const u = (k % N) / N * 2 - 1, e = Math.floor(k / N), nx = e === 0 ? u : e === 1 ? 1 : e === 2 ? -u : -1, ny = e === 0 ? 1 : e === 1 ? -u : e === 2 ? -1 : u;
+    const dir = new THREE.Vector3(nx, ny, 0.5).unproject(camera).sub(camera.position).normalize(); rc.set(camera.position, dir); rc.far = 1e9;
+    const h = rc.intersectObject(mesh, false)[0], q = h ? h.point : camera.position.clone().addScaledVector(dir, 300); ring.push([X(q.z), Y(q.x)]); }
+  gl.append("path").attr("d", d3.line()(ring) + "Z").attr("fill", "#e6eaef").attr("fill-opacity", 0.17).attr("stroke", "#e6eaef").attr("stroke-opacity", 0.8);
+  for (const q of mergeCoincident(nIn)) gl.append("circle").attr("cx", X(q.x / 1000)).attr("cy", Y(q.y / 1000)).attr("r", q.selected ? 0 : 1.7).attr("fill", q.lit ? "#ffd166" : "#68717d");
+  for (const q of nOut) gl.append("circle").attr("cx", X(q.x / 1000)).attr("cy", Y(q.y / 1000)).attr("r", 1.7).attr("fill", "none").attr("stroke", "#68717d");
+  const sx = X(site.x / 1000), sy = Y(site.y / 1000), bx = X(C.B2.mx / 1000), by = Y(C.B2.my / 1000);
+  gl.append("line").attr("x1", sx).attr("y1", sy).attr("x2", bx).attr("y2", by).attr("stroke", "#ffd166").attr("stroke-width", 2);
+  gl.append("circle").attr("cx", sx).attr("cy", sy).attr("r", 4).attr("fill", "#05070a").attr("stroke", "#f4f7fa").attr("stroke-width", 1.8);
+  gl.append("path").attr("d", `M${cx - 4},${cy}H${cx + 4}M${cx},${cy - 4}V${cy + 4}`).attr("stroke", "#e6eaef").attr("stroke-width", 1.3);
+  const cam = [X(camera.position.z), Y(camera.position.x)];
+  gl.append("path").attr("d", `M${cam[0]},${cam[1] - 6}L${cam[0] + 5},${cam[1] + 4}L${cam[0] - 5},${cam[1] + 4}Z`).attr("fill", "#f4f7fa").attr("stroke", "#020305");
+  s.append("text").attr("class", "halo").attr("x", Math.min(cam[0] + 8, 96)).attr("y", Math.min(cam[1] + 4, 157)).attr("font-size", 11).attr("fill", "#c3cbd6").text("camera");
+  s.append("text").attr("class", "mono halo").attr("x", 70).attr("y", 35).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#8d97a6").text("0°E");
+  s.append("text").attr("class", "mono halo").attr("x", 136).attr("y", 128).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "#8d97a6").text("90°E");
+  s.append("text").attr("x", 2).attr("y", 14).attr("font-size", 13).attr("font-weight", 600).attr("fill", "#e6eaef").text("Where is this view?");
+  let ty = 40; for (const [t, o] of [["Pale wedge:", {}], ["what the camera", {}], ["sees.", {}], ["Square: ±125 km", { gap: 6 }], ["of terrain data.", {}], ["Ring: this site;", { gap: 6 }], ["gold: its Sun", {}], ["ray.", {}]]) {
+    ty += o.gap || 0; s.append("text").attr("x", 148).attr("y", ty).attr("font-size", 11.5).attr("fill", "#8d97a6").text(t); ty += 14.5; }
+}
+
+// ================= overlay: pins, names, leader lines =================
+const rectOf = (id) => { const r = document.getElementById(id).getBoundingClientRect(), s0 = stage.getBoundingClientRect(); return { x0: r.left - s0.left - 5, y0: r.top - s0.top - 4, x1: r.right - s0.left + 5, y1: r.bottom - s0.top + 4 }; };
+const occ = [], parts = [];
+const hit = (a, b) => !(a.x1 < b.x0 || a.x0 > b.x1 || a.y1 < b.y0 || a.y0 > b.y1);
+const free = (r) => r.x0 >= 8 && r.y0 >= 8 && r.x1 <= W - 8 && r.y1 <= H - 8 && !occ.some((o) => hit(o, { x0: r.x0 - 3, y0: r.y0 - 2, x1: r.x1 + 3, y1: r.y1 + 2 }));
+const reserve = (x0, y0, x1, y1) => occ.push({ x0, y0, x1, y1 });
+const T_ = (x, y, s, o = {}) => parts.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" ${halo(o.mono ? "mono" : "")} font-size="${o.size || 13}" font-weight="${o.weight || 600}" fill="${o.fill || "#e6eaef"}" text-anchor="${o.anchor || "start"}"${o.style ? ` font-style="${o.style}"` : ""}>${esc(s)}</text>`);
+const UIR = ["title", "legend", "howto", "chips", "loccard", "compcard", "planned"].map(rectOf);
+const DIRS_H = [0, 180, -35, 215, 35, 145, -65, 245, 65, 115, -90, 90];
+const segClear = (ax, ay, px, py, rect) => { const n = Math.ceil(Math.hypot(px - ax, py - ay) / 4); for (let k = 0; k <= n; k++) { const t = k / n, x = ax + (px - ax) * t, y = ay + (py - ay) * t; if (Math.hypot(x - ax, y - ay) < 14) continue; if (x > rect.x0 - 2 && x < rect.x1 + 2 && y > rect.y0 - 2 && y < rect.y1 + 2) continue; if (occ.some((o) => x > o.x0 && x < o.x1 && y > o.y0 && y < o.y1)) return false; } return true; };
+function placeBox(ax, ay, w, h, { dirs = DIRS_H, radii = [12, 26, 44, 66, 94, 130, 175, 230], leaderFree = false } = {}) {
+  for (const r of radii) for (const d of dirs) {
+    const a = (d * Math.PI) / 180, ux = Math.cos(a), uy = Math.sin(a), cx = ax + ux * (r + (w / 2) * Math.abs(ux)), cy = ay + uy * (r + (h / 2) * Math.abs(uy));
+    const rect = { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 };
+    if (free(rect)) { const px = Math.max(rect.x0, Math.min(rect.x1, ax)), py = Math.max(rect.y0, Math.min(rect.y1, ay)); if (leaderFree && !segClear(ax, ay, px, py, rect)) continue; occ.push(rect); return { rect, r, lx: px, ly: py }; }
+  }
+  return null;
+}
+const inUi = (x, y) => UIR.some((r) => x > r.x0 && x < r.x1 && y > r.y0 && y < r.y1);
+for (const r of UIR) occ.push(r);
+const sitesAll = mergeCoincident(nIn).map((s) => {
+  const gp = mapToLocalKm(s.x, s.y, (s.h ?? 0) * EX), sc = proj(gp);
+  return { ...s, gp, sc, hid: sc[2] > 1 || sc[2] < -1 || hidden(mapToLocalKm(s.x, s.y, (s.h ?? 0) * EX + 150)) };
+});
+const inView = (s) => s.sc[2] < 1 && s.sc[2] > -1 && s.sc[0] > 16 && s.sc[0] < W - 16 && s.sc[1] > 150 && s.sc[1] < H - 14 && !inUi(s.sc[0], s.sc[1] - 14);
+const showable = sitesAll.filter(inView), offView = sitesAll.filter((s) => !inView(s));
+console.log("sites in scene", sitesAll.length, "drawn", showable.length, "off-view", offView.map((s) => s.label), "hidden behind relief", showable.filter((s) => s.hid).map((s) => s.label));
+for (const s of showable) { const st = s.isDemo ? 26 : 16; s.head = [s.sc[0], s.sc[1] - st]; reserve(s.sc[0] - 9, s.sc[1] - st - 9, s.sc[0] + 9, s.sc[1] + 4); }
+// ---- the pole and the 4 latitude rings ----
+{
+  const gp = mapToLocalKm(0, 0, (g.heightAtMap(0, 0) ?? 0) * EX + 90), [x, y] = proj(gp);
+  parts.push(`<path d="M${x - 8},${y}H${x + 8}M${x},${y - 8}V${y + 8}" stroke="#020305" stroke-width="4.6"/><path d="M${x - 8},${y}H${x + 8}M${x},${y - 8}V${y + 8}" stroke="#e6eaef" stroke-width="1.8"/>`);
+  reserve(x - 10, y - 10, x + 10, y + 10);
+  const w = tw("South pole", '600 12px "IBM Plex Mono"') + 4, pl = placeBox(x, y, w, 15, { radii: [10, 22, 40] });
+  if (pl) T_(pl.rect.x0 + 2, pl.rect.y0 + 12, "South pole", { mono: true, size: 12 });
+}
+const order = [...showable].sort((a, b) => (b.isDemo - a.isDemo) || (a.sc[2] - b.sc[2]));
+const pinSvg = [], labSvg = [];
+for (const s of order) {
+  const [gx, gy] = s.sc, [hx, hy] = s.head, r = s.isDemo ? 8 : 5.2;
+  const stat = s.st ? s.st.surface_height_m : null;
+  const nm = s.label, sub = s.isDemo ? `${f0(stat ?? s.h)} m · Sun ${s.lit ? "visible" : "hidden"}` : null;
+  const font1 = s.isDemo ? '600 14px "IBM Plex Sans"' : '400 12px "IBM Plex Sans"', w = Math.max(tw(nm, font1), sub ? tw(sub, '400 12px "IBM Plex Mono"') : 0) + 4, h = s.isDemo ? 34 : 15;
+  const pl = placeBox(hx, hy, w, h);
+  pinSvg.push(`<g opacity="${s.hid ? 0.6 : 1}"><line x1="${gx}" y1="${gy}" x2="${hx}" y2="${hy + r}" stroke="#020305" stroke-width="4.2"/><line x1="${gx}" y1="${gy}" x2="${hx}" y2="${hy + r}" stroke="#e6eaef" stroke-width="1.5"/>
+    <circle cx="${gx}" cy="${gy}" r="2.2" fill="#e6eaef" stroke="#020305"/>
+    ${s.selected ? `<circle cx="${hx}" cy="${hy}" r="${r + 5.5}" fill="none" stroke="#f4f7fa" stroke-width="2.2"/>` : ""}
+    <circle cx="${hx}" cy="${hy}" r="${r + 2.2}" fill="#020305"/><circle cx="${hx}" cy="${hy}" r="${r}" fill="${s.lit ? "#ffd166" : "#0b0f14"}" stroke="${s.lit ? "#020305" : "#c3cbd6"}" stroke-width="${s.lit ? 1 : 1.8}"${s.hid ? ' stroke-dasharray="2 2"' : ""}/></g>`);
+  if (!pl) { s.noLabel = true; continue; }
+  if (pl.r > 20) labSvg.push(`<line x1="${hx}" y1="${hy}" x2="${pl.lx}" y2="${pl.ly}" stroke="#8d97a6" stroke-width="1"/>`);
+  labSvg.push(`<text x="${pl.rect.x0 + 2}" y="${pl.rect.y0 + (s.isDemo ? 14 : 12)}" ${halo()} font-size="${s.isDemo ? 14 : 12}" font-weight="${s.isDemo ? 600 : 400}" fill="${s.isDemo ? "#f4f7fa" : "#c3cbd6"}">${esc(nm)}</text>`);
+  if (sub) labSvg.push(`<text x="${pl.rect.x0 + 2}" y="${pl.rect.y0 + 29}" ${halo("mono")} font-size="12" fill="#c3cbd6">${esc(sub)}</text>`);
+}
+parts.push(...pinSvg, ...labSvg);
+console.log("pins without a label", showable.filter((s) => s.noLabel).map((s) => s.label));
+
+// ---- latitude ring labels ----
+for (const lat of [-89, -88, -87, -86]) {
+  const pts = ringPts[lat].map((q) => ({ d: q.d, s: proj(q.p) })).filter((q) => q.s[0] > 60 && q.s[0] < W - 60 && q.s[1] > 160 && q.s[1] < H - 100 && q.s[2] < 1);
+  const txt = `${Math.abs(lat)}°S`, w = tw(txt, '400 11px "IBM Plex Mono"') + 8;
+  pts.sort((a, b) => Math.abs(a.s[0] - W * 0.6) - Math.abs(b.s[0] - W * 0.6));
+  for (const q of pts) { const r = { x0: q.s[0] - w / 2, y0: q.s[1] - 8, x1: q.s[0] + w / 2, y1: q.s[1] + 8 }; if (free(r)) { occ.push(r); T_(q.s[0], q.s[1] + 4, txt, { mono: true, size: 11, weight: 400, fill: "#c3cbd6", anchor: "middle" }); break; } }
+}
+// ---- Sun ray: label on the ray, first contact (A) beside the pin, second contact (B) at the far rim ----
+const cross = (x, y) => `<path d="M${x - 5.5},${y - 5.5}L${x + 5.5},${y + 5.5}M${x + 5.5},${y - 5.5}L${x - 5.5},${y + 5.5}" stroke="#020305" stroke-width="5" stroke-linecap="round"/><path d="M${x - 5.5},${y - 5.5}L${x + 5.5},${y + 5.5}M${x + 5.5},${y - 5.5}L${x - 5.5},${y + 5.5}" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round"/>`;
+const num = (x, y, n) => `<circle cx="${x}" cy="${y}" r="9" fill="#f4f7fa" stroke="#020305" stroke-width="2"/><text x="${x}" y="${y + 4.2}" text-anchor="middle" font-size="12" font-weight="700" class="mono" fill="#05070a">${n}</text>`;
+const callouts = [];
+if (C.B1) callouts.push({ at: proj(mapToLocalKm(C.B1.mx, C.B1.my, C.B1.ray * EX)), n: "A", l1: `Sun ray blocked ${f1(C.B1.s / 1000)} km from the site`, l2: "the crest beside the pin is already above it", dirs: [-135, -90, 180, -45, 135, 90] });
+if (C.B2) callouts.push({ at: proj(mapToLocalKm(C.B2.mx, C.B2.my, C.B2.ray * EX)), n: "B", l1: `Far rim ${f1(C.B2.s / 1000)} km away · ${f0(C.RIM ? C.RIM.h : C.B2.h)} m high`, l2: "the ray would end here even without the crest", dirs: [90, 135, -90, 180, -135, 45, 0] });
+for (const c of callouts) parts.push(cross(c.at[0], c.at[1]));
+{ // label along the ray itself (rotated to follow it, set just above the line)
+  const txt = `ray toward the Sun · az ${f1(C.az)}° · ${f2(C.el)}°`, w = tw(txt, '600 12px "IBM Plex Mono"') + 6;
+  for (const [f, sg] of [[0.42, 1], [0.42, -1], [0.3, 1], [0.3, -1], [0.55, 1], [0.55, -1], [0.65, 1], [0.2, 1], [0.2, -1], [0.75, 1], [0.75, -1]]) {
+    const sMid = (C.B2 ? C.B2.s : 30000) * f, j = P.s.findIndex((s2) => s2 >= sMid), j2 = Math.min(P.s.length - 1, j + 6);
+    const a1 = proj(mapToLocalKm(P.mx[j], P.my[j], C.ray[j] * EX)), a2 = proj(mapToLocalKm(P.mx[j2], P.my[j2], C.ray[j2] * EX));
+    let ang = Math.atan2(a2[1] - a1[1], a2[0] - a1[0]) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+    const ca = Math.cos(ang * RAD), sa = Math.sin(ang * RAD), nx = sa, ny = -ca, cx = a1[0] + sg * nx * 13, cy = a1[1] + sg * ny * 13;
+    const ex = Math.abs(ca) * w / 2 + Math.abs(sa) * 8, ey = Math.abs(sa) * w / 2 + Math.abs(ca) * 8, r = { x0: cx - ex, y0: cy - ey, x1: cx + ex, y1: cy + ey };
+    if (free(r)) { occ.push(r); parts.push(`<text transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${ang.toFixed(1)})" ${halo("mono")} font-size="12" font-weight="600" fill="#ffd166" text-anchor="middle" dy="4">${esc(txt)}</text>`); break; }
+  }
+}
+for (const c of callouts) {
+  const w = Math.max(tw(c.l1, '600 13px "IBM Plex Sans"'), tw(c.l2, '400 12px "IBM Plex Sans"')) + 34, h = 36, [x, y] = c.at;
+  const pl = placeBox(x, y, w, h, { dirs: c.dirs, radii: [26, 44, 70, 100, 140, 190], leaderFree: true });
+  if (!pl) { console.log("callout not placed", c.n); continue; }
+  const r = pl.rect;
+  parts.push(`<line x1="${x}" y1="${y}" x2="${pl.lx}" y2="${pl.ly}" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <rect x="${r.x0}" y="${r.y0}" width="${w}" height="${h}" rx="5" fill="rgb(8 11 15 / .92)" stroke="#ffd166" stroke-opacity=".7"/>${num(r.x0 + 16, r.y0 + 18, c.n)}
+    <text x="${r.x0 + 30}" y="${r.y0 + 15}" font-size="13" font-weight="600" fill="#f4f7fa">${esc(c.l1)}</text><text x="${r.x0 + 30}" y="${r.y0 + 30}" font-size="12" fill="#c3cbd6">${esc(c.l2)}</text>`);
+}
+
+// ---- the five sites outside the +-125 km square: markers on the picture edge with distance from the pole ----
+const outSvg = [], perim = [];
+{ const m = 22; for (let x = m; x <= W - m; x += 8) perim.push([x, m, "t"]); for (let y = m; y <= H - m; y += 8) perim.push([W - m, y, "r"]); for (let x = W - m; x >= m; x -= 8) perim.push([x, H - m, "b"]); for (let y = H - m; y >= m; y -= 8) perim.push([m, y, "l"]); }
+for (const s of nOut) {
+  const hOut = C.dem.heightAtMap(s.x, s.y) ?? 0, sc = proj(mapToLocalKm(s.x, s.y, hOut * EX));
+  let tx = sc[0], ty = sc[1]; if (sc[2] > 1) { tx = W - tx; ty = H - ty; }
+  const lbl = `${s.name} · ${f0(s.rho / 1000)} km`, wd = tw(lbl, '400 12px "IBM Plex Sans"') + 8;
+  const dx = tx - W / 2, dy = ty - H / 2, k = Math.min((W / 2 - 22) / Math.abs(dx || 1e-6), (H / 2 - 22) / Math.abs(dy || 1e-6));
+  const onScreen = sc[2] < 1 && tx > 30 && tx < W - 30 && ty > 160 && ty < H - 30 && !inUi(tx, ty);
+  const ix = onScreen ? tx : W / 2 + dx * Math.min(1, k), iy = onScreen ? ty : H / 2 + dy * Math.min(1, k);
+  const cands = onScreen ? [[tx, ty, "in"]] : perim.slice().sort((a, b) => Math.hypot(a[0] - ix, a[1] - iy) - Math.hypot(b[0] - ix, b[1] - iy));
+  let done = false;
+  for (const [px, py, edge] of cands) {
+    if (inUi(px, py) || (edge === "t" && py < 150)) continue;
+    const e = edge === "in" ? (tx < W / 2 ? "l" : "r") : edge;
+    const r = e === "t" ? { x0: px - wd / 2, y0: py + 13, x1: px + wd / 2, y1: py + 29 } : e === "b" ? { x0: px - wd / 2, y0: py - 29, x1: px + wd / 2, y1: py - 13 } : e === "l" ? { x0: px + 14, y0: py - 8, x1: px + 14 + wd, y1: py + 8 } : { x0: px - 14 - wd, y0: py - 8, x1: px - 14, y1: py + 8 };
+    if (!free(r) || !free({ x0: px - 11, y0: py - 11, x1: px + 11, y1: py + 11 })) continue;
+    occ.push(r); occ.push({ x0: px - 11, y0: py - 11, x1: px + 11, y1: py + 11 });
+    const a1 = edge === "in" ? -Math.PI / 2 : Math.atan2(ty - py, tx - px), c = Math.cos(a1), sn = Math.sin(a1);
+    const tipx = px + 9 * c, tipy = py + 9 * sn, b1x = px - 7 * c + 7 * sn, b1y = py - 7 * sn - 7 * c, b2x = px - 7 * c - 7 * sn, b2y = py - 7 * sn + 7 * c;
+    const anc = e === "l" ? "start" : e === "r" ? "end" : "middle", tx2 = e === "l" ? r.x0 : e === "r" ? r.x1 : (r.x0 + r.x1) / 2;
+    outSvg.push((edge === "in" ? `<circle cx="${px}" cy="${py}" r="7" fill="none" stroke="#c3cbd6" stroke-width="1.6" stroke-dasharray="3 2"/>` : `<path d="M${tipx},${tipy}L${b1x},${b1y}L${b2x},${b2y}Z" fill="#0b0f14" stroke="#c3cbd6" stroke-width="1.6" stroke-linejoin="round"/>`)
+      + `<text x="${tx2}" y="${r.y0 + 12.5}" ${halo()} font-size="12" fill="#c3cbd6" text-anchor="${anc}">${esc(lbl)}</text>`);
+    done = true; break;
+  }
+  if (!done) console.log("outside site not placed", s.name);
+}
+parts.push(...outSvg);
+
+// chips (names of the sites that are outside the square / out of this camera angle)
+document.getElementById("chips").innerHTML = `<span class="chip"><b>${nIn.length} of ${C.sites.length} catalogue sites</b> are inside this ±${f0(g.half / 1000)} km square; <b>${nOut.length} are outside</b> (edge arrows give the distance from the pole).</span>`
+  + (offView.length ? `<span class="chip"><b>Behind this camera angle:</b> ${offView.map((s) => esc(s.label)).join(" · ")} (all named on the 2D map)</span>` : "")
+  + `<span class="chip">Coordinates are DEM tile centres, not landing points. Shading is an illustration, not a measurement.</span>`;
+ov.innerHTML = parts.join("\n");
+if (BARE) { ov.style.display = "none"; ui.style.display = "none"; scrim.style.display = "none"; document.querySelector(".planned-chip").style.display = "none"; }
+renderStill(renderer, scene, camera);
+</script>
+</body>
+</html>

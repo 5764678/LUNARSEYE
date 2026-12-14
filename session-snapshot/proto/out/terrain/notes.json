@@ -1,0 +1,203 @@
+{
+ "unit": "terrain",
+ "title": "Terrain: why Connecting ridge loses the Sun for 19.7 days (relief map + cross-section + 3D)",
+ "one_line": "The ground around Connecting ridge, coloured by height, lit by the real Sun at a mid-spell instant, with the Sun's line of sight drawn on it and cut into a profile that shows what blocks it.",
+ "before": [
+  "/before/terrain-crop-terrainView.png",
+  "/before/terrain-desktop-fold.png",
+  "/before/terrain-desktop-full.png"
+ ],
+ "problems_in_current": [
+  "The 3D scene is 66-80 % near-black (shadow floor ~6/255 on a 3/255 plate): craters, rims and the data edge dissolve into the background.",
+  "All pins are identical white lollipops with no names; 5 of the 27 sites lie outside the +-125 km square and silently have no pin; coincident sites hide each other.",
+  "No pole mark, latitude rings, compass, scale bar, height colour key or visible title; the HUD says 'LOLA 240 m' but the mesh is 653 m.",
+  "Nothing explains WHY a site sees or loses the Sun: no Sun direction on the ground, no blocking ridge, no cross-section.",
+  "The terrain-analysis numbers (5.45 deg, 7.31 deg, 0.45 m) sit in a table far from the picture with no scale, no plain words and no comparison with the other 26 sites."
+ ],
+ "improvements_2d": [
+  {
+   "n": 1,
+   "title": "Insight headline",
+   "text": "One computed sentence says the takeaway: Connecting ridge loses the Sun for up to 19.7 days (15 Apr to 4 May 2027), against 137.5 days on a flat Moon.",
+   "pin": {
+    "x": 0.3,
+    "y": 0.07
+   }
+  },
+  {
+   "n": 2,
+   "title": "Relief map lit by the real Sun",
+   "text": "Height-tinted relief with 500 m / 1,000 m contours and a neutral dark veil on ground the real Sun cannot reach at 25 Apr 00:00 UTC (6.9 % is lit), shadows cast from the whole 240 m LOLA raster.",
+   "pin": {
+    "x": 0.28,
+    "y": 0.36
+   }
+  },
+  {
+   "n": 3,
+   "title": "Every site named, nothing hidden under furniture",
+   "text": "22 in-range sites are named with leader lines and merged when they share a coordinate; the 5 outside the square are listed with their distance in a band under the map instead of being dropped.",
+   "pin": {
+    "x": 0.3,
+    "y": 0.54
+   }
+  },
+  {
+   "n": 4,
+   "title": "Orientation kit",
+   "text": "One ruler of latitude labels (89-86 deg S), 0/90/180/270 deg E edge labels, a 0 deg E arrow, a 50 km scale bar, a height colour bar with the real min and max, and a Sun compass.",
+   "pin": {
+    "x": 0.2,
+    "y": 0.76
+   }
+  },
+  {
+   "n": 5,
+   "title": "Zoom to the site with km ticks to the blocker",
+   "text": "A x4.3 inset shows the ridge, the pole and Shackleton's floor, with the gold line toward the Sun ticked every 5 km and the point where it continues to the far rim.",
+   "pin": {
+    "x": 0.72,
+    "y": 0.27
+   }
+  },
+  {
+   "n": 6,
+   "title": "Terrain numbers in plain words with all 27 sites",
+   "text": "Height, slope, footprint slope, roughness and skyline are each a dot strip of the 27 catalogue sites with this site pinned, the median ticked and a rank sentence such as 'steeper than 16 of 26 sites'; 5.45 deg is written as 9.5 m rise per 100 m.",
+   "pin": {
+    "x": 0.57,
+    "y": 0.56
+   }
+  },
+  {
+   "n": 7,
+   "title": "Cross-section toward the Sun",
+   "text": "The ground profile along the Sun's azimuth with the real ray, the disc band, the flat horizon and the skyline: the ground 0.2 km away is already above the ray (A) and the far rim at 37.9 km would stop it again (B).",
+   "pin": {
+    "x": 0.12,
+    "y": 0.84
+   }
+  },
+  {
+   "n": 8,
+   "title": "Why 19.7 days",
+   "text": "The skyline against the Sun's whole path during the spell: the Sun stays 0.3 to 2.3 deg under the skyline from 15 Apr 05:00 to 4 May 21:00, with the shown instant marked.",
+   "pin": {
+    "x": 0.7,
+    "y": 0.84
+   }
+  }
+ ],
+ "improvements_3d": [
+  {
+   "n": 1,
+   "title": "Readable lighting",
+   "text": "Real Sun at the same instant with cast shadows plus a neutral hemisphere fill, so shadowed ground stays a readable brown instead of black; ?mode=relief gives a fixed 40 deg illustration lamp with no shadows.",
+   "pin": {
+    "x": 0.22,
+    "y": 0.6
+   }
+  },
+  {
+   "n": 2,
+   "title": "Named pins with leader lines",
+   "text": "Every in-range site has a collision-avoided name chip; the selected site carries elevation and Sun state; a hidden pin is dashed.",
+   "pin": {
+    "x": 0.58,
+    "y": 0.36
+   }
+  },
+  {
+   "n": 3,
+   "title": "The Sun ray and what it hits",
+   "text": "A gold ray leaves the pin at the real azimuth and elevation, with a translucent curtain down to the ground; A marks the ground 0.2 km away that is already above it and B the far rim that would stop it again.",
+   "pin": {
+    "x": 0.42,
+    "y": 0.57
+   }
+  },
+  {
+   "n": 4,
+   "title": "Legend and light note",
+   "text": "Height colour bar with real min/max, sunlit/shadow share, pin colours, ray key, which light is shown, vertical exaggeration x2, mesh 480 m from the 240 m DEM, scale bar.",
+   "pin": {
+    "x": 0.9,
+    "y": 0.13
+   }
+  },
+  {
+   "n": 5,
+   "title": "Edge arrows for sites outside the scene",
+   "text": "Amundsen 1, Amundsen rim, Nobile rim 2, Idel'son L crater 1 and Malapert crater 1 are marked at the picture edge with their distance from the pole.",
+   "pin": {
+    "x": 0.93,
+    "y": 0.4
+   }
+  },
+  {
+   "n": 6,
+   "title": "Where is this view?",
+   "text": "A locator shows the camera, the ground it sees, the +-125 km data square, the site and its Sun ray in 2D map orientation.",
+   "pin": {
+    "x": 0.9,
+    "y": 0.67
+   }
+  },
+  {
+   "n": 7,
+   "title": "Compass and chips",
+   "text": "A compass reads 0 deg E / 90 deg E / Sun in the view (no north exists at the pole) with the Sun az/el and Earth state; chips say 22 of 27 sites are inside and name the ones behind the camera.",
+   "pin": {
+    "x": 0.93,
+    "y": 0.88
+   }
+  }
+ ],
+ "data_used": [
+  "data/raw/ldem_75s_240m.img: native LOLA 240 m heights (scene crop 1042x1042, profile along the Sun azimuth, cast-shadow ray march, crater floor)",
+  "timeline-connecting-ridge-year.json: sun.visible fraction/azimuth/elevation/terrain_horizon_elevation_deg/astronomical summary, horizon min/max, earth az/el/line_of_sight",
+  "sun-year.json: direction_moon_me, subsolar longitude (Sun compass, shadow instant)",
+  "sites.json: 27 sites lat/lon (in/out of the +-125 km square, names, distance from the pole)",
+  "terrain-connecting-ridge.json: height_m, slope_at_site, footprint slope mean/p95/max, roughness_rms_m, cell_count, radius_m",
+  "compare-all-{0,1,2}.json: surface_height_m, slope_at_site_deg, slope_p95_deg, roughness_rms_m, horizon_min/max_deg for all 27 sites (dot strips and ranks)",
+  "timeline-{shackleton,malapert}-year.json: Sun visibility of the other two demo sites at the same instant"
+ ],
+ "honesty": [
+  "Relief shading (hillshade, height tint, relief lamp mode) is an illustration, labelled on the pictures; only the dark veil / cast shadows come from the real Sun.",
+  "Cast shadows treat the Sun as a point (centre of the disc) on the 240 m LOLA raster; penumbra and sub-240 m features are not modelled. 6.9 % lit and the per-site lit/shadow colours are computed this way, not API values.",
+  "The 'A' contact 0.2 km from the site is the first DEM sample; at 240 m resolution a 2.8 m rise decides it, so a 20 m or 5 m DEM could move it. The skyline value -0.34 deg is the API's own terrain_horizon_elevation_deg.",
+  "The 3D mesh is 480 m (every 2nd native cell) with height x2; the ray and curtain are drawn with the same x2, so their slope looks steeper than reality. Pins are not to scale.",
+  "The 2D cross-section is exaggerated x4.8 vertically (stated on the chart). Coordinates are DEM tile centres, not landing points.",
+  "The camera-locator wedge is the ground footprint of the 3D camera approximated by rays through the screen perimeter.",
+  "Earth is shown only as a geometric az/el and state from the timeline (below the horizon at the shown instant); no radio-link claim."
+ ],
+ "implementation": {
+  "files_to_change": [
+   "apps/web/src/viewport/terrain-scene.tsx",
+   "apps/web/src/features/terrain/terrain.tsx",
+   "apps/web/src/shared/lib/terrain/polar.ts",
+   "apps/web/src/features/terrain/terrain-analysis.tsx (new gauges)",
+   "apps/web/src/app/app.css (HUD, legend)"
+  ],
+  "new_components": [
+   "ReliefMap2D (relief + contours + shadow veil + site labels)",
+   "SunProfile (cross-section toward the Sun)",
+   "SkylineVsSunPath",
+   "SiteDotStrip / MetricGauge (27-site context)",
+   "TerrainLegend (colour bar, light note, scale bar)",
+   "CameraLocator",
+   "PinLabel with collision avoidance + edge arrows"
+  ],
+  "new_data_needed": [
+   "Profile along the Sun azimuth and the first/second blocker distances: compute client-side from the served scene grid (653 m, coarse) or, better, a new endpoint /terrain/profile?site&azimuth on the 240 m DEM",
+   "A binary 16-bit height tile for the 480 m (or 240 m) mesh instead of the 384x384 JSON, so the 3D and the cast shadows are no coarser than the product named in the HUD"
+  ],
+  "effort": "L",
+  "risks": [
+   "Client-side cast shadows over a 1042x1042 grid cost about 1.5 s in a desktop browser: precompute per frame range or run in a worker/GPU shadow map",
+   "Label collision avoidance must run on camera change in the interactive 3D",
+   "The 2D page is 1,040 px tall at 1,152 px wide: needs a responsive stack for phones"
+  ]
+ },
+ "notes_for_composer": "after-2d.png is 1152x1040 css (2304x2080 px); after-3d.png and extra-3d-relief-light.png are 1400x860 css (2800x1720 px). The 3D main picture shows the real Sun (only 6.9 % of the ground is sunlit because the Sun is below the flat horizon; the fill light keeps the rest readable); the extra shows the same scene with the illustration relief lamp (TR-1 second mode) - use it as the 'relief light' mode figure. Pins above are fractions of each image. 3D adds understanding beyond the 2D by showing the ray, the curtain and the two contacts in the real landscape, the named pins around the pole, and a locator that ties the camera to the 2D map; it uses the same A/B letters, numbers and colours as the 2D. Planned-design chip is in the top-right corner of every picture."
+}

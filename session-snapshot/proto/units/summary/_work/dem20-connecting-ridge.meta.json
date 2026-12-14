@@ -1,0 +1,13 @@
+{
+ "site": "Connecting ridge",
+ "col0": 14450,
+ "row0": 15600,
+ "n": 400,
+ "spacing_m": 20.0,
+ "mx": -10999.14481433284,
+ "my": -11999.255038124085,
+ "col": 14650.042759283358,
+ "row": 15799.962751906205,
+ "dtype": "float32",
+ "note": "heights in metres relative to the 1737400 m sphere as stored in the TIFF (see fetch_dem20.py); row-major, row 0 = top (map y largest), col 0 = left (map x smallest)"
+}

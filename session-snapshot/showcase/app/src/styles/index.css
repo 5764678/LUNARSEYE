@@ -1,0 +1,631 @@
+/* ------------------------------------------------------------------ fonts
+   Latin subset only, vendored in /public/fonts (SIL OFL, see CREDITS.md).
+   The metric-adjusted local fallback keeps the swap from moving any text. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  font-weight: 100 900;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+  size-adjust: 107.4%;
+}
+
+/* Every colour token except --c-bg is a registered <color> custom property that :root transitions over 500 ms, so
+   each var() consumer (text, borders, fills, gradients, SVG) fades in lockstep when the theme flips. --c-bg is the
+   one token left out on purpose: its consumers (body and the opaque sheets) carry `transition-colors duration-500`
+   themselves, which avoids stacking two transitions on the page background. */
+@property --c-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000000;
+}
+@property --c-surface {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0e0e11;
+}
+@property --c-surface-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.07);
+}
+@property --c-pop {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1c1c1e;
+}
+@property --c-pill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #3a3a3c;
+}
+@property --c-glass {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(28, 28, 30, 0.72);
+}
+@property --c-fg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f5f5f7;
+}
+@property --c-fg-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #86868b;
+}
+@property --c-hairline {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.09);
+}
+@property --c-link {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2997ff;
+}
+@property --c-nav {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(245, 245, 247, 0.8);
+}
+@property --c-live {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #30d158;
+}
+@property --c-partial {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff9f0a;
+}
+@property --c-idle {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #86868b;
+}
+@property --c-focus {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2997ff;
+}
+@property --glow-cobalt {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(0, 113, 227, 0.22);
+}
+@property --glow-amber {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 159, 10, 0.14);
+}
+@property --daylight {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0);
+}
+@property --lift {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.04);
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ tokens
+   Every colour, shadow and blur in the UI is a semantic variable. The two
+   themes only ever swap variables; components never branch on the theme.   */
+@layer base {
+  :root {
+    --header-h: 56px;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter Variable',
+      'Inter Fallback', Inter, system-ui, sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, 'JetBrains Mono Variable', 'JetBrains Mono', Menlo,
+      Consolas, monospace;
+  }
+
+  /* Deep Space Obsidian */
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --c-bg: #000000;
+    --c-surface: #0e0e11;
+    --c-surface-2: rgba(255, 255, 255, 0.07);
+    --c-pop: #1c1c1e;
+    --c-pill: #3a3a3c;
+    --c-glass: rgba(28, 28, 30, 0.72);
+    --c-glass-solid: rgba(28, 28, 30, 0.97);
+    --c-fg: #f5f5f7;
+    --c-fg-2: #86868b;
+    /* header chrome: it floats over whatever scrolls under the glass (a bright APOD, the cobalt glow), so it needs more
+       headroom than the page-colour validated --c-fg-2 */
+    --c-nav: rgba(245, 245, 247, 0.8);
+    --c-hairline: rgba(255, 255, 255, 0.09);
+    --c-cobalt: #0071e3;
+    --c-amber: #ff9f0a;
+    --c-link: #2997ff;
+    --c-focus: #2997ff;
+    --c-live: #30d158;
+    --c-partial: #ff9f0a;
+    --c-idle: #86868b;
+    --c-scrim: rgba(0, 0, 0, 0.55);
+    --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --shadow-pop: 0 18px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-pill: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --glow-cobalt: rgba(0, 113, 227, 0.22);
+    --glow-amber: rgba(255, 159, 10, 0.14);
+    --daylight: rgba(255, 255, 255, 0);
+    --lift: rgba(255, 255, 255, 0.04);
+
+    /* canvas palette: rgb triplets and alphas, read once per theme change */
+    --cv-stroke: 245 245 247;
+    --cv-accent: 0 113 227;
+    --cv-accent-line: 41 151 255;
+    --cv-amber: 255 159 10;
+    --cv-amber-line: 255 159 10;
+    --cv-particle: 245 245 247;
+    --cv-line-a: 0.5;
+    --cv-back-a: 0.15;
+    --cv-part-a: 0.85;
+    --cv-glow-a: 1;
+    --cv-line-w: 1;
+    --cv-disc-a0: 0.2;
+    --cv-disc-a1: 0.03;
+  }
+
+  /* Apple Keynote White */
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --c-bg: #ffffff;
+    --c-surface: #f5f5f7;
+    --c-surface-2: rgba(0, 0, 0, 0.05);
+    --c-pop: #ffffff;
+    --c-pill: #ffffff;
+    --c-glass: rgba(255, 255, 255, 0.78);
+    --c-glass-solid: rgba(255, 255, 255, 0.97);
+    --c-fg: #1d1d1f;
+    --c-fg-2: #68686d;
+    --c-nav: rgba(29, 29, 31, 0.8);
+    --c-hairline: rgba(0, 0, 0, 0.06);
+    --c-cobalt: #0071e3;
+    --c-amber: #ff9f0a;
+    --c-link: #0066cc;
+    --c-focus: #0071e3;
+    --c-live: #1d8a3b;
+    --c-partial: #a85a00;
+    --c-idle: #6e6e73;
+    --c-scrim: rgba(255, 255, 255, 0.6);
+    --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --shadow-pop: 0 18px 50px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    --shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    --glow-cobalt: rgba(0, 113, 227, 0.1);
+    --glow-amber: rgba(255, 159, 10, 0.1);
+    --daylight: rgba(236, 236, 241, 0.95);
+    --lift: rgba(255, 255, 255, 0.9);
+
+    --cv-stroke: 29 29 31;
+    --cv-accent: 0 113 227;
+    --cv-accent-line: 0 102 204;
+    --cv-amber: 255 159 10;
+    /* peak stroke alpha is about 0.71 on white, so the colour itself carries the 3:1 (3.8:1 at that alpha) */
+    --cv-amber-line: 136 64 0;
+    --cv-particle: 29 29 31;
+    --cv-line-a: 0.62;
+    --cv-back-a: 0.2;
+    --cv-part-a: 0.8;
+    --cv-glow-a: 0.55;
+    --cv-line-w: 1.2;
+    --cv-disc-a0: 0;
+    --cv-disc-a1: 0.07;
+  }
+
+  :root {
+    transition-property: --c-surface, --c-surface-2, --c-pop, --c-pill, --c-glass, --c-fg, --c-fg-2, --c-hairline, --c-link, --c-nav, --c-live, --c-partial, --c-idle, --c-focus, --glow-cobalt, --glow-amber, --daylight, --lift;
+    transition-duration: 0.5s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html {
+    position: relative;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    /* only the background fades here: --c-fg already tweens through its registered property, and a second colour
+       transition on top made unstyled body text lag the theme by half a second */
+    transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--c-bg);
+    color: var(--c-fg);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(0, 113, 227, 0.35);
+  }
+
+  section[id] {
+    scroll-margin-top: calc(var(--header-h) + 8px);
+  }
+  /* the pinned track lands a quarter viewport into the pin (progress 0.125, inside stage 1's hold), so the stage is
+     already pinned and the first callout is on screen instead of a bare globe */
+  #orbit.track-300 {
+    scroll-margin-top: -25vh;
+    scroll-margin-top: -25svh;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media print {
+    .site-header,
+    .scene-canvas,
+    .skip-link {
+      display: none !important;
+    }
+    body {
+      background: #fff;
+      color: #000;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ components */
+@layer components {
+  .noscript-note {
+    margin: 0;
+    padding: 6rem 1.5rem 2rem;
+    color: var(--c-fg-2);
+    text-align: center;
+  }
+
+  /* Display type: tight tracking, balanced wrapping, fluid sizes */
+  .display {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .display-lg {
+    font-size: clamp(2.25rem, 6vw, 5rem);
+  }
+  .display-md {
+    font-size: clamp(1.625rem, 3.6vw, 3.25rem);
+  }
+
+  .micro {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-fg-2);
+  }
+
+  .tnum {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'zero' 1;
+  }
+
+  .lede {
+    max-width: 62ch;
+    font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+    line-height: 1.45;
+    color: var(--c-fg-2);
+    text-wrap: pretty;
+  }
+
+  .scene-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
+  }
+  .glow-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .glow-cobalt {
+    background: radial-gradient(70% 58% at 16% 104%, var(--glow-cobalt), transparent 72%);
+  }
+  .glow-amber {
+    background: radial-gradient(56% 48% at 88% 106%, var(--glow-amber), transparent 72%);
+  }
+  .glow-duo {
+    background:
+      radial-gradient(70% 58% at 16% 104%, var(--glow-cobalt), transparent 72%),
+      radial-gradient(56% 48% at 88% 106%, var(--glow-amber), transparent 72%);
+  }
+  .glow-daylight {
+    background:
+      radial-gradient(90% 60% at 50% -8%, var(--lift), transparent 70%),
+      linear-gradient(180deg, transparent 46%, var(--daylight) 100%);
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    background: var(--c-fg);
+    color: var(--c-bg);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .display-hero {
+    font-size: clamp(2.75rem, min(9vw, 15svh), 8rem);
+    line-height: 1.02;
+  }
+
+  .mission-panel {
+    visibility: hidden;
+    transition: visibility 0s linear 0.3s;
+  }
+  .mission-panel[data-active='true'] {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  @media (max-width: 767px) and (max-height: 700px) {
+    .mission-tagline {
+      display: none;
+    }
+  }
+
+  .vh-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .track-300 {
+    height: 300vh;
+    height: 300svh;
+  }
+  .stage-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    height: 100dvh;
+  }
+
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    box-sizing: border-box;
+    height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+    background-color: var(--c-glass);
+    border-bottom: 1px solid var(--c-hairline);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header {
+      background-color: var(--c-glass-solid);
+    }
+  }
+
+  .bento-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid var(--c-hairline);
+    background-color: var(--c-surface);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bento-card:hover {
+      transform: scale(1.015);
+      will-change: transform;
+    }
+  }
+
+  .term {
+    position: relative;
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit; /* a term inside an uppercase micro label stays uppercase (buttons reset it to none) */
+    cursor: help;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--c-link);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+  }
+  /* extends the hit area to 44px without touching layout */
+  .term::after {
+    content: '';
+    position: absolute;
+    inset: -0.8rem -0.45rem;
+  }
+
+  .popover {
+    position: fixed;
+    z-index: 90;
+    left: 0;
+    top: 0;
+    width: max-content;
+    max-width: min(21rem, calc(100% - 1rem));
+    padding: 0.875rem 1rem;
+    border-radius: 16px;
+    border: 1px solid var(--c-hairline);
+    background-color: var(--c-pop);
+    color: var(--c-fg);
+    box-shadow: var(--shadow-pop);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.45;
+    text-transform: none;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease-out;
+  }
+  .popover[data-ready='true'] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .cue-bob {
+    animation: cue-bob 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .pulse-opacity {
+    animation: pulse-opacity 2.2s ease-in-out infinite;
+  }
+
+  /* Stage callouts: one tight column bottom-left; short landscape screens keep it narrow and drop the paragraph */
+  .callout {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 36rem;
+  }
+  @media (max-height: 520px) and (min-width: 640px) {
+    .callout {
+      max-width: 21rem !important;
+      gap: 0.5rem !important;
+    }
+    .callout-title {
+      font-size: 1.375rem !important;
+    }
+    .callout-big {
+      font-size: 2rem !important;
+    }
+    .callout-body {
+      display: none !important;
+    }
+    .hero-sub {
+      display: none !important;
+    }
+    .mission-inner {
+      max-width: 52% !important;
+    }
+    .mission-specs {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      margin-top: 1rem !important;
+      gap: 0.75rem 1.5rem !important;
+    }
+    .mission-name {
+      font-size: 1.75rem !important;
+    }
+    .mission-tabs {
+      margin-left: 0 !important;
+      margin-top: 1rem !important;
+    }
+    .mission-section {
+      padding-top: calc(var(--header-h) + 0.5rem) !important;
+    }
+  }
+  @media (max-height: 520px) and (max-width: 639px) {
+    .callout-body {
+      display: none;
+    }
+  }
+  /* very short viewports (400 % zoom on a laptop, a phone with the keyboard open): keep only the micro label, the title
+     and the figure so the copy never climbs under the header and the stage chrome */
+  @media (max-height: 340px) {
+    .callout-big,
+    .callout-label {
+      display: none !important;
+    }
+  }
+}
+
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+@keyframes pulse-opacity {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}

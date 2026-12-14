@@ -1,0 +1,21 @@
+import { chromium, newPage, PREVIEW, sleep, scrollToEl } from './lib.mjs'
+const browser = await chromium.launch()
+const { context, page } = await newPage(browser, { width: 1440, height: 900 })
+await page.goto(PREVIEW, { waitUntil: 'load' })
+await sleep(1500)
+await scrollToEl(page, 'orbit', 0.5)
+await sleep(1500)
+const info = async (tag) => {
+  const a = await page.evaluate(() => window.__qa.snap())
+  await sleep(700)
+  const b = await page.evaluate(() => ({ s: window.__qa.snap(), mq: matchMedia('(prefers-reduced-motion: reduce)').matches, hidden: document.hidden }))
+  console.log(tag.padEnd(34), 'clear/s', ((b.s.clear - a.clear) / 0.7).toFixed(0), 'pendingEngine', b.s.pendingEngine, 'mq.reduce', b.mq, 'hidden', b.hidden)
+}
+await info('initial (motion)')
+await page.emulateMedia({ reducedMotion: 'reduce' }); await sleep(600); await info('after emulate reduce')
+await page.emulateMedia({ reducedMotion: 'no-preference' }); await sleep(600); await info('after emulate no-preference')
+await sleep(2500); await info('3 s later')
+await scrollToEl(page, 'orbit', 0.55); await sleep(800); await info('after tiny scroll inside orbit')
+await scrollToEl(page, 'telemetry', 0.3); await sleep(800)
+await scrollToEl(page, 'orbit', 0.5); await sleep(1000); await info('after leaving and re-entering orbit')
+await browser.close()

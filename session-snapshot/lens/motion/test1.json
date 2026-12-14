@@ -1,0 +1,406 @@
+{
+ "meta": {
+  "base": "https://lunarseye.onrender.com",
+  "opt": {
+   "only": [
+    "panels",
+    "hover"
+   ],
+   "repeat": 1,
+   "throttle": 0,
+   "idle": 10,
+   "win": 5,
+   "pages": [
+    "/",
+    "/illumination",
+    "/terrain",
+    "/compare",
+    "/data"
+   ],
+   "viewport": [
+    1440,
+    900
+   ],
+   "mobile": false,
+   "dpr": 1,
+   "gl": "soft",
+   "trace": false,
+   "json": "test1.json",
+   "out": "/tmp/claude-0/s/394161030896/scratchpad/lens/motion"
+  },
+  "when": "2026-12-13T04:40:32.662Z",
+  "load": [
+   1.29,
+   1.3,
+   0.67
+  ],
+  "cores": 4
+ },
+ "windows": [
+  {
+   "scenario": "hover",
+   "label": "pointer sweeps the lanes with no button",
+   "page": "/",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 3.26,
+   "appFrames": 15,
+   "appFps": 4.6,
+   "sampler": {
+    "n": 14,
+    "p50": 266.7000000000007,
+    "p95": 283.33500000000123,
+    "p99": 283.3870000000014,
+    "max": 283.40000000000146,
+    "over16": 14,
+    "over33": 14,
+    "over50": 14
+   },
+   "jsMsPerFrame": {
+    "p50": 0.5,
+    "p95": 0.6900000000721772,
+    "max": 0.9000000000232831,
+    "total": 8.20000000006985
+   },
+   "longTasks": 15,
+   "longTaskMs": 4072,
+   "longTaskMax": 278,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 12.3,
+   "taskMs": 3532.8,
+   "mainBusyPct": 108.3,
+   "scriptPct": 0.4,
+   "heapDeltaMB": 0.51,
+   "nodes": 944,
+   "cpuRenderer": 0.025,
+   "cpuGpu": 1.085,
+   "cpuBrowser": 0,
+   "glDraws": 855,
+   "glDrawsPerS": 262,
+   "glFramesWithDraw": 15,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 15
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": {
+    "n": 10,
+    "p50": 270.6000000000349,
+    "p95": 276.75499999994065,
+    "max": 276.79999999993015
+   },
+   "events": {
+    "n": 110,
+    "maxDur": 552,
+    "maxInputDelay": 276.29999999993015
+   },
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 1.52,
+   "traced": null,
+   "extra": null
+  },
+  {
+   "scenario": "hover",
+   "label": "pointer sweeps the globe with no button",
+   "page": "/globe",
+   "rep": 0,
+   "throttle": 1,
+   "wallS": 3.22,
+   "appFrames": 15,
+   "appFps": 4.66,
+   "sampler": {
+    "n": 14,
+    "p50": 266.6999999999989,
+    "p95": 283.2999999999999,
+    "p99": 283.30000000000086,
+    "max": 283.3000000000011,
+    "over16": 14,
+    "over33": 14,
+    "over50": 14
+   },
+   "jsMsPerFrame": {
+    "p50": 0.5,
+    "p95": 0.7299999999813734,
+    "max": 0.8000000000465661,
+    "total": 8.399999999906868
+   },
+   "longTasks": 15,
+   "longTaskMs": 4010,
+   "longTaskMax": 275,
+   "loaf": 0,
+   "loafMax": 0,
+   "loafBlocking": 0,
+   "layoutCount": 0,
+   "recalcCount": 0,
+   "layoutMs": 0,
+   "recalcMs": 0,
+   "scriptMs": 11,
+   "taskMs": 3479.8,
+   "mainBusyPct": 108.2,
+   "scriptPct": 0.3,
+   "heapDeltaMB": 0.46,
+   "nodes": 886,
+   "cpuRenderer": 0.022,
+   "cpuGpu": 1.088,
+   "cpuBrowser": 0,
+   "glDraws": 855,
+   "glDrawsPerS": 265.9,
+   "glFramesWithDraw": 15,
+   "drawsPerFrame": 57,
+   "trisPerFrame": 60192,
+   "fbPassesPerFrame": 0,
+   "clearsPerFrame": 1,
+   "bigDraws": {
+    "146304": 15
+   },
+   "mutations": 0,
+   "mutPerFrame": 0,
+   "cls": 0,
+   "clsAll": 0,
+   "latCommit": null,
+   "latDraw": {
+    "n": 12,
+    "p50": 266.29999999998836,
+    "p95": 270.9700000000594,
+    "max": 271.30000000004657
+   },
+   "events": {
+    "n": 12,
+    "maxDur": 544,
+    "maxInputDelay": 265.9000000000233
+   },
+   "layoutPerFrame": 0,
+   "recalcPerFrame": 0,
+   "load": 1.41,
+   "traced": null,
+   "extra": {
+    "cursor": "auto"
+   }
+  },
+  {
+   "scenario": "panels",
+   "label": "drawer open: per-frame computed style",
+   "page": "/",
+   "rep": 0,
+   "drawer": [
+    {
+     "t": 9,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 294,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 590,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 873,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 1154,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 1495,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 1823,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 2105,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 2389,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 2676,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 2959,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 3247,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 3525,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    },
+    {
+     "t": 3803,
+     "open": true,
+     "op": "1",
+     "tf": "none",
+     "x": 920,
+     "w": 520,
+     "bd": "rgba(2, 3, 5, 0.64)"
+    }
+   ]
+  },
+  {
+   "scenario": "panels",
+   "label": "HUD details open: per-frame height",
+   "page": "/",
+   "rep": 0,
+   "details": [
+    {
+     "t": 3,
+     "h": 185
+    },
+    {
+     "t": 281,
+     "h": 185
+    },
+    {
+     "t": 561,
+     "h": 185
+    },
+    {
+     "t": 841,
+     "h": 185
+    },
+    {
+     "t": 1121,
+     "h": 185
+    },
+    {
+     "t": 1399,
+     "h": 185
+    },
+    {
+     "t": 1683,
+     "h": 185
+    },
+    {
+     "t": 1966,
+     "h": 185
+    },
+    {
+     "t": 2244,
+     "h": 185
+    },
+    {
+     "t": 2528,
+     "h": 185
+    },
+    {
+     "t": 2820,
+     "h": 185
+    },
+    {
+     "t": 3114,
+     "h": 185
+    },
+    {
+     "t": 3400,
+     "h": 185
+    },
+    {
+     "t": 3678,
+     "h": 185
+    }
+   ]
+  },
+  {
+   "scenario": "panels",
+   "label": "computed transitions on interactive elements",
+   "page": "/",
+   "rep": 0,
+   "transitions": {
+    "total": 78,
+    "durs": {
+     "0s all ease": 78
+    },
+    "anims": 0
+   }
+  }
+ ]
+}

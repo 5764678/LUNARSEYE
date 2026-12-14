@@ -1,0 +1,114 @@
+[
+ {
+  "reduced": true,
+  "vp": "1366x768",
+  "theme": "dark",
+  "sec": "whole",
+  "violations": []
+ },
+ {
+  "reduced": true,
+  "vp": "1366x768",
+  "theme": "light",
+  "sec": "whole",
+  "violations": []
+ },
+ {
+  "reduced": true,
+  "vp": "390x844",
+  "theme": "dark",
+  "sec": "whole",
+  "violations": []
+ },
+ {
+  "reduced": true,
+  "vp": "390x844",
+  "theme": "light",
+  "sec": "whole",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "1366x768",
+  "theme": "dark",
+  "sec": "hero",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "1366x768",
+  "theme": "dark",
+  "sec": "telemetry-cards-centred",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "1366x768",
+  "theme": "dark",
+  "sec": "missions",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "1366x768",
+  "theme": "light",
+  "sec": "hero",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "1366x768",
+  "theme": "light",
+  "sec": "telemetry-cards-centred",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "1366x768",
+  "theme": "light",
+  "sec": "missions",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "390x844",
+  "theme": "dark",
+  "sec": "hero",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "390x844",
+  "theme": "dark",
+  "sec": "telemetry-cards-centred",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "390x844",
+  "theme": "dark",
+  "sec": "missions",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "390x844",
+  "theme": "light",
+  "sec": "hero",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "390x844",
+  "theme": "light",
+  "sec": "telemetry-cards-centred",
+  "violations": []
+ },
+ {
+  "reduced": false,
+  "vp": "390x844",
+  "theme": "light",
+  "sec": "missions",
+  "violations": []
+ }
+]

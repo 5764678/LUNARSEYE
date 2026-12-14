@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OQq9xfD8hSUZGz+eDNX1kW1Ctd9jnVwMGeXZr30pDQA='; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.nasa.gov https://api.wheretheiss.at http://api.open-notify.org; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Orbital Telemetry | A NASA Space &amp; Telemetry Showcase</title>
+    <meta
+      name="description"
+      content="Open NASA data composed like a product launch: the astronomy picture of the day, near-Earth asteroids, Perseverance on Mars and the ISS, with a scroll-driven orbital canvas."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement;
+          var saved = null;
+          try {
+            saved = localStorage.getItem('orbital-theme');
+          } catch (e) {}
+          var light = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var t = saved === 'light' || saved === 'dark' ? saved : light ? 'light' : 'dark';
+          d.setAttribute('data-theme', t);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', t === 'light' ? '#ffffff' : '#000000');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" href="./fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="./assets/index-CbcrzTMI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CKAlOIxm.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p class="noscript-note">
+        Orbital Telemetry draws a live orbital canvas and fetches open NASA data with JavaScript. The raw feeds
+        (APOD, NeoWs) are available at api.nasa.gov.
+      </p>
+    </noscript>
+  </body>
+</html>

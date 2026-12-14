@@ -1,0 +1,162 @@
+[
+ {
+  "label": "mobile-cold-1",
+  "fcp": 3152,
+  "fontFirstEnd": 1728,
+  "fontLastEnd": 2159,
+  "fontsAtPaint": "plexSans 400 loaded; plexSans 500 loaded; plexSans 600 loaded; plexMono 400 loaded; plexMono 600 loaded",
+  "cls": 0.1283,
+  "swapCls": 0,
+  "shifts": [
+   [
+    3573,
+    0.00089,
+    "DETAILS.hud-note"
+   ],
+   [
+    4254,
+    0.00017,
+    "DIV.health"
+   ],
+   [
+    4542,
+    0.12729,
+    "MAIN.main|ASIDE.sidebar"
+   ]
+  ],
+  "ttfb": 175,
+  "fontTx": [
+   49548,
+   50900,
+   67040,
+   63320,
+   67360
+  ]
+ },
+ {
+  "label": "mobile-cold-2",
+  "fcp": 3168,
+  "fontFirstEnd": 1801,
+  "fontLastEnd": 2286,
+  "fontsAtPaint": "plexSans 400 loaded; plexSans 500 loaded; plexSans 600 loaded; plexMono 400 loaded; plexMono 600 loaded",
+  "cls": 0.1283,
+  "swapCls": 0,
+  "shifts": [
+   [
+    3433,
+    0.00089,
+    "DETAILS.hud-note"
+   ],
+   [
+    3626,
+    0.00017,
+    "DIV.health"
+   ],
+   [
+    3883,
+    0.12729,
+    "MAIN.main|ASIDE.sidebar"
+   ]
+  ],
+  "ttfb": 276,
+  "fontTx": [
+   49548,
+   50900,
+   67040,
+   63320,
+   67360
+  ]
+ },
+ {
+  "label": "mobile-cold-3",
+  "fcp": 3056,
+  "fontFirstEnd": 1698,
+  "fontLastEnd": 2184,
+  "fontsAtPaint": "plexSans 400 loaded; plexSans 500 loaded; plexSans 600 loaded; plexMono 400 loaded; plexMono 600 loaded",
+  "cls": 0.1283,
+  "swapCls": 0,
+  "shifts": [
+   [
+    3270,
+    0.00089,
+    "DETAILS.hud-note"
+   ],
+   [
+    3500,
+    0.00017,
+    "DIV.health"
+   ],
+   [
+    3666,
+    0.12729,
+    "MAIN.main|ASIDE.sidebar"
+   ]
+  ],
+  "ttfb": 169,
+  "fontTx": [
+   49548,
+   50900,
+   63320,
+   67040,
+   67360
+  ]
+ },
+ {
+  "label": "desktop-cold-1",
+  "fcp": 3036,
+  "fontFirstEnd": 1657,
+  "fontLastEnd": 2172,
+  "fontsAtPaint": "plexSans 400 loaded; plexSans 500 loaded; plexSans 600 loaded; plexMono 400 loaded; plexMono 600 loaded",
+  "cls": 0.0008,
+  "swapCls": 0,
+  "shifts": [
+   [
+    3567,
+    0.00013,
+    "DETAILS.hud-note"
+   ],
+   [
+    4232,
+    0.00034,
+    "DIV.health"
+   ],
+   [
+    5458,
+    0.00034,
+    "DIV.|DETAILS.hud-note|DIV."
+   ]
+  ],
+  "ttfb": 169,
+  "fontTx": [
+   49548,
+   50900,
+   67040,
+   63320,
+   67360
+  ]
+ },
+ {
+  "label": "mobile-warm-repeat",
+  "fcp": 420,
+  "fontFirstEnd": 205,
+  "fontLastEnd": 207,
+  "fontsAtPaint": "plexSans 400 loaded; plexSans 500 loaded; plexSans 600 loaded; plexMono 400 loaded; plexMono 600 loaded",
+  "cls": 0.128,
+  "swapCls": 0,
+  "shifts": [
+   [
+    2030,
+    0.12801,
+    "MAIN.main|ASIDE.sidebar|DIV.health"
+   ]
+  ],
+  "ttfb": 170,
+  "fontTx": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+]

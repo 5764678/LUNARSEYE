@@ -1,0 +1,20 @@
+/* Sequential ramps (dark theme). RAMP-SUN: fraction of time with the Sun above the skyline, 0 -> 100 % in 9 steps; step 8 == --sun. */
+  --ramp-sun-0: #2d2b19;
+  --ramp-sun-1: #423d24;
+  --ramp-sun-2: #58502f;
+  --ramp-sun-3: #706539;
+  --ramp-sun-4: #897a43;
+  --ramp-sun-5: #a48f4c;
+  --ramp-sun-6: #c1a555;
+  --ramp-sun-7: #debb5d;
+  --ramp-sun-8: #ffd166;
+/* RAMP-HEIGHT: height above the 1737.4 km reference sphere, low -> high in 9 steps (chroma capped at 0.062 OKLCH: never reads as Earth blue or Sun gold). */
+  --ramp-height-0: #193451;
+  --ramp-height-1: #32485f;
+  --ramp-height-2: #4d5d6e;
+  --ramp-height-3: #69717b;
+  --ramp-height-4: #878684;
+  --ramp-height-5: #a09e90;
+  --ramp-height-6: #bab59d;
+  --ramp-height-7: #d5ceaa;
+  --ramp-height-8: #f0e6b7;

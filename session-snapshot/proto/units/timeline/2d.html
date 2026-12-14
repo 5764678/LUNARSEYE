@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>timeline 2D mock-up — Sun &amp; Earth calendar (Connecting ridge)</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<link rel="stylesheet" href="/units/timeline/timeline.css">
+</head>
+<body>
+<div id="stage" class="mock-stage"></div>
+<script type="module">
+  import { build } from "/units/timeline/cal2d.js";
+  // every weight that is measured or drawn must be loaded before layout (text widths are measured in code)
+  await Promise.all(['400 12px "IBM Plex Sans"', '500 12px "IBM Plex Sans"', '600 12px "IBM Plex Sans"', '400 12px "IBM Plex Mono"', '500 12px "IBM Plex Mono"', '600 12px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
+  // hero site = Connecting ridge (the app's default site, the one the live 'before' screenshots show). Cursor = an hour inside its longest dark spell.
+  await build({ site: "connecting-ridge", cursor: "2027-04-29T11:00:00Z" });
+</script>
+</body>
+</html>

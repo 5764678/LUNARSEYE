@@ -1,0 +1,633 @@
+{
+ "desktop": {
+  "sizes": {
+   "12": {
+    "n": 82,
+    "ex": [
+     "Live",
+     "NASA open data, composed",
+     "0"
+    ]
+   },
+   "13": {
+    "n": 48,
+    "ex": [
+     "UTC",
+     "03:36:32",
+     "Image: Example Observer"
+    ]
+   },
+   "14": {
+    "n": 19,
+    "ex": [
+     "Overview",
+     "Orbit",
+     "Telemetry"
+    ]
+   },
+   "15": {
+    "n": 27,
+    "ex": [
+     "Skip to content",
+     "Orbital",
+     "/ Telemetry"
+    ]
+   },
+   "16": {
+    "n": 8,
+    "ex": [
+     "A mocked Astronomy Picture of the Day used by the test harne",
+     "Mastcam-Z",
+     "SuperCam"
+    ]
+   },
+   "17": {
+    "n": 5,
+    "ex": [
+     "NASA's Deep Space Network uses three antenna sites spaced ab",
+     "The solar wind is a constant stream of charged particles fro",
+     "NASA's Center for Near Earth Object Studies keeps a running "
+    ]
+   },
+   "20": {
+    "n": 3,
+    "ex": [
+     "Data via",
+     "NASA Open APIs",
+     "+"
+    ]
+   },
+   "21": {
+    "n": 3,
+    "ex": [
+     "Asteroids, Mars and the space station, set like a product la",
+     "Four windows onto NASA’s open data. Each card says plainly w",
+     "A crewed laboratory that circles Earth about every 93 minute"
+    ]
+   },
+   "30": {
+    "n": 6,
+    "ex": [
+     "h",
+     "km/s",
+     "408"
+    ]
+   },
+   "37": {
+    "n": 7,
+    "ex": [
+     "140.6",
+     "10.60",
+     "408"
+    ]
+   },
+   "46": {
+    "n": 1,
+    "ex": [
+     "Mocked Nebula In Narrowband Light"
+    ]
+   },
+   "49": {
+    "n": 3,
+    "ex": [
+     "Deep Space Network & Telemetry Latency",
+     "Solar Wind & Magnetosphere Flux",
+     "Near-Earth Asteroid Trajectory Tracking"
+    ]
+   },
+   "52": {
+    "n": 2,
+    "ex": [
+     "16.60° S",
+     "153.12° W"
+    ]
+   },
+   "63": {
+    "n": 1,
+    "ex": [
+     "International Space Station"
+    ]
+   },
+   "71": {
+    "n": 5,
+    "ex": [
+     "24+",
+     "~400",
+     "43"
+    ]
+   },
+   "80": {
+    "n": 1,
+    "ex": [
+     "The numbers behind the orbit."
+    ]
+   },
+   "96": {
+    "n": 2,
+    "ex": [
+     "3",
+     "2,068"
+    ]
+   },
+   "115": {
+    "n": 1,
+    "ex": [
+     "Telemetry at the Edge of Space."
+    ]
+   }
+  },
+  "unexplained": [
+   "Telemetry :: / Telemetry",
+   "Telemetry :: Telemetry",
+   "UTC :: UTC",
+   "Telemetry :: Telemetry at the Edge of Space.",
+   "telemetry :: Skip to telemetry",
+   "Telemetry :: Deep Space Network & Telemetry Latency",
+   "Magnetosphere :: Solar Wind & Magnetosphere Flux",
+   "CNEOS :: known near-Earth asteroids, NASA CNEOS count on 11 Dec 2026",
+   "Telemetry :: Telemetry",
+   "APOD :: APOD",
+   "apod :: apod.nasa.gov",
+   "UTC :: 24–55 m wide, passes 05:07 UTC",
+   "telemetry :: ISS orbital telemetry",
+   "MEDA :: Range seen by the MEDA weather station on sols 43 and 44 (Ap",
+   "Mastcam-Z :: Mastcam-Z",
+   "sol :: Active: imaging on sol 2066",
+   "SuperCam :: SuperCam",
+   "PIXL :: PIXL",
+   "SHERLOC :: SHERLOC",
+   "MEDA :: MEDA",
+   "RIMFAX :: RIMFAX",
+   "MOXIE :: MOXIE",
+   "Inclination :: Inclination",
+   "Telemetry :: Orbital Telemetry is an independent showcase. It is not affi",
+   "Telemetry :: Telemetry",
+   "APOD :: ). Live feeds: NASA APOD and NeoWs (api.nasa.gov), the where",
+   "CNEOS :: NASA CNEOS Discovery Statistics data file numbers.dat (NEA, ",
+   "CNEOS :: NASA CNEOS Discovery Statistics, Cumulative Totals (data fil",
+   "CNEOS :: NASA CNEOS Glossary: LD (Lunar Distance = 384400 km)",
+   "CNEOS :: NASA CNEOS Glossary: PHA (MOID 0.05 au or less and H 22.0 or",
+   "sol :: NASA Mars 2020 raw-image feed (latest 100 images, sol 2066, ",
+   "L2 :: NASA Science: Webb's Orbit (L2, 1.5 million km, about 6 mont",
+   "UTC :: NASA Webb FAQ (launch 7:20 a.m. ET = 12:20 UTC; operating te",
+   "MOXIE :: NASA: MOXIE Completes Mars Mission (16th and final run, 7 Au",
+   "Magnetosphere :: NOAA Space Weather Prediction Center: Earth's Magnetosphere"
+  ],
+  "trunc": [
+   "Mission clock, Coordinated Universal Time",
+   "Data status: Live",
+   "Three stages of space telemetry",
+   "(opens in a new tab)",
+   "Choose a mission",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)"
+  ],
+  "clamp": [
+   {
+    "clamped": true,
+    "text": "A mocked Astronomy Picture of the Day us"
+   }
+  ],
+  "edges": {
+   "logo": 115,
+   "heroH1": 137,
+   "bentoH2": 115,
+   "bentoCard": 125,
+   "missionInner": 83,
+   "missionName": 83,
+   "missionLabel": 83,
+   "calloutTitle": 115,
+   "footerH": 83
+  },
+  "titles": [],
+  "termBtns": [
+   {
+    "t": "UTC",
+    "w": 24,
+    "h": 15,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "NEOs",
+    "w": 39,
+    "h": 20,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "LD",
+    "w": 21,
+    "h": 25,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(245, 245, 247)"
+   },
+   {
+    "t": "PHA",
+    "w": 26,
+    "h": 17,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "LEO",
+    "w": 21,
+    "h": 15,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "Sol",
+    "w": 24,
+    "h": 15,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "Sol length",
+    "w": 82,
+    "h": 16,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "L2",
+    "w": 16,
+    "h": 16,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "Distance from Earth",
+    "w": 155,
+    "h": 16,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   }
+  ],
+  "h1": 115,
+  "h1ls": "-4.032px",
+  "h2s": [
+   [
+    "Three stages of space telemetr",
+    17
+   ],
+   [
+    "Deep Space Network & Telemetry",
+    49
+   ],
+   [
+    "Solar Wind & Magnetosphere Flu",
+    49
+   ],
+   [
+    "Near-Earth Asteroid Trajectory",
+    49
+   ],
+   [
+    "The numbers behind the orbit.",
+    80
+   ],
+   [
+    "Choose a mission",
+    17
+   ]
+  ],
+  "micro": {
+   "fs": "12px",
+   "ls": "0.96px",
+   "fam": "\"SF Mono\", ui-monospace, SFMono-Regular,",
+   "color": "rgb(134, 134, 139)"
+  },
+  "hasClock": true,
+  "docH": 6336
+ },
+ "phone": {
+  "sizes": {
+   "12": {
+    "n": 81,
+    "ex": [
+     "NASA open data, composed",
+     "0",
+     "1"
+    ]
+   },
+   "13": {
+    "n": 48,
+    "ex": [
+     "UTC",
+     "03:36:36",
+     "Image: Example Observer"
+    ]
+   },
+   "14": {
+    "n": 19,
+    "ex": [
+     "Overview",
+     "Orbit",
+     "Telemetry"
+    ]
+   },
+   "15": {
+    "n": 27,
+    "ex": [
+     "Skip to content",
+     "Orbital",
+     "/ Telemetry"
+    ]
+   },
+   "16": {
+    "n": 8,
+    "ex": [
+     "A mocked Astronomy Picture of the Day used by the test harne",
+     "Mastcam-Z",
+     "SuperCam"
+    ]
+   },
+   "17": {
+    "n": 10,
+    "ex": [
+     "Asteroids, Mars and the space station, set like a product la",
+     "h",
+     "NASA's Deep Space Network uses three antenna sites spaced ab"
+    ]
+   },
+   "20": {
+    "n": 7,
+    "ex": [
+     "408",
+     "7.66",
+     "51.63"
+    ]
+   },
+   "26": {
+    "n": 3,
+    "ex": [
+     "Deep Space Network & Telemetry Latency",
+     "Solar Wind & Magnetosphere Flux",
+     "Near-Earth Asteroid Trajectory Tracking"
+    ]
+   },
+   "28": {
+    "n": 8,
+    "ex": [
+     "Mocked Nebula In Narrowband Light",
+     "140.6",
+     "10.60"
+    ]
+   },
+   "32": {
+    "n": 1,
+    "ex": [
+     "International Space Station"
+    ]
+   },
+   "36": {
+    "n": 3,
+    "ex": [
+     "The numbers behind the orbit.",
+     "16.60° S",
+     "153.12° W"
+    ]
+   },
+   "40": {
+    "n": 5,
+    "ex": [
+     "24+",
+     "~400",
+     "43"
+    ]
+   },
+   "44": {
+    "n": 1,
+    "ex": [
+     "Telemetry at the Edge of Space."
+    ]
+   },
+   "56": {
+    "n": 1,
+    "ex": [
+     "2,068"
+    ]
+   },
+   "64": {
+    "n": 1,
+    "ex": [
+     "3"
+    ]
+   }
+  },
+  "unexplained": [
+   "Telemetry :: / Telemetry",
+   "Telemetry :: Telemetry",
+   "UTC :: UTC",
+   "Telemetry :: Telemetry at the Edge of Space.",
+   "telemetry :: Skip to telemetry",
+   "Telemetry :: Deep Space Network & Telemetry Latency",
+   "Magnetosphere :: Solar Wind & Magnetosphere Flux",
+   "CNEOS :: known near-Earth asteroids, NASA CNEOS count on 11 Dec 2026",
+   "Telemetry :: Telemetry",
+   "APOD :: APOD",
+   "apod :: apod.nasa.gov",
+   "UTC :: 24–55 m wide, passes 05:07 UTC",
+   "telemetry :: ISS orbital telemetry",
+   "MEDA :: Range seen by the MEDA weather station on sols 43 and 44 (Ap",
+   "Mastcam-Z :: Mastcam-Z",
+   "sol :: Active: imaging on sol 2066",
+   "SuperCam :: SuperCam",
+   "PIXL :: PIXL",
+   "SHERLOC :: SHERLOC",
+   "MEDA :: MEDA",
+   "RIMFAX :: RIMFAX",
+   "MOXIE :: MOXIE",
+   "Inclination :: Inclination",
+   "Telemetry :: Orbital Telemetry is an independent showcase. It is not affi",
+   "Telemetry :: Telemetry",
+   "APOD :: ). Live feeds: NASA APOD and NeoWs (api.nasa.gov), the where",
+   "CNEOS :: NASA CNEOS Discovery Statistics data file numbers.dat (NEA, ",
+   "CNEOS :: NASA CNEOS Discovery Statistics, Cumulative Totals (data fil",
+   "CNEOS :: NASA CNEOS Glossary: LD (Lunar Distance = 384400 km)",
+   "CNEOS :: NASA CNEOS Glossary: PHA (MOID 0.05 au or less and H 22.0 or",
+   "sol :: NASA Mars 2020 raw-image feed (latest 100 images, sol 2066, ",
+   "L2 :: NASA Science: Webb's Orbit (L2, 1.5 million km, about 6 mont",
+   "UTC :: NASA Webb FAQ (launch 7:20 a.m. ET = 12:20 UTC; operating te",
+   "MOXIE :: NASA: MOXIE Completes Mars Mission (16th and final run, 7 Au",
+   "Magnetosphere :: NOAA Space Weather Prediction Center: Earth's Magnetosphere"
+  ],
+  "trunc": [
+   "Data status: Live",
+   "Three stages of space telemetry",
+   "(opens in a new tab)",
+   "Choose a mission",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)",
+   "(opens in a new tab)"
+  ],
+  "clamp": [
+   {
+    "clamped": true,
+    "text": "A mocked Astronomy Picture of the Day us"
+   }
+  ],
+  "edges": {
+   "logo": 20,
+   "heroH1": 21,
+   "bentoH2": 20,
+   "bentoCard": 25,
+   "missionInner": 20,
+   "missionName": 20,
+   "missionLabel": 20,
+   "calloutTitle": 20,
+   "footerH": 20
+  },
+  "titles": [],
+  "termBtns": [
+   {
+    "t": "UTC",
+    "w": 24,
+    "h": 15,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "NEOs",
+    "w": 39,
+    "h": 20,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "LD",
+    "w": 21,
+    "h": 25,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(245, 245, 247)"
+   },
+   {
+    "t": "PHA",
+    "w": 26,
+    "h": 17,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "LEO",
+    "w": 21,
+    "h": 15,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "Sol",
+    "w": 24,
+    "h": 15,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "Sol length",
+    "w": 82,
+    "h": 16,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "L2",
+    "w": 16,
+    "h": 16,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   },
+   {
+    "t": "Distance from Earth",
+    "w": 155,
+    "h": 16,
+    "deco": "underline dotted 1.5px",
+    "color": "rgb(134, 134, 139)"
+   }
+  ],
+  "h1": 44,
+  "h1ls": "-1.54px",
+  "h2s": [
+   [
+    "Three stages of space telemetr",
+    17
+   ],
+   [
+    "Deep Space Network & Telemetry",
+    26
+   ],
+   [
+    "Solar Wind & Magnetosphere Flu",
+    26
+   ],
+   [
+    "Near-Earth Asteroid Trajectory",
+    26
+   ],
+   [
+    "The numbers behind the orbit.",
+    36
+   ],
+   [
+    "Choose a mission",
+    17
+   ]
+  ],
+  "micro": {
+   "fs": "12px",
+   "ls": "0.96px",
+   "fam": "\"SF Mono\", ui-monospace, SFMono-Regular,",
+   "color": "rgb(134, 134, 139)"
+  },
+  "hasClock": false,
+  "docH": 7901
+ }
+}

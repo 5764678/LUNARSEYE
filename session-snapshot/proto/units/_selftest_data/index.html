@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>data selftest</title>
+<body style="background:#05070a;color:#e6eaef;font:14px monospace"><pre id="o">running…</pre>
+<script type="module">
+import { loadSites, loadSiteStats, loadTimeline, runsOf, longest, dailyBins, loadSun, fmtDate, DAY, pct } from "/shared/data.js";
+const out = [];
+const L = (...a) => { out.push(a.join(" ")); console.log(...a); };
+const sites = await loadSites();
+L("sites", sites.length, "demo:", sites.filter(s=>s.demo).map(s=>s.name).join(" | "));
+L("first site", JSON.stringify(sites[0]));
+const stats = await loadSiteStats();
+L("stats size", stats.size);
+const k0 = [...stats.keys()][0]; const s0 = stats.get(k0);
+L("stat keys", Object.keys(s0).filter(k=>k!=="cells").join(","));
+L("stat sample", JSON.stringify(Object.fromEntries(Object.entries(s0).filter(([k])=>k!=="cells"))));
+const frac = [...stats.values()].map(v => v.sun_illuminated_fraction);
+L("sun_illuminated_fraction min/max", Math.min(...frac), Math.max(...frac), "nulls", frac.filter(v=>v==null).length);
+const ef = [...stats.values()].map(v => v.earth_visible_fraction);
+L("earth_visible_fraction min/max", Math.min(...ef), Math.max(...ef), "nulls", ef.filter(v=>v==null).length);
+for (const key of ["shackleton","malapert","connecting-ridge"]) {
+  const tl = await loadTimeline(key, "year");
+  const sunDark = runsOf(tl, i => !(tl.sun.vis[i] > 0)); const ld = longest(sunDark);
+  const eDark = runsOf(tl, i => !(tl.earth.vis.length ? tl.earth.vis[i] > 0 : tl.earth.flat[i] > 0)); const le = longest(eDark);
+  let sunUp = 0; for (let i=0;i<tl.n;i++) if (tl.sun.vis[i] > 0) sunUp++;
+  L(key, "n", tl.n, "sunVisFrac", (sunUp/tl.n).toFixed(4), "longestDark", ld && (ld.n+" h "+fmtDate(ld.startMs)+" -> "+fmtDate(ld.endMs)), "earthLongestDark", le && (le.n+" h"), "earth vis len", tl.earth.vis.length, "los", tl.earth.los && tl.earth.los.length, "horizon pts", tl.horizon.az.length);
+  const d = dailyBins(tl, tl.sun); L("  dailyBins", d.length, JSON.stringify(d[0]));
+}
+const sun = await loadSun("year"); L("sun at 2027-04-25T12Z", JSON.stringify(sun.at(Date.parse("2027-04-25T12:00:00Z"))));
+document.getElementById("o").textContent = out.join("\n");
+window.__READY__ = true;
+</script>

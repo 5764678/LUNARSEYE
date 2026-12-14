@@ -1,0 +1,75 @@
+/* LUNARSEYE light theme ('Keynote white'). Every token of tokens.css is redefined; data hues keep their hue, lightness is lowered until the text pair is >= 4.5:1 on #e8e8ed (hover, the hardest light surface) and therefore on every light surface; marks need only 3:1. Validated by light_tokens.py (see light-tokens.json). */
+/* variant B: 3D stage stays dark (WebGL reads --plate), HUD/scene tools re-scope the dark tokens, 2D chart plates are re-declared light below. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #f5f5f7;
+  --panel-raised: #ffffff;
+  --hover: #e8e8ed;
+  --plate: #020305;
+  --hud: rgb(255 255 255 / 0.82);
+  --scrim: rgb(29 29 31 / 0.32);
+  --fg: #1d1d1f;
+  --muted: #66666b;
+  --fg-hot: #000000;
+  --fg-press: #48484a;
+  --on-fg: #ffffff;
+  --line: rgb(0 0 0 / 0.06);
+  --line-strong: rgb(0 0 0 / 0.12);
+  --control-line: #7d7d82;
+  --control-line-hover: #4b4b50;
+  --focus: #1d1d1f;
+  --sun: #896100;
+  --earth: #066f99;
+  --horizon: #745532;
+  --terrain-fill: #e9e1d7;
+  --ok: #086857;
+  --critical: #b63840;
+  --caution: #894a06;
+  --on-caution: #ffffff;
+  --ev-model: #6b55c7;
+  --scene-terrain: #9a958d;
+  --site-marker: #c3cbd6;
+  --site-marker-selected: #f4f7fa;
+  --site-halo: #020305;
+  --ev-observation: var(--fg);
+  --ev-derived_product: var(--fg-press);
+  --ev-calculation: var(--muted);
+  --ev-assumption: var(--caution);
+  --ev-placeholder: var(--caution);
+}
+:root[data-theme="light"] .globe,
+:root[data-theme="light"] .terrain-view {
+  --hud: rgb(8 11 15 / 0.88);
+  --fg: #e6eaef;
+  --muted: #8d97a6;
+  --fg-press: #c3cbd6;
+  --fg-hot: #f4f7fa;
+  --on-fg: #05070a;
+  --line: #1c232d;
+  --line-strong: #2a3441;
+  --control-line: #667180;
+  --control-line-hover: #8d97a6;
+  --focus: #e6eaef;
+  --panel: #0b0f14;
+  --panel-raised: #10151c;
+  --hover: #161d27;
+  --ev-observation: var(--fg);
+  --ev-derived_product: var(--fg-press);
+  --ev-calculation: var(--muted);
+  --sun: #ffd166;
+  --earth: #6cc3ff;
+  --horizon: #b08968;
+  --ok: #46d19f;
+  --critical: #f0695d;
+  --caution: #ff9a52;
+  --on-caution: #1a0e05;
+  --ev-model: #b9a3ff;
+  --ev-assumption: var(--caution);
+  --ev-placeholder: var(--caution);
+  color-scheme: dark;
+}
+/* chart plates are light again (they read --plate, which variant B keeps dark for WebGL) */
+:root[data-theme="light"] .sky-chart { background: #ffffff; }
+:root[data-theme="light"] .disk-view .sky { fill: #ffffff; }
+:root[data-theme="light"] .sky-now { stroke: #ffffff; }

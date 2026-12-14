@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sky phone — the sky dial (planned design)</title>
+<link rel="stylesheet" href="/shared/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/app.css">
+<link rel="stylesheet" href="/shared/mock.css">
+<link rel="stylesheet" href="/units/sky/sky.css">
+<link rel="stylesheet" href="/units/sky/sky-phone.css">
+<script src="/vendor/d3/dist/d3.min.js"></script>
+</head>
+<body>
+<div id="stage" class="mock-stage ph"></div>
+<script type="module">
+  import { renderPhone } from "/units/sky/sky-phone.js";
+  await renderPhone({ site: "connecting-ridge", win: "year", cursor: "2027-04-15T18:00:00Z" });
+</script>
+</body>
+</html>

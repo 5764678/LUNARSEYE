@@ -1,0 +1,98 @@
+{
+ "E  linear exp2.0 amb0.11 (true shadows)": {
+  "as_rendered": {
+   "pct_Lstar_lt10": 0.0,
+   "pct_Y_lt_3pct": 72.5,
+   "median_Lstar": 16.1,
+   "p5_Lstar": 16.1,
+   "p95_Lstar": 44.8,
+   "iqr_Lstar": 6.6,
+   "dLstar_median_vs_plate": 15.3,
+   "floor_srgb_p5": 41.0,
+   "pct_cells_within_2Lstar_of_plate": 0.0
+  },
+  "display55_veil": {
+   "pct_Lstar_lt10": 0.0,
+   "pct_Y_lt_3pct": 75.8,
+   "median_Lstar": 14.8,
+   "p5_Lstar": 14.8,
+   "p95_Lstar": 35.2,
+   "iqr_Lstar": 4.4,
+   "dLstar_median_vs_plate": 14.0,
+   "floor_srgb_p5": 38.0,
+   "pct_cells_within_2Lstar_of_plate": 0.0
+  }
+ },
+ "F  E + fill lamp 0.9@30 opposite": {
+  "as_rendered": {
+   "pct_Lstar_lt10": 0.0,
+   "pct_Y_lt_3pct": 0.1,
+   "median_Lstar": 41.0,
+   "p5_Lstar": 35.4,
+   "p95_Lstar": 52.1,
+   "iqr_Lstar": 4.8,
+   "dLstar_median_vs_plate": 40.2,
+   "floor_srgb_p5": 85.8,
+   "pct_cells_within_2Lstar_of_plate": 0.0
+  },
+  "display55_veil": {
+   "pct_Lstar_lt10": 0.0,
+   "pct_Y_lt_3pct": 0.2,
+   "median_Lstar": 32.3,
+   "p5_Lstar": 28.1,
+   "p95_Lstar": 41.0,
+   "iqr_Lstar": 3.7,
+   "dLstar_median_vs_plate": 31.5,
+   "floor_srgb_p5": 68.2,
+   "pct_cells_within_2Lstar_of_plate": 0.0
+  }
+ },
+ "H  relief lamp az315 el35 I1.1 amb0.10 linear exp2.0": {
+  "as_rendered": {
+   "pct_Lstar_lt10": 0.0,
+   "pct_Y_lt_3pct": 0.0,
+   "median_Lstar": 44.1,
+   "p5_Lstar": 37.2,
+   "p95_Lstar": 48.5,
+   "iqr_Lstar": 3.4,
+   "dLstar_median_vs_plate": 43.3,
+   "floor_srgb_p5": 90.0,
+   "pct_cells_within_2Lstar_of_plate": 0.0
+  },
+  "display55_veil": {
+   "pct_Lstar_lt10": 0.0,
+   "pct_Y_lt_3pct": 0.1,
+   "median_Lstar": 34.7,
+   "p5_Lstar": 29.4,
+   "p95_Lstar": 38.1,
+   "iqr_Lstar": 2.7,
+   "dLstar_median_vs_plate": 33.9,
+   "floor_srgb_p5": 71.0,
+   "pct_cells_within_2Lstar_of_plate": 0.0
+  }
+ },
+ "I  true-shadow + gentle fill lamp 0.35@30 (recommended 'Sun' mode)": {
+  "as_rendered": {
+   "pct_Lstar_lt10": 0.0,
+   "pct_Y_lt_3pct": 0.3,
+   "median_Lstar": 29.3,
+   "p5_Lstar": 25.8,
+   "p95_Lstar": 47.8,
+   "iqr_Lstar": 5.3,
+   "dLstar_median_vs_plate": 28.5,
+   "floor_srgb_p5": 62.9,
+   "pct_cells_within_2Lstar_of_plate": 0.0
+  },
+  "display55_veil": {
+   "pct_Lstar_lt10": 0.0,
+   "pct_Y_lt_3pct": 2.2,
+   "median_Lstar": 23.6,
+   "p5_Lstar": 21.1,
+   "p95_Lstar": 37.6,
+   "iqr_Lstar": 3.8,
+   "dLstar_median_vs_plate": 22.8,
+   "floor_srgb_p5": 51.9,
+   "pct_cells_within_2Lstar_of_plate": 0.0
+  }
+ }
+}
