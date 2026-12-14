@@ -11,6 +11,7 @@ import { useHealth, useSelectedSite } from "@/shared/api/queries";
 import { BRAND } from "@/shared/brand";
 import { useMissionUrl } from "@/shared/state/url";
 import "@/shared/ui/answers.css";
+import { BrandMark } from "@/shared/ui/brand-mark";
 import { EvidenceDrawer } from "@/shared/ui/evidence";
 
 const NAV = [
@@ -79,7 +80,10 @@ export function Shell({ children }: { children: ReactNode }) {
         Skip to results
       </a>
       <header className="topbar">
-        <div className="brand">{BRAND}</div>
+        <div className="brand">
+          <BrandMark size={40} />
+          <span>{BRAND}</span>
+        </div>
         <nav aria-label="Pages">
           {NAV.map((item) => (
             <Link

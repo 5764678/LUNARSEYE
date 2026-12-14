@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Suspense, type ReactNode } from "react";
 
-import { BRAND, TAGLINE } from "@/shared/brand";
+import { BRAND } from "@/shared/brand";
+import { DESCRIPTION, PAGE_TITLE, SHARE_IMAGE, siteBase } from "@/shared/brand-meta";
 
 import "./tokens.css";
 import "./globals.css";
@@ -34,9 +35,21 @@ const plexMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${BRAND} — ${TAGLINE}`,
-  description:
-    "Sun and Earth geometry, terrain-aware sunlight and Earth line of sight for cited lunar south-pole sites, with the evidence behind every number.",
+  metadataBase: siteBase(process.env),
+  title: PAGE_TITLE,
+  description: DESCRIPTION,
+  // The icon ladder is public/brand (scripts/build-brand.mjs): a scalable small-size cut, 16 and 32 px
+  // PNG for tabs, 180 px for iOS. public/favicon.ico covers the rest.
+  icons: {
+    icon: [
+      { url: "/brand/icon-32.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/brand/icon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/brand/icon-16.png", type: "image/png", sizes: "16x16" },
+    ],
+    apple: [{ url: "/brand/icon-180.png", type: "image/png", sizes: "180x180" }],
+  },
+  openGraph: { type: "website", siteName: BRAND, title: PAGE_TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", title: PAGE_TITLE, description: DESCRIPTION, images: [{ url: SHARE_IMAGE.url, alt: SHARE_IMAGE.alt }] },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

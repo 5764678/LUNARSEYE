@@ -98,7 +98,8 @@ p, li { max-inline-size: var(--measure); }
   grid-area: top; display: flex; align-items: center; gap: var(--space-3); min-width: 0;
   padding: 0 var(--space-4); border-bottom: 1px solid var(--line); background: var(--panel);
 }
-.brand { font: 600 var(--fs-3) / 1 var(--font-mono); letter-spacing: 0.18em; }
+.brand { display: inline-flex; align-items: center; gap: var(--space-2); font: 600 var(--fs-3) / 1 var(--font-mono); letter-spacing: 0.18em; }
+.brand svg { flex: none; }
 .topbar nav { display: flex; gap: var(--space-1); margin-left: var(--space-3); }
 .topbar nav a {
   display: inline-flex; align-items: center; min-block-size: 32px; padding: 0 var(--space-3);
