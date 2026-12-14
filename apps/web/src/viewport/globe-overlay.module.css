@@ -81,11 +81,14 @@
   border-radius: var(--radius-pill);
   color: var(--fg);
 }
+/* A panel behind the text, like the ring tags: a glow alone fell to 4.0:1 over the sunlit Moon. */
 .meridianTag {
   width: 44px;
   height: 18px;
+  background: var(--hud);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
   color: var(--fg);
-  text-shadow: 0 0 3px var(--plate), 0 0 3px var(--plate), 0 0 6px var(--plate);
 }
 .dayTag,
 .nightTag {
