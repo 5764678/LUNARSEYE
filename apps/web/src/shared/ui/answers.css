@@ -30,7 +30,9 @@
 .answer-tag { display: inline-flex; align-items: center; gap: var(--space-1); }
 .answer-tag-name { font-size: var(--t-caption); font-weight: var(--w-medium); }
 .answer-detail { margin: var(--space-3) 0 0; max-inline-size: 62ch; color: var(--fg-press); }
-.answer-pending { min-block-size: 7.5rem; padding-top: var(--space-3); }
+/* Holds about the room of the finished headline and its sentence (measured: two lines of the display
+ * size plus the supporting line), so the page below moves little when the numbers arrive. */
+.answer-pending { min-block-size: 12rem; padding-top: var(--space-3); }
 .answer-pending.idle { min-block-size: 0; }
 .answer-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-3); }
 .answer-intro { margin: 0; flex: 1 1 18rem; max-inline-size: 36rem; }
@@ -78,8 +80,10 @@
 @media (max-width: 720px) {
   .answer { padding: var(--space-4) var(--space-3) var(--space-3); }
   .answer-stats { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--space-4); }
-  .stat-card { padding: var(--space-3) 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+  .stat-card { padding: var(--space-2) 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
   .stat-card.ghost { background: none; }
-  .answer-pending { min-block-size: 5rem; }
+  /* A little tighter, so the answer and all three numbers fit on a 390 x 844 screen. */
+  .answer .answer-line, .answer-detail { margin-top: var(--space-2); }
+  .answer-pending { min-block-size: 9.5rem; }
   .tag-legend li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
 }
