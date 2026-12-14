@@ -1,0 +1,78 @@
+/* The flat south-pole map (see polar-map.tsx): a polar stereographic map with the same rings,
+   pins, day/night line and labels as the 3D globe, and no WebGL. Tokens only. */
+
+.map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--plate);
+  cursor: default;
+}
+.svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.disc {
+  fill: var(--panel);
+  stroke: var(--fg-press);
+  stroke-opacity: 0.75;
+  stroke-width: 1;
+}
+.ring {
+  fill: none;
+  stroke: var(--fg-press);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+}
+.spoke {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.spokeMain {
+  stroke: var(--fg-press);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+}
+.pole {
+  stroke: var(--fg-press);
+  stroke-width: 1;
+}
+.terminator {
+  fill: none;
+  stroke: var(--fg-hot);
+  stroke-width: 1.5;
+  stroke-dasharray: 7 5;
+  stroke-opacity: 0.9;
+}
+
+.sunLine {
+  stroke: var(--sun);
+  stroke-width: 2;
+}
+.sunHead { fill: var(--sun); }
+.sunGlyph {
+  fill: var(--sun);
+  stroke: var(--plate);
+  stroke-width: 2;
+}
+.sunText {
+  fill: var(--sun);
+  font: var(--w-strong) var(--fs-2) / 1 var(--font-sans);
+  text-anchor: middle;
+}
+
+.pin { cursor: pointer; }
+.halo { fill: var(--site-halo); }
+.rim { fill: var(--fg-press); }
+.selectedRing {
+  fill: none;
+  stroke: var(--site-marker-selected);
+  stroke-width: 2;
+  stroke-dasharray: 4 3.5;
+}
+.hit { fill: transparent; }
+@media (hover: hover) {
+  .pin:hover .rim { fill: var(--fg-hot); }
+}

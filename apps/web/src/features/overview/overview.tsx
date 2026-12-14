@@ -4,8 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { preload } from "react-dom";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
+import { useSiteShares } from "@/features/sites/use-site-shares";
 import { SiteSummary } from "@/features/timeline/summary";
 import { TimelinePanel } from "@/features/timeline/timeline-panel";
 import { errorReason, keys, type Evidence } from "@/shared/api/client";
@@ -21,9 +22,15 @@ import { HudNote } from "@/shared/ui/hud-note";
 import { Icon } from "@/shared/ui/icons";
 import { LoadState } from "@/shared/ui/load-state";
 
+import { GlobeViewToggle, type GlobeView } from "./globe-view-toggle";
+
 const MoonGlobe = dynamic(() => import("@/viewport/moon-globe"), {
   ssr: false,
   loading: () => <div className="globe-loading">Loading the globe…</div>,
+});
+const PolarSiteMap = dynamic(() => import("@/viewport/polar-map"), {
+  ssr: false,
+  loading: () => <div className="globe-loading">Loading the map…</div>,
 });
 
 interface TextureManifest {
@@ -72,6 +79,10 @@ export function Overview() {
       return (await response.json()) as TextureManifest;
     },
   });
+  // The service's own sunlit share of 2027 for every site (the same cached reads as the site list).
+  const stats = useSiteShares(sites.data?.sites);
+  const sunlit = useMemo(() => new Map([...stats.shares].map(([id, v]) => [id, v.sunlit] as const)), [stats.shares]);
+  const [view, setView] = useState<GlobeView>("3d");
   const epochMs = useTime((s) => s.epochMs);
   const answer = useMemo(() => (timeline.data ? overviewAnswer(timeline.data) : null), [timeline.data]);
 
@@ -154,15 +165,33 @@ export function Overview() {
       <div className="top-row">
         <div className="globe">
           <div className="viz-fill">
-            <MoonGlobe
-              sites={sites.data?.sites ?? []}
-              selectedId={siteId}
-              onSelect={(id) => setParams({ site: id })}
-              sunScene={sunScene}
-              textureUrl={texture.data ? `/textures/moon/${texture.data.file}` : null}
-            />
+            {view === "3d" ? (
+              <MoonGlobe
+                sites={sites.data?.sites ?? []}
+                selectedId={siteId}
+                onSelect={(id) => setParams({ site: id })}
+                sunScene={sunScene}
+                textureUrl={texture.data ? `/textures/moon/${texture.data.file}` : null}
+                sunlit={sunlit}
+                sunlitEvidence={stats.evidence.sunlit}
+                sharesSettled={!stats.pending}
+                tools={<GlobeViewToggle view={view} onChange={setView} />}
+              />
+            ) : (
+              <PolarSiteMap
+                sites={sites.data?.sites ?? []}
+                selectedId={siteId}
+                onSelect={(id) => setParams({ site: id })}
+                sunBodyFixed={sunNow ? sunNow.direction : null}
+                subsolarLonDeg={sunNow ? sunNow.subsolarLonDeg : null}
+                sunlit={sunlit}
+                sunlitEvidence={stats.evidence.sunlit}
+                sharesSettled={!stats.pending}
+                tools={<GlobeViewToggle view={view} onChange={setView} />}
+              />
+            )}
           </div>
-          <div className="hud">
+          <div className="hud" data-globe-reserve="">
             {site ? (
               <div>
                 <b>
@@ -197,7 +226,9 @@ export function Overview() {
             </div>
             <div>
               <b>Surface</b>{" "}
-              {texture.data ? (
+              {view === "2d" ? (
+                <>flat map, no terrain drawn</>
+              ) : texture.data ? (
                 <>
                   NASA SVS colour map (visualization only){" "}
                   <EvidenceBadge title="Globe colour map" evidence={textureEvidence} />
@@ -208,12 +239,30 @@ export function Overview() {
                 </>
               )}
             </div>
-            <HudNote summary="Lit sphere, no terrain shadows">
-              <p>
-                Smooth sphere lit from the computed Sun direction: terrain shadows are not drawn, and the
-                night side is lifted for visibility. Sunlight numbers come from the timeline.
-              </p>
-              <p>Drag to rotate. Hold Ctrl (⌘ on a Mac) and scroll to zoom, or pinch with two fingers. Click a marker to pick a site.</p>
+            <HudNote summary={view === "2d" ? "Flat map, scale true at the pole" : "Lit sphere, no terrain shadows"}>
+              {view === "2d" ? (
+                <>
+                  <p>
+                    South pole seen from above: 0°E is at the top and 90°E on the right. The rings are 80°, 85° and 89°S.
+                    The dashed line is where the Sun is on the horizon of a smooth sphere. The gold Sun marker sits
+                    toward the Sun, and its arrow shows which way the light travels. No terrain is drawn.
+                  </p>
+                  <p>Pin colour is each site&rsquo;s share of 2027 in sunlight, not the light now. Click a pin to pick a site; zoom to pull the crowded centre apart.</p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    Smooth sphere lit from the computed Sun direction: terrain shadows are not drawn, and the night side
+                    is lifted for visibility. The rings are 80°, 85° and 89°S. The dashed line is where the Sun is on the
+                    horizon of a smooth sphere. Sunlight numbers come from the timeline.
+                  </p>
+                  <p>Pin colour is each site&rsquo;s share of 2027 in sunlight, not the light now.</p>
+                  <p>
+                    Drag to rotate; Reset view returns to the pole. Hold Ctrl (⌘ on a Mac) and scroll to zoom, or pinch
+                    with two fingers. Click a pin to pick a site.
+                  </p>
+                </>
+              )}
             </HudNote>
           </div>
         </div>

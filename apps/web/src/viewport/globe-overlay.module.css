@@ -1,0 +1,190 @@
+/* The labels, key and controls drawn over the Overview globe (see globe-overlay.tsx). Colours,
+   sizes and radii come from the foundation tokens in app/tokens.css. The overlay never takes the
+   pointer, except its own buttons, so dragging and hovering the globe underneath still work. */
+
+.wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.leader {
+  stroke: var(--fg-press);
+  stroke-width: 1;
+  fill: none;
+}
+.compassArrow {
+  stroke: var(--fg);
+  stroke-width: 1.5;
+  fill: none;
+}
+.compassHead { fill: var(--fg); }
+.compassText {
+  fill: var(--fg);
+  font: var(--w-regular) var(--fs-2) / 1 var(--font-mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* A name flag: the site, its sunlit share and its distance from the pole. */
+.flag {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 3px var(--space-2);
+  background: var(--hud);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.flagSelected { border-color: var(--fg); }
+.flagName {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-3);
+  font-weight: var(--w-strong);
+  line-height: 1.3;
+}
+.flagSub {
+  color: var(--muted);
+  font: var(--w-regular) var(--fs-2) / 1.3 var(--font-mono);
+}
+
+/* Small tags, centred on their point. Their sizes match the constants in globe-layout.ts. */
+.chip {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  font: var(--w-regular) var(--fs-2) / 1 var(--font-mono);
+  white-space: nowrap;
+}
+.ringTag {
+  width: 44px;
+  height: 20px;
+  background: var(--hud);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--fg);
+}
+.meridianTag {
+  width: 44px;
+  height: 18px;
+  color: var(--fg);
+  text-shadow: 0 0 3px var(--plate), 0 0 3px var(--plate), 0 0 6px var(--plate);
+}
+.dayTag,
+.nightTag {
+  height: 20px;
+  background: var(--hud);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-weight: var(--w-strong);
+  letter-spacing: var(--tr-tag);
+}
+.dayTag { width: 42px; color: var(--fg-hot); }
+.nightTag { width: 56px; color: var(--muted); }
+
+/* The key: what the pin colour means, and the scale. */
+.key {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  box-sizing: border-box;
+  width: min(268px, calc(100% - 2 * var(--space-3)));
+  padding: var(--space-2) var(--space-3);
+  background: var(--hud);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: var(--fs-2);
+  line-height: var(--lh-caption);
+}
+.key button,
+.key abbr { pointer-events: auto; }
+.keyTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  color: var(--fg);
+}
+.ramp {
+  height: 8px;
+  margin: var(--space-2) 0 var(--space-1);
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--ramp-sun-0),
+    var(--ramp-sun-1),
+    var(--ramp-sun-2),
+    var(--ramp-sun-3),
+    var(--ramp-sun-4),
+    var(--ramp-sun-5),
+    var(--ramp-sun-6),
+    var(--ramp-sun-7),
+    var(--ramp-sun-8)
+  );
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.rampEnds {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+}
+.scale {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.scaleBar {
+  height: 7px;
+  border: 2px solid var(--fg);
+  border-top: 0;
+}
+.scaleText { font-family: var(--font-mono); color: var(--fg); line-height: 1; }
+
+.tools {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: auto;
+}
+
+.compass {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 96px;
+  height: 80px;
+  box-sizing: border-box;
+  background: var(--hud);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+/* Phones: the compass goes (the 0, 90, 180 and 270 tags on the 80 degree S ring say the same).
+   The key and the controls share the bottom edge, so the controls stack in a column. */
+@media (max-width: 720px) {
+  .compass { display: none; }
+  .tools { flex-direction: column; align-items: flex-end; gap: var(--space-1); }
+  .key { width: min(220px, calc(100% - 2 * var(--space-3) - 104px)); }
+}

@@ -5,7 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { Vector3 } from "three";
 
-import { offsetFromVector, polarViewAngles, stepFlight, stepGlide, vectorFromOffset, type Flight, type PolarAngles } from "./glide";
+import { offsetFromVector, POLE_VIEW, stepFlight, stepGlide, vectorFromOffset, type Flight, type PolarAngles } from "./glide";
 
 /** Stops a glide the moment the visitor takes hold of the view. */
 function useCancelOnControl(controls: CameraControlsImpl | null, cancel: () => void) {
@@ -20,40 +20,51 @@ function useCancelOnControl(controls: CameraControlsImpl | null, cancel: () => v
 }
 
 /**
- * Puts the globe camera over the south polar region on the selected site's meridian, keeping
- * the visitor's zoom. The first view, and any view when reduced motion is on, is a cut. A
- * change from one site to another glides along the shortest arc (about 750 ms to 95 %,
- * `x += (goal - x) * (1 - exp(-dt / tau))`), and can be interrupted by grabbing the globe or
- * by choosing another site.
+ * Keeps the globe camera over the south pole (`POLE_VIEW`: 0 degrees E up, 90 degrees E right,
+ * all 27 sites in the frame). The first view, and any view when reduced motion is on, is a cut.
+ * Choosing a site, or pressing "Reset view" (`resetToken` changes), glides back to the pole view
+ * along the shortest arc (about 750 ms to 95 %, `x += (goal - x) * (1 - exp(-dt / tau))`); if the
+ * camera is already there nothing moves. Reset also restores the zoom; a site change keeps the
+ * visitor's zoom. A glide stops the moment the visitor takes hold of the globe.
  */
 export function GlobeRig({
   siteId,
-  longitudeDeg,
   reduced,
+  resetToken = 0,
 }: {
   siteId: string | null;
-  longitudeDeg: number;
   reduced: boolean;
+  resetToken?: number;
 }) {
   const controls = useThree((s) => s.controls) as CameraControlsImpl | null;
   const invalidate = useThree((s) => s.invalidate);
   const goal = useRef<PolarAngles | null>(null);
   /** undefined: nothing placed yet. */
   const placed = useRef<string | null | undefined>(undefined);
+  const lastReset = useRef(resetToken);
 
   useEffect(() => {
     if (!controls) return;
-    const next = polarViewAngles(longitudeDeg);
+    const next: PolarAngles = { theta: POLE_VIEW.theta, phi: POLE_VIEW.phi };
     const before = placed.current;
     placed.current = siteId;
-    if (reduced || before === undefined || before === null || siteId === null) {
+    const reset = lastReset.current !== resetToken;
+    lastReset.current = resetToken;
+    if (before === undefined) {
       goal.current = null;
+      void controls.dollyTo(POLE_VIEW.distance, false);
       void controls.rotateTo(next.theta, next.phi, false);
-    } else if (before !== siteId) {
-      goal.current = next;
-      invalidate();
+    } else if (reset || before !== siteId) {
+      if (reset) void controls.dollyTo(POLE_VIEW.distance, !reduced);
+      if (reduced) {
+        goal.current = null;
+        void controls.rotateTo(next.theta, next.phi, false);
+      } else {
+        goal.current = next;
+        invalidate();
+      }
     }
-  }, [controls, siteId, longitudeDeg, reduced, invalidate]);
+  }, [controls, siteId, resetToken, reduced, invalidate]);
 
   useCancelOnControl(controls, () => {
     goal.current = null;

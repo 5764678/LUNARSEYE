@@ -66,6 +66,19 @@
   --ev-assumption: var(--caution);
   --ev-placeholder: var(--caution);
 
+  /* Sunlit-share ramp: 9 evenly spaced stops, dark (rarely lit) to Sun gold (lit most of the
+   * year). Used for the Overview pins (read by viewport/moon-globe.tsx and the 2D map). Each
+   * step is a clear lightness step, so the order reads without colour. */
+  --ramp-sun-0: #2d2b19;
+  --ramp-sun-1: #423d24;
+  --ramp-sun-2: #58502f;
+  --ramp-sun-3: #706539;
+  --ramp-sun-4: #897a43;
+  --ramp-sun-5: #a48f4c;
+  --ramp-sun-6: #c1a555;
+  --ramp-sun-7: #debb5d;
+  --ramp-sun-8: #ffd166;
+
   /* 3D scenes (read by shared/ui/tokens.ts). */
   --scene-terrain: #9a958d;
   --site-marker: var(--fg-press);

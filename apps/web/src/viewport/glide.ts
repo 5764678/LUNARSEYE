@@ -17,6 +17,17 @@ export function polarViewAngles(siteLongitudeDeg: number, latitudeDeg = POLAR_VI
   return { theta: Math.atan2(x, z), phi: Math.acos(Math.max(-1, Math.min(1, y))) };
 }
 
+/** The camera never goes exactly over the pole: looking straight along its own up vector is undefined. */
+export const POLE_TILT_RAD = 0.012;
+
+/**
+ * The Overview's first view: straight over the south pole (0.7 degrees off the axis, so the pole is
+ * at the centre of the picture), 0 degrees E at the top and 90 degrees E on the right as seen from
+ * above the pole, the cap with its 27 sites in the frame. `theta` is a quarter turn so that the
+ * 0 degrees E side is the top of the screen. `distance` is in lunar radii from the Moon's centre.
+ */
+export const POLE_VIEW = { theta: Math.PI / 2, phi: Math.PI - POLE_TILT_RAD, distance: 1.7 } as const;
+
 /** Angular distance (radians) below which a glide is finished and snaps onto its goal (~0.2 deg). */
 const GLIDE_REST = 0.004;
 
