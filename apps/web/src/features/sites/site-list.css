@@ -1,0 +1,17 @@
+/* The ranked site list (site-list.tsx). Tokens only. */
+.sort-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.sort-row .segmented button { min-block-size: 28px; padding: 0 var(--space-2); }
+.share-note { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--t-caption); line-height: var(--lh-caption); }
+.sites .load-state { margin-top: var(--space-2); font-size: var(--t-caption); }
+
+.sites .site { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: var(--space-2); row-gap: 2px; }
+.site-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.site-main .site-name { flex-wrap: wrap; column-gap: var(--space-2); row-gap: 0; }
+.site-shares {
+  display: grid; justify-items: end; gap: 2px; white-space: nowrap;
+  font: var(--w-regular) var(--t-caption) / 1.3 var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.site-region { grid-column: 1 / -1; }
+
+/* On a phone the toggle shows the chosen site with its two shares beside it. */
+.site-toggle .site-shares { margin-left: auto; }
