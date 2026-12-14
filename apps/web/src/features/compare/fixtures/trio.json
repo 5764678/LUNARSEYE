@@ -1,0 +1,433 @@
+{
+ "_note": "Real GET /v1/compare for the demo trio, 2027, default mission answers, from the live service (14 Dec 2026). Evidence, limitations and the cells the Compare page does not read are dropped; every number is kept as returned.",
+ "start_utc": "2027-01-01T00:00:00Z",
+ "end_utc": "2028-01-01T00:00:00Z",
+ "step_s": 3600.0,
+ "columns": [
+  {
+   "key": "surface_height_m",
+   "label": "Height",
+   "unit": "m",
+   "better": null
+  },
+  {
+   "key": "slope_at_site_deg",
+   "label": "Slope at site",
+   "unit": "deg",
+   "better": "lower"
+  },
+  {
+   "key": "slope_p95_deg",
+   "label": "Slope p95 (footprint)",
+   "unit": "deg",
+   "better": "lower"
+  },
+  {
+   "key": "roughness_rms_m",
+   "label": "Roughness",
+   "unit": "m",
+   "better": "lower"
+  },
+  {
+   "key": "horizon_min_deg",
+   "label": "Horizon min",
+   "unit": "deg",
+   "better": null
+  },
+  {
+   "key": "horizon_max_deg",
+   "label": "Horizon max",
+   "unit": "deg",
+   "better": null
+  },
+  {
+   "key": "horizon_truncated_azimuths",
+   "label": "Truncated azimuths",
+   "unit": "count",
+   "better": null
+  },
+  {
+   "key": "sun_mean_visible_disk_fraction",
+   "label": "Sun: mean visible disk",
+   "unit": "fraction",
+   "better": "higher"
+  },
+  {
+   "key": "sun_illuminated_fraction",
+   "label": "Sun: illuminated",
+   "unit": "fraction",
+   "better": "higher"
+  },
+  {
+   "key": "sun_longest_hidden_s",
+   "label": "Sun: longest darkness",
+   "unit": "s",
+   "better": "lower"
+  },
+  {
+   "key": "sun_longest_visible_s",
+   "label": "Sun: longest sunlit period",
+   "unit": "s",
+   "better": "higher"
+  },
+  {
+   "key": "earth_visible_fraction",
+   "label": "Earth: visible",
+   "unit": "fraction",
+   "better": "higher"
+  },
+  {
+   "key": "earth_longest_outage_s",
+   "label": "Earth: longest outage",
+   "unit": "s",
+   "better": "lower"
+  }
+ ],
+ "rows": [
+  {
+   "site_id": "91d5b1cd-a013-5587-a197-97254c02e844",
+   "name": "Connecting ridge",
+   "latitude_deg": -89.4632,
+   "longitude_deg": 222.51,
+   "cells": {
+    "surface_height_m": {
+     "value": 1942.16,
+     "unit": "m"
+    },
+    "slope_at_site_deg": {
+     "value": 5.454,
+     "unit": "deg"
+    },
+    "slope_p95_deg": {
+     "value": 7.3111,
+     "unit": "deg"
+    },
+    "roughness_rms_m": {
+     "value": 0.448,
+     "unit": "m"
+    },
+    "horizon_min_deg": {
+     "value": -3.3646,
+     "unit": "deg"
+    },
+    "horizon_max_deg": {
+     "value": 1.2929,
+     "unit": "deg"
+    },
+    "horizon_truncated_azimuths": {
+     "value": 0.0,
+     "unit": "count"
+    },
+    "sun_mean_visible_disk_fraction": {
+     "value": 0.684712743140522,
+     "unit": "fraction"
+    },
+    "sun_illuminated_fraction": {
+     "value": 0.7352739726027397,
+     "unit": "fraction"
+    },
+    "sun_longest_hidden_s": {
+     "value": 1699199.999808073,
+     "unit": "s"
+    },
+    "sun_longest_visible_s": {
+     "value": 13348800.000581503,
+     "unit": "s"
+    },
+    "earth_visible_fraction": {
+     "value": 0.5417808219178082,
+     "unit": "fraction"
+    },
+    "earth_longest_outage_s": {
+     "value": 1094400.0003255606,
+     "unit": "s"
+    }
+   }
+  },
+  {
+   "site_id": "077362d8-ff32-5440-b9e4-8358e4f411f0",
+   "name": "Malapert massif",
+   "latitude_deg": -85.9948,
+   "longitude_deg": 359.764,
+   "cells": {
+    "surface_height_m": {
+     "value": 4785.94,
+     "unit": "m"
+    },
+    "slope_at_site_deg": {
+     "value": 4.5634,
+     "unit": "deg"
+    },
+    "slope_p95_deg": {
+     "value": 5.544,
+     "unit": "deg"
+    },
+    "roughness_rms_m": {
+     "value": 0.3839,
+     "unit": "m"
+    },
+    "horizon_min_deg": {
+     "value": -4.8253,
+     "unit": "deg"
+    },
+    "horizon_max_deg": {
+     "value": 4.6042,
+     "unit": "deg"
+    },
+    "horizon_truncated_azimuths": {
+     "value": 0.0,
+     "unit": "count"
+    },
+    "sun_mean_visible_disk_fraction": {
+     "value": 0.4138154971601413,
+     "unit": "fraction"
+    },
+    "sun_illuminated_fraction": {
+     "value": 0.46415525114155254,
+     "unit": "fraction"
+    },
+    "sun_longest_hidden_s": {
+     "value": 2379599.9994887114,
+     "unit": "s"
+    },
+    "sun_longest_visible_s": {
+     "value": 1033200.0001325607,
+     "unit": "s"
+    },
+    "earth_visible_fraction": {
+     "value": 0.5070776255707763,
+     "unit": "fraction"
+    },
+    "earth_longest_outage_s": {
+     "value": 1173600.0003488064,
+     "unit": "s"
+    }
+   }
+  },
+  {
+   "site_id": "6f10133c-c805-5f9a-bca5-2bbd2058efff",
+   "name": "Peak near Shackleton",
+   "latitude_deg": -88.811,
+   "longitude_deg": 123.69,
+   "cells": {
+    "surface_height_m": {
+     "value": 1639.39,
+     "unit": "m"
+    },
+    "slope_at_site_deg": {
+     "value": 3.6917,
+     "unit": "deg"
+    },
+    "slope_p95_deg": {
+     "value": 4.855,
+     "unit": "deg"
+    },
+    "roughness_rms_m": {
+     "value": 0.5179,
+     "unit": "m"
+    },
+    "horizon_min_deg": {
+     "value": -3.1419,
+     "unit": "deg"
+    },
+    "horizon_max_deg": {
+     "value": 0.0064,
+     "unit": "deg"
+    },
+    "horizon_truncated_azimuths": {
+     "value": 0.0,
+     "unit": "count"
+    },
+    "sun_mean_visible_disk_fraction": {
+     "value": 0.8414075653139136,
+     "unit": "fraction"
+    },
+    "sun_illuminated_fraction": {
+     "value": 0.8825342465753425,
+     "unit": "fraction"
+    },
+    "sun_longest_hidden_s": {
+     "value": 493199.9999411106,
+     "unit": "s"
+    },
+    "sun_longest_visible_s": {
+     "value": 11250000.001130939,
+     "unit": "s"
+    },
+    "earth_visible_fraction": {
+     "value": 0.6060502283105023,
+     "unit": "fraction"
+    },
+    "earth_longest_outage_s": {
+     "value": 964800.0002871752,
+     "unit": "s"
+    }
+   }
+  }
+ ],
+ "recommendation": {
+  "site_id": "6f10133c-c805-5f9a-bca5-2bbd2058efff",
+  "name": "Peak near Shackleton",
+  "runner_up_site_id": "91d5b1cd-a013-5587-a197-97254c02e844",
+  "margin": 0.131555176756,
+  "confidence": "clear",
+  "headline": "Peak near Shackleton is the best fit for this mission: 71.3/100 against 58.2/100 for Connecting ridge (a clear lead).",
+  "reasons": [
+   "Sunlight and power (important, 33 % of the score): 83.6/100, the best of the 3 ranked sites; sunlit 88.3 % of the time, mean visible disc 84.1 %, longest darkness 5.7 d.",
+   "Direct-to-Earth comms (important, 33 % of the score): 61.2/100, the best of the 3 ranked sites; Earth in view 60.6 % of the time, longest outage 11.2 d."
+  ],
+  "tradeoffs": [
+   "Landing safety (important, 33 % of the score): 69.2/100, behind Malapert massif (70.5/100); slope 3.7\u00b0 at the site and 4.9\u00b0 at the footprint's 95th percentile, roughness 0.52 m."
+  ],
+  "caveats": [],
+  "robustness": {
+   "tested": 6,
+   "held": 6,
+   "flips": [],
+   "statement": "Stable: the pick stays the same under all 6 one-step changes to the priorities."
+  },
+  "needs": [
+   {
+    "need": "power",
+    "label": "Sunlight and power",
+    "priority": "medium",
+    "weight": 0.3333333333333333
+   },
+   {
+    "need": "comms",
+    "label": "Direct-to-Earth comms",
+    "priority": "medium",
+    "weight": 0.3333333333333333
+   },
+   {
+    "need": "landing",
+    "label": "Landing safety",
+    "priority": "medium",
+    "weight": 0.3333333333333333
+   }
+  ],
+  "scales": [
+   {
+    "key": "sun_mean_visible_disk_fraction",
+    "label": "Sun: mean visible disk",
+    "need": "power",
+    "weight": 0.13333333333333333,
+    "worst": 0.0,
+    "best": 1.0,
+    "unit": "fraction",
+    "rationale": "The fraction itself."
+   },
+   {
+    "key": "sun_illuminated_fraction",
+    "label": "Sun: illuminated",
+    "need": "power",
+    "weight": 0.06666666666666667,
+    "worst": 0.0,
+    "best": 1.0,
+    "unit": "fraction",
+    "rationale": "The fraction itself."
+   },
+   {
+    "key": "sun_longest_hidden_s",
+    "label": "Sun: longest darkness",
+    "need": "power",
+    "weight": 0.13333333333333333,
+    "worst": 2551442.8896,
+    "best": 0.0,
+    "unit": "s",
+    "rationale": "No darkness scores 1; one synodic month (29.53 d) or longer in the dark scores 0."
+   },
+   {
+    "key": "earth_visible_fraction",
+    "label": "Earth: visible",
+    "need": "comms",
+    "weight": 0.19999999999999998,
+    "worst": 0.0,
+    "best": 1.0,
+    "unit": "fraction",
+    "rationale": "The fraction itself."
+   },
+   {
+    "key": "earth_longest_outage_s",
+    "label": "Earth: longest outage",
+    "need": "comms",
+    "weight": 0.13333333333333333,
+    "worst": 2551442.8896,
+    "best": 0.0,
+    "unit": "s",
+    "rationale": "No outage scores 1; one synodic month (29.53 d) or longer without Earth scores 0."
+   },
+   {
+    "key": "slope_at_site_deg",
+    "label": "Slope at site",
+    "need": "landing",
+    "weight": 0.09999999999999999,
+    "worst": 20.0,
+    "best": 0.0,
+    "unit": "deg",
+    "rationale": "0\u00b0 scores 1; 20\u00b0 or steeper scores 0 (assumed beyond any lander's tolerance)."
+   },
+   {
+    "key": "slope_p95_deg",
+    "label": "Slope p95 (footprint)",
+    "need": "landing",
+    "weight": 0.13333333333333333,
+    "worst": 20.0,
+    "best": 0.0,
+    "unit": "deg",
+    "rationale": "0\u00b0 scores 1; 20\u00b0 or steeper scores 0 (assumed beyond any lander's tolerance)."
+   },
+   {
+    "key": "roughness_rms_m",
+    "label": "Roughness",
+    "need": "landing",
+    "weight": 0.09999999999999999,
+    "worst": 1.0,
+    "best": 0.0,
+    "unit": "m",
+    "rationale": "0 m scores 1; 1 m RMS or rougher scores 0. Holds for the default footprint only."
+   }
+  ],
+  "ranking": [
+   {
+    "site_id": "6f10133c-c805-5f9a-bca5-2bbd2058efff",
+    "name": "Peak near Shackleton",
+    "status": "recommended",
+    "rank": 1,
+    "score": 0.713425989192,
+    "need_scores": {
+     "power": 0.835748920783729,
+     "comms": 0.6123745467914636,
+     "landing": 0.6921545
+    },
+    "reasons": []
+   },
+   {
+    "site_id": "91d5b1cd-a013-5587-a197-97254c02e844",
+    "name": "Connecting ridge",
+    "status": "ranked",
+    "rank": 2,
+    "score": 0.581870812436,
+    "need_scores": {
+     "power": 0.5545494494534385,
+     "comms": 0.553494987855078,
+     "landing": 0.6375679999999999
+    },
+    "reasons": []
+   },
+   {
+    "site_id": "077362d8-ff32-5440-b9e4-8358e4f411f0",
+    "name": "Malapert massif",
+    "status": "ranked",
+    "rank": 3,
+    "score": 0.503684439649,
+    "need_scores": {
+     "power": 0.2852977525716715,
+     "comms": 0.5202565663741998,
+     "landing": 0.705499
+    },
+    "reasons": []
+   }
+  ]
+ }
+}

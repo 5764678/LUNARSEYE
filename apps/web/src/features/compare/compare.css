@@ -1,0 +1,171 @@
+/* The Compare page's ladder, year strips, gap waterfall and pick check (features/compare).
+ * Tokens only (app/tokens.css): no raw colour, size or duration. Gold is the Sun, blue is the
+ * Earth, grey is landing safety; ahead / behind and higher / lower are neutral glyphs, never
+ * red or green. Nothing below 12 px. Loaded by compare.tsx. */
+
+.jump { align-self: center; color: var(--muted); font-size: var(--t-body); }
+@media (hover: hover) { .jump:hover { color: var(--fg); } }
+.inputs-anchor { scroll-margin-top: var(--space-4); }
+.nowrap { white-space: nowrap; }
+/* The page caps a line of text (p, li) at the reading measure; a layout row is not a line of text. */
+.ladder li, .gap li, .hold-card li, .strip-notes { max-inline-size: none; }
+.glyph { display: inline-block; flex: none; vertical-align: -1px; }
+.glyph-space { display: inline-block; width: 12px; height: 12px; }
+
+/* Rank: a number in a ring. The leader's ring is filled. */
+.rank-disc {
+  display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1.5px solid var(--fg-press); border-radius: 50%;
+  font: var(--w-strong) var(--t-body) / 1 var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.rank-disc.sm { width: 22px; height: 22px; margin-right: var(--space-2); font-size: var(--t-caption); vertical-align: 1px; }
+.pick .rank-disc, th.site-col .rank-disc.sm:first-child { border-color: var(--fg); }
+.pick .rank-disc { background: var(--fg); color: var(--on-fg); }
+
+/* The same three hues everywhere: gold = sunlight and power, blue = Earth comms, grey = landing. */
+.need-power { --need: var(--sun); }
+.need-comms { --need: var(--earth); }
+.need-landing { --need: var(--control-line); }
+
+.ladder-skeleton { display: grid; place-items: center; min-height: 380px; border-style: dashed; }
+.ladder-tag { display: inline-flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+.ladder-card .conf-chip { margin-left: var(--space-1); }
+
+/* ── the ladder ─────────────────────────────────────────────────────────────────────── */
+.ladder { --id-col: 264px; --strip-name-w: 44px; --seg-gap: 3px; margin-top: var(--space-3); }
+.ladder-rows { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.ladder-row { display: grid; gap: var(--space-2) var(--space-4); padding: var(--space-3); border: 1px solid transparent; border-radius: var(--radius-md); }
+.ladder-row.pick { background: var(--panel-raised); border-color: var(--line-strong); }
+.ladder-row.axis-row { padding-block: 0; }
+.ladder[data-wide="true"] .ladder-row { grid-template-columns: var(--id-col) minmax(0, 1fr); align-items: start; }
+.ladder[data-wide="true"] .ladder-head { padding-inline: var(--space-3); }
+.ladder[data-wide="true"] .ladder-head-main { margin-left: calc(var(--id-col) + var(--space-4)); }
+
+.ladder-id { display: flex; gap: var(--space-3); min-width: 0; }
+.ladder-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-2); min-width: 0; }
+.ladder-site { flex: 1 1 100%; font-size: var(--t-lead); line-height: var(--lh-title); }
+.ladder-score .num { font: var(--w-strong) var(--t-stat) / 1 var(--font-sans); letter-spacing: var(--tr-stat); font-variant-numeric: tabular-nums; }
+.ladder-gap { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--fg-press); font: var(--w-medium) var(--t-caption) / var(--lh-caption) var(--font-mono); white-space: nowrap; }
+.ladder-needs { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-1); color: var(--fg-press); font: var(--w-medium) var(--t-caption) / var(--lh-caption) var(--font-mono); }
+.need-chip { display: inline-flex; align-items: center; gap: var(--space-1); }
+.need-chip i, .ladder-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--need); }
+
+/* A bar is 100 points wide: a block per measure, as wide as its share of the points. */
+.ladder-bar { display: grid; gap: var(--seg-gap); height: 28px; }
+.seg { position: relative; display: block; height: 100%; overflow: hidden; background: var(--line-strong); border-radius: 2px; }
+.seg i { position: absolute; inset: 0 auto 0 0; background: var(--need); }
+.seg-nums { display: none; gap: var(--seg-gap); margin-top: 2px; color: var(--muted); font: var(--w-medium) var(--t-caption) / var(--lh-caption) var(--font-mono); text-align: center; }
+.ladder[data-aligned="false"] .seg-nums { display: grid; }
+
+/* Names above the first bar, aligned with its blocks. */
+.ladder-head { margin-bottom: var(--space-1); }
+.head-needs, .head-measures { display: grid; gap: var(--seg-gap); }
+.head-need { padding-top: var(--space-1); border-top: 3px solid var(--need); font-size: var(--t-caption); line-height: var(--lh-caption); }
+.head-need b { color: var(--need); font-weight: var(--w-strong); }
+.head-need.need-landing b { color: var(--fg-press); }
+.head-measures { margin-top: var(--space-1); }
+.head-measures > span { display: flex; flex-direction: column; min-width: 0; color: var(--fg-press); font-size: var(--t-caption); line-height: var(--lh-caption); overflow-wrap: anywhere; }
+
+/* A card too narrow to name each block: the blocks are numbered and this list says which is which. */
+.ladder-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-1) var(--space-4); margin: 0 0 var(--space-3); padding: 0; list-style: none; font-size: var(--t-caption); line-height: var(--lh-caption); }
+.ladder-legend li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--space-1); }
+.ladder-legend .legend-need { grid-column: 1 / -1; align-items: center; gap: var(--space-2); margin-top: var(--space-1); font-size: var(--t-body); }
+.ladder-legend .legend-measure { padding-left: var(--space-3); }
+.legend-n { display: inline-block; min-width: 1.2em; color: var(--fg); font-weight: var(--w-strong); }
+
+/* ── the year strips ────────────────────────────────────────────────────────────────── */
+.strips { display: grid; gap: 3px; margin-top: var(--space-2); }
+.strip-row { display: grid; grid-template-columns: var(--strip-name-w) minmax(0, 1fr); align-items: center; }
+.strip-name { font: var(--w-strong) var(--t-caption) / 1 var(--font-sans); letter-spacing: var(--tr-label); text-transform: uppercase; }
+.strip { display: block; width: 100%; height: 12px; overflow: visible; }
+.strip-bg { fill: var(--plate); }
+.strip-sun .lv1 { fill: color-mix(in srgb, var(--sun) 24%, var(--plate)); }
+.strip-sun .lv2 { fill: color-mix(in srgb, var(--sun) 46%, var(--plate)); }
+.strip-sun .lv3 { fill: color-mix(in srgb, var(--sun) 72%, var(--plate)); }
+.strip-sun .lv4 { fill: var(--sun); }
+.strip-earth .lv1 { fill: color-mix(in srgb, var(--earth) 24%, var(--plate)); }
+.strip-earth .lv2 { fill: color-mix(in srgb, var(--earth) 46%, var(--plate)); }
+.strip-earth .lv3 { fill: color-mix(in srgb, var(--earth) 72%, var(--plate)); }
+.strip-earth .lv4 { fill: var(--earth); }
+.strip-box { fill: none; stroke: var(--fg-hot); stroke-width: 2px; }
+.strip-ghost { display: block; height: 12px; background: var(--line); border-radius: 2px; }
+.strip-notes { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: var(--space-1) 0 0 var(--strip-name-w); color: var(--fg-press); font-size: var(--t-caption); line-height: var(--lh-caption); }
+.strip-notes b { font-weight: var(--w-strong); }
+.strips.pending .strip-notes { color: var(--muted); }
+.strip-axis { position: relative; height: 18px; margin-left: var(--strip-name-w); }
+.strip-axis span { position: absolute; top: 0; padding-left: var(--space-1); border-left: 1px solid var(--control-line); color: var(--muted); font-size: var(--t-caption); line-height: 16px; white-space: nowrap; }
+.ladder[data-wide="false"] .strip-axis .alt { display: none; }
+
+.ladder-skipped, .ladder-note { max-inline-size: 70rem; }
+.ladder-note { margin-top: var(--space-3); }
+.ladder-note .ev { vertical-align: 1px; }
+
+/* ── why the leader beats the runner-up ─────────────────────────────────────────────── */
+.gap-card { container-type: inline-size; }
+.gap-lead { margin: 0 0 var(--space-3); max-inline-size: 60rem; }
+.gap-lead b { font-weight: var(--w-strong); }
+.gap { --gap-label: 210px; --gap-values: 190px; --gap-delta: 76px; }
+.gap-head, .gap-row { display: grid; grid-template-columns: var(--gap-label) var(--gap-values) var(--gap-delta) minmax(0, 1fr); align-items: center; column-gap: var(--space-3); }
+.gap-head { position: relative; min-height: 46px; padding-bottom: var(--space-1); }
+.gap-h-values, .gap-h-delta { white-space: nowrap; }
+.gap-h-delta { text-align: right; }
+.gap-h-track { position: relative; align-self: stretch; }
+.gap-flag { position: absolute; max-inline-size: 100%; font-size: var(--t-caption); line-height: var(--lh-caption); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gap-flag.start { top: 0; transform: translateX(var(--space-1)); color: var(--fg-press); }
+.gap-flag.end { bottom: var(--space-1); transform: translateX(calc(-100% - var(--space-1))); color: var(--fg); font-weight: var(--w-strong); }
+.gap-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.gap-row { min-height: 34px; border-bottom: 1px solid var(--line); }
+.gap-label { display: flex; align-items: center; gap: var(--space-2); padding-left: var(--space-2); border-left: 4px solid var(--need); line-height: 1.2; }
+.gap-values { color: var(--fg-press); font-size: var(--t-body-dense); white-space: nowrap; }
+.gap-delta { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-1); font: var(--w-strong) var(--t-body-dense) / 1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.gap-track { position: relative; align-self: stretch; }
+.gap-line { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--control-line); }
+.gap-bar { position: absolute; top: 9px; bottom: 9px; background: var(--need); border-radius: 2px; }
+.gap-bar.neg { background: transparent; border: 1.5px solid var(--need); }
+.gap-key { display: grid; gap: var(--space-1); max-inline-size: none; }
+.gap-key-glyphs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.gap-key-glyphs > span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.gap-axis { position: relative; height: 20px; margin-left: calc(var(--gap-label) + var(--gap-values) + var(--gap-delta) + 3 * var(--space-3)); }
+.gap-axis span { position: absolute; top: 2px; transform: translateX(-50%); color: var(--muted); font-size: var(--t-caption); line-height: 16px; }
+
+@container (max-width: 760px) {
+  .gap-head { display: block; min-height: 0; }
+  .gap-h-label, .gap-h-values, .gap-h-delta { display: none; }
+  .gap-h-track { display: block; height: 40px; }
+  .gap-row { grid-template-columns: minmax(0, 1fr) var(--gap-delta); grid-template-areas: "label delta" "values values" "track track"; row-gap: var(--space-1); padding-block: var(--space-2); }
+  .gap-label { grid-area: label; }
+  .gap-values { grid-area: values; padding-left: calc(var(--space-2) + 4px); white-space: normal; }
+  .gap-delta { grid-area: delta; }
+  .gap-track { grid-area: track; height: 18px; }
+  .gap-bar { top: 4px; bottom: 4px; }
+  .gap-axis { margin-left: 0; }
+}
+
+/* ── does the pick hold, and what it gives up ───────────────────────────────────────── */
+.hold-card { container-type: inline-size; }
+.hold-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
+@container (max-width: 760px) { .hold-cols { grid-template-columns: minmax(0, 1fr); } }
+.hold-main { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-2); }
+.hold-count { font: var(--w-strong) var(--t-display) / 1 var(--font-sans); letter-spacing: var(--tr-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hold-statement { margin: 0; max-inline-size: 36rem; }
+.hold-boxes { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0 var(--space-2); padding: 0; list-style: none; }
+.hold-boxes li { display: grid; place-items: center; width: 36px; height: 28px; border: 1.5px solid var(--fg-press); border-radius: var(--radius-sm); }
+.hold-boxes li.held { background: var(--fg-press); color: var(--on-fg); }
+.hold-boxes li.flipped { color: var(--fg); border-style: dashed; }
+.hold-flips, .gives-up { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.hold-flips li, .gives-up li { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px dashed var(--control-line); border-radius: var(--radius-md); }
+.hold-flips .icon, .gives-up .glyph { margin-top: 3px; }
+
+/* ── the measures table and the method note ─────────────────────────────────────────── */
+.better { display: inline-flex; align-items: center; gap: var(--space-1); }
+th.site-col .rank-disc.sm { margin-right: var(--space-2); }
+details.method { padding: var(--space-3) var(--space-4); }
+details.method > summary { margin: 0; }
+details.method h3 { margin-top: var(--space-3); }
+
+@media (max-width: 720px) {
+  .ladder-tag { flex: 1 1 100%; margin-left: 0; }
+  .ladder-row { padding: var(--space-3) var(--space-2); }
+  .ladder-skeleton { min-height: 260px; }
+  .hold-main { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .strip-notes { margin-left: 0; flex-direction: column; }
+}

@@ -12,14 +12,21 @@ import {
 } from "@/shared/api/client";
 import { useCompare, useSites } from "@/shared/api/queries";
 import { compareAnswer } from "@/shared/lib/answers";
-import { deg, duration, pct, quantity, tightenUnits, withUnit } from "@/shared/lib/format";
+import { deg, tightenUnits, withUnit } from "@/shared/lib/format";
 import { useMissionUrl } from "@/shared/state/url";
 import { AnswerStrip, type EvidenceBySource } from "@/shared/ui/answer-strip";
-import { EvidenceBadge, EvidenceValue } from "@/shared/ui/evidence";
+import { EvidenceValue } from "@/shared/ui/evidence";
 import { Icon } from "@/shared/ui/icons";
 import { LoadState } from "@/shared/ui/load-state";
-import { AnswerLine, Stat } from "@/shared/ui/stat";
 
+import { formatCell } from "./cells";
+import { GapPanel, HoldPanel } from "./decision-panels";
+import { Better } from "./glyphs";
+import { plainAnswer } from "./headline";
+import { buildLadder, type Ladder } from "./ladder";
+import { LadderPanel } from "./ladder-panel";
+import { STRIP_SITES, useSiteStrips } from "./year-strips";
+import "./compare.css";
 import {
   isDefaultMission,
   LIMIT_QUESTIONS,
@@ -31,26 +38,6 @@ import {
 } from "./mission";
 
 const MAX_SITES = 10;
-
-type Cell = SiteComparison["rows"][number]["cells"][string];
-
-function formatCell(key: string, cell: Cell): string | null {
-  const value = cell.value;
-  if (value === null || value === undefined) return null;
-  const censored = (cell.limitations ?? []).some((l) => l.startsWith("Longest run touches the window edge"));
-  switch (cell.unit) {
-    case "fraction":
-      return pct(value);
-    case "s":
-      return duration(value, censored);
-    case "deg":
-      return key.startsWith("horizon") ? deg(value, 2) : `${value.toFixed(2)}°`;
-    case "m":
-      return quantity(value, key === "roughness_rms_m" ? 3 : 0, "m");
-    default:
-      return String(Math.round(value));
-  }
-}
 
 /** The `sites` value that means "I unchecked every site". With no `sites` at all the page
  *  starts from the demo trio, so an empty choice has to be written down or it would snap back. */
@@ -118,12 +105,15 @@ function Picker({
   );
 }
 
-function ComparisonTable({ data }: { data: SiteComparison }) {
+function ComparisonTable({ data, ladder }: { data: SiteComparison; ladder: Ladder | null }) {
   const leaders = new Map(data.summary.leaders.map((l) => [l.key, l]));
   const trails = new Map(
     data.summary.sites.map((s) => [s.site_id, new Set(s.trails)] as const),
   );
   const recommended = data.summary.recommendation.site_id;
+  // Best first, the way the ladder lists them; a site with no score goes last.
+  const rank = new Map(ladder?.sites.map((s) => [s.siteId, s.rank] as const));
+  const rows = [...data.rows].sort((a, b) => (rank.get(a.site_id) ?? 99) - (rank.get(b.site_id) ?? 99));
   return (
     <div className="card table-scroll">
       <h2>Measures</h2>
@@ -132,8 +122,13 @@ function ComparisonTable({ data }: { data: SiteComparison }) {
           <tr>
             <th>Measure</th>
             <th>Better</th>
-            {data.rows.map((r) => (
+            {rows.map((r) => (
               <th key={r.site_id} className="site-col">
+                {rank.has(r.site_id) ? (
+                  <span className="rank-disc sm" aria-label={`Rank ${rank.get(r.site_id)}`}>
+                    {rank.get(r.site_id)}
+                  </span>
+                ) : null}
                 {r.name}
                 {r.site_id === recommended ? <span className="tag pick-tag">recommended</span> : null}
                 <div className="dim small">
@@ -152,9 +147,17 @@ function ComparisonTable({ data }: { data: SiteComparison }) {
                   {col.label}
                 </th>
                 <td className="dim small" title={col.better_rationale ?? undefined}>
-                  {col.better === "higher" ? "Higher" : col.better === "lower" ? "Lower" : "—"}
+                  {col.better === "higher" || col.better === "lower" ? (
+                    <span className="better">
+                      <Better dir={col.better === "higher" ? "up" : "down"} />
+                      <span className="sr-only">{col.better === "higher" ? "Higher is better" : "Lower is better"}</span>
+                      <span aria-hidden="true">{col.better === "higher" ? "Higher" : "Lower"}</span>
+                    </span>
+                  ) : (
+                    "—"
+                  )}
                 </td>
-                {data.rows.map((r) => {
+                {rows.map((r) => {
                   const cell = r.cells[col.key];
                   const text = formatCell(col.key, cell);
                   const best = lead?.site_ids.includes(r.site_id) ?? false;
@@ -203,8 +206,8 @@ function ComparisonTable({ data }: { data: SiteComparison }) {
         <span className="worst-mark">
           <Icon name="rank-worst" size={14} />
         </span>{" "}
-        worst. This is a rank, not a pass or a fail. Only measures with a declared direction are ranked; hover “Better” for why. A measure needs
-        values for two or more sites to rank.
+        worst. This is a rank, not a pass or a fail, so it is grey, never red or green. Only measures with a declared direction are ranked;
+        hover “Better” for why. A measure needs values for two or more sites to rank. ≥ marks a lower bound: the run touches the edge of the window.
       </p>
     </div>
   );
@@ -325,140 +328,59 @@ const CONFIDENCE: Record<Rec["confidence"], string> = {
   none: "No pick",
 };
 
-const points = (score: number | null | undefined) =>
-  score === null || score === undefined ? "–" : (score * 100).toFixed(1);
-
-function Recommendation({ data }: { data: SiteComparison }) {
-  const rec = data.summary.recommendation;
-  const top = rec.ranking.find((e) => e.site_id === rec.site_id);
+/** No site has a score: every one broke a limit, or could not be scored. Say why, site by site. */
+function NoFit({ rec }: { rec: Rec }) {
   return (
-    <div className={`card recommendation conf-${rec.confidence}`}>
+    <div className="card recommendation conf-none">
       <div className="panel-head">
-        <div className="eyebrow">Recommended site for this mission</div>
-        <span className="dim small">weights and scales are assumptions</span>
-      </div>
-      <div className="rec-pick">
-        <span className="rec-name">{rec.name ?? "No site qualifies"}</span>
+        <h2>No site fits this mission</h2>
         <span className="conf-chip">{CONFIDENCE[rec.confidence]}</span>
       </div>
-      {top ? (
-        <Stat
-          value={points(top.score)}
-          unit="/ 100"
-          label="Mission-fit score"
-          tag={<EvidenceBadge title="Mission-fit score" evidence={rec.evidence} value={`${points(top.score)} / 100`} />}
-        />
-      ) : null}
-      <AnswerLine size="title">{tightenUnits(rec.headline)}</AnswerLine>
-      {rec.reasons.length + rec.tradeoffs.length > 0 ? (
-        <div className="rec-why">
-          <div>
-            <h3>Why</h3>
-            <ul>
-              {rec.reasons.map((reason) => (
-                <li key={reason}>{tightenUnits(reason)}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3>What it gives up</h3>
-            {rec.tradeoffs.length > 0 ? (
-              <ul>
-                {rec.tradeoffs.map((tradeoff) => (
-                  <li key={tradeoff}>{tightenUnits(tradeoff)}</li>
-                ))}
-              </ul>
-            ) : (
-              <p className="dim">Nothing among the needs this mission weights.</p>
-            )}
-          </div>
-        </div>
-      ) : null}
-      {rec.robustness ? (
-        <p className={rec.robustness.flips.length > 0 ? "rec-robust shaky" : "rec-robust"}>
-          {rec.robustness.flips.length > 0 ? <Icon name="info" size={14} /> : null}{" "}
-          {tightenUnits(rec.robustness.statement)}
-        </p>
-      ) : null}
-      {rec.caveats.map((caveat) => (
-        <p key={caveat} className="caveat">
-          {tightenUnits(caveat)}
-        </p>
-      ))}
-      <h3>All compared sites</h3>
-      <div className="table-scroll">
-        <table className="data ranking">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Site</th>
-              <th>Mission fit (0–100)</th>
-              {rec.needs.map((need) => (
-                <th key={need.need} className={need.weight === 0 ? "off" : ""}>
-                  {need.label}
-                  <div className="dim small">
-                    {need.weight === 0 ? "not counted" : `${pct(need.weight, 0)} of the score`}
-                  </div>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rec.ranking.map((entry) => (
-              <tr key={entry.site_id} className={`status-${entry.status}`}>
-                <td>{entry.rank ?? "–"}</td>
-                <th scope="row">{entry.name}</th>
-                <td>
-                  {entry.score === null || entry.score === undefined ? (
-                    <span className="dim">
-                      {entry.status === "excluded" ? "Excluded: " : "No score: "}
-                      {(entry.reasons ?? []).join("; ")}
-                    </span>
-                  ) : (
-                    <span className="fit">
-                      <span className="fit-bar">
-                        <i style={{ width: `${entry.score * 100}%` }} />
-                      </span>
-                      {points(entry.score)}
-                    </span>
-                  )}
-                </td>
-                {rec.needs.map((need) => (
-                  <td key={need.need} className={need.weight === 0 ? "off" : ""}>
-                    {points(entry.need_scores?.[need.need])}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="dim small">
-        Each need is scored on fixed scales, so a site's score does not change when other sites are
-        added or removed. Open the ASSUMED tag for every weight, scale and limit. {tightenUnits(rec.method)}
-      </p>
+      <p>{tightenUnits(rec.headline)}</p>
+      <ul className="gives-up">
+        {rec.ranking.map((entry) => (
+          <li key={entry.site_id}>
+            <span>
+              <b>{entry.name}</b>
+              {entry.reasons && entry.reasons.length > 0 ? `: ${tightenUnits(entry.reasons.join("; "))}` : ""}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-function Verdict({ data }: { data: SiteComparison }) {
-  const { summary } = data;
+/** How the score is worked out, in the service's own words, for anyone who wants to check it. */
+function Method({ data }: { data: SiteComparison }) {
+  const rec = data.summary.recommendation;
   return (
-    <div className="card verdict">
-      <div className="eyebrow">Trade-offs, measure by measure</div>
-      <p className="verdict-text">{tightenUnits(summary.verdict)}</p>
-      <p className="dim small">
-        Built only from per-measure leads, trails and Pareto dominance. No weights are involved.{" "}
-        {tightenUnits(summary.method)}
-      </p>
+    <details className="more card method">
+      <summary>How the score and the trade-offs are worked out</summary>
+      <p className="dim">{tightenUnits(rec.method)}</p>
+      {rec.reasons.length > 0 ? (
+        <>
+          <h3>Why, in the service&apos;s words</h3>
+          <ul>
+            {rec.reasons.map((reason) => (
+              <li key={reason}>{tightenUnits(reason)}</li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      <h3>Trade-offs, measure by measure (no weights)</h3>
+      <p>{tightenUnits(data.summary.verdict)}</p>
       <ul className="standings">
-        {summary.sites.map((s) => (
+        {data.summary.sites.map((s) => (
           <li key={s.site_id}>
             <b>{s.name}</b> · {tightenUnits(s.dominance)}
           </li>
         ))}
       </ul>
-    </div>
+      <p className="dim small">
+        Built only from per-measure leads, trails and Pareto dominance. {tightenUnits(data.summary.method)}
+      </p>
+    </details>
   );
 }
 
@@ -474,6 +396,7 @@ function recommendedEvidence(data: SiteComparison | undefined): EvidenceBySource
   return {
     sun: cell("sun_illuminated_fraction"),
     earth: cell("earth_visible_fraction"),
+    terrain: cell("slope_at_site_deg"),
     mission: rec.evidence,
   };
 }
@@ -487,9 +410,13 @@ export function Compare() {
   const compare = useCompare(ids, window, mission);
   // With no site chosen the query is off, but it would still hand back the last result.
   const data = ids.length > 0 ? compare.data : undefined;
-  const answer = useMemo(() => (data ? compareAnswer(data) : null), [data]);
+  const ladder = useMemo(() => (data ? buildLadder(data) : null), [data]);
+  const answer = useMemo(() => (data ? plainAnswer(data, ladder, compareAnswer(data)) : null), [data, ladder]);
   const evidence = useMemo(() => recommendedEvidence(data), [data]);
+  const strips = useSiteStrips(ladder?.sites.slice(0, STRIP_SITES).map((s) => s.siteId) ?? [], window);
   const noneChosen = sites.data !== undefined && ids.length === 0;
+  const rec = data?.summary.recommendation;
+  const pick = ladder?.sites[0];
 
   return (
     <div className="page">
@@ -528,6 +455,9 @@ export function Compare() {
             </button>
           ))}
         </div>
+        <a className="jump" href="#compare-inputs">
+          Change the mission or the sites
+        </a>
         {data && compare.isFetching ? (
           <span className="dim small" role="status">
             Updating… the first read of each site's 20&nbsp;m terrain and horizon takes a while.
@@ -535,6 +465,39 @@ export function Compare() {
         ) : null}
       </div>
 
+      {ids.length > 0 && compare.isError && data ? (
+        <div className="load-state failed" role="alert">
+          <p>
+            <b>Could not update the comparison.</b> The numbers on this page are from your last choice.
+          </p>
+          <p className="dim small">{describeError(compare.error)}</p>
+          <button type="button" className="btn small" onClick={() => void compare.refetch({ cancelRefetch: true })}>
+            Try again
+          </button>
+        </div>
+      ) : null}
+
+      {!data && ids.length > 0 && compare.isPending ? (
+        <div className="card ladder-skeleton" aria-hidden="true">
+          <span className="dim small">The ranking appears here.</span>
+        </div>
+      ) : null}
+
+      {data && rec ? (
+        ladder && pick ? (
+          <>
+            <LadderPanel ladder={ladder} strips={strips} evidence={rec.evidence} confidence={rec.confidence} confidenceLabel={CONFIDENCE[rec.confidence]} />
+            <GapPanel data={data} ladder={ladder} evidence={rec.evidence} />
+            <HoldPanel rec={rec} pickName={pick.name} />
+          </>
+        ) : (
+          <NoFit rec={rec} />
+        )
+      ) : null}
+      {data ? <ComparisonTable data={data} ladder={ladder} /> : null}
+      {data ? <Method data={data} /> : null}
+
+      <div id="compare-inputs" className="inputs-anchor" />
       <MissionQuestions mission={mission} setParams={setParams} />
       {sites.data ? <Picker sites={sites.data} ids={ids} toggle={toggle} /> : null}
       {noneChosen ? (
@@ -548,32 +511,16 @@ export function Compare() {
           </button>
         </div>
       ) : null}
-      {ids.length > 0 && compare.isError && data ? (
-        <div className="load-state failed" role="alert">
-          <p>
-            <b>Could not update the comparison.</b> The numbers below are from your last choice.
-          </p>
-          <p className="dim small">{describeError(compare.error)}</p>
-          <button type="button" className="btn small" onClick={() => void compare.refetch({ cancelRefetch: true })}>
-            Try again
-          </button>
-        </div>
-      ) : null}
 
       {data ? (
-        <>
-          <Recommendation data={data} />
-          <Verdict data={data} />
-          <ComparisonTable data={data} />
-          <div className="card">
-            <h3>Assumptions</h3>
-            <ul>
-              {data.assumptions.map((a) => (
-                <li key={a}>{tightenUnits(a)}</li>
-              ))}
-            </ul>
-          </div>
-        </>
+        <div className="card">
+          <h3>Assumptions</h3>
+          <ul>
+            {data.assumptions.map((a) => (
+              <li key={a}>{tightenUnits(a)}</li>
+            ))}
+          </ul>
+        </div>
       ) : null}
     </div>
   );
