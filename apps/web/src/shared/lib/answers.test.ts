@@ -17,8 +17,9 @@ import {
   visibleSpells,
   type TimelineFacts,
 } from "./answers";
+import datasets from "@/features/data/fixtures/datasets.json";
+
 import compareTrio from "./fixtures/compare-demo-trio.json";
-import datasets from "./fixtures/datasets.json";
 import connecting from "./fixtures/timeline-connecting-ridge.json";
 import malapert from "./fixtures/timeline-malapert-massif.json";
 import peak from "./fixtures/timeline-peak-near-shackleton.json";
@@ -230,17 +231,31 @@ describe("compare answer (real demo trio, default mission)", () => {
 });
 
 describe("data answer (real registry)", () => {
-  it("counts datasets, hashed files and sources read when needed", () => {
+  it("states the takeaway and counts the fingerprints from the registry", () => {
     const a = dataAnswer(datasets.datasets);
-    expect(a.headline).toBe("4 datasets feed every number here.");
+    expect(a.headline).toBe("4 NASA datasets feed these numbers. None is a raw measurement.");
     expect(a.detail).toBe(
-      "3 are stored on our server and checked file by file; 1 is read from the source when needed, so it has no stored copy to check.",
+      "8 of 9 files have a SHA-256 fingerprint. 1 dataset is read from the source in small pieces and never stored whole, so it has no fingerprint.",
     );
     expect(a.stats.map((s) => [s.value, s.unit])).toEqual([
       ["4", undefined],
       ["8", "of 9"],
-      ["1", "dataset"],
+      ["87.9", "MB"],
     ]);
+  });
+
+  it("counts a raw measurement when a dataset is one, and drops NASA when a provider is not", () => {
+    const [first, ...rest] = datasets.datasets;
+    const a = dataAnswer([{ ...first!, evidence_kind: "observation" }, { ...rest[0]!, provider: "ESA" }]);
+    expect(a.headline).toBe("2 datasets feed these numbers. 1 is a raw measurement.");
+  });
+
+  it("speaks in the singular for one dataset and says what is not on the server", () => {
+    const [first] = datasets.datasets;
+    const a = dataAnswer([{ ...first!, local: { ...first!.local, status: "missing", bytes_on_disk: 0 } }]);
+    expect(a.headline).toBe("1 NASA dataset feeds these numbers. It is not a raw measurement.");
+    expect(a.detail).toContain("1 is not on our server yet.");
+    expect(a.stats[2]).toMatchObject({ value: "0.0", unit: "MB" });
   });
 });
 

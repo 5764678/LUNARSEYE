@@ -600,11 +600,13 @@ export function compareAnswer(c: SiteComparison): Answer {
 
 /** The parts of a dataset the answer counts. A full `Dataset` fits. */
 export interface DatasetFacts {
-  local: { status: string };
+  provider: string;
+  evidence_kind: string;
+  local: { status: string; bytes_on_disk: number };
   files: ReadonlyArray<{ sha256: string | null }>;
 }
 
-/** The answer on Data: how many datasets, how many are stored and checked here. */
+/** The answer on Data: how many datasets, how many files carry a SHA-256, what is stored here. */
 export function dataAnswer(datasets: readonly DatasetFacts[]): Answer {
   const total = datasets.length;
   const stored = datasets.filter((d) => d.local.status === "acquired").length;
@@ -612,39 +614,54 @@ export function dataAnswer(datasets: readonly DatasetFacts[]): Answer {
   const missing = total - stored - remote;
   const files = datasets.reduce((sum, d) => sum + d.files.length, 0);
   const hashed = datasets.reduce((sum, d) => sum + d.files.filter((f) => f.sha256 !== null).length, 0);
+  const raw = datasets.filter((d) => d.evidence_kind === "observation").length;
+  const onDisk = datasets.reduce((sum, d) => sum + d.local.bytes_on_disk, 0);
+  const nasa = total > 0 && datasets.every((d) => d.provider.startsWith("NASA"));
 
-  const headline = `${total} ${plural(total, "dataset", "datasets")} ${plural(total, "feeds", "feed")} every number here.`;
+  const noun = `${nasa ? "NASA " : ""}${plural(total, "dataset", "datasets")}`;
+  const rawText =
+    raw === 0
+      ? total === 1
+        ? "It is not a raw measurement."
+        : "None is a raw measurement."
+      : `${raw} ${plural(raw, "is a raw measurement", "are raw measurements")}.`;
+  const headline = `${total} ${noun} ${plural(total, "feeds", "feed")} these numbers. ${rawText}`;
+
   const parts: string[] = [];
-  if (stored > 0) parts.push(`${stored} ${plural(stored, "is", "are")} stored on our server and checked file by file`);
-  if (remote > 0) parts.push(`${remote} ${plural(remote, "is", "are")} read from the source when needed, so ${plural(remote, "it has", "they have")} no stored copy to check`);
-  if (missing > 0) parts.push(`${missing} ${plural(missing, "is", "are")} not on our server yet`);
-  const detail = parts.length === 0 ? "" : `${parts.join("; ").replace(/^./, (c) => c.toUpperCase())}.`;
+  if (files > 0) parts.push(`${hashed} of ${files} ${plural(files, "file has", "files have")} a SHA-256 fingerprint.`);
+  if (remote > 0) {
+    parts.push(
+      `${remote} ${plural(remote, "dataset is", "datasets are")} read from the source in small pieces and never stored whole, so ${plural(remote, "it has", "they have")} no fingerprint.`,
+    );
+  }
+  if (missing > 0) parts.push(`${missing} ${plural(missing, "is", "are")} not on our server yet.`);
 
+  const disk = onDisk >= 1e9 ? { value: (onDisk / 1e9).toFixed(2), unit: "GB" } : { value: (onDisk / 1e6).toFixed(1), unit: "MB" };
   return {
     headline,
-    detail,
+    detail: parts.join(" "),
     stats: [
       {
         id: "datasets",
         label: "Datasets",
         value: String(total),
-        hint: ["each lists its provider, citation and files below"],
+        hint: ["each is listed below with its files"],
         source: "registry",
       },
       {
         id: "hashed",
-        label: "Files with a SHA-256 check",
+        label: "Files with a SHA-256 fingerprint",
         value: String(hashed),
         unit: `of ${files}`,
-        hint: ["a SHA-256 hash is a file's fingerprint"],
+        hint: ["a fingerprint shows a file has not changed"],
         source: "registry",
       },
       {
-        id: "remote",
-        label: "Read from the source",
-        value: String(remote),
-        unit: plural(remote, "dataset", "datasets"),
-        hint: ["fetched in pieces when needed, no stored copy"],
+        id: "stored",
+        label: "Stored on our server",
+        value: disk.value,
+        unit: disk.unit,
+        hint: [remote > 0 ? "the rest is read from the source when needed" : "all of it is here"],
         source: "registry",
       },
     ],
