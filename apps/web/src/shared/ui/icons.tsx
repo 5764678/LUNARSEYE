@@ -13,7 +13,9 @@ export type IconName =
   | "chevron"
   | "info"
   | "lower-bound"
-  | "check";
+  | "check"
+  | "rank-best"
+  | "rank-worst";
 
 const SHAPES: Record<IconName, ReactNode> = {
   play: <path d="M5 3.2v9.6L12.8 8z" fill="currentColor" stroke="none" />,
@@ -40,6 +42,9 @@ const SHAPES: Record<IconName, ReactNode> = {
   ),
   "lower-bound": <path d="M8 3.2l5.2 9.2H2.8z" fill="currentColor" stroke="none" />,
   check: <path d="M3.5 8.5l3 3 6-7" />,
+  // A rank is not a pass or a fail: filled triangle up = best, outlined triangle down = worst.
+  "rank-best": <path d="M8 3.4l5 9H3z" fill="currentColor" stroke="none" />,
+  "rank-worst": <path d="M8 12.6l-5-9h10z" />,
 };
 
 export function Icon({ name, size = 16, className }: { name: IconName; size?: number; className?: string }) {

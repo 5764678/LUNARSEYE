@@ -99,8 +99,9 @@ const Static = memo(function Static({
           </text>
         </g>
       ))}
-      <path d={earthPath} className="sky-track earth" />
+      {/* Sun first, Earth on top: where the tracks cross, the Earth stays visible. */}
       <path d={sunPath} className="sky-track sun" />
+      <path d={earthPath} className="sky-track earth" />
       {skyline ? <path d={skyline} className="sky-terrain" /> : null}
       {truncated.map((t) => (
         <path

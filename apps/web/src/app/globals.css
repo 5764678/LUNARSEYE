@@ -235,8 +235,9 @@ table.data.mono td, table.data.mono th { white-space: nowrap; }
 .legend .icon { margin-right: 6px; }
 .swatch { display: inline-block; width: 12px; height: 8px; margin-right: 6px; border-radius: 2px; }
 .swatch-horizon { background: var(--horizon); }
-.swatch-sun { background: var(--sun); }
-.swatch-earth { background: var(--earth); }
+/* The key shows the colour the chart really draws (track stroke-opacity over the plate). */
+.swatch-sun { background: color-mix(in srgb, var(--sun) 55%, var(--plate)); }
+.swatch-earth { background: color-mix(in srgb, var(--earth) 90%, var(--plate)); }
 .flag.good { color: var(--ok); }
 .flag.bad { color: var(--critical); }
 
@@ -294,7 +295,7 @@ table.data.mono td, table.data.mono th { white-space: nowrap; }
 .readout { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-1) var(--space-3); margin: 0; font-variant-numeric: tabular-nums; }
 .readout dt { color: var(--muted); }
 .readout dd { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
-.los-clear { color: var(--ok); }
+.los-clear { color: var(--fg); } /* no hue: green means a pass, and Earth in view is Earth data */
 .los-terrain_obstructed { color: var(--horizon); }
 .los-below_geometric_horizon { color: var(--muted); }
 
@@ -305,9 +306,13 @@ table.data.mono td, table.data.mono th { white-space: nowrap; }
 .sky-zero { stroke: var(--control-line); stroke-dasharray: 4 4; stroke-width: 1; }
 .sky-tick { fill: var(--muted); font: 400 var(--fs-1) var(--font-mono); }
 .sky-terrain { fill: var(--terrain-fill); fill-opacity: 0.92; stroke: var(--horizon); stroke-width: 1; }
-.sky-track { fill: none; stroke-width: 1; stroke-opacity: 0.28; }
-.sky-track.sun { stroke: var(--sun); }
-.sky-track.earth { stroke: var(--earth); }
+/* The track is thousands of 1-px vertical bars (one per sample). A 2 px stroke at 0.55 (Sun)
+   and 0.9 (Earth) gives about 4.6:1 and 8.7:1 on the plate at any pixel ratio, where the old
+   1 px at 0.28 gave 1.9:1 and 1.7:1. Full opacity would turn the Sun band into one solid
+   slab and hide the "now" dot, so the Sun stays translucent. */
+.sky-track { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.sky-track.sun { stroke: var(--sun); stroke-opacity: 0.55; }
+.sky-track.earth { stroke: var(--earth); stroke-opacity: 0.9; }
 .sky-now { stroke: var(--plate); stroke-width: 1.5; }
 .sky-now.sun { fill: var(--sun); }
 .sky-now.earth { fill: var(--earth); }
@@ -342,11 +347,11 @@ table.data.mono td, table.data.mono th { white-space: nowrap; }
 .standings { margin: var(--space-2) 0 0; padding-left: var(--space-4); color: var(--muted); }
 table.compare th:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); }
 table.compare th.site-col { min-inline-size: 150px; color: var(--fg); font-weight: 600; vertical-align: bottom; }
-table.compare td.best { background: color-mix(in srgb, var(--ok) 10%, transparent); }
-table.compare td.worst { background: color-mix(in srgb, var(--critical) 9%, transparent); }
+/* Best and worst of the compared sites is a rank, not a pass or a fail, so it carries no
+   green or red: a neutral tint and a triangle (filled = best, outlined = worst). */
+table.compare td.best { background: color-mix(in srgb, var(--fg) 7%, transparent); }
 .mark { display: inline-flex; margin-left: var(--space-1); vertical-align: -2px; }
-.best-mark { color: var(--ok); }
-.worst-mark { color: var(--critical); }
+.best-mark, .worst-mark { color: var(--fg); }
 .pick-tag { margin-left: var(--space-2); border-color: var(--fg); color: var(--fg); }
 
 .questions { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
@@ -370,7 +375,7 @@ table.compare td.worst { background: color-mix(in srgb, var(--critical) 9%, tran
 .rec-why ul { margin: 0; padding-left: var(--space-4); }
 .rec-why li { margin-bottom: var(--space-1); }
 .rec-robust { margin-top: var(--space-3); color: var(--muted); }
-.rec-robust.shaky { color: var(--caution); }
+.rec-robust.shaky { color: var(--fg); } /* caution orange means "not measured", not "unstable" */
 table.ranking tr.status-recommended th, table.ranking tr.status-recommended td { background: var(--panel-raised); }
 table.ranking tr.status-recommended th { font-weight: 600; }
 table.ranking tr.status-excluded th, table.ranking tr.status-unscored th { color: var(--muted); }

@@ -5,7 +5,9 @@
  *      no interface colour can be mistaken for data.
  *   2. Colour is data. Every hue below means exactly one thing and is never reused for
  *      another: Sun gold is not "selected", Earth blue is not "primary", caution orange is
- *      not Sun. Evidence kinds are told apart by text, outline style and fill as well as hue.
+ *      not Sun, and green "ok" only ever means a pass, a clear state or a ready service,
+ *      never a rank. Evidence kinds are told apart by text, outline style and fill as well
+ *      as hue.
  *   3. Anything you can operate has a boundary of at least 3:1 (--control-line). Decorative
  *      hairlines (--line, --line-strong) may stay faint.
  *
@@ -26,7 +28,7 @@
 
   /* Ink */
   --fg: #e6eaef;
-  --muted: #8d97a6; /* 6.5:1 on --panel */
+  --muted: #a0aab8; /* 8.2:1 on --panel; 4.6:1 even at 55 % screen brightness (was #8d97a6) */
   --fg-hot: #f4f7fa; /* primary fill on hover; selected 3D marker */
   --fg-press: #c3cbd6; /* primary fill pressed; DERIVED chip; unselected 3D marker */
   --on-fg: #05070a; /* text on an --fg fill */
@@ -34,8 +36,8 @@
   /* Lines */
   --line: #1c232d; /* decorative hairline */
   --line-strong: #2a3441; /* decorative, a step firmer */
-  --control-line: #667180; /* boundary of anything operable: 3.9:1 on --panel */
-  --control-line-hover: #8d97a6;
+  --control-line: #7a8797; /* boundary of anything operable: 5.3:1 on --panel (was 3.9) */
+  --control-line-hover: #a0aab8;
   --focus: #e6eaef; /* 2px ring, 2px offset, never animated */
 
   /* Data hues: one meaning each. */
@@ -43,7 +45,7 @@
   --earth: #6cc3ff; /* the Earth */
   --horizon: #b08968; /* terrain, skyline, and "blocked by terrain" */
   --terrain-fill: #2b2622; /* ground behind the skyline */
-  --ok: #46d19f; /* clear, within a threshold, API ready */
+  --ok: #46d19f; /* a pass: within a threshold, API ready, a clear lead. Never a rank. */
   --critical: #f0695d; /* error, exceeds a threshold, API degraded */
   --caution: #ff9a52; /* not measured: assumed, placeholder, lower bound */
   --on-caution: #1a0e05;

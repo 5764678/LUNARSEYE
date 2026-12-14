@@ -163,13 +163,13 @@ function ComparisonTable({ data }: { data: SiteComparison }) {
                       )}
                       {best ? (
                         <span className="mark best-mark" title="Best or tied">
-                          <Icon name="check" size={14} />
+                          <Icon name="rank-best" size={14} />
                           <span className="sr-only">best or tied</span>
                         </span>
                       ) : null}
                       {worst ? (
                         <span className="mark worst-mark" title="Worst">
-                          <Icon name="close" size={14} />
+                          <Icon name="rank-worst" size={14} />
                           <span className="sr-only">worst</span>
                         </span>
                       ) : null}
@@ -186,13 +186,13 @@ function ComparisonTable({ data }: { data: SiteComparison }) {
       </table>
       <p className="dim small">
         <span className="best-mark">
-          <Icon name="check" size={14} />
+          <Icon name="rank-best" size={14} />
         </span>{" "}
         best or tied among the compared sites ·{" "}
         <span className="worst-mark">
-          <Icon name="close" size={14} />
+          <Icon name="rank-worst" size={14} />
         </span>{" "}
-        worst. Only measures with a declared direction are ranked; hover “Better” for why. A measure needs
+        worst. This is a rank, not a pass or a fail. Only measures with a declared direction are ranked; hover “Better” for why. A measure needs
         values for two or more sites to rank.
       </p>
     </div>
@@ -365,6 +365,7 @@ function Recommendation({ data }: { data: SiteComparison }) {
       ) : null}
       {rec.robustness ? (
         <p className={rec.robustness.flips.length > 0 ? "rec-robust shaky" : "rec-robust"}>
+          {rec.robustness.flips.length > 0 ? <Icon name="info" size={14} /> : null}{" "}
           {rec.robustness.statement}
         </p>
       ) : null}
