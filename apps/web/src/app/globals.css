@@ -568,7 +568,8 @@ dialog.drawer[open]::backdrop { opacity: 1; transition-duration: var(--dur-base)
   .brand { grid-area: brand; }
   .health { grid-area: health; justify-self: end; margin-left: 0; min-width: 0; text-align: right; white-space: normal; }
   .topbar nav { grid-area: nav; margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-2); gap: 0; overflow-x: auto; border-top: 1px solid var(--line); }
-  .topbar nav a { flex: 1 0 auto; justify-content: center; min-block-size: 44px; border-radius: 0; box-shadow: none; }
+  /* 8 px either side, not 12: all five tabs fit a 390 px screen (at 12 px "Data" was cut off). */
+  .topbar nav a { flex: 1 0 auto; justify-content: center; min-block-size: 44px; padding-inline: var(--space-2); border-radius: 0; box-shadow: none; }
   .topbar nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--fg); }
 
   .page { padding-inline: var(--space-3); }
