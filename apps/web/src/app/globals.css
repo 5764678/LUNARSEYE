@@ -112,8 +112,12 @@ p, li { max-inline-size: var(--measure); }
 .health.ok::before { background: var(--ok); }
 .health.bad { color: var(--critical); }
 
-.sidebar { grid-area: side; border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto; }
-.main { grid-area: main; overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
+/* `position: relative` on the two scrollers is on purpose: the visually hidden text (.sr-only, position:
+ * absolute) then belongs to the scroller it sits in. Without it its containing block is the page, it
+ * stretches the page itself taller than the screen (up to 2.8 screens on /data), and scrolling past the
+ * end of the content scrolls the whole app away to a blank screen. */
+.sidebar { grid-area: side; position: relative; border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto; }
+.main { grid-area: main; position: relative; overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
 
 /* ── controls ───────────────────────────────────────────────────────────────────────── */
 .btn {
