@@ -134,8 +134,10 @@ apps/web/src/
                      data, sites, time, timeline
   shared/api/        client.ts (hand-written fetch + key factory), queries.ts, generated/ (OpenAPI types)
   shared/state/      url.ts (site/window/sites/mission answers live in the URL), time.ts, evidence.ts
-  shared/lib/        carried, tested display math (geo, globe, terrain, time); use-element-width.ts
-  shared/ui/         evidence.tsx (chip, value, drawer), icons.tsx (the one SVG icon set), hud-note.tsx, tokens.ts
+  shared/lib/        carried, tested display math (geo, globe, terrain, time); format.ts (numbers and units,
+                     tested); use-element-width.ts; use-reduced-motion.ts
+  shared/ui/         evidence.tsx (chip, value, drawer), stat.tsx (<Stat>, <AnswerLine>), icons.tsx (the one SVG icon set),
+                     hud-note.tsx, tokens.ts
   shared/brand.ts    BRAND (the public name, one constant)
   viewport/          R3F globe and terrain scene
 tests/api/           ASGI tests (need Postgres + data; skip cleanly without)
@@ -145,6 +147,44 @@ computed is `null` with a reason, never 0; thresholds, mission weights and scale
 labelled assumptions; Sun/Earth numbers use the **terrain** horizon (flat horizon is reported
 separately); latitude exactly ±90° is rejected explicitly (timeline) and becomes null cells
 with a reason (compare).
+
+## 4b. Design foundation (redesign branch `claude/lunarseye-redesign`)
+
+What the first redesign step put in place, so the next steps build on it instead of around it.
+Look-and-feel reviews (colour, type, information, ease, fun, motion) were done against the live
+site; the numbers below were measured again on this branch.
+
+- **Tokens** (`app/tokens.css`): one file, two blocks. *THEME TOKENS* is colour only (35 names).
+  *SCALE TOKENS* is type, space, radius, layout and motion. Nothing else writes a colour, a type
+  size, a duration or an easing. Components use `var(--token)`; WebGL reads the same tokens.
+- **Type**: nine roles on three weights (`.t-hero` 144/72, `.t-display` 56/32, `.t-stat` 40/28,
+  `.t-title` 24/20, `.t-lead` 18/16, `.t-body` 14 (15 on phones), `.t-caption` 12, `.t-label`,
+  `.t-tag`). 12 px is the floor (the 11 px tier is gone). Old `--fs-1..6` are aliases of the new roles.
+  Paragraphs are capped at `54ch` (about 70 characters; `72ch` is about 95, do not use it) and
+  headlines at `48ch`. Use `<Stat value unit label tag/>` for a big number (the evidence tag is a
+  required prop) and `<AnswerLine>` for the one-sentence answer. Both are proved on `/compare` only.
+- **Numbers** (`shared/lib/format.ts`): a number and its unit are joined with U+00A0 (`withUnit`,
+  `pct`, `duration`, `quantity`, `bound`); `tightenUnits()` does it for sentences from the API.
+  Read-outs reserve their width so scrubbing does not move text.
+- **Colour**: `--muted` is `#a0aab8` (8.2:1 on `--panel`), `--control-line` `#7a8797`. Green `--ok`
+  means a pass or a ready service, never a rank (Compare best/worst are neutral triangles).
+  Sky-chart tracks are 4.6:1 (Sun) and 8.7:1 (Earth) at any pixel ratio.
+- **Motion**: `--dur-*` and `--ease-*` tokens; controls ease paint properties only (80 ms, chevron
+  160 ms); the evidence drawer slides and fades in 280 ms and leaves in 160 ms. No layout property
+  and no `box-shadow` is animated. Under `prefers-reduced-motion` durations shrink and the drawer
+  only fades. JavaScript and WebGL code uses `useReducedMotion()` (`shared/lib/use-reduced-motion.ts`).
+  Not done yet: JS springs and the number tween, camera glides, `frameloop="demand"` on the canvases,
+  the cursor moving by `transform`.
+- **Light theme: not shipped, no switch.** `docs/round2/light-tokens.reference.css` redefines all 35
+  colour tokens under `:root[data-theme="light"]` (names match `tokens.css` exactly). To ship it:
+  (1) paste it into `tokens.css` after the dark block and set `data-theme` on `<html>` from
+  `localStorage` or `prefers-color-scheme` with a tiny inline script; (2) key the two canvases on the
+  theme, because `moon-globe.tsx` and `terrain-scene.tsx` read the tokens once at mount (`cssColor`);
+  (3) keep the 3D stage dark: re-scope the dark tokens on `.globe` and `.terrain-view` (with an
+  explicit `color`), and re-declare `.sky-chart`, `.disk-view .sky` and `.sky-now` for a light plate;
+  (4) make `--hud` 0.94 white so text over the night-side globe keeps 5:1; (5) add `theme-color` and a
+  light favicon. The review measured only `/`, `/illumination`, `/terrain` and `/compare` in light; check
+  `/data`, phones and the drawer.
 
 ## 5. Next steps (user's order: quality work, then polish)
 
@@ -207,4 +247,5 @@ width, copy review, screenshots. Deploy only when the user says go.
 | Session C (Fable 5.2, `claude/eloquent-turing-uvkzfn`, built on session B's branch) | Mission questions and recommendation on Compare (replaces the profile score); `sun_longest_visible_s` column; URL double-update fix; tests, smoke script and contract regenerated. **Not deployed** (Render auto-deploy state not checked; ask the user). |
 | Session D (Sonnet 5.5, `claude/review-website-github-issues-vx2why`) | Checked an external ChatGPT review of the live site against the code Render actually serves (it had compared against `main`, which lacks Compare/Data). Merged the deployed branch into this one, reproduced each finding on a pristine deployed build (real API, headless Chromium), then fixed the confirmed ones: phone nav and terrain HUD layout, Data page, sky-chart text, `?site=` validation ("Site not found", no request), per-site terrain placeholder (old site's numbers no longer shown under a new site), threshold feedback, Sun/timeline error + Retry on Terrain, evidence drawer as a modal dialog, keyboard timeline slider, `aria-pressed`, Compare default wording. Set the public name to LUNARSEYE (see §2). Web tests 44 → 60; typecheck, `next build`, 32 API tests (Postgres up) and the OpenAPI drift gate pass. **Not deployed**; Render serves `claude/gifted-allen-smvncn`, so these changes go live only once merged there (or into `main` with Render repointed). `main` still lacks Compare/Data and the Docker/Render files. Left for the owner: Compare page density, globe overlay text, API-status chip in the header. |
 | Session E (Sonnet 5.5, `claude/blissful-pasteur-47ao5s`, pushed to `claude/gifted-allen-smvncn` at the owner's request) | Audited every UI element and colour, then fixed all 18 findings: tokens and one palette, type system, button/field/segmented states, evidence chips once per heading, native-dialog drawer, responsive sky chart and site list, SVG icons, input messages, dark 404, brand constant. First done on `main` (PR #3, name LUNAREYES), then **ported onto this line**: re-used `nextEpoch` and `interpretThresholds` (so their tests still cover them), kept Compare/Data/site-not-found, restyled Compare, Data and the Overview intro in the same tokens (no side-stripe card; best/worst are a check and a cross, not colour alone), and updated `scripts/smoke.mjs` (its last check now clicks a compare value, not a `.ev` chip). Web tests 60/60. See §2 for what was and was not verified. |
+| Session F (Sonnet 5.5, `claude/lunarseye-redesign`, local commits, not pushed) | Design foundation (see §4b): colour lift and semantic fixes, type scale and number rules with `<Stat>` and `<AnswerLine>`, motion tokens and drawer transitions, reduced-motion hook. Web tests 60 → 74. |
 | Session B, later (deploy) | Reviewed session C's commit `d0ad64c` (read the algorithm; ran 299 Python + 44 web tests, typecheck, production build, local smoke), fast-forwarded `claude/gifted-allen-smvncn` to it and pushed: Render auto-deployed it (deploy `dep-dbrvv149v7es73bbjk9g`, live 14 Nov 06:32 UTC). Verified on https://lunarseye.onrender.com: `scripts/smoke.mjs` all checks pass (incl. the pick flipping to Peak near Shackleton when sunlight is critical); a hard-limit scenario excludes sites with reasons and names the nearest miss; no `server_failed`/restart events. Session C's branch `claude/eloquent-turing-uvkzfn` is now fully contained in the deployed branch. |

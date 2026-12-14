@@ -1,0 +1,47 @@
+/* REFERENCE ONLY. Not imported anywhere; no light theme ships.
+ *
+ * The light theme proposed by the colour review ("Keynote white"), kept here so it is not lost.
+ * It redefines every one of the 35 colour tokens in the THEME TOKENS block of
+ * apps/web/src/app/tokens.css (names match exactly; checked). To ship it, follow "Light theme"
+ * in docs/round2/STATUS.md. Pair contrasts were validated by the review (115 text and mark
+ * pairs, 0 failures); re-run a contrast pass on the live DOM after wiring it.
+ */
+/* LUNARSEYE light theme ('Keynote white'). Every token of tokens.css is redefined; data hues keep their hue, lightness is lowered until the text pair is >= 4.5:1 on #e8e8ed (hover, the hardest light surface) and therefore on every light surface; marks need only 3:1. Validated by light_tokens.py (see light-tokens.json). */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #f5f5f7;
+  --panel-raised: #ffffff;
+  --hover: #e8e8ed;
+  --plate: #ffffff;
+  --hud: rgb(255 255 255 / 0.94);
+  --scrim: rgb(29 29 31 / 0.32);
+  --fg: #1d1d1f;
+  --muted: #66666b;
+  --fg-hot: #000000;
+  --fg-press: #48484a;
+  --on-fg: #ffffff;
+  --line: rgb(0 0 0 / 0.06);
+  --line-strong: rgb(0 0 0 / 0.12);
+  --control-line: #7d7d82;
+  --control-line-hover: #4b4b50;
+  --focus: #1d1d1f;
+  --sun: #896100;
+  --earth: #066f99;
+  --horizon: #745532;
+  --terrain-fill: #e9e1d7;
+  --ok: #086857;
+  --critical: #b63840;
+  --caution: #894a06;
+  --on-caution: #ffffff;
+  --ev-model: #6b55c7;
+  --scene-terrain: #9a958d;
+  --site-marker: #48484a;
+  --site-marker-selected: #000000;
+  --site-halo: #ffffff;
+  --ev-observation: var(--fg);
+  --ev-derived_product: var(--fg-press);
+  --ev-calculation: var(--muted);
+  --ev-assumption: var(--caution);
+  --ev-placeholder: var(--caution);
+}
