@@ -1,7 +1,8 @@
 /* LUNARSEYE component styles.
  * Tokens live in tokens.css. Nothing in this file writes a raw colour or font family.
  * Contents: base · type · frame · controls · evidence · sites · overview · summary · cards and
- * tables · timeline · sky chart · terrain · compare · data · intro · drawer · responsive. */
+ * tables · timeline · sky chart · terrain · compare · data · intro · drawer · motion ·
+ * responsive. */
 
 /* ── base ───────────────────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -474,6 +475,65 @@ dialog.drawer::backdrop { background: var(--scrim); }
 .sha { color: var(--muted); font-size: var(--fs-2); overflow-wrap: anywhere; }
 
 .not-found { max-width: 44rem; }
+
+/* ── motion ─────────────────────────────────────────────────────────────────────────────
+ * Durations and easings are tokens (tokens.css). Rules: paint properties only, so no layout
+ * shift and no main-thread cost; box-shadow is not animated (selection rings snap on, the
+ * fill beside them eases); the focus ring never animates; a user who asks for reduced motion
+ * keeps colour and opacity changes (shorter) and loses all travel. */
+.btn, .segmented button, .topbar nav a, .site, .site-toggle, .chip, .chip-box, .inspect, .ev, .field input, .hud-note summary, details.more > summary {
+  transition:
+    background-color var(--dur-instant) var(--ease-linear),
+    color var(--dur-instant) var(--ease-linear),
+    border-color var(--dur-instant) var(--ease-linear),
+    text-decoration-color var(--dur-instant) var(--ease-linear),
+    transform var(--dur-instant) var(--ease-decelerate);
+}
+.chev { transition: transform var(--dur-fast) var(--ease-standard); }
+
+/* The evidence drawer: a native <dialog>. It slides in from the right while it fades (280 ms,
+   decelerate) and leaves faster (160 ms, accelerate). The closed state below is the exit
+   timing; [open] is the enter timing; @starting-style gives the enter its first frame. Where
+   a browser lacks @starting-style or discrete transitions, the drawer simply opens at once. */
+dialog.drawer {
+  transform: translateX(100%);
+  opacity: 0;
+  transition:
+    transform var(--dur-fast) var(--ease-accelerate),
+    opacity var(--dur-fast) var(--ease-linear),
+    overlay var(--dur-fast) allow-discrete,
+    display var(--dur-fast) allow-discrete;
+}
+dialog.drawer[open] {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform var(--dur-base) var(--ease-decelerate),
+    opacity var(--dur-base) var(--ease-linear),
+    overlay var(--dur-base) allow-discrete,
+    display var(--dur-base) allow-discrete;
+}
+@starting-style {
+  dialog.drawer[open] { transform: translateX(100%); opacity: 0; }
+}
+dialog.drawer::backdrop {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-linear), overlay var(--dur-fast) allow-discrete, display var(--dur-fast) allow-discrete;
+}
+dialog.drawer[open]::backdrop { opacity: 1; transition-duration: var(--dur-base); }
+@starting-style {
+  dialog.drawer[open]::backdrop { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .ev:active { transform: none; }
+  .chev { transition: none; }
+  /* The drawer fades; it does not travel. */
+  dialog.drawer, dialog.drawer[open] { transform: none; }
+  @starting-style {
+    dialog.drawer[open] { transform: none; opacity: 0; }
+  }
+}
 
 /* ── responsive ─────────────────────────────────────────────────────────────────────── */
 /* Below 1100px the page scrolls as one document: no nested scroll panes. */

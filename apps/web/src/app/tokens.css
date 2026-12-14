@@ -11,13 +11,14 @@
  *   3. Anything you can operate has a boundary of at least 3:1 (--control-line). Decorative
  *      hairlines (--line, --line-strong) may stay faint.
  *
- * Nothing outside this file writes a colour or a type size. Components use var(--token);
+ * Nothing outside this file writes a colour, a type size, a duration or an easing.
+ * Components use var(--token);
  * WebGL reads the same tokens at runtime through shared/ui/tokens.ts.
  *
  * Layout of this file, which is what keeps a second theme cheap:
  *   1. THEME TOKENS: colour only. A theme replaces exactly this block, every name in it
  *      (see "Light theme" in docs/round2/STATUS.md). No light theme ships yet.
- *   2. SCALE TOKENS: type, space, radius, layout. The same in every theme.
+ *   2. SCALE TOKENS: type, space, radius, layout, motion. The same in every theme.
  */
 
 /* ── 1. THEME TOKENS (colour) ───────────────────────────────────────────────────────── */
@@ -138,6 +139,34 @@
   --topbar-h: 44px;
   --sidebar-w: 288px;
   --side-w: 400px;
+
+  /* Motion. Only paint properties animate (colour, opacity, transform); layout properties
+   * never do. Decelerate for what arrives, accelerate for what leaves, standard for a
+   * symmetric move. Springs, where they are needed, live in TypeScript. Where the user asks
+   * for less motion the durations below shrink and travel stops (see "motion" in
+   * globals.css). */
+  --dur-instant: 80ms; /* press and hover: background, colour, border */
+  --dur-fast: 160ms; /* selection, chevron, drawer exit */
+  --dur-base: 280ms; /* drawer enter, popover, card enter */
+  --dur-slow: 480ms; /* bar morphs, number tween */
+  --dur-hero: 900ms; /* intro reveals */
+  --stagger: 40ms; /* between siblings; keep a chain under 400 ms */
+
+  --ease-standard: cubic-bezier(0.42, 0, 0.58, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.5, 1);
+  --ease-accelerate: cubic-bezier(0.42, 0, 1, 1);
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-linear: linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 100ms;
+    --dur-base: 160ms;
+    --dur-slow: 160ms;
+    --dur-hero: 160ms;
+    --stagger: 0ms;
+  }
 }
 
 /* Phones: 15 px body. Tables and read-outs keep 14 (--t-body-dense). */
