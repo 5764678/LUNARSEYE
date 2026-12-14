@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { TimeControls } from "@/features/time/controls";
-import { describeError, errorReason, keys, type Evidence, type SiteTerrain } from "@/shared/api/client";
+import { describeError, errorReason, keys, type Evidence, type SiteOut, type SiteTerrain } from "@/shared/api/client";
 import {
   useSelectedSite,
   useSiteTerrain,
@@ -27,7 +27,11 @@ import { HudNote } from "@/shared/ui/hud-note";
 import { Icon } from "@/shared/ui/icons";
 import { LoadState } from "@/shared/ui/load-state";
 
+import { terrainInsight } from "./insight";
+import { ReliefSection } from "./relief-section";
 import { interpretThresholds, RADIUS_DEFAULT_M, RADIUS_MAX_M, RADIUS_MIN_M } from "./thresholds";
+
+import "./terrain.css";
 
 const TerrainScene = dynamic(() => import("@/viewport/terrain-scene"), {
   ssr: false,
@@ -36,6 +40,7 @@ const TerrainScene = dynamic(() => import("@/viewport/terrain-scene"), {
 
 const GRID_SIZE = 384;
 const EXAGGERATIONS = [1, 2, 4];
+const NO_SITES: SiteOut[] = [];
 
 const RADIUS_HINT = `${RADIUS_MIN_M} … ${RADIUS_MAX_M}; sets the roughness baseline (2 × radius)`;
 
@@ -197,6 +202,9 @@ export function Terrain() {
   const sun = useSun(window);
   const timeline = useTimeline(siteId, window);
   const epochMs = useTime((s) => s.epochMs) ?? window.startMs;
+  const playing = useTime((s) => s.playing);
+  const setEpoch = useTime((s) => s.setEpoch);
+  const setPlaying = useTime((s) => s.setPlaying);
 
   const grid = useMemo(
     () =>
@@ -226,10 +234,41 @@ export function Terrain() {
   const t = timeline.data;
   const index = t ? clamp(Math.round((epochMs - window.startMs) / (t.step_s * 1000)), 0, t.sample_count - 1) : 0;
   const hazard = terrain.data?.hazard ?? null;
-  const answer = useMemo(
+  const slopeAnswer = useMemo(
     () => (site && terrain.data ? terrainAnswer(site.name, terrain.data) : null),
     [site, terrain.data],
   );
+  // The takeaway is how long the ground keeps the Sun hidden: it needs the site timeline. If the
+  // timeline fails, or the Sun is never fully hidden, the plain slope answer stands instead.
+  const insight = useMemo(
+    () =>
+      t
+        ? terrainInsight({
+            siteName: t.site.name,
+            start_utc: t.start_utc,
+            end_utc: t.end_utc,
+            step_s: t.step_s,
+            sun: {
+              terrain: t.sun.terrain,
+              astronomical: t.sun.astronomical,
+              elevation_deg: t.sun.elevation_deg,
+              terrain_horizon_elevation_deg: t.sun.terrain_horizon_elevation_deg,
+            },
+          })
+        : null,
+    [t],
+  );
+  const answer = useMemo(() => {
+    if (!slopeAnswer) return null;
+    if (timeline.isPending && !timeline.isError) return null;
+    if (!insight) return slopeAnswer;
+    return { headline: insight.headline, detail: insight.detail, stats: slopeAnswer.stats, sources: ["sun" as const] };
+  }, [slopeAnswer, insight, timeline.isPending, timeline.isError]);
+  const showSpell = () => {
+    if (insight?.midMs == null) return;
+    setPlaying(false);
+    setEpoch(insight.midMs);
+  };
 
   const flagText = (exceeds: boolean | null) => (exceeds === null ? "not computed" : exceeds ? "exceeds" : "within");
   const flagClass = (exceeds: boolean | null) => (exceeds === null ? "num dim" : exceeds ? "num flag bad" : "num flag good");
@@ -251,7 +290,7 @@ export function Terrain() {
           ) : null
         }
         answer={answer}
-        evidence={{ terrain: terrain.data?.evidence }}
+        evidence={{ terrain: terrain.data?.evidence, sun: t?.sun.evidence }}
         status={
           siteId === null ? (
             sites.isError ? (
@@ -259,13 +298,20 @@ export function Terrain() {
             ) : (
               <p className="dim">Loading the list of sites…</p>
             )
-          ) : (
+          ) : !terrain.data ? (
             <LoadState
               query={terrain}
               queryKey={keys.terrain(siteId, terrainParams)}
               what={`the ground numbers for ${site?.name ?? "the site"}`}
               wait="The first read of a site takes about 10 to 15 seconds; after that it is cached."
               slowAfterMs={45_000}
+            />
+          ) : (
+            <LoadState
+              query={timeline}
+              queryKey={keys.timeline(siteId, window)}
+              what={`when the Sun is hidden at ${site?.name ?? "the site"}`}
+              wait="Working out where the skyline is against the Sun."
             />
           )
         }
@@ -373,6 +419,24 @@ export function Terrain() {
 
       <div className="page">
         <TimeControls />
+        {grid && scene.data ? (
+          <ReliefSection
+            grid={grid}
+            scene={scene.data}
+            sites={sites.data?.sites ?? NO_SITES}
+            siteId={siteId}
+            site={site}
+            onSelect={(id) => setParams({ site: id })}
+            sunSeries={sunSeries}
+            timeline={t}
+            timelineFailed={timeline.isError}
+            windowStartMs={window.startMs}
+            epochMs={epochMs}
+            playing={playing}
+            insight={insight}
+            onShowSpell={showSpell}
+          />
+        ) : null}
         <div className="cols">
           <div className="card">
             <div className="panel-head">
