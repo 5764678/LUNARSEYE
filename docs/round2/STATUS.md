@@ -1,6 +1,6 @@
 # LUNARSEYE Round 2 — status and handoff
 
-**Last updated:** 14 Nov 2026, by the session that audited every UI element and colour and rebuilt the web design system on this line (session E, after session D).
+**Last updated:** 14 Dec 2026, by the session that verified the look-and-feel redesign on `claude/lunarseye-redesign` (section 4c). Before that: 14 Nov 2026, session E (design system on the deployed line).
 **Update this file before you stop.** A new session has no other context than this repo.
 
 Hackathon: 14–15 Nov 2026. **Working beats well-architected.** The demo is: pick a cited
@@ -173,8 +173,9 @@ site; the numbers below were measured again on this branch.
   160 ms); the evidence drawer slides and fades in 280 ms and leaves in 160 ms. No layout property
   and no `box-shadow` is animated. Under `prefers-reduced-motion` durations shrink and the drawer
   only fades. JavaScript and WebGL code uses `useReducedMotion()` (`shared/lib/use-reduced-motion.ts`).
-  Not done yet: JS springs and the number tween, camera glides, `frameloop="demand"` on the canvases,
-  the cursor moving by `transform`.
+  Done after this block was written: camera glide, `frameloop="demand"` on both canvases (idle
+  requestAnimationFrame calls 0 per 2 s on every route), the Moon-first fade. Still not done: a number tween
+  (read-outs snap), route transitions, the timeline cursor moving by `transform` (not measured).
 - **Light theme: not shipped, no switch.** `docs/round2/light-tokens.reference.css` redefines all 35
   colour tokens under `:root[data-theme="light"]` (names match `tokens.css` exactly). To ship it:
   (1) paste it into `tokens.css` after the dark block and set `data-theme` on `<html>` from
@@ -185,6 +186,65 @@ site; the numbers below were measured again on this branch.
   (4) make `--hud` 0.94 white so text over the night-side globe keeps 5:1; (5) add `theme-color` and a
   light favicon. The review measured only `/`, `/illumination`, `/terrain` and `/compare` in light; check
   `/data`, phones and the drawer.
+
+## 4c. Redesign (look-and-feel pass) — branch `claude/lunarseye-redesign`
+
+Local commits cut from the deployed line (`f7214210`); `main` is not touched. Plan pictures and the six
+review reports (colour, type, information, ease, fun, motion) drove it; per-item status is in the redesign
+report `FINAL.md` (kept in the session scratchpad, not in the repo).
+
+**What changed.** Type scale and number rules; lifted muted ink and control lines; motion tokens, drawer
+slide, reduced-motion policy; 3D lighting (shadow floor lifted), canvases asleep when idle, Moon first, camera
+glide, wheel/touch no longer captured; every page opens with one generated answer line, three keynote numbers and a
+Terms (glossary and tag legend) disclosure; ranked 27-site list with a one-stop keyboard list; honest load,
+retry and empty states; per area: pole-centred globe with 2D map, terrain relief map with lit/shadow layer and
+Sun cross-section, 360° sky panorama, year calendar timeline, summary panel with gauges and barcodes,
+mission-fit ladder on Compare, lineage diagram and source cards on Data, new vector mark, icons and share image.
+Everything is computed from endpoints that already exist; no new dependency, no API change, frozen packages untouched.
+
+**Verified (14 Dec, headless Chromium, production build `next start` on :3150, live API through the proxy).**
+- `npm run typecheck`, `npm run test:web` (52 files, 536 tests), `npm run build` pass; `scripts/smoke.mjs` passes
+  (it was rewritten: the old selectors no longer existed).
+- 5 routes x 4 sizes (1440x900, 1366x768, 768x1024, 390x844), about 10 200 visible text pieces scrolled through:
+  0 console errors, 0 failed requests, 0 page-level horizontal overflow, 0 overlapping text, 12 px smallest type,
+  one `<h1>` per page, contrast at least 4.5:1 everywhere except two relief-map scale labels on a phone
+  (4.2 and 4.4:1 against the bare map; they are drawn with a 3 px dark outline). 24 canvases, none blank.
+- Keyboard only: skip link first, a visible focus ring on every stop, evidence dialog opens, keeps focus inside,
+  closes with Escape and returns focus; site list, timeline slider (arrows, PageUp, Home, End), relief buttons and the
+  Compare questions work. Reduced motion: the drawer only fades (160 ms, no transform), the Terrain camera cuts (measured; the globe's cut is read from code and
+  unit tests, its pixel check was too weak), no running animations.
+- Found and fixed by this pass: the page itself scrolled on `/illumination`, `/compare`, `/data` on a laptop (hidden text
+  stretched it; scrolling past the content showed a blank screen); the sky-chart Sun-pass dates overprinted their heading
+  on a 1366x768 screen; globe meridian tags were 4.0:1 on the sunlit Moon; one 21 px link.
+
+**NOT done / not verified.**
+- Needs new data or endpoints: hourly timelines for all 27 sites at once (the API computes one site at a time; the 27-site list
+  and ranks use the `/v1/compare` shares), the 480 m LOLA tile (globe relief and hillshade), terrain at 240 m native resolution in the zoom
+  and cross-section, 27-site strips and 3D pillars on Compare, pin stems and cast shadows.
+- Not built: light theme (reference tokens only), `prefers-contrast` / `forced-colors`, number tween, route transitions,
+  font subsetting, a URL-addressable timeline cursor, CSV export or share buttons, per-page 3D extras not in the plan pictures.
+- The sky panorama keeps its 780 px width and scrolls sideways inside its card below that (session E had removed that).
+- A few number+unit pairs in the timeline captions, the Overview meta line and "±125 km" still use an ordinary space and can wrap.
+- Three chart keys (Compare, Data) run longer than 70 characters a line by design. About 86 Tab stops reach the timeline slider on `/`.
+- Not tested: a real phone or touch, Safari, Firefox, a screen reader, a GPU (Chromium used software WebGL), Play performance.
+- **The live site changed under this work.** On 14 Dec at about 07:37 UTC https://lunarseye.onrender.com already served the
+  redesign and `git ls-remote origin` showed `claude/gifted-allen-smvncn` (what Render deploys) at the same commit as this branch.
+  This session did not push; an `autopush` loop in the orchestrating session pushes `claude/lunarseye-redesign` every 5 minutes.
+  Find out what moved the deploy branch before anyone relies on the "new branch, live untouched" assumption. The "before"
+  screenshots come from captures of the live site taken 13 Dec, before the redesign was on-line.
+
+**Name.** The UI says LUNARSEYE (owner's 14 Nov decision, one constant in `shared/brand.ts`). `main` (PRs #2 and #3) says
+LUNAREYES; code identifiers, env vars and the frozen packages say LUNARIS. Not decided here. A rename is `brand.ts`, a re-run of
+`apps/web/scripts/build-brand.mjs` (icons, share image), and the hard-coded strings in `shared/copy/glossary.ts`,
+`features/data/{lineage-diagram,verify,datasets}.tsx`; the API's evidence text ("LUNARSEYE calculation") comes from the service.
+The new eye mark is drawn from the polar map (`BrandMark`), not the PR #2 logo.
+
+**Run it.**
+```bash
+cd apps/web && LUNARIS_API_URL=https://lunarseye.onrender.com/api npx next dev -p 3150     # or: next build && next start -p 3150
+npm run typecheck && npm run test:web && npm run build                                      # from the repo root
+BASE_URL=http://localhost:3150 NODE_PATH=$(npm root -g) node scripts/smoke.mjs              # needs the API (live URL works)
+```
 
 ## 5. Next steps (user's order: quality work, then polish)
 
@@ -248,4 +308,5 @@ width, copy review, screenshots. Deploy only when the user says go.
 | Session D (Sonnet 5.5, `claude/review-website-github-issues-vx2why`) | Checked an external ChatGPT review of the live site against the code Render actually serves (it had compared against `main`, which lacks Compare/Data). Merged the deployed branch into this one, reproduced each finding on a pristine deployed build (real API, headless Chromium), then fixed the confirmed ones: phone nav and terrain HUD layout, Data page, sky-chart text, `?site=` validation ("Site not found", no request), per-site terrain placeholder (old site's numbers no longer shown under a new site), threshold feedback, Sun/timeline error + Retry on Terrain, evidence drawer as a modal dialog, keyboard timeline slider, `aria-pressed`, Compare default wording. Set the public name to LUNARSEYE (see §2). Web tests 44 → 60; typecheck, `next build`, 32 API tests (Postgres up) and the OpenAPI drift gate pass. **Not deployed**; Render serves `claude/gifted-allen-smvncn`, so these changes go live only once merged there (or into `main` with Render repointed). `main` still lacks Compare/Data and the Docker/Render files. Left for the owner: Compare page density, globe overlay text, API-status chip in the header. |
 | Session E (Sonnet 5.5, `claude/blissful-pasteur-47ao5s`, pushed to `claude/gifted-allen-smvncn` at the owner's request) | Audited every UI element and colour, then fixed all 18 findings: tokens and one palette, type system, button/field/segmented states, evidence chips once per heading, native-dialog drawer, responsive sky chart and site list, SVG icons, input messages, dark 404, brand constant. First done on `main` (PR #3, name LUNAREYES), then **ported onto this line**: re-used `nextEpoch` and `interpretThresholds` (so their tests still cover them), kept Compare/Data/site-not-found, restyled Compare, Data and the Overview intro in the same tokens (no side-stripe card; best/worst are a check and a cross, not colour alone), and updated `scripts/smoke.mjs` (its last check now clicks a compare value, not a `.ev` chip). Web tests 60/60. See §2 for what was and was not verified. |
 | Session F (Sonnet 5.5, `claude/lunarseye-redesign`, local commits, not pushed) | Design foundation (see §4b): colour lift and semantic fixes, type scale and number rules with `<Stat>` and `<AnswerLine>`, motion tokens and drawer transitions, reduced-motion hook. Web tests 60 → 74. |
+| Session F, later (redesign, `claude/lunarseye-redesign`, local commits) | Area redesigns (globe, terrain, sky, timeline, summary, compare, data, brand), answer lines, glossary, ranked site list, 3D viewport policy; final verification and four fixes (section 4c). Web tests 74 → 536. |
 | Session B, later (deploy) | Reviewed session C's commit `d0ad64c` (read the algorithm; ran 299 Python + 44 web tests, typecheck, production build, local smoke), fast-forwarded `claude/gifted-allen-smvncn` to it and pushed: Render auto-deployed it (deploy `dep-dbrvv149v7es73bbjk9g`, live 14 Nov 06:32 UTC). Verified on https://lunarseye.onrender.com: `scripts/smoke.mjs` all checks pass (incl. the pick flipping to Peak near Shackleton when sunlight is critical); a hard-limit scenario excludes sites with reasons and names the nearest miss; no `server_failed`/restart events. Session C's branch `claude/eloquent-turing-uvkzfn` is now fully contained in the deployed branch. |
