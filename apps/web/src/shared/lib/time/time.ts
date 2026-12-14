@@ -94,7 +94,7 @@ export function dayTicks(startMs: number, endMs: number, majorEvery = 5): TimeTi
 /** Simulation rates: simulated seconds per real second. */
 export const PLAYBACK_RATES = [
   { value: 60, label: "1 min/s" },
-  { value: 3_600, label: "1 h/s" },
-  { value: 21_600, label: "6 h/s" },
-  { value: 86_400, label: "1 d/s" },
+  { value: 3_600, label: "1\u00A0h/s" },
+  { value: 21_600, label: "6\u00A0h/s" },
+  { value: 86_400, label: "1\u00A0d/s" },
 ] as const;

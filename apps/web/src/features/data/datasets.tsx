@@ -3,6 +3,7 @@
 import { describeError } from "@/shared/api/client";
 import { useDatasets } from "@/shared/api/queries";
 import { BRAND } from "@/shared/brand";
+import { tightenUnits } from "@/shared/lib/format";
 
 const STATUS_LABEL: Record<string, string> = {
   acquired: "Acquired and verified locally",
@@ -30,21 +31,21 @@ export function Datasets() {
       {data?.datasets.map((d) => (
         <section className="card" key={d.id} aria-label={d.title}>
           <div className="panel-head">
-            <h2>{d.title}</h2>
+            <h2>{tightenUnits(d.title)}</h2>
             <span
               className={`flag ${d.local.status === "acquired" || d.local.status === "remote_window" ? "good" : "bad"}`}
             >
               {STATUS_LABEL[d.local.status] ?? d.local.status}
             </span>
           </div>
-          <p>{d.summary}</p>
+          <p>{tightenUnits(d.summary)}</p>
           <p className="dim small">
             {d.provider} · {d.category} · <span className="mono">{d.id}</span> ·{" "}
             <a href={d.source_page} target="_blank" rel="noreferrer">
               source page
             </a>
           </p>
-          {d.usage ? <p className="small">{d.usage}</p> : null}
+          {d.usage ? <p className="small">{tightenUnits(d.usage)}</p> : null}
           <details className="more">
             <summary>
               Files, SHA-256 hashes, citation and notes ({d.files.length} file{d.files.length === 1 ? "" : "s"})

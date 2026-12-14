@@ -387,7 +387,7 @@ function Recommendation({ data }: { data: SiteComparison }) {
                 <th key={need.need} className={need.weight === 0 ? "off" : ""}>
                   {need.label}
                   <div className="dim small">
-                    {need.weight === 0 ? "not counted" : `${(need.weight * 100).toFixed(0)} % of the score`}
+                    {need.weight === 0 ? "not counted" : `${pct(need.weight, 0)} of the score`}
                   </div>
                 </th>
               ))}

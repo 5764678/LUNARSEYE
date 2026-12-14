@@ -21,8 +21,8 @@ export const useTime = create<TimeState>((set) => ({
 }));
 
 export const RATES = [
-  { value: 3_600, label: "1 h/s" },
-  { value: 21_600, label: "6 h/s" },
-  { value: 86_400, label: "1 d/s" },
-  { value: 432_000, label: "5 d/s" },
+  { value: 3_600, label: "1\u00A0h/s" },
+  { value: 21_600, label: "6\u00A0h/s" },
+  { value: 86_400, label: "1\u00A0d/s" },
+  { value: 432_000, label: "5\u00A0d/s" },
 ] as const;

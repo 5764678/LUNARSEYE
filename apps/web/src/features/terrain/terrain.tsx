@@ -13,7 +13,7 @@ import {
   useTimeline,
 } from "@/shared/api/queries";
 import { BRAND } from "@/shared/brand";
-import { bound, deg, pct, quantity, withUnit } from "@/shared/lib/format";
+import { bound, deg, pct, quantity, tightenUnits, withUnit } from "@/shared/lib/format";
 import { formatLatitude, formatLongitude } from "@/shared/lib/geo/selenographic";
 import { globeSunAt, type GlobeSunSeries } from "@/shared/lib/globe/sun";
 import { directionToLocal } from "@/shared/lib/terrain/polar";
@@ -122,7 +122,7 @@ function Analysis({ data }: { data: SiteTerrain }) {
         </tbody>
       </table>
       <p className="dim small">
-        DEM window: {data.dem.title}, {withUnit(data.dem.resolution_m, "m")},{" "}
+        DEM window: {tightenUnits(data.dem.title)}, {withUnit(data.dem.resolution_m, "m")},{" "}
         {data.dem.window_col_row_width_height[2]}×{data.dem.window_col_row_width_height[3]} px,{" "}
         {data.dem.served_from_cache
           ? "served from the local window cache"
