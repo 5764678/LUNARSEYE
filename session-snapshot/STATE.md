@@ -61,3 +61,9 @@ Already finished before: audit pages 1-3, compare 2D+3D build+critic, brand buil
 - STOPPED: lens motion workflow wf_10eedf0c-348 (task wd52ibyoi) - resume with resumeFromRunId (cache keeps finished agents).
 - TODO at 02:00 Thai: (1) resume motion lens; (2) NASA QA wave QA1-7 + fixer + friction list (new workflow); (3) compose boards/PLAN.md; (4) lens synthesis page; (5) snapshot push; (6) final message + go-ahead question.
 - Latest GitHub snapshot: 49a4432 (draft PR #7).
+
+## Update 2026-12-14 ~03:30 UTC - IMPLEMENTATION STARTED (user: "yes implement them; main or new?")
+- Answered: NEW branch cut from the live line. Worktree /home/user/LUNARSEYE-redesign, branch claude/lunarseye-redesign (from origin/claude/gifted-allen-smvncn). main untouched. NOT pushed yet (needs user-ok'd push; see final message).
+- Workflows: implement wf_50ad6db8-199 (task w7hl1xfqn, script workflows/implement.js; phases Foundation, Core, Check, Areas, Final); NASA QA wf_5613e560-e5a (task wiqnhyabd). Motion lens done.
+- Dev recipe: cd apps/web && LUNARIS_API_URL=https://lunarseye.onrender.com/api npx next dev -p <port>
+- Pictures + LOOK-AND-FEEL.md + PLAN.md sent to user (snapshot d14553f).
